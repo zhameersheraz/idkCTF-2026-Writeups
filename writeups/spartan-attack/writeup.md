@@ -36,6 +36,10 @@ The length is 561, and one width gives English immediately: 17 columns.
 
 With 17 columns, the 561 characters make 33 rows. Putting the letters back row by row gives a short text about the scytale, ending with "Good job figuring that out! Enjoy the flag!", the flag, and nine X's of padding.
 
+The grid below shows the whole strip laid out: each column is one 33-character chunk of the ciphertext, and reading across a row gives the plaintext. The flag starts at offset 488, row 28 column 12.
+
+![the 17 x 33 scytale grid, column 0 in orange, row 0 in green, the flag cells in yellow](assets/03-scytale.png)
+
 ![terminal: scytale decode with 17 columns](assets/02-decode.png)
 
 ---
