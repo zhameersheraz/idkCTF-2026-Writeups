@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-STAGE = os.path.join(ROOT, ".deploy")
+STAGE = os.path.join(ROOT, ".deploy")  # staging folder (recreated on each run)
 PROJECT = "idkthectf-2026-writeups"
 
 ROOT_FILES = ["index.html", "404.html", "robots.txt", "sitemap.xml", "_headers"]
@@ -29,9 +29,14 @@ def main():
     if not os.path.exists(os.path.join(ROOT, "index.html")):
         sys.exit("run `python scripts/build.py` first")
 
+    import time
+    global STAGE
     if os.path.isdir(STAGE):
-        shutil.rmtree(STAGE)
-    os.makedirs(STAGE)
+        try:
+            shutil.rmtree(STAGE)
+        except Exception:
+            STAGE = os.path.join(ROOT, ".deploy-" + str(int(time.time())))
+    os.makedirs(STAGE, exist_ok=True)
 
     n = 0
     for f in ROOT_FILES:
