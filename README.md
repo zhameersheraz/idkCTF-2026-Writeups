@@ -21,9 +21,9 @@ Live site: **https://idkthectf-2026-writeups.pages.dev**
 | Player | zham (0xZen) |
 | Dates | December 26-28, 2026 |
 
-Points and solve counts are the final board values; the solve receipt adds up to 21,244. Some write-ups quote the points as they stood when the challenge was solved.
+Points and solve counts are the final board values; the solve log adds up to 21,244. Some write-ups quote the points as they stood when the challenge was solved.
 
-## The receipt
+## The solve log
 
 Newest solve first, exactly as the profile's solve list printed it.
 
@@ -107,85 +107,85 @@ Newest solve first, exactly as the profile's solve list printed it.
 
 Every challenge solved, with final points, final solve counts and the solver in this repository.
 
-| Category | Challenge | Points | Solves | Status | Solver |
-|---|---|---|---|---|---|
-| Crypto | [Mystical Magic Number](https://idkthectf-2026-writeups.pages.dev/writeups/mystical-magic-number/) | 100 | 200 | solved | [solve/mystical-magic-number](solve/mystical-magic-number) |
-| Crypto | [nila](https://idkthectf-2026-writeups.pages.dev/writeups/nila/) | 100 | 209 | solved | [solve/nila](solve/nila) |
-| Crypto | [esrever](https://idkthectf-2026-writeups.pages.dev/writeups/esrever/) | 100 | 228 | solved | [solve/esrever](solve/esrever) |
-| Crypto | [Spartan_Attack](https://idkthectf-2026-writeups.pages.dev/writeups/spartan-attack/) | 100 | 196 | solved | [solve/spartan-attack](solve/spartan-attack) |
-| Crypto | [FIRE_FIRE](https://idkthectf-2026-writeups.pages.dev/writeups/fire-fire/) | 100 | 160 | solved | [solve/fire-fire](solve/fire-fire) |
-| Crypto | [Laurel_Wreath](https://idkthectf-2026-writeups.pages.dev/writeups/laurel-wreath/) | 100 | 146 | solved | [solve/laurel-wreath](solve/laurel-wreath) |
-| Crypto | [First_Cryptanalysis](https://idkthectf-2026-writeups.pages.dev/writeups/first-cryptanalysis/) | 100 | 136 | solved | [solve/first-cryptanalysis](solve/first-cryptanalysis) |
-| Crypto | [Multiple_Ciphers](https://idkthectf-2026-writeups.pages.dev/writeups/multiple-ciphers/) | 100 | 122 | solved | [solve/multiple-ciphers](solve/multiple-ciphers) |
-| Crypto | [Octs are fun!](https://idkthectf-2026-writeups.pages.dev/writeups/octs-are-fun/) | 200 | 190 | solved | [solve/octs-are-fun](solve/octs-are-fun) |
-| Crypto | [Layered Feathers](https://idkthectf-2026-writeups.pages.dev/writeups/layered-feathers/) | 200 | 161 | solved | [solve/layered-feathers](solve/layered-feathers) |
-| Crypto | [Square_and_Fair](https://idkthectf-2026-writeups.pages.dev/writeups/square-and-fair/) | 200 | 102 | solved | [solve/square-and-fair](solve/square-and-fair) |
-| Crypto | [ADFGX_V2](https://idkthectf-2026-writeups.pages.dev/writeups/adfgx-v2/) | 200 | 50 | solved | [solve/adfgx-v2](solve/adfgx-v2) |
-| Crypto | [vernamvernamvernam](https://idkthectf-2026-writeups.pages.dev/writeups/vernamvernamvernam/) | 200 | 84 | solved | [solve/vernamvernamvernam](solve/vernamvernamvernam) |
-| Crypto | [twenty-four bytes](https://idkthectf-2026-writeups.pages.dev/writeups/twenty-four-bytes/) | 300 | 139 | solved | [solve/twenty-four-bytes](solve/twenty-four-bytes) |
-| Crypto | [Pentimento](https://idkthectf-2026-writeups.pages.dev/writeups/pentimento/) | 300 | 125 | solved | [solve/pentimento](solve/pentimento) |
-| Crypto | [Hidden Song](https://idkthectf-2026-writeups.pages.dev/writeups/hidden-song/) | 400 | 110 | solved | [solve/hidden-song](solve/hidden-song) |
-| Crypto | [unlucky sevens](https://idkthectf-2026-writeups.pages.dev/writeups/unlucky-sevens/) | 400 | 160 | solved | [solve/unlucky-sevens](solve/unlucky-sevens) |
-| Crypto | [OTP Reuses Time](https://idkthectf-2026-writeups.pages.dev/writeups/otp-reuses-time/) | 300 | 36 | solved | [solve/otp-reuses-time](solve/otp-reuses-time) |
-| Crypto | [ternary-ring](https://idkthectf-2026-writeups.pages.dev/writeups/ternary-ring/) | 100 | 22 | solved | [solve/ternary-ring](solve/ternary-ring) |
-| Crypto | [Hill_Climbing](https://idkthectf-2026-writeups.pages.dev/writeups/hill-climbing/) | 200 | 84 | solved | [solve/hill-climbing](solve/hill-climbing) |
-| Crypto | [Personal_Bombe](https://idkthectf-2026-writeups.pages.dev/writeups/personal-bombe/) | 200 | 67 | solved | [solve/personal-bombe](solve/personal-bombe) |
-| Crypto | [Polyleak](https://idkthectf-2026-writeups.pages.dev/writeups/polyleak/) | 200 | 62 | solved | [solve/polyleak](solve/polyleak) |
-| Crypto | [Smooth_Paint](https://idkthectf-2026-writeups.pages.dev/writeups/smooth-paint/) | 200 | 65 | solved | [solve/smooth-paint](solve/smooth-paint) |
-| Crypto | [Stonkfish](https://idkthectf-2026-writeups.pages.dev/writeups/stonkfish/) | 400 | 71 | solved | [solve/stonkfish](solve/stonkfish) |
-| Rev | [optimization0](https://idkthectf-2026-writeups.pages.dev/writeups/optimization0/) | 100 | 265 | solved | [solve/optimization0](solve/optimization0) |
-| Rev | [optimization1](https://idkthectf-2026-writeups.pages.dev/writeups/optimization1/) | 100 | 219 | solved | [solve/optimization1](solve/optimization1) |
-| Rev | [optimization2](https://idkthectf-2026-writeups.pages.dev/writeups/optimization2/) | 200 | 187 | solved | [solve/optimization2](solve/optimization2) |
-| Rev | [optimization3](https://idkthectf-2026-writeups.pages.dev/writeups/optimization3/) | 300 | 161 | solved | [solve/optimization3](solve/optimization3) |
-| Rev | [Ghost Machine](https://idkthectf-2026-writeups.pages.dev/writeups/ghost-machine/) | 500 | 143 | solved | [solve/ghost-machine](solve/ghost-machine) |
-| Rev | [SigmaHash](https://idkthectf-2026-writeups.pages.dev/writeups/sigmahash/) | 500 | 109 | solved | [solve/sigmahash](solve/sigmahash) |
-| Rev | [optimizationfast](https://idkthectf-2026-writeups.pages.dev/writeups/optimizationfast/) | 500 | 128 | solved | [solve/optimizationfast](solve/optimizationfast) |
-| Rev | [M1cro$oft](https://idkthectf-2026-writeups.pages.dev/writeups/m1crosoft/) | 500 | 112 | solved | [solve/m1crosoft](solve/m1crosoft) |
-| Rev | [Resonance](https://idkthectf-2026-writeups.pages.dev/writeups/resonance/) | 400 | 114 | solved | [solve/resonance](solve/resonance) |
-| Rev | [poisoned symbol server](https://idkthectf-2026-writeups.pages.dev/writeups/poisoned-symbol-server/) | 300 | 23 | solved | [solve/poisoned-symbol-server](solve/poisoned-symbol-server) |
-| OSINT | [Washington](https://idkthectf-2026-writeups.pages.dev/writeups/washington/) | 100 | 270 | solved | [solve/washington](solve/washington) |
-| OSINT | [Pottuh](https://idkthectf-2026-writeups.pages.dev/writeups/pottuh/) | 100 | 189 | solved | none |
-| OSINT | [Sanity Check](https://idkthectf-2026-writeups.pages.dev/writeups/sanity-check/) | 200 | 170 | solved | none |
-| OSINT | [fortnite world tour 1](https://idkthectf-2026-writeups.pages.dev/writeups/fortnite-world-tour-1/) | 100 | 167 | solved | [solve/fortnite-world-tour-1](solve/fortnite-world-tour-1) |
-| OSINT | [Ocean Source Intelligence](https://idkthectf-2026-writeups.pages.dev/writeups/ocean-source-intelligence/) | 300 | 187 | solved | [solve/ocean-source-intelligence](solve/ocean-source-intelligence) |
-| OSINT | [koreaboo](https://idkthectf-2026-writeups.pages.dev/writeups/koreaboo/) | 150 | 117 | solved | none |
-| OSINT | [Copycat](https://idkthectf-2026-writeups.pages.dev/writeups/copycat/) | 100 | 48 | solved | [solve/copycat](solve/copycat) |
-| OSINT | [It Doesn't Sleep](https://idkthectf-2026-writeups.pages.dev/writeups/it-doesnt-sleep/) | 200 | 59 | solved | [solve/it-doesnt-sleep](solve/it-doesnt-sleep) |
-| OSINT | [Debitum](https://idkthectf-2026-writeups.pages.dev/writeups/debitum/) | 200 | 55 | solved | [solve/debitum](solve/debitum) |
-| Hash Puzzles | [Hash Puzzles 1](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-1/) | 300 | 95 | solved | [solve/hash-puzzles-1](solve/hash-puzzles-1) |
-| Hash Puzzles | [Hash Puzzles 8](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-8/) | 600 | 65 | solved | [solve/hash-puzzles-8](solve/hash-puzzles-8) |
-| Hash Puzzles | [Hash Puzzles 2](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-2/) | 300 | 101 | solved | [solve/hash-puzzles-2](solve/hash-puzzles-2) |
-| Hash Puzzles | [Hash Puzzles 9](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-9/) | 700 | 81 | solved | [solve/hash-puzzles-9](solve/hash-puzzles-9) |
-| Hash Puzzles | [Hash Puzzles 3](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-3/) | 400 | 107 | solved | [solve/hash-puzzles-3](solve/hash-puzzles-3) |
-| Hash Puzzles | [Hash Puzzles 4](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-4/) | 400 | 101 | solved | [solve/hash-puzzles-4](solve/hash-puzzles-4) |
-| Hash Puzzles | [Hash Puzzles 10](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-10/) | 800 | 98 | solved | [solve/hash-puzzles-10](solve/hash-puzzles-10) |
-| Hash Puzzles | [Hash Puzzles 11](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-11/) | 900 | 93 | solved | [solve/hash-puzzles-11](solve/hash-puzzles-11) |
-| Hash Puzzles | [Hash Puzzles 12](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-12/) | 1000 | 96 | solved | [solve/hash-puzzles-12](solve/hash-puzzles-12) |
-| Forensics | [Huh? Huh!](https://idkthectf-2026-writeups.pages.dev/writeups/huh-huh/) | 100 | 115 | solved | [solve/huh-huh](solve/huh-huh) |
-| Forensics | [The fastest runner receives the crown](https://idkthectf-2026-writeups.pages.dev/writeups/fastest-runner/) | 300 | 138 | solved | [solve/fastest-runner](solve/fastest-runner) |
-| Forensics | [The Grass is not Green](https://idkthectf-2026-writeups.pages.dev/writeups/grass-not-green/) | 200 | 65 | solved | [solve/grass-not-green](solve/grass-not-green) |
-| Forensics | [CinaaaR0okit](https://idkthectf-2026-writeups.pages.dev/writeups/cinaaa-rookit/) | 200 | 108 | solved | [solve/cinaaa-rookit](solve/cinaaa-rookit) |
-| Forensics | [Come on.. not Island Man again!](https://idkthectf-2026-writeups.pages.dev/writeups/island-man-again/) | 300 | 135 | solved | [solve/island-man-again](solve/island-man-again) |
-| Forensics | [JPEG Quantization Seance](https://idkthectf-2026-writeups.pages.dev/writeups/jpeg-quantization-seance/) | 300 | 57 | solved | [solve/jpeg-quantization-seance](solve/jpeg-quantization-seance) |
-| Forensics | [Qidong Yuanshen](https://idkthectf-2026-writeups.pages.dev/writeups/qidong-yuanshen/) | 300 | 89 | solved | [solve/qidong-yuanshen](solve/qidong-yuanshen) |
-| Forensics | [Mahlzeit](https://idkthectf-2026-writeups.pages.dev/writeups/mahlzeit/) | 400 | 84 | solved | [solve/mahlzeit](solve/mahlzeit) |
-| Programming | [Bad Ledger](https://idkthectf-2026-writeups.pages.dev/writeups/bad-ledger/) | 100 | 71 | solved | [solve/bad-ledger](solve/bad-ledger) |
-| Programming | [Dead Reckoning](https://idkthectf-2026-writeups.pages.dev/writeups/dead-reckoning/) | 200 | 128 | solved | [solve/dead-reckoning](solve/dead-reckoning) |
-| Programming | [String Surgery](https://idkthectf-2026-writeups.pages.dev/writeups/string-surgery/) | 300 | 116 | solved | [solve/string-surgery](solve/string-surgery) |
-| Programming | [Garbage Day](https://idkthectf-2026-writeups.pages.dev/writeups/garbage-day/) | 300 | 110 | solved | [solve/garbage-day](solve/garbage-day) |
-| Programming | [Temporary Friends](https://idkthectf-2026-writeups.pages.dev/writeups/temporary-friends/) | 400 | 101 | solved | [solve/temporary-friends](solve/temporary-friends) |
-| Programming | [Nighttime Shift](https://idkthectf-2026-writeups.pages.dev/writeups/nighttime-shift/) | 500 | 114 | solved | [solve/nighttime-shift](solve/nighttime-shift) |
-| Programming | [No Common ground](https://idkthectf-2026-writeups.pages.dev/writeups/no-common-ground/) | 800 | 105 | solved | [solve/no-common-ground](solve/no-common-ground) |
-| Misc | [Rules](https://idkthectf-2026-writeups.pages.dev/writeups/rules/) | 10 | 179 | solved | none |
-| Misc | [Easy Math](https://idkthectf-2026-writeups.pages.dev/writeups/easy-math/) | 50 | 223 | solved | [solve/easy-math](solve/easy-math) |
-| Misc | [FEEDBACK](https://idkthectf-2026-writeups.pages.dev/writeups/feedback/) | 1234 | 80 | solved | none |
-| Web | [Stale Cookies](https://idkthectf-2026-writeups.pages.dev/writeups/stale-cookies/) | 100 | 256 | solved | [solve/stale-cookies](solve/stale-cookies) |
-| Web | [Relic Duel 1](https://idkthectf-2026-writeups.pages.dev/writeups/relic-duel-1/) | 100 | 156 | solved | [solve/relic-duel-1](solve/relic-duel-1) |
+| Category | Challenge | Points | Solves | Solver |
+|---|---|---|---|---|
+| Crypto | [Mystical Magic Number](https://idkthectf-2026-writeups.pages.dev/writeups/mystical-magic-number/) | 100 | 200 | [solve/mystical-magic-number](solve/mystical-magic-number) |
+| Crypto | [nila](https://idkthectf-2026-writeups.pages.dev/writeups/nila/) | 100 | 209 | [solve/nila](solve/nila) |
+| Crypto | [esrever](https://idkthectf-2026-writeups.pages.dev/writeups/esrever/) | 100 | 228 | [solve/esrever](solve/esrever) |
+| Crypto | [Spartan_Attack](https://idkthectf-2026-writeups.pages.dev/writeups/spartan-attack/) | 100 | 196 | [solve/spartan-attack](solve/spartan-attack) |
+| Crypto | [FIRE_FIRE](https://idkthectf-2026-writeups.pages.dev/writeups/fire-fire/) | 100 | 160 | [solve/fire-fire](solve/fire-fire) |
+| Crypto | [Laurel_Wreath](https://idkthectf-2026-writeups.pages.dev/writeups/laurel-wreath/) | 100 | 146 | [solve/laurel-wreath](solve/laurel-wreath) |
+| Crypto | [First_Cryptanalysis](https://idkthectf-2026-writeups.pages.dev/writeups/first-cryptanalysis/) | 100 | 136 | [solve/first-cryptanalysis](solve/first-cryptanalysis) |
+| Crypto | [Multiple_Ciphers](https://idkthectf-2026-writeups.pages.dev/writeups/multiple-ciphers/) | 100 | 122 | [solve/multiple-ciphers](solve/multiple-ciphers) |
+| Crypto | [Octs are fun!](https://idkthectf-2026-writeups.pages.dev/writeups/octs-are-fun/) | 200 | 190 | [solve/octs-are-fun](solve/octs-are-fun) |
+| Crypto | [Layered Feathers](https://idkthectf-2026-writeups.pages.dev/writeups/layered-feathers/) | 200 | 161 | [solve/layered-feathers](solve/layered-feathers) |
+| Crypto | [Square_and_Fair](https://idkthectf-2026-writeups.pages.dev/writeups/square-and-fair/) | 200 | 102 | [solve/square-and-fair](solve/square-and-fair) |
+| Crypto | [ADFGX_V2](https://idkthectf-2026-writeups.pages.dev/writeups/adfgx-v2/) | 200 | 50 | [solve/adfgx-v2](solve/adfgx-v2) |
+| Crypto | [vernamvernamvernam](https://idkthectf-2026-writeups.pages.dev/writeups/vernamvernamvernam/) | 200 | 84 | [solve/vernamvernamvernam](solve/vernamvernamvernam) |
+| Crypto | [twenty-four bytes](https://idkthectf-2026-writeups.pages.dev/writeups/twenty-four-bytes/) | 300 | 139 | [solve/twenty-four-bytes](solve/twenty-four-bytes) |
+| Crypto | [Pentimento](https://idkthectf-2026-writeups.pages.dev/writeups/pentimento/) | 300 | 125 | [solve/pentimento](solve/pentimento) |
+| Crypto | [Hidden Song](https://idkthectf-2026-writeups.pages.dev/writeups/hidden-song/) | 400 | 110 | [solve/hidden-song](solve/hidden-song) |
+| Crypto | [unlucky sevens](https://idkthectf-2026-writeups.pages.dev/writeups/unlucky-sevens/) | 400 | 160 | [solve/unlucky-sevens](solve/unlucky-sevens) |
+| Crypto | [OTP Reuses Time](https://idkthectf-2026-writeups.pages.dev/writeups/otp-reuses-time/) | 300 | 36 | [solve/otp-reuses-time](solve/otp-reuses-time) |
+| Crypto | [ternary-ring](https://idkthectf-2026-writeups.pages.dev/writeups/ternary-ring/) | 100 | 22 | [solve/ternary-ring](solve/ternary-ring) |
+| Crypto | [Hill_Climbing](https://idkthectf-2026-writeups.pages.dev/writeups/hill-climbing/) | 200 | 84 | [solve/hill-climbing](solve/hill-climbing) |
+| Crypto | [Personal_Bombe](https://idkthectf-2026-writeups.pages.dev/writeups/personal-bombe/) | 200 | 67 | [solve/personal-bombe](solve/personal-bombe) |
+| Crypto | [Polyleak](https://idkthectf-2026-writeups.pages.dev/writeups/polyleak/) | 200 | 62 | [solve/polyleak](solve/polyleak) |
+| Crypto | [Smooth_Paint](https://idkthectf-2026-writeups.pages.dev/writeups/smooth-paint/) | 200 | 65 | [solve/smooth-paint](solve/smooth-paint) |
+| Crypto | [Stonkfish](https://idkthectf-2026-writeups.pages.dev/writeups/stonkfish/) | 400 | 71 | [solve/stonkfish](solve/stonkfish) |
+| Rev | [optimization0](https://idkthectf-2026-writeups.pages.dev/writeups/optimization0/) | 100 | 265 | [solve/optimization0](solve/optimization0) |
+| Rev | [optimization1](https://idkthectf-2026-writeups.pages.dev/writeups/optimization1/) | 100 | 219 | [solve/optimization1](solve/optimization1) |
+| Rev | [optimization2](https://idkthectf-2026-writeups.pages.dev/writeups/optimization2/) | 200 | 187 | [solve/optimization2](solve/optimization2) |
+| Rev | [optimization3](https://idkthectf-2026-writeups.pages.dev/writeups/optimization3/) | 300 | 161 | [solve/optimization3](solve/optimization3) |
+| Rev | [Ghost Machine](https://idkthectf-2026-writeups.pages.dev/writeups/ghost-machine/) | 500 | 143 | [solve/ghost-machine](solve/ghost-machine) |
+| Rev | [SigmaHash](https://idkthectf-2026-writeups.pages.dev/writeups/sigmahash/) | 500 | 109 | [solve/sigmahash](solve/sigmahash) |
+| Rev | [optimizationfast](https://idkthectf-2026-writeups.pages.dev/writeups/optimizationfast/) | 500 | 128 | [solve/optimizationfast](solve/optimizationfast) |
+| Rev | [M1cro$oft](https://idkthectf-2026-writeups.pages.dev/writeups/m1crosoft/) | 500 | 112 | [solve/m1crosoft](solve/m1crosoft) |
+| Rev | [Resonance](https://idkthectf-2026-writeups.pages.dev/writeups/resonance/) | 400 | 114 | [solve/resonance](solve/resonance) |
+| Rev | [poisoned symbol server](https://idkthectf-2026-writeups.pages.dev/writeups/poisoned-symbol-server/) | 300 | 23 | [solve/poisoned-symbol-server](solve/poisoned-symbol-server) |
+| OSINT | [Washington](https://idkthectf-2026-writeups.pages.dev/writeups/washington/) | 100 | 270 | [solve/washington](solve/washington) |
+| OSINT | [Pottuh](https://idkthectf-2026-writeups.pages.dev/writeups/pottuh/) | 100 | 189 | none |
+| OSINT | [Sanity Check](https://idkthectf-2026-writeups.pages.dev/writeups/sanity-check/) | 200 | 170 | none |
+| OSINT | [fortnite world tour 1](https://idkthectf-2026-writeups.pages.dev/writeups/fortnite-world-tour-1/) | 100 | 167 | [solve/fortnite-world-tour-1](solve/fortnite-world-tour-1) |
+| OSINT | [Ocean Source Intelligence](https://idkthectf-2026-writeups.pages.dev/writeups/ocean-source-intelligence/) | 300 | 187 | [solve/ocean-source-intelligence](solve/ocean-source-intelligence) |
+| OSINT | [koreaboo](https://idkthectf-2026-writeups.pages.dev/writeups/koreaboo/) | 150 | 117 | none |
+| OSINT | [Copycat](https://idkthectf-2026-writeups.pages.dev/writeups/copycat/) | 100 | 48 | [solve/copycat](solve/copycat) |
+| OSINT | [It Doesn't Sleep](https://idkthectf-2026-writeups.pages.dev/writeups/it-doesnt-sleep/) | 200 | 59 | [solve/it-doesnt-sleep](solve/it-doesnt-sleep) |
+| OSINT | [Debitum](https://idkthectf-2026-writeups.pages.dev/writeups/debitum/) | 200 | 55 | [solve/debitum](solve/debitum) |
+| Hash Puzzles | [Hash Puzzles 1](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-1/) | 300 | 95 | [solve/hash-puzzles-1](solve/hash-puzzles-1) |
+| Hash Puzzles | [Hash Puzzles 8](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-8/) | 600 | 65 | [solve/hash-puzzles-8](solve/hash-puzzles-8) |
+| Hash Puzzles | [Hash Puzzles 2](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-2/) | 300 | 101 | [solve/hash-puzzles-2](solve/hash-puzzles-2) |
+| Hash Puzzles | [Hash Puzzles 9](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-9/) | 700 | 81 | [solve/hash-puzzles-9](solve/hash-puzzles-9) |
+| Hash Puzzles | [Hash Puzzles 3](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-3/) | 400 | 107 | [solve/hash-puzzles-3](solve/hash-puzzles-3) |
+| Hash Puzzles | [Hash Puzzles 4](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-4/) | 400 | 101 | [solve/hash-puzzles-4](solve/hash-puzzles-4) |
+| Hash Puzzles | [Hash Puzzles 10](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-10/) | 800 | 98 | [solve/hash-puzzles-10](solve/hash-puzzles-10) |
+| Hash Puzzles | [Hash Puzzles 11](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-11/) | 900 | 93 | [solve/hash-puzzles-11](solve/hash-puzzles-11) |
+| Hash Puzzles | [Hash Puzzles 12](https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-12/) | 1000 | 96 | [solve/hash-puzzles-12](solve/hash-puzzles-12) |
+| Forensics | [Huh? Huh!](https://idkthectf-2026-writeups.pages.dev/writeups/huh-huh/) | 100 | 115 | [solve/huh-huh](solve/huh-huh) |
+| Forensics | [The fastest runner receives the crown](https://idkthectf-2026-writeups.pages.dev/writeups/fastest-runner/) | 300 | 138 | [solve/fastest-runner](solve/fastest-runner) |
+| Forensics | [The Grass is not Green](https://idkthectf-2026-writeups.pages.dev/writeups/grass-not-green/) | 200 | 65 | [solve/grass-not-green](solve/grass-not-green) |
+| Forensics | [CinaaaR0okit](https://idkthectf-2026-writeups.pages.dev/writeups/cinaaa-rookit/) | 200 | 108 | [solve/cinaaa-rookit](solve/cinaaa-rookit) |
+| Forensics | [Come on.. not Island Man again!](https://idkthectf-2026-writeups.pages.dev/writeups/island-man-again/) | 300 | 135 | [solve/island-man-again](solve/island-man-again) |
+| Forensics | [JPEG Quantization Seance](https://idkthectf-2026-writeups.pages.dev/writeups/jpeg-quantization-seance/) | 300 | 57 | [solve/jpeg-quantization-seance](solve/jpeg-quantization-seance) |
+| Forensics | [Qidong Yuanshen](https://idkthectf-2026-writeups.pages.dev/writeups/qidong-yuanshen/) | 300 | 89 | [solve/qidong-yuanshen](solve/qidong-yuanshen) |
+| Forensics | [Mahlzeit](https://idkthectf-2026-writeups.pages.dev/writeups/mahlzeit/) | 400 | 84 | [solve/mahlzeit](solve/mahlzeit) |
+| Programming | [Bad Ledger](https://idkthectf-2026-writeups.pages.dev/writeups/bad-ledger/) | 100 | 71 | [solve/bad-ledger](solve/bad-ledger) |
+| Programming | [Dead Reckoning](https://idkthectf-2026-writeups.pages.dev/writeups/dead-reckoning/) | 200 | 128 | [solve/dead-reckoning](solve/dead-reckoning) |
+| Programming | [String Surgery](https://idkthectf-2026-writeups.pages.dev/writeups/string-surgery/) | 300 | 116 | [solve/string-surgery](solve/string-surgery) |
+| Programming | [Garbage Day](https://idkthectf-2026-writeups.pages.dev/writeups/garbage-day/) | 300 | 110 | [solve/garbage-day](solve/garbage-day) |
+| Programming | [Temporary Friends](https://idkthectf-2026-writeups.pages.dev/writeups/temporary-friends/) | 400 | 101 | [solve/temporary-friends](solve/temporary-friends) |
+| Programming | [Nighttime Shift](https://idkthectf-2026-writeups.pages.dev/writeups/nighttime-shift/) | 500 | 114 | [solve/nighttime-shift](solve/nighttime-shift) |
+| Programming | [No Common ground](https://idkthectf-2026-writeups.pages.dev/writeups/no-common-ground/) | 800 | 105 | [solve/no-common-ground](solve/no-common-ground) |
+| Misc | [Rules](https://idkthectf-2026-writeups.pages.dev/writeups/rules/) | 10 | 179 | none |
+| Misc | [Easy Math](https://idkthectf-2026-writeups.pages.dev/writeups/easy-math/) | 50 | 223 | [solve/easy-math](solve/easy-math) |
+| Misc | [FEEDBACK](https://idkthectf-2026-writeups.pages.dev/writeups/feedback/) | 1234 | 80 | none |
+| Web | [Stale Cookies](https://idkthectf-2026-writeups.pages.dev/writeups/stale-cookies/) | 100 | 256 | [solve/stale-cookies](solve/stale-cookies) |
+| Web | [Relic Duel 1](https://idkthectf-2026-writeups.pages.dev/writeups/relic-duel-1/) | 100 | 156 | [solve/relic-duel-1](solve/relic-duel-1) |
 
 ## Repository layout
 
 ```
-index.html                  home: hero, stats, the board, solve receipt, about
+index.html                  home: banner, stats, the board, solve log, about
 writeups/<slug>/index.html  the 72 write-up pages (built from markdown)
 writeups/<slug>/writeup.md  markdown source for each write-up
 writeups/<slug>/notes.md    working notes kept while solving
@@ -193,7 +193,7 @@ writeups/<slug>/assets/     original PNG screenshots and figures
 solve/<slug>/               solve.py and helper scripts for each challenge
 data/challenges.json        the board: 72 challenges, points, solve counts, hooks
 scripts/build.py            markdown -> HTML, image optimisation, sitemap, headers
-scripts/make_art.py         aurora ribbons and OG cards, drawn with Pillow
+scripts/make_art.py         OG share cards, drawn with Pillow
 scripts/make_mark.py        idktheCTF flag tile -> header mark, favicon, touch icon
 scripts/render_logo.mjs     renders assets/idkthectf.svg to the tile and wordmark
 scripts/deploy.py           stage the site files and deploy to Cloudflare Pages
@@ -281,7 +281,7 @@ assets/                     built CSS, JS, self-hosted fonts, WebP images, OG ca
 python -m pip install -r scripts/requirements.txt
 node scripts/render_logo.mjs   # optional: re-render assets/idkthectf.svg
 python scripts/make_mark.py    # optional: regenerate the mark and icons
-python scripts/make_art.py     # optional: regenerate ribbons and OG cards
+python scripts/make_art.py     # optional: regenerate the OG cards
 python scripts/build.py        # rebuild index.html, the 72 pages, sitemap, headers
 ```
 
@@ -300,7 +300,7 @@ python scripts/deploy.py       # stage the site files in .deploy/ and push with 
 
 ## Design notes
 
-The site reuses the design of the BackdoorCTF 2026 write-up site: a near-black ground, one coral signal, prismatic light ribbons, a pill nav, category-coloured glass cards, a cream solve receipt with a scalloped edge, and progress bars per category. Type is Outfit for display, Schibsted Grotesk for body and JetBrains Mono for labels, all self-hosted. The ribbons and OG cards are drawn from scratch by `scripts/make_art.py`; the header mark and favicon come from the official idktheCTF flag logo via `scripts/make_mark.py`.
+The site follows the event's own look: near-black ground (#0b0b0e), surface cards (#131318) with a 1px border, one red signal (#ef2b43), a full-width red banner (#c8102a) with the hand-drawn flag doodle, and mono type throughout. The type is JetBrains Mono for headings and labels and Inter for body text, the same two fonts the platform uses, self-hosted from the theme's own woff2 files. Challenge cards, the category headings and the stat boxes mirror the CTF's challenge grid. The OG share cards are drawn from scratch by `scripts/make_art.py`; the header mark and favicon come from the official idktheCTF flag logo via `scripts/make_mark.py`.
 
 ## Credits
 

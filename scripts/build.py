@@ -88,7 +88,7 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
-<meta name="theme-color" content="#0f0f11">
+<meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
@@ -113,7 +113,7 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 
 
 def topbar(active=""):
-    links = [("board", "/#board", "Board"), ("receipt", "/#receipt", "Receipt"), ("about", "/#about", "About")]
+    links = [("board", "/#board", "Board"), ("log", "/#log", "Solve log"), ("about", "/#about", "About")]
     nav = "".join(
         f'<a href="{href}"{" class=\"is-on\"" if key == active else ""}>{label}</a>' for key, href, label in links
     )
@@ -122,7 +122,7 @@ def topbar(active=""):
     <div class="topbar-inner">
       <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
         {MARK}
-        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+        <span class="brand-text"><b><span class="brand-idk">idk</span>theCTF</b><small>write-ups by zham</small></span>
       </a>
       <nav class="pillnav" id="pillnav" aria-label="Main">{nav}</nav>
       <div class="topbar-actions">
@@ -143,10 +143,25 @@ def footer():
       <a href="{REPO}" target="_blank" rel="noopener">GitHub repo</a>
       <a href="{SITE}/">idkthectf-2026-writeups.pages.dev</a>
     </nav>
-    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site, built from markdown.</p>
   </div>
 </footer>
 """
+
+
+def banner(eyebrow, title, sub="", back=False):
+    crumb = f'<a class="crumb" href="/#board">{ICON["arrow-l"]} All write-ups</a>' if back else ""
+    sub_html = f'<p class="banner-sub">{sub}</p>' if sub else ""
+    cls = "banner wu-banner" if back else "banner"
+    return f"""<section class="{cls}">
+  <div class="wrap banner-inner">
+    {crumb}
+    <p class="banner-eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {sub_html}
+  </div>
+  <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
+</section>"""
 
 
 def flag_spoiler(flag):
@@ -379,36 +394,27 @@ def toc_html(toc, mobile=False):
     )
 
 
-# ------------------------------------------------------------------ home page
-
 def build_home():
     solved_pts = sum(c["points"] for c in CHALLENGES if c["solved"])
     assert solved_pts == EV["points"], f"points mismatch: {solved_pts}"
 
-    # board: grouped by category, in the order the CTF listed them
     cats_html = []
     for cat in DATA["categories"]:
         cs = [c for c in CHALLENGES if c["category"] == cat["slug"]]
         solved_n = sum(1 for c in cs if c["solved"])
         total_n = len(cs)
-        pct = round(solved_n / total_n * 100) if total_n else 0
         cards = []
         for c in cs:
-            tag = f'<span class="tag tag-{cat["slug"]}">{esc(cat["name"])}</span>'
             cards.append(
                 f'<a class="card is-solved" data-cat="{cat["slug"]}" href="/writeups/{c["slug"]}/">'
-                f'<div class="card-top">{tag}<span class="badge-solved">{ICON["check"]} Solved</span></div>'
-                f'<h4>{esc(c["name"])}</h4>'
-                f'<p class="card-hook">{esc(c["hook"])}</p>'
-                f'<div class="card-foot"><span class="pts"><b>{c["points"]}</b><span>points</span></span>'
-                f'<span class="card-solves">{c["solves"]} solves</span>'
-                f'<span class="card-go" aria-hidden="true">{ICON["arrow-ur"]}</span></div>'
+                f'<p class="card-name">{esc(c["name"])}</p>'
+                f'<span class="card-check" aria-hidden="true">✓</span>'
+                f'<div class="card-foot"><span class="pts">{c["points"]}</span><span class="card-solves">{c["solves"]} solves</span></div>'
                 "</a>"
             )
         cats_html.append(
             f'<section class="cat" data-cat="{cat["slug"]}" data-name="{esc(cat["name"])}" data-solved="{solved_n}" data-total="{total_n}">'
-            f'<header class="cat-head"><h3 class="cat-name">{esc(cat["name"])} <span class="rank">#{cat["rank"]}</span></h3>'
-            f'<div class="cat-progress"><span>{solved_n} of {total_n} collected</span><div class="bar" aria-hidden="true"><i style="--p:{pct}%"></i></div></div></header>'
+            f'<header class="cat-head"><h3 class="cat-name">{esc(cat["name"].lower())}</h3><span class="cat-count">{solved_n} solved</span></header>'
             f'<div class="cards">{"".join(cards)}</div>'
             "</section>"
         )
@@ -421,7 +427,6 @@ def build_home():
         )
     )
 
-    # receipt, newest first
     rows = []
     for c in RECEIPT:
         rows.append(
@@ -430,13 +435,7 @@ def build_home():
             f'<span class="r-meta">{esc(CAT_LABEL[c["category"]])} · {fmt_receipt(c["solved_at"])}</span>'
             "</a>"
         )
-    scallops = "".join(['a10 10 0 0 1 -20 0 ' for _ in range(30)])
-    receipt_edge = (
-        '<svg class="receipt-edge" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true">'
-        f'<path d="M0 0 H600 V2 {scallops}Z" fill="#f3eee3"/></svg>'
-    )
 
-    # points by category
     cat_pts = []
     for cat in DATA["categories"]:
         cs = [c for c in CHALLENGES if c["category"] == cat["slug"] and c["solved"]]
@@ -453,7 +452,7 @@ def build_home():
 
     desc = (
         f"idktheCTF 2026 write-ups by zham: {EV['solved']} challenges solved solo, "
-        f"{EV['points']:,} points, {EV['rank']}th of {EV['teams']} teams. Crypto, OSINT, rev, forensics, hash puzzles, programming, misc and web, step by step."
+        f"{EV['points']:,} points, {EV['rank']}th of {EV['teams']} teams. Crypto, rev, OSINT, hash puzzles, forensics, programming, misc and web, step by step."
     )
     html_out = head(
         "idktheCTF 2026 write-ups · zham",
@@ -463,31 +462,23 @@ def build_home():
         "page-home",
     )
     html_out += topbar("board")
-    html_out += f"""<main id="main">
-<section class="hero">
-  <div class="hero-inner">
-    <h1>I do know.</h1>
-    <p class="lede">idktheCTF 2026, solved solo. <strong>{EV['solved']} challenges</strong>, <strong>{EV['points']:,} points</strong>, <strong>{EV['rank']}th of {EV['teams']} teams</strong>. Every flag has the full solve behind it.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#board">Read the solves {ICON['arrow-r']}</a>
-      <a class="btn btn-ghost" href="{REPO}" target="_blank" rel="noopener">{ICON['github']} Source on GitHub</a>
-    </div>
-    <p class="hero-meta">Solo entry · 0xZen · {EV['dates']}</p>
-  </div>
-</section>
-
-<div class="wrap">
+    html_out += banner(
+        "idktheflag presents · idktheCTF 2026",
+        "I do know.",
+        f"Solved solo: <strong>{EV['solved']} challenges</strong>, <strong>{EV['points']:,} points</strong>, <strong>{EV['rank']}th of {EV['teams']} teams</strong>. Every flag has the full solve behind it.",
+    )
+    html_out += f"""<div class="wrap">
   <section class="stats" aria-label="Results">
     <div class="stat stat-rank"><span class="stat-num">{EV['rank']}th</span><span class="stat-label">of {EV['teams']} teams on the board</span></div>
     <div class="stat stat-points"><span class="stat-num">{EV['points']:,}</span><span class="stat-label">points from {EV['solved']} solves</span></div>
-    <div class="stat stat-solved"><span class="stat-num">{EV['solved']} <span style="color:var(--muted);font-weight:500;font-size:.58em">/ {EV['total']}</span></span><span class="stat-label">challenges solved</span></div>
+    <div class="stat"><span class="stat-num">{EV['solved']} <span style="color:var(--muted);font-weight:500;font-size:.58em">/ {EV['total']}</span></span><span class="stat-label">challenges solved</span></div>
     <div class="stat"><span class="stat-num">{EV['hit_rate']}%</span><span class="stat-label">solve rate, {EV['solved']} of {EV['attempts']} flag tries</span></div>
   </section>
 </div>
 
 <section class="section wrap" id="board">
   <div class="section-head">
-    <h2>The board</h2>
+    <div><p class="eyebrow">{EV['solved']} of {EV['total']} solved</p><h2>The board</h2></div>
     <p>Listed the way the CTF listed it, category by category. All {EV['total']} challenges were solved; every card opens its write-up.</p>
   </div>
   <div class="board-bar">
@@ -500,36 +491,36 @@ def build_home():
   <p class="board-empty" id="board-empty">Nothing in this corner.</p>
 </section>
 
-<section class="section wrap receipt-section" id="receipt">
-  <div class="receipt-grid">
-    <div>
-      <div class="receipt">
-        <div class="receipt-head"><h2>Solve receipt</h2><p>zham · idktheCTF 2026 · {EV['solved']} lines</p></div>
-        <div class="receipt-rule"></div>
-        <div class="r-rows" tabindex="0" aria-label="Solve receipt, newest first">
-        {''.join(rows)}
-        </div>
-        <div class="receipt-rule" style="margin-top:10px"></div>
-        <div class="r-total"><span>Total</span><span>{EV['points']:,}</span></div>
-        <p class="r-foot">{EV['solved']} challenges · {EV['rank']}th of {EV['teams']} teams · solo entry</p>
+<section class="section wrap" id="log">
+  <div class="section-head">
+    <div><p class="eyebrow">newest first</p><h2>Solve log</h2></div>
+    <p>Every accepted flag from the profile's solve list, newest first. Times are local (GMT+8).</p>
+  </div>
+  <div class="log-grid">
+    <div class="log-card idk-card">
+      <div class="log-head"><span><b>zham</b> · idktheCTF 2026</span><span>{EV['solved']} solves</span></div>
+      <div class="r-rows" tabindex="0" aria-label="Solve log, newest first">
+      {''.join(rows)}
       </div>
-      {receipt_edge}
+      <div class="log-total"><span>Total</span><span>{EV['points']:,}</span></div>
     </div>
-    <div class="receipt-aside">
+    <aside class="log-aside">
       <h2>Seventy-two lines, one weekend.</h2>
-      <p>Rules went in at 12:03 PM on the 26th, three hours after the opening. Stonkfish closed the run at 2:04 PM on the 28th, 55 minutes before the close, and the receipt adds up to {EV['points']:,}. Crypto carried the weekend with 24 solves, rev and OSINT followed, and the last two hours belonged to one fishy chess page.</p>
+      <p>Rules went in at 12:03 PM on the 26th, three hours after the opening. Stonkfish closed the run at 2:04 PM on the 28th, 55 minutes before the close, and the log adds up to {EV['points']:,}. Crypto carried the weekend with 24 solves, rev and OSINT followed, and the last two hours belonged to one fishy chess page.</p>
       <ul class="genres" aria-label="Points by category">{''.join(genre_rows)}</ul>
-      <a class="btn btn-ghost" href="#board">Back to the board {ICON['arrow-r']}</a>
-    </div>
+    </aside>
   </div>
 </section>
 
-<section class="about wrap" id="about">
+<section class="section wrap" id="about">
+  <div class="section-head">
+    <div><p class="eyebrow">about</p><h2>Seventy-two solves, written down properly.</h2></div>
+    <p>What is in each write-up, and where the files live.</p>
+  </div>
   <div class="about-grid">
-    <div>
-      <h2>Seventy-two solves, written down properly.</h2>
+    <div class="about-copy">
       <p>Every write-up starts with the challenge as it was handed out, then the path that actually worked: the commands, the output, the screenshots and the dead ends. If a step took three wrong turns, the write-up says so.</p>
-      <p>I played idktheCTF 2026 solo as zham (team 0xZen). The flags are real, the receipt is the profile's own solve list, and the solver for each challenge lives in the repository next to the notes it came from.</p>
+      <p>I played idktheCTF 2026 solo as zham (team 0xZen). The flags are real, the log is the profile's own solve list, and the solver for each challenge lives in the repository next to the notes it came from.</p>
     </div>
     <ul class="about-list">
       <li><b>The challenge</b><span>Description, handout, endpoint, and the final points and solve count as they stood when the board closed.</span></li>
@@ -543,22 +534,19 @@ def build_home():
   <div class="wrap cta-inner">
     <div>
       <h2>Read one, then do the next one yourself.</h2>
-      <p>All {EV['solved']} write-ups, the solvers and the raw notes are open source.</p>
+      <p>All {EV['solved']} write-ups, the solvers and the notes are open source.</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-primary" href="{REPO}" target="_blank" rel="noopener">{ICON['github']} Browse the repo</a>
     </div>
   </div>
 </section>
-</main>
 {footer()}
 </body>
 </html>
 """
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(html_out)
 
-
-# -------------------------------------------------------------- write-up page
 
 def build_writeup(idx, ch):
     slug = ch["slug"]
@@ -567,9 +555,6 @@ def build_writeup(idx, ch):
     flag = ch.get("flag") or ""
 
     body, toc = md_to_html(md_text, slug)
-
-    words = len(re.sub(r"<[^>]+>", " ", body).split())
-    read_min = max(1, round(words / 220))
 
     # solver files in the repo
     solve_dir = os.path.join(ROOT, "solve", slug)
@@ -595,7 +580,6 @@ def build_writeup(idx, ch):
         f'<a class="file-link" href="{REPO}/blob/main/writeups/{slug}/writeup.md" target="_blank" rel="noopener">{ICON["doc"]} markdown source</a>'
     )
 
-    # prev / next in receipt order (newest first): older sits on the left, newer on the right
     older = RECEIPT[idx + 1] if idx + 1 < len(RECEIPT) else None
     newer = RECEIPT[idx - 1] if idx - 1 >= 0 else None
     nav_cards = []
@@ -616,33 +600,22 @@ def build_writeup(idx, ch):
     desc = f'{ch["hook"]} {cat["name"]}, {ch["points"]} pts, {ch["solves"]} solves at idktheCTF 2026.'
     canonical = f"{SITE}/writeups/{slug}/"
     og = f"{SITE}/assets/og/{slug}.jpg"
-    spoiler = flag_spoiler(flag) if flag else ""
+    spoiler = f'<div class="wu-flag">{flag_spoiler(flag)}</div>' if flag else ""
 
-    out = head(title, desc, canonical, og, f"page-writeup c-{cat['slug']}", "article", '<link rel="stylesheet" href="/assets/code.css">\n')
+    out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css">\n')
     out += topbar("")
-    out += f"""<main id="main">
-<div class="wu-top">
-  <div class="wrap">
-    <header class="wu-hero c-{cat['slug']}">
-      <a class="crumb" href="/#board">{ICON['arrow-l']} All write-ups</a>
-      <div class="wu-tags">
-        <span class="tag tag-{cat['slug']}">{esc(cat['name'])}</span>
-        <span class="wu-pts">{ch['points']} pts</span>
-        <span class="wu-solves">{ch['solves']} solves</span>
-        <span class="wu-date">{fmt_short(ch['solved_at'])}</span>
-      </div>
-      <h1>{esc(ch['name'])}</h1>
-      <p class="wu-hook">{esc(ch['hook'])}</p>
-      {spoiler}
-    </header>
-  </div>
-</div>
-
-<div class="wrap">
+    out += banner(
+        f'{esc(cat["name"])} · {ch["points"]} pts · {ch["solves"]} solves · {fmt_short(ch["solved_at"])}',
+        esc(ch["name"]),
+        esc(ch["hook"]),
+        back=True,
+    )
+    out += f"""<div class="wrap">
   <div class="wu-layout">
     {toc_html(toc)}
     <div>
       {toc_html(toc, mobile=True)}
+      {spoiler}
       <article class="prose">
 {body}
       </article>
@@ -667,10 +640,7 @@ def build_writeup(idx, ch):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(out)
 
 
-# ---------------------------------------------------------------- extras
-
 def build_extras():
-    # 404
     html_out = head(
         "404 · idktheCTF 2026 write-ups",
         "This page is not on the board.",
@@ -679,22 +649,21 @@ def build_extras():
         "page-home",
     )
     html_out += topbar("")
-    html_out += f"""<main id="main">
-<section class="hero">
-  <div class="hero-inner">
-    <h1>404</h1>
-    <p class="lede">This page is not on the board. The write-ups are back on the main page.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="/">Back to the board {ICON['arrow-r']}</a></div>
-  </div>
-</section>
-</main>
+    html_out += banner("404", "Not on the board.", "This page does not exist. The write-ups are back on the main page.")
+    html_out += f"""<div class="wrap">
+  <section class="cta-band">
+    <div class="cta-inner">
+      <div><h2>Back to the write-ups.</h2><p>All {EV['solved']} solves are listed by category.</p></div>
+      <div class="cta-actions"><a class="btn btn-primary" href="/">Back to the board {ICON['arrow-r']}</a></div>
+    </div>
+  </section>
+</div>
 {footer()}
 </body>
 </html>
 """
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n").write(html_out)
 
-    # /writeups/ lands on the board
     os.makedirs(os.path.join(ROOT, "writeups"), exist_ok=True)
     open(os.path.join(ROOT, "writeups", "index.html"), "w", encoding="utf-8", newline="\n").write(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -703,7 +672,6 @@ def build_extras():
         '<body><p><a href="/#board">All write-ups</a></p></body></html>\n'
     )
 
-    # sitemap
     urls = [(f"{SITE}/", "1.0")]
     for c in WRITTEN:
         urls.append((f"{SITE}/writeups/{c['slug']}/", "0.8"))
@@ -717,7 +685,6 @@ def build_extras():
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
     )
 
-    # Cloudflare Pages headers
     open(os.path.join(ROOT, "_headers"), "w", encoding="utf-8", newline="\n").write(
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
@@ -731,23 +698,19 @@ def build_extras():
         "  Cache-Control: public, max-age=86400\n"
     )
 
-    # pygments styles for the code blocks
     fmt = HtmlFormatter(style="one-dark")
     css_lines = fmt.get_style_defs(".code-block").splitlines()
     kept = []
     for ln in css_lines:
-        # keep only rules scoped to the code block; the bare pre/td rules are noise here
         if not ln.startswith(".code-block"):
             continue
         if ln.startswith(".code-block {"):
-            # darker ground than one-dark's #282C34 so comments and names clear AA
-            ln = ".code-block { background: #0a0a0d; color: #d9d4ca }"
-        ln = ln.replace("#7F848E", "#949ba8").replace("#5C6370", "#949ba8")
+            ln = ".code-block { background: #0e0e12; color: #e8e7ee }"
+        ln = ln.replace("#7F848E", "#9a9aa8").replace("#5C6370", "#9a9aa8")
         kept.append(ln)
     open(os.path.join(ROOT, "assets", "code.css"), "w", encoding="utf-8", newline="\n").write(
         "/* generated by scripts/build.py from pygments one-dark, scoped and contrast-tuned */\n" + "\n".join(kept) + "\n"
     )
-
 
 
 def build_readme():
@@ -755,10 +718,9 @@ def build_readme():
     for cat in DATA["categories"]:
         cs = [c for c in CHALLENGES if c["category"] == cat["slug"]]
         for c in cs:
-            status = "solved" if c["solved"] else "not collected"
             wu = f"[{c['name']}]({SITE}/writeups/{c['slug']}/)" if c["writeup"] else c["name"]
             solver = f"[solve/{c['slug']}](solve/{c['slug']})" if c["writeup"] and os.path.isdir(os.path.join(ROOT, "solve", c["slug"])) and os.listdir(os.path.join(ROOT, "solve", c["slug"])) else "none" if c["writeup"] else "-"
-            rows.append(f"| {cat['name']} | {wu} | {c['points']} | {c['solves']} | {status} | {solver} |")
+            rows.append(f"| {cat['name']} | {wu} | {c['points']} | {c['solves']} | {solver} |")
     table = "\n".join(rows)
     solved_rows = []
     for c in RECEIPT:
@@ -787,9 +749,9 @@ Live site: **{SITE}**
 | Player | zham ({EV['team']}) |
 | Dates | {EV['dates']} |
 
-Points and solve counts are the final board values; the solve receipt adds up to {EV['points']:,}. Some write-ups quote the points as they stood when the challenge was solved.
+Points and solve counts are the final board values; the solve log adds up to {EV['points']:,}. Some write-ups quote the points as they stood when the challenge was solved.
 
-## The receipt
+## The solve log
 
 Newest solve first, exactly as the profile's solve list printed it.
 
@@ -802,14 +764,14 @@ Newest solve first, exactly as the profile's solve list printed it.
 
 Every challenge solved, with final points, final solve counts and the solver in this repository.
 
-| Category | Challenge | Points | Solves | Status | Solver |
-|---|---|---|---|---|---|
+| Category | Challenge | Points | Solves | Solver |
+|---|---|---|---|---|
 {table}
 
 ## Repository layout
 
 ```
-index.html                  home: hero, stats, the board, solve receipt, about
+index.html                  home: banner, stats, the board, solve log, about
 writeups/<slug>/index.html  the {EV['solved']} write-up pages (built from markdown)
 writeups/<slug>/writeup.md  markdown source for each write-up
 writeups/<slug>/notes.md    working notes kept while solving
@@ -817,7 +779,7 @@ writeups/<slug>/assets/     original PNG screenshots and figures
 solve/<slug>/               solve.py and helper scripts for each challenge
 data/challenges.json        the board: {EV['solved']} challenges, points, solve counts, hooks
 scripts/build.py            markdown -> HTML, image optimisation, sitemap, headers
-scripts/make_art.py         aurora ribbons and OG cards, drawn with Pillow
+scripts/make_art.py         OG share cards, drawn with Pillow
 scripts/make_mark.py        idktheCTF flag tile -> header mark, favicon, touch icon
 scripts/render_logo.mjs     renders assets/idkthectf.svg to the tile and wordmark
 scripts/deploy.py           stage the site files and deploy to Cloudflare Pages
@@ -834,7 +796,7 @@ assets/                     built CSS, JS, self-hosted fonts, WebP images, OG ca
 python -m pip install -r scripts/requirements.txt
 node scripts/render_logo.mjs   # optional: re-render assets/idkthectf.svg
 python scripts/make_mark.py    # optional: regenerate the mark and icons
-python scripts/make_art.py     # optional: regenerate ribbons and OG cards
+python scripts/make_art.py     # optional: regenerate the OG cards
 python scripts/build.py        # rebuild index.html, the {EV['solved']} pages, sitemap, headers
 ```
 
@@ -853,7 +815,7 @@ python scripts/deploy.py       # stage the site files in .deploy/ and push with 
 
 ## Design notes
 
-The site reuses the design of the BackdoorCTF 2026 write-up site: a near-black ground, one coral signal, prismatic light ribbons, a pill nav, category-coloured glass cards, a cream solve receipt with a scalloped edge, and progress bars per category. Type is Outfit for display, Schibsted Grotesk for body and JetBrains Mono for labels, all self-hosted. The ribbons and OG cards are drawn from scratch by `scripts/make_art.py`; the header mark and favicon come from the official idktheCTF flag logo via `scripts/make_mark.py`.
+The site follows the event's own look: near-black ground (#0b0b0e), surface cards (#131318) with a 1px border, one red signal (#ef2b43), a full-width red banner (#c8102a) with the hand-drawn flag doodle, and mono type throughout. The type is JetBrains Mono for headings and labels and Inter for body text, the same two fonts the platform uses, self-hosted from the theme's own woff2 files. Challenge cards, the category headings and the stat boxes mirror the CTF's challenge grid. The OG share cards are drawn from scratch by `scripts/make_art.py`; the header mark and favicon come from the official idktheCTF flag logo via `scripts/make_mark.py`.
 
 ## Credits
 
