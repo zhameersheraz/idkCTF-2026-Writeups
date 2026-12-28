@@ -233,4 +233,45 @@
       }
     });
   }
+
+  /* ----------------------------------------------------------- theme toggle */
+  var root = document.documentElement;
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  var syncThemeBtn = function () {
+    if (!themeBtn) return;
+    var light = root.getAttribute("data-theme") === "light";
+    themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    themeBtn.setAttribute("title", light ? "Switch to dark theme" : "Switch to light theme");
+  };
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var light = root.getAttribute("data-theme") === "light";
+      if (light) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", "light");
+      try {
+        localStorage.setItem("idk-theme", light ? "dark" : "light");
+      } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
+  /* --------------------------------------------------------- flag spoiler */
+  var spoiler = document.querySelector("details.flag-spoiler");
+  if (spoiler) {
+    var openSpoiler = function () {
+      spoiler.open = true;
+      spoiler.classList.add("is-flash");
+      window.setTimeout(function () {
+        spoiler.classList.remove("is-flash");
+      }, 900);
+    };
+    if (window.location.hash === "#flag") openSpoiler();
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#flag") openSpoiler();
+    });
+    document.querySelectorAll('a[href="#flag"]').forEach(function (a) {
+      a.addEventListener("click", openSpoiler);
+    });
+  }
 })();

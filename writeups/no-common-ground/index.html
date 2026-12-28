@@ -7,7 +7,7 @@
 <meta name="description" content="A persistent versioned key-value store with merge, diff and pick. Programming, 800 pts, 105 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/no-common-ground/">
 <meta name="theme-color" content="#0b0b0e">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
 <meta property="og:title" content="[Programming] No Common ground — 0xZen · idktheCTF 2026">
@@ -22,9 +22,10 @@
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/no-common-ground.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
-<link rel="stylesheet" href="/assets/code.css?v=3">
-<script src="/assets/site.js" defer></script>
+<script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/code.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +38,7 @@
       </a>
       <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#log">Solve log</a><a href="/#about">About</a></nav>
       <div class="topbar-actions">
+        <button class="ghost-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><span class="theme-ico ico-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="theme-ico ico-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
         <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
         <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
@@ -248,7 +250,7 @@ MERGED 4
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/no-common-ground/solve.cpp</code>. The submitted text was reformatted (the long one-line statements were wrapped, indentation kept); the logic is unchanged, 425 lines became 485. Eight figures show the whole file with each block highlighted and explained in the matching numbered box.</p>
 <h3 id="part-1-types-pools-hashes-node-constructors-lines-1-69">Part 1: types, pools, hashes, node constructors (lines 1-69)</h3>
-<figure class="shot"><img alt="annotated code, part 1: Node and Blk, bump pools, mix/leafh/nodeh, newnode/newleafnode, popc" decoding="async" height="1407" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/08-code-1.webp" srcset="/assets/no-common-ground/08-code-1-720.webp 720w, /assets/no-common-ground/08-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: Node and Blk, bump pools, mix/leafh/nodeh, newnode/newleafnode, popc" decoding="async" height="1399" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/08-code-1.webp" srcset="/assets/no-common-ground/08-code-1-720.webp 720w, /assets/no-common-ground/08-code-1.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Types, <code>Node</code>, <code>Blk</code>, pools.</strong> <code>Node</code> is <code>l, r, c, pad, s, h</code>; for a leaf <code>l</code> is the block id and <code>pad</code> the 16-bit mask. <code>Blk</code> holds the 16 values of a leaf. <code>nd</code>/<code>bp</code> are bump-allocated arrays (<code>ncnt</code>, <code>bcnt</code>), <code>keys</code> is the compressed key array and <code>NB</code> its block count.</li>
 <li><strong>2. <code>ensure()</code> and <code>newblk()</code>.</strong> Pools double from <code>2^19</code> nodes and <code>2^17</code> blocks; node 0 and block 0 are reserved (empty subtree, dummy block).</li>
@@ -257,35 +259,35 @@ MERGED 4
 <li><strong>5. <code>popc</code>.</strong> Population count of a 16-bit mask with the <code>x &amp;= x - 1</code> loop.</li>
 </ul>
 <h3 id="part-2-setk-delk-findleaf-lines-70-123">Part 2: setk, delk, findleaf (lines 70-123)</h3>
-<figure class="shot"><img alt="annotated code, part 2: persistent set, delete and leaf lookup" decoding="async" height="1122" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/09-code-2.webp" srcset="/assets/no-common-ground/09-code-2-720.webp 720w, /assets/no-common-ground/09-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: persistent set, delete and leaf lookup" decoding="async" height="1114" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/09-code-2.webp" srcset="/assets/no-common-ground/09-code-2-720.webp 720w, /assets/no-common-ground/09-code-2.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. <code>setk</code>.</strong> At a leaf, copy the 16 values into a fresh block; if the slot was present subtract its old <code>leafh</code> and value from <code>h</code> and <code>s</code>; write the new value, set the mask bit, add the new <code>leafh</code> and value, return a new leaf. On the way down recurse into the child holding block <code>idx &gt;&gt; 4</code> and build a new node; the other child is shared.</li>
 <li><strong>2. <code>delk</code>.</strong> Clear the slot bit; if the mask is empty return 0 (the subtree becomes empty), otherwise copy the block, subtract the old <code>leafh</code> and value, return a new leaf. Internally, if both children are empty return 0, otherwise a new node.</li>
 <li><strong>3. <code>findleaf</code>.</strong> Walk down by block index; at the leaf return it only if slot <code>idx &amp; 15</code> is present, else 0.</li>
 </ul>
 <h3 id="part-3-qsum-qcnt-diffc-lines-124-173">Part 3: qsum, qcnt, diffc (lines 124-173)</h3>
-<figure class="shot"><img alt="annotated code, part 3: range sum, range count and difference count between two versions" decoding="async" height="1046" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/10-code-3.webp" srcset="/assets/no-common-ground/10-code-3-720.webp 720w, /assets/no-common-ground/10-code-3.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 3: range sum, range count and difference count between two versions" decoding="async" height="1038" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/10-code-3.webp" srcset="/assets/no-common-ground/10-code-3-720.webp 720w, /assets/no-common-ground/10-code-3.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. <code>qsum</code>.</strong> A node covers compressed indices <code>[lo*16, hi*16+15]</code>. Null or disjoint returns 0; full cover returns <code>nd[t].s</code>; at a leaf the slots in range are checked against <code>pad</code>; otherwise recurse into both children.</li>
 <li><strong>2. <code>qcnt</code>.</strong> Same range logic returning <code>nd[t].c</code> on full cover and counting set mask bits at a leaf.</li>
 <li><strong>3. <code>diffc</code>.</strong> Equal hashes mean equal subtrees, so return 0 at once; a null side returns the other side's count. At a leaf, slots whose presence differs are counted with <code>popc(ma ^ mb)</code>, and slots present in both with different values add one each. Internally recurse left and right with prefetch.</li>
 </ul>
 <h3 id="part-4-m3-the-three-way-merge-on-subtrees-lines-174-230">Part 4: m3, the three-way merge on subtrees (lines 174-230)</h3>
-<figure class="shot"><img alt="annotated code, part 4: hash shortcuts, the per-slot rules at a leaf and internal recursion" decoding="async" height="1179" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/11-code-4.webp" srcset="/assets/no-common-ground/11-code-4-720.webp 720w, /assets/no-common-ground/11-code-4.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 4: hash shortcuts, the per-slot rules at a leaf and internal recursion" decoding="async" height="1171" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/11-code-4.webp" srcset="/assets/no-common-ground/11-code-4-720.webp 720w, /assets/no-common-ground/11-code-4.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Globals and hash shortcuts.</strong> <code>nconf</code> counts conflicts and <code>firstkey</code> keeps the smallest conflicting key. If <code>O</code> and <code>T</code> subtrees hash equally, keep <code>O</code>; if <code>O</code> equals <code>B</code>, take <code>T</code>; if <code>T</code> equals <code>B</code>, keep <code>O</code>. Every key in such a subtree follows the same rule, so the whole subtree is skipped.</li>
 <li><strong>2. Leaf: rules on 16 slots.</strong> For each slot compare presence and value of <code>B</code>, <code>O</code>, <code>T</code>: <code>eot</code> (<code>O == T</code>) keeps <code>O</code>; <code>eob</code> (<code>O == B</code>) takes <code>T</code>; <code>etb</code> (<code>T == B</code>) keeps <code>O</code>; otherwise count a conflict, record <code>keys[lo*16+k]</code> if it is the first, and mark <code>bconf</code>. <code>same</code> tracks whether the result equals <code>O</code>. Return <code>o</code> if there was a conflict or the result is unchanged, return 0 if the result is empty, else build a new block and leaf with recomputed <code>s</code> and <code>h</code>.</li>
 <li><strong>3. Internal: recurse and share.</strong> Recurse on the left and right children (prefetching all six nodes). If both results equal <code>O</code>'s children return <code>o</code>; if both are empty return 0; otherwise create one new node.</li>
 </ul>
 <h3 id="part-5-binary-searches-command-ids-branch-table-lines-231-278">Part 5: binary searches, command ids, branch table (lines 231-278)</h3>
-<figure class="shot"><img alt="annotated code, part 5: lower_b, upper_b, cmpll, Cmd, FNV-1a branch hash table" decoding="async" height="1008" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/12-code-5.webp" srcset="/assets/no-common-ground/12-code-5-720.webp 720w, /assets/no-common-ground/12-code-5.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 5: lower_b, upper_b, cmpll, Cmd, FNV-1a branch hash table" decoding="async" height="1000" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/12-code-5.webp" srcset="/assets/no-common-ground/12-code-5-720.webp 720w, /assets/no-common-ground/12-code-5.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. <code>lower_b</code>, <code>upper_b</code>, <code>cmpll</code>.</strong> <code>lower_b</code> is the first index with <code>keys[i] &gt;= key</code>; <code>upper_b</code> the first with <code>keys[i] &gt; key</code>; <code>cmpll</code> sorts keys.</li>
 <li><strong>2. Command ids and <code>Cmd</code>.</strong> One enum value per command; <code>Cmd</code> stores the id, three integer arguments and a 24-byte branch name.</li>
 <li><strong>3. Branch table.</strong> Open addressing with 4096 slots (<code>bslot</code>, index + 1) into <code>bname</code>/<code>bhead</code> (1100 entries). <code>bhash</code> is 32-bit FNV-1a; <code>bfind</code> probes until it matches or hits an empty slot; <code>badd</code> appends a branch with its head version.</li>
 </ul>
 <h3 id="part-6-main-parse-commands-compress-keys-allocate-arrays-lines-279-341">Part 6: main, parse commands, compress keys, allocate arrays (lines 279-341)</h3>
-<figure class="shot"><img alt="annotated code, part 6: parse all commands, collect and sort keys, allocate version arrays" decoding="async" height="1293" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/13-code-6.webp" srcset="/assets/no-common-ground/13-code-6-720.webp 720w, /assets/no-common-ground/13-code-6.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 6: parse all commands, collect and sort keys, allocate version arrays" decoding="async" height="1285" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/13-code-6.webp" srcset="/assets/no-common-ground/13-code-6-720.webp 720w, /assets/no-common-ground/13-code-6.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Locals; read q; allocate <code>cmd</code> and <code>kb</code>.</strong> <code>cmd</code> holds all parsed commands, <code>kb</code> collects every <code>SET</code>/<code>DEL</code> key for compression.</li>
 <li><strong>2. Parse the q commands.</strong> Read the command word and its arguments into <code>Cmd</code>; <code>SET</code> and <code>DEL</code> also append their key to <code>kb</code>.</li>
@@ -293,7 +295,7 @@ MERGED 4
 <li><strong>4. Allocate version arrays and initialise.</strong> <code>root</code>, <code>p1</code>, <code>p2</code>, <code>kind</code>, <code>fl</code>, <code>tl</code> have <code>q+2</code> entries. Node 0 is the empty subtree with parents -1; <code>nv = 1</code> is the next version id; branch <code>main</code> points to version 0.</li>
 </ul>
 <h3 id="part-7-command-loop-set-to-diff-lines-342-426">Part 7: command loop, SET to DIFF (lines 342-426)</h3>
-<figure class="shot"><img alt="annotated code, part 7: SET, DEL, FORK, SWITCH, HEAD, GET/HGET, SUM/HSUM, KTH/HKTH, RANK/HRANK, DIFF" decoding="async" height="1711" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/14-code-7.webp" srcset="/assets/no-common-ground/14-code-7-720.webp 720w, /assets/no-common-ground/14-code-7.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 7: SET, DEL, FORK, SWITCH, HEAD, GET/HGET, SUM/HSUM, KTH/HKTH, RANK/HRANK, DIFF" decoding="async" height="1703" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/14-code-7.webp" srcset="/assets/no-common-ground/14-code-7-720.webp 720w, /assets/no-common-ground/14-code-7.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Loop; SET.</strong> <code>hv</code> is the current branch head. <code>SET</code>: <code>idx = lower_b(key)</code>, <code>root[nv] = setk(root[hv], ...)</code>, parent <code>p1 = hv</code>, kind 1, the branch moves to <code>nv</code>, print <code>nv</code> and increment.</li>
 <li><strong>2. DEL; FORK; SWITCH; HEAD.</strong> <code>DEL</code> checks <code>findleaf</code> first; if the key is absent the old root is reused, but a new version is still created and printed. <code>FORK</code> adds a branch at <code>hv</code>, <code>SWITCH</code> selects one, <code>HEAD</code> prints <code>hv</code>.</li>
@@ -303,7 +305,7 @@ MERGED 4
 <li><strong>6. RANK, HRANK and DIFF.</strong> <code>RANK</code> counts stored indices in <code>[0, lower_b(key)-1]</code> with <code>qcnt</code> (0 when the index is 0). <code>DIFF</code> prints <code>diffc</code> of the current head and the named branch's head.</li>
 </ul>
 <h3 id="part-8-merge-merge-base-and-rollback-and-pick-lines-427-485">Part 8: MERGE (merge base and rollback) and PICK (lines 427-485)</h3>
-<figure class="shot"><img alt="annotated code, part 8: ancestor flags for the merge base, m3 with rollback, PICK" decoding="async" height="1217" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/15-code-8.webp" srcset="/assets/no-common-ground/15-code-8-720.webp 720w, /assets/no-common-ground/15-code-8.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 8: ancestor flags for the merge base, m3 with rollback, PICK" decoding="async" height="1209" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/15-code-8.webp" srcset="/assets/no-common-ground/15-code-8-720.webp 720w, /assets/no-common-ground/15-code-8.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. MERGE: find the merge base.</strong> <code>sv</code> is the source branch head. If <code>sv == hv</code>, the base is <code>hv</code>. Otherwise mark <code>hv</code> with bit 1 and <code>sv</code> with bit 2, push both on <code>tl</code>, and scan ids from <code>max(hv, sv)</code> down to 0: skip unmarked ids, stop at the first id carrying both bits (the greatest common ancestor), else OR its flag into <code>p1</code> and <code>p2</code>. Finally clear the flags.</li>
 <li><strong>2. MERGE: three-way merge with rollback.</strong> Save <code>ncnt</code> and <code>bcnt</code>, run <code>m3(root[base], root[hv], root[sv])</code>. On conflicts restore both pool pointers (no node, block, branch or version survives) and print <code>CONFLICT count smallest_key</code>. Otherwise store <code>root[nv] = res</code>, parents <code>(hv, sv)</code>, move the current branch and print <code>MERGED nv</code>.</li>

@@ -7,7 +7,7 @@
 <meta name="description" content="Dynamic connectivity offline: segment tree over time plus rollback DSU. Programming, 400 pts, 101 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/temporary-friends/">
 <meta name="theme-color" content="#0b0b0e">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
 <meta property="og:title" content="[Programming] Temporary Friends — 0xZen · idktheCTF 2026">
@@ -22,9 +22,10 @@
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/temporary-friends.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
-<link rel="stylesheet" href="/assets/code.css?v=3">
-<script src="/assets/site.js" defer></script>
+<script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/code.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +38,7 @@
       </a>
       <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#log">Solve log</a><a href="/#about">About</a></nav>
       <div class="topbar-actions">
+        <button class="ghost-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><span class="theme-ico ico-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="theme-ico ico-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
         <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
         <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
@@ -99,7 +101,7 @@ YES
 4
 </code></pre></div>
 <p>Programming, 400 points, 101 solves, author Zemi. Dialog only (two overlapping screenshots), a browser source editor and a Submit button; the accepted program is the answer.</p>
-<figure class="shot"><img alt="the Temporary Friends dialog, part 1: statement, input and operations" decoding="async" height="925" loading="lazy" src="/assets/temporary-friends/01-challenge.webp" width="742"/></figure>
+<figure class="shot"><img alt="the Temporary Friends dialog, part 1: statement, input and operations" decoding="async" height="803" loading="lazy" src="/assets/temporary-friends/01-challenge.webp" width="572"/></figure>
 <figure class="shot"><img alt="the Temporary Friends dialog, part 2: operations, output, constraints, sample input and output" decoding="async" height="884" loading="lazy" src="/assets/temporary-friends/02-dialog-format.webp" width="730"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Tried recomputing connectivity on every query; too slow. A segment tree over time with a rollback DSU answers each query offline.</p>
@@ -118,7 +120,7 @@ YES
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/temporary-friends/solve.cpp</code>, 145 lines. Three figures show the whole file with each block highlighted and explained in the matching numbered box.</p>
 <h3 id="part-1-arrays-edge-id-hash-map-segment-tree-insert-lines-7-53">Part 1: arrays, edge-ID hash map, segment-tree insert (lines 7-53)</h3>
-<figure class="shot"><img alt="annotated code, part 1: input arrays, FNV-1a hash map put/get, and ins() for the segment tree" decoding="async" height="989" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/04-code-1.webp" srcset="/assets/temporary-friends/04-code-1-720.webp 720w, /assets/temporary-friends/04-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: input arrays, FNV-1a hash map put/get, and ins() for the segment tree" decoding="async" height="981" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/04-code-1.webp" srcset="/assets/temporary-friends/04-code-1-720.webp 720w, /assets/temporary-friends/04-code-1.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Arrays and the edge-ID hash table.</strong> <code>op[i]</code> is the command letter at time <code>i</code>, <code>qa</code>/<code>qb</code> hold query arguments, <code>eu</code>/<code>ev</code> the edge endpoints and <code>est</code>/<code>eend</code> the first and last active time. <code>keys</code>/<code>vals</code> is an open-addressing table (<code>HS = 2^19</code>) mapping an edge ID string to its edge index.</li>
 <li><strong>2. <code>hsh()</code>.</strong> 32-bit FNV-1a: start at <code>2166136261</code>, for every byte do <code>h ^= byte</code> and <code>h *= 16777619</code>.</li>
@@ -127,7 +129,7 @@ YES
 <li><strong>5. <code>ins()</code>.</strong> Adds edge <code>e</code> to the segment-tree nodes covering <code>[a, b]</code> inside <code>[l, r]</code>. On a fully covered node, <code>mode == 0</code> only counts entries (<code>start[node + 1]++</code>), while <code>mode == 1</code> writes <code>e</code> into <code>ent[fillp[node]++]</code>. The two passes let one flat array hold every node's slice.</li>
 </ul>
 <h3 id="part-2-rollback-dsu-and-the-dfs-over-time-lines-55-91">Part 2: rollback DSU and the DFS over time (lines 55-91)</h3>
-<figure class="shot"><img alt="annotated code, part 2: rollback DSU find, dfs apply, leaf answers, recursion, and rollback" decoding="async" height="799" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/05-code-2.webp" srcset="/assets/temporary-friends/05-code-2-720.webp 720w, /assets/temporary-friends/05-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: rollback DSU find, dfs apply, leaf answers, recursion, and rollback" decoding="async" height="791" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/05-code-2.webp" srcset="/assets/temporary-friends/05-code-2-720.webp 720w, /assets/temporary-friends/05-code-2.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Rollback DSU arrays and <code>find</code>.</strong> <code>par</code>, <code>sz</code>, the undo stack <code>stk</code> with pointer <code>sp</code>, and <code>comps</code>. <code>find</code> walks to the root without path compression so every union can be undone.</li>
 <li><strong>2. <code>dfs</code>: apply this node's edges.</strong> For each edge in <code>[start[node], start[node+1])</code>, find both endpoints; if different, union by size (smaller root <code>b</code> under <code>a</code>), <code>comps--</code>, and push <code>b</code> on the stack.</li>
@@ -136,7 +138,7 @@ YES
 <li><strong>5. Rollback.</strong> Pop every merge recorded at this node: <code>par[b] = b</code>, <code>sz[a] -= sz[b]</code>, <code>comps++</code>, restoring the exact DSU state from before the node.</li>
 </ul>
 <h3 id="part-3-parsing-building-the-tree-in-two-passes-running-the-dfs-lines-93-145">Part 3: parsing, building the tree in two passes, running the DFS (lines 93-145)</h3>
-<figure class="shot"><img alt="annotated code, part 3: parse operations, count and fill the segment tree, initialise the DSU and run dfs" decoding="async" height="1103" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/06-code-3.webp" srcset="/assets/temporary-friends/06-code-3-720.webp 720w, /assets/temporary-friends/06-code-3.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 3: parse operations, count and fill the segment tree, initialise the DSU and run dfs" decoding="async" height="1095" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/06-code-3.webp" srcset="/assets/temporary-friends/06-code-3-720.webp 720w, /assets/temporary-friends/06-code-3.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Allocate arrays; read n and q.</strong> One <code>calloc</code> per array of <code>q + 1</code> entries.</li>
 <li><strong>2. Parse the q operations.</strong> <code>+ id u v</code> creates edge <code>ne</code> with <code>est = i</code>, <code>eend = -1</code>, and <code>put(id, ne)</code>; <code>- id</code> looks the ID up and closes the interval at <code>eend = i - 1</code>; <code>?</code> and <code>S</code> store their arguments; <code>C</code> needs none.</li>

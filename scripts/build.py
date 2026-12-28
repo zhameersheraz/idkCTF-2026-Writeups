@@ -52,6 +52,8 @@ ICON = {
     "copy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
     "key": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg>',
     "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+    "sun": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    "moon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     "chevron": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
 }
@@ -89,7 +91,7 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta name="theme-color" content="#0b0b0e">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
 <meta property="og:title" content="{esc(title)}">
@@ -104,8 +106,9 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 <meta name="twitter:image" content="{esc(og_image)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
-{extra}<script src="/assets/site.js" defer></script>
+<script>(function(){{try{{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+{extra}<script src="/assets/site.js?v=5" defer></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -126,6 +129,7 @@ def topbar(active=""):
       </a>
       <nav class="pillnav" id="pillnav" aria-label="Main">{nav}</nav>
       <div class="topbar-actions">
+        <button class="ghost-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><span class="theme-ico ico-sun">{ICON['sun']}</span><span class="theme-ico ico-moon">{ICON['moon']}</span></button>
         <a class="ghost-btn" href="{REPO}" target="_blank" rel="noopener">{ICON['github']}<span>GitHub</span></a>
         <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav">{ICON['menu']}</button>
       </div>
@@ -173,7 +177,7 @@ def flag_spoiler(flag):
     <span class="fs-hint">spoiler</span>
   </summary>
   <div class="flag-body">
-    <code>{f}</code>
+    <code title="Click to copy" data-copy="{f}">{f}</code>
     <button class="copy-btn" type="button" data-copy="{f}">{ICON['copy']}<span class="copy-label">Copy</span></button>
   </div>
 </details>"""
@@ -608,7 +612,7 @@ def build_writeup(idx, ch):
         f'<button class="file-link forum-title" type="button" data-copy="{esc(forum_title)}" title="Copy the forum post title">{ICON["copy"]} {esc(forum_title)}</button>',
     )
 
-    out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css?v=3">\n')
+    out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css?v=5">\n')
     out += topbar("")
     out += banner(
         f'{esc(cat["name"])} · {ch["points"]} pts · {ch["solves"]} solves · {fmt_short(ch["solved_at"])}',
