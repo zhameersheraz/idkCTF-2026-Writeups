@@ -249,7 +249,7 @@ p {
 .banner h1 {
   margin: 0;
   color: #fff;
-  font: 700 clamp(30px, 4.6vw, 44px) / 1.08 var(--mono);
+  font: 700 clamp(26px, 4.4vw, 38px) / 1.12 var(--mono);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
@@ -1028,7 +1028,7 @@ p {
 }
 .prose p {
   margin: 0 0 16px;
-  max-width: 64ch;
+  max-width: 56ch;
 }
 .prose strong {
   color: #fff;
@@ -1080,7 +1080,7 @@ p {
 }
 .prose blockquote {
   margin: 0 0 20px;
-  max-width: 64ch;
+  max-width: 56ch;
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1105,7 +1105,8 @@ p {
 }
 .prose li {
   margin: 0 0 7px;
-  max-width: 64ch;
+  max-width: 56ch;
+  text-wrap: pretty;
 }
 .prose li::marker {
   color: var(--red);
