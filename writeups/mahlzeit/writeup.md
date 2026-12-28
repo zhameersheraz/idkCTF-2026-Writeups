@@ -1,14 +1,10 @@
-# Mahlzeit - idktheCTF 2026
+# Mahlzeit
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc/Forensics |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Wireshark/usbmon, Python 3, OpenSSL, CyberChef
 
-**Flag:** `idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}`
-
----
-
-## 1. What we got
+## Challenge
 
 > A visitor sat at our release engineer's unlocked workstation for about two minutes at lunch. They left with the USB stick they plugged in. We happened to be capturing USB traffic for a keyboard driver bug, so we have the whole visit. Answer the incident team's questions to get the flag.
 
@@ -37,9 +33,13 @@ The questions are:
 
 ![the Mahlzeit challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The USB capture and the rogue device
+Opened the USB capture and found a rogue HID keyboard. Replaying the German-layout keystrokes and the SCSI writes rebuilds the drive and the archive passphrase.
+
+## Solution
+
+### The USB capture and the rogue device
 
 `capture.pcapng` is pcapng with one interface of linktype 220 (`USB_LINUX_MMAPPED`), 8,396 packets from 12:30:04.529 to 12:46:52.913 UTC. Each packet is a 64-byte `mon_bin_hdr` (id, type S/C, xfer type, endpoint, device, bus, flags, timestamp, status, length, len_cap, 8-byte setup, ...) followed by the data; the setup packet lives inside the header.
 
@@ -56,9 +56,7 @@ Device 7 is the stick the visitor plugged in. Its device descriptor is `12 01 00
 
 So Q1 is `0781:5567`.
 
----
-
-## 3. A German keyboard, and a lunch break
+### A German keyboard, and a lunch break
 
 The HID reports are 8-byte boot-keyboard reports (modifier byte, reserved, six keycodes). The first thing the rogue keyboard does at 12:41:01.330 is press LCtrl+LAlt+T (`05` then key `0x17`), which opens a terminal on this desktop. The text that follows only makes sense with a German QWERTZ layout: Y and Z are swapped, Shift+2 is `"`, Shift+4 `$`, Shift+7 `/`, Shift+8 `(`, Shift+9 `)`, Shift+0 `=`, AltGr+`<` is `|`, AltGr+`+` is `~`, AltGr+Q is `@`, and 0x36 is `,` while 0x37 is `.`.
 
@@ -71,9 +69,7 @@ CapsLock and NumLock come from the keyboard LED output reports (`SET_REPORT`, bm
 
 The rogue device types five command lines. The first is `cd /media/$USER/CONF-SWAG` (with CapsLock toggles for the capitals). The second is `openssl rand -hex 32 > k`. The third is a decoy that is cancelled with Ctrl+C: a full `tar czf - -C ~ .ssh .aws .config/gh | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass "pass:$(cat k)"...` line, no Enter. The fourth is the real one, typed in a hurry with random noise after the passphrase and repaired with Backspace, Ctrl+W and Ctrl+Y. The last three are `openssl pkeyutl -encrypt -pubin -inkey .sys/pub.pem -in k -out .sys/k.bin` (recalled from history with Up Up, Home, Right x8, DEL x16), `shred -n1 -z -u k`, and `cd; history -c; exit`.
 
----
-
-## 4. Held keys: the line that openssl actually got
+### Held keys: the line that openssl actually got
 
 The HID reports only show a key going down and later coming up. When a key is held, the host repeats it: with the GNOME defaults of 500 ms delay and 30 ms period, three keys in this capture auto-repeat although each appears as one press:
 
@@ -108,9 +104,7 @@ The path from the noise to the passphrase is the part that took the longest. My 
 
 ![HID reports to passphrase: German dead keys, held keys, bash Ctrl+W and Ctrl+Y](assets/03-keystrokes.png)
 
----
-
-## 5. The drive: FAT32, timestamps and the shredded key
+### The drive: FAT32, timestamps and the shredded key
 
 The mass-storage interface is SCSI bulk-only: a 31-byte CBW (`USBC`), a data phase, and a 13-byte CSW (`USBS`). READ(10) and WRITE(10) carry an LBA and a sector count; replaying the writes in order rebuilds the drive. The partition starts at LBA 2048: FAT32, 16 sectors per cluster, 32 reserved sectors, two FATs of 14,649 sectors, root cluster 2, data at LBA 31378.
 
@@ -122,9 +116,7 @@ The mass-storage interface is SCSI bulk-only: a 31-byte CBW (`USBC`), a data pha
 
 ![timeline of the drive writes and the clock offset](assets/04-timeline.png)
 
----
-
-## 6. Decrypting the archive
+### Decrypting the archive
 
 With the passphrase from Q9, the archive decrypts at 482000 PBKDF2-HMAC-SHA256 iterations with AES-256-CBC (salt `ef7e16d9ac317ca1`) to a gzip stream, and the tar inside holds what the payload took from the home directory:
 
@@ -150,9 +142,7 @@ The capture work (usbmon pcapng, HID reports, the line editing, the SCSI replay 
 
 ![CyberChef: AES Decrypt, Gunzip, Strings and Find/Replace showing the .aws/credentials block with AKIAP5AW4CPHDZFEACTG](assets/06-cyberchef-credentials.png)
 
----
-
-## 7. Flag
+### Solver and verification
 
 All ten answers in order:
 
@@ -171,17 +161,11 @@ All ten answers in order:
 
 `python3 ir_questions.py --answers answers.txt` prints `All 10 right` and the flag:
 
-```
-idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}
-```
-
 ![terminal: solver output, ten answers and the flag](assets/02-solver.png)
 
 Solver: `solve/mahlzeit/solve.py` (attached): parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers `k` from the write before the shred, decrypts the archive and extracts the `[build]` key, then checks all ten answers with `ir_questions.py` and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - A usbmon capture is a complete record of what a USB device did: descriptors, HID reports and every mass-storage sector written. `shred` only helps if the overwrite is not captured.
 - A held key appears once in the HID stream, but the host repeats it. The 0 key held 545 ms turned 4820 into 482000, and the Left key held 1.7 s moved the cursor 42 columns.
@@ -190,3 +174,9 @@ Solver: `solve/mahlzeit/solve.py` (attached): parses the pcapng and the usbmon h
 - Adjacent quoted strings are one shell word. `"pass:$(cat k)"'noise'` passes `pass:<key>noise` to openssl, tab included.
 - CyberChef can finish the job once the passphrase is known: `Derive PBKDF2 key` (384 bits, 482000 iterations, SHA256, salt `ef7e16d9ac317ca1`) gives key and IV, then `AES Decrypt` (CBC, Hex) -> `Gunzip` -> `Untar` / `Strings`. It cannot parse the usbmon capture, the HID reports or the FAT image, so the capture analysis stays in code.
 - The AWS profile that can assume the role names a `source_profile`; the access key to submit is the source profile's key, not the role's account.
+
+## Flag
+
+```
+idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}
+```

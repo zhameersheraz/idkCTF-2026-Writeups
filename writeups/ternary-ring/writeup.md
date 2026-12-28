@@ -1,14 +1,10 @@
-# Ternary Ring - idktheCTF 2026
+# ternary-ring
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{y0u_f0rg3d_7h3_73rn4ry_r1ng5}`
-
----
-
-## 1. What we got
+## Challenge
 
 > The ringmaker counted in threes. When he died, he left behind a single machine and no drawings no source code, no notes, not even a name.
 >
@@ -26,9 +22,13 @@ Crypto, 100 points, 22 solves, author yuuu-chan. The handout is one file, `terna
 
 The description is a fairly literal spec once the binary is open: twelve stones in a circle are twelve registers, ternary fire is arithmetic over trits, the small book with twenty-seven answers is a 3^3-entry lookup table, and the machine only says `Yep!` when the ring check passes.
 
----
+## What I tried
 
-## 2. A Haskell binary that keeps its data in closures
+Opened the Haskell binary and found static closures. They hold a VM over GF(3^11); solving the 12 quadratic edge equations and inverting the program gives the key.
+
+## Solution
+
+### A Haskell binary that keeps its data in closures
 
 The handout is a Linux x86-64 ELF, 2,727,208 bytes, dynamically linked, and it is not stripped. The strings and symbol table give it away immediately:
 
@@ -59,9 +59,7 @@ The terminal capture below is the decoder output: the module split, the 240-inst
 
 ![terminal: decoding Program.prog, Program.lut and Program.targets from the ELF closures](assets/02-program.png)
 
----
-
-## 3. The field and the machine state
+### The field and the machine state
 
 `Ternary.hs` implements GF(3^11) with the irreducible relation
 
@@ -85,9 +83,7 @@ The machine state is twelve registers, each an element of GF(3^11): 12 * 11 = 13
 
 `evalVM` folds `evalOp` over the 240-instruction list. All operands are ordinary register indices; the sweep order matters because the twelve lane updates of one sweep run one after another, not in parallel.
 
----
-
-## 4. The 240-instruction program
+### The 240-instruction program
 
 The program is twenty sweeps of twelve lane operations. The first twelve instructions of every sweep all use lane index `i = 0..11` in order. The offsets between lanes are fixed per instruction type: `Add` reads `i` and `i+1`, `Mul` reads `i` and `i+5`, and `Lut` reads `i`, `i+2` and `i+5`, with all indices taken modulo 12.
 
@@ -112,9 +108,7 @@ for i = 0..11: r[i] = rotl(r[i], b)
 
 The four rounds are the whole forward transform. The lookup table is the same 27-entry table in every `Lut` sweep, and the two rotation constants change from round to round.
 
----
-
-## 5. From 33 characters to 12 registers
+### From 33 characters to 12 registers
 
 `flagToRegs` first forces the input string and compares its length with 33 (`cmp rbx, 0x21`); any other length goes to the failure path. Each character is looked up in the 65-character charset
 
@@ -136,9 +130,7 @@ The terminal capture below shows the round parameters and the 132-trit unpacking
 
 ![terminal: 4 rounds, 132 trits unpacked into 12 registers of 11 trits, and the flag](assets/03-flag.png)
 
----
-
-## 6. The ring check and the solve
+### The ring check and the solve
 
 After `evalVM`, `ringVerify` walks the twelve six-tuples in `Program.targets`. For each lane `l` it loads the six coefficients and evaluates a quadratic form linking register `l` with its neighbour `(l+1) mod 12`. That is twelve equations over GF(3^11), one per edge of the ring, with six coefficients per edge: the constant, the two linear terms and the three quadratic terms in the two adjacent registers.
 
@@ -152,26 +144,24 @@ The solve is then:
 
 The challenge text lines up with the recovered design: twelve stones are the twelve GF(3^11) registers, ternary fire is the trit arithmetic, the wire gates are the ring rotations and neighbour sums/products, the twenty-seven answers are the 27-entry lookup table, and the ring check is the system of twelve quadratic edge equations.
 
----
-
-## 7. Flag
+### Solver and verification
 
 The recovered key is the following 33-character string:
-
-```
-idk{y0u_f0rg3d_7h3_73rn4ry_r1ng5}
-```
 
 Verified by running the binary with the recovered string: it prints `Yep!`.
 
 Solver/decoder: `solve/ternary-ring/solve.py` (with its own copy of the ELF under `solve/ternary-ring/art/`). It decodes `Program.prog`, `Program.lut` and `Program.targets` straight from the static closures, implements the GF(3^11) arithmetic, the 240-instruction sweep table and the 33-character to 12-register packing. Working notes and the full target table are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - A GHC binary with symbols is a very friendly reversing target: module names, function names and DWARF line numbers split the program into `Ternary`, `VM`, `Program` and `Main` before a single instruction is read.
 - Haskell top-level lists are ordinary static closures in `.data`. Once the info pointers for `Instr` constructors, `Int#` and the list cons cell are known, `Program.prog`, `Program.lut` and `Program.targets` can be read with a small Python ELF walker, without running the program.
 - The field is GF(3^11) with `x^11 = 1 + 2*x^2`. The VM program is twenty sweeps of twelve lanes: four rounds of `Add`, `Rot`, `Lut`, `Mul`, `Rot` with rotation constants (7,2), (7,8), (1,10) and (9,2).
 - The flag length is fixed at 33 by `flagToRegs`; 33 characters * 4 trits = 132 trits = 12 registers * 11 trits, which is why the 65-character charset is indexed in base 3.
 - `ringVerify` is a ring of twelve quadratic edge equations over GF(3^11). Solving the ring gives the post-program state; the program is then inverted instruction by instruction to recover the key.
+
+## Flag
+
+```
+idk{y0u_f0rg3d_7h3_73rn4ry_r1ng5}
+```

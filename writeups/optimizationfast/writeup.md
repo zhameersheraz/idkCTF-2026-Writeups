@@ -1,14 +1,10 @@
-# optimizationfast - idktheCTF 2026
+# optimizationfast
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, objdump, NumPy
 
-**Flag:** `idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}`
-
----
-
-## 1. What we got
+## Challenge
 
 > This challenge is about a marvelous, animated, revolutionary, gargantuan, obscure, legendary, unforgettable, and spectacular neighborhood.
 
@@ -18,9 +14,13 @@ The adjectives are an acrostic: M-A-R-G-O-L-U-S. Margolus, as in the Margolus ne
 
 ![the optimizationfast challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The binary
+Read the binary and the description; the adjectives spell MARGOLUS. Reversed the block CA and the bit-LFSRs to get the input back.
+
+## Solution
+
+### The binary
 
 Stripped PIE, imports `printf`, `fgets`, `memmove`, `sprintf`, `stdin`, and `.rodata` with `Enter flag: `, `%s`, `%02x`. `_start` passes `main` at 0x1169, the same wrapper as the rest of the series: `fgets(buf, 0x41, stdin)`, `scramble` at 0x14b0, `printf("%s", out)`. The code is 0x160f bytes, a good part of it SSE vectorization (the "fast" of the title).
 
@@ -48,9 +48,7 @@ Part C, the neighborhood. The 64 state bytes are unpacked into a 64 x 8 grid of 
 
 ![disassembly of the Critters block update](assets/05-ca.png)
 
----
-
-## 3. Inverting
+### Inverting
 
 All three stages are bijections.
 
@@ -62,31 +60,27 @@ The work is dominated by the LFSRs: 39,233,856 steps in part A and 5,640,808 in 
 
 ![running the solver](assets/02-solver.png)
 
----
-
-## 4. Checking against the binary
+### Checking against the binary
 
 The binary was emulated with unicorn (`work/optimizationfast/scr/emu*.py`): the translation of F matches the emulated 0x1400 on random bit arrays, the forward model matches the emulated `scramble` for patched counts (1, 1, 1), (2, 1, 1), (1, 2, 1), (1, 1, 2) and (3, 5, 7), and the real counts read from the emulated loop match the formula. As a final check the forward model maps the recovered flag to `output.txt` byte for byte.
 
 ![forward model of the flag equals output.txt](assets/06-verify.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 64 bytes are the flag:
 
-```
-idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}
-```
-
 Solver: `solve/optimizationfast/solve.py` (attached): builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - The description was an acrostic: Margolus. The Margolus neighborhood alternates two block partitions (offset 0 and offset 1) and makes block cellular automata reversible when the block rule is a bijection.
 - Critters' rule is its own inverse once swap and flip are done in the right order, so the CA can be run backwards with the same partition schedule.
 - A nonlinear feedback shift register is still invertible when the new bit depends on the oldest bit only linearly, which is the case here.
 - Vectorized code is tedious to read, but the structure (counts, loops, memory accesses) is still visible; emulating the binary was the quickest way to confirm the model and the counts.
+
+## Flag
+
+```
+idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}
+```

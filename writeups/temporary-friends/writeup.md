@@ -1,14 +1,10 @@
-# Temporary Friends - idktheCTF 2026
+# Temporary Friends
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > A social network changes over time. Friendships can be added and removed, and you must answer connectivity queries about the network at the exact moment each query appears.
 >
@@ -66,9 +62,13 @@ Programming, 400 points, 101 solves, author Zemi. Dialog only (two overlapping s
 
 ![the Temporary Friends dialog, part 2: operations, output, constraints, sample input and output](assets/02-dialog-format.png)
 
----
+## What I tried
 
-## 2. Offline dynamic connectivity
+Tried recomputing connectivity on every query; too slow. A segment tree over time with a rollback DSU answers each query offline.
+
+## Solution
+
+### Offline dynamic connectivity
 
 A DSU can add edges but not remove them. Here every operation is known in advance, so the whole timeline can be processed offline:
 
@@ -84,9 +84,7 @@ Each edge is stored in `O(log q)` nodes, and each stored edge costs one find pai
 
 The sample timeline: `e1` is active at times 1..4 and `e2` at times 3..6. The tree on `[0,6]` stores `e1` at `[2,3]` and `[4,5]`, and `e2` at `[4,6]` and `[3,3]`; along the root-to-leaf path for time 4 the DSU sees `e1` and `e2`, while at time 0 it sees no edge.
 
----
-
-## 3. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted C++ program is `solve/temporary-friends/solve.cpp`, 145 lines. Three figures show the whole file with each block highlighted and explained in the matching numbered box.
 
@@ -120,9 +118,7 @@ The accepted C++ program is `solve/temporary-friends/solve.cpp`, 145 lines. Thre
 - **4. Second pass: fill `ent[]`.** The same `ins` in mode 1 writes each edge index into its nodes' slices.
 - **5. Initialise the DSU and run `dfs`.** `par[i] = i`, `sz[i] = 1`, `comps = n`, then `dfs(1, 0, q-1)` answers every query in time order.
 
----
-
-## 4. Running it in an online compiler
+### Running it in an online compiler
 
 The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample input; the output is `5`, `YES`, `3`, `4`, exactly the sample output:
 
@@ -130,9 +126,7 @@ The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample 
 
 The sample by hand: `C` starts at 5 components; `+ e1 1 2` joins 1 and 2 so `? 1 2` is YES; `+ e2 2 3` makes `{1,2,3}` so `S 1` is 3; `- e1` leaves only `2-3`, so the components are `{1}`, `{2,3}`, `{4}`, `{5}` and `C` prints 4.
 
----
-
-## 5. Testing
+### Testing
 
 The test script `solve/temporary-friends/run_tests.py` (which runs `work/temporary-friends/scr/test_solve.py`) compiles and runs the accepted source through the Compiler Explorer (godbolt.org) API with `g++ 13.2 -O2` and compares the output with a naive Python simulation that rebuilds a DSU from the active edges on every query:
 
@@ -162,15 +156,11 @@ large  : n=200000, q=172283, 2407 query lines, 9.0 s round trip, exec 243 ms, fi
 total time 41 s; RESULT: sample, 8 edge cases, 60 random + 1 medium + 1 large test all passed
 ```
 
----
-
-## 6. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted. Solver: `solve/temporary-friends/solve.cpp`. Test scripts, capture scripts and figure sources are in `work/temporary-friends/`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - Dynamic connectivity is hard online, but offline it becomes easy: every edge is active on one interval `[est, eend]`, and a segment tree over time plus a rollback DSU answers every query in `O((q + e) log q)`.
 - The rollback DSU must skip path compression; union by size plus a stack of attached roots is enough, and LIFO order makes the undo exact.
@@ -178,3 +168,7 @@ The source was submitted through the challenge form and accepted. Solver: `solve
 - Closing an interval at `i - 1` (not `i`) is what makes the edge inactive at the removal slot itself; edges never removed stay active through `q - 1`.
 - Edge IDs are strings, so an open-addressing FNV-1a table (`HS = 2^19`) maps them to edge indices in expected `O(1)`.
 - Self-loops and parallel edges need no special handling: a self-loop's find pair is equal (no union), and parallel edges are separate indices that union or do nothing.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/temporary-friends/`.

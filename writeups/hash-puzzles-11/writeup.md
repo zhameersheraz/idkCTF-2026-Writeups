@@ -1,18 +1,10 @@
-# Hash Puzzles 11 - idktheCTF 2026
+# Hash Puzzles 11
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** the sixteen nonces are:
-
-```
-03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > Hash Puzzles 11: Sixteen Lanes
 >
@@ -42,9 +34,13 @@ Hash puzzles, 900 points, 93 solves, author Zemi. Dialog only, two screenshots (
 
 ![the Hash Puzzles 11 dialog, part 2: the target, range, submission format, restrictions](assets/02-dialog-rules.png)
 
----
+## What I tried
 
-## 2. Verifying the submitted sixteen-tuple
+Read the lane rules and folded the target into lane 0. Four Wagner levels (20 + 20 + 20 + 36 bits) give 17 valid sixteen-tuples.
+
+## Solution
+
+### Verifying the submitted sixteen-tuple
 
 Each lane hashes to a 96-bit value; the XOR of all sixteen equals the target:
 
@@ -69,9 +65,7 @@ Each lane hashes to a 96-bit value; the XOR of all sixteen equals the target:
 
 The XOR is `817e51a589d2db3b84a483da`, exactly the target. The solution has the Wagner shape: folding the target into lane 0 (XOR the two values), the pairs (0,1), (2,3), ..., (14,15) all cancel their low 20 bits (visible above as shared endings such as `...45286`, `...19b4`, `...beb1`, `...a747`).
 
----
-
-## 3. Wagner's generalized birthday attack
+### Wagner's generalized birthday attack
 
 Sixteen lanes of `2^20 = 1,048,576` nonces each, 96-bit values. First fold the target into lane 0, replacing `H(0,n)` with `H(0,n) XOR target`; the goal becomes "XOR of all sixteen values is zero". Then merge the lanes pairwise in four rounds:
 
@@ -82,9 +76,7 @@ Sixteen lanes of `2^20 = 1,048,576` nonces each, 96-bit values. First fold the t
 
 ![the Wagner merge ladder for sixteen lanes: 20 + 20 + 20 + 36 bits](assets/03-wagner.png)
 
----
-
-## 4. The builder run
+### The builder run
 
 The builder hashes the 16,777,216 lane values, folds the target into lane 0, and merges with sorted lists. The first version forgot the fold and matched the raw values: it found 15 candidates whose XOR was zero, none of which could pass the target check. After folding the target into lane 0 the same run produced 17 valid, distinct-nonce solutions:
 
@@ -101,9 +93,7 @@ flag    : fffef,59d02,9732a,26450,ecb51,04c29,4b127,be2da,e6360,28a32,cd9cd,2448
 
 The printed flag is one valid sixteen-tuple found by our builder, different from the submitted one; the submitted flag is verified by replay below.
 
----
-
-## 5. Verification
+### Verification
 
 The verifier parses the sixteen 5-hex nonces, checks range and distinctness, re-hashes each lane and compares the XOR with the target:
 
@@ -119,24 +109,22 @@ CyberChef spot-checks the custom hash: the sixteen 15-byte inputs (HP11 prefix, 
 
 Solver: `solve/hash-puzzles-11/solve.py` (attached, flag in `solve/hash-puzzles-11/flag.txt`): default runs the folded Wagner search and prints a valid sixteen-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. Working notes are in `notes.md`.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The complete submission line to paste into the challenge dialog is:
 
 It satisfies every rule: sixteen comma-separated nonces, five lowercase hex characters each, all below 1,048,576 and distinct, lane order, no spaces, and the XOR of the sixteen 96-bit lane values is `817e51a589d2db3b84a483da`, exactly the target.
 
-```
-03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c
-```
-
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The target must be folded into one lane before Wagner's attack (XOR it into lane 0). Without the fold the merge finds tuples whose XOR is zero, not tuples whose XOR is the target: the first run produced 15 such candidates and 0 valid solutions.
 - Sixteen lanes of 96 bits fall to the generalized birthday attack: four merge levels of 20, 20, 20 and 36 bits keep lists at about `2^20` and end with about 16 expected matches.
 - The submitted flag's hex values show the merge tree directly: with the target folded into lane 0, the eight lane pairs cancel the low 20 bits, groups of four cancel the next 20, and so on.
 - The full build is 16.7 million lane hashes plus a few million list merges, about 6 minutes in Python.
 - The answer is the sixteen comma-separated 5-hex nonces, not an `idk{...}` flag.
+
+## Flag
+
+```
+03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c
+```

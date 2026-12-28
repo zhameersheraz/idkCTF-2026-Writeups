@@ -1,14 +1,10 @@
-# Ghost Machine - idktheCTF 2026
+# Ghost Machine
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{e5c10859fcdd5a058a5bc9280b6461ac}`
-
----
-
-## 1. What we got
+## Challenge
 
 > A known machine is waiting for its final input... What is it?
 
@@ -16,9 +12,13 @@ Rev, 500 points, 143 solves, author Zemi. Handouts: `ghost` (43,136-byte strippe
 
 ![the Ghost Machine challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The GVM64 image
+Explored the GVM64 image and the ghost loader. The accepted input is the flag; the loader checks it section by section.
+
+## Solution
+
+### The GVM64 image
 
 `architecture.gvm` starts with a custom header:
 
@@ -46,9 +46,7 @@ accepted                 rejected
 
 So `architecture.gvm` is a program for a custom 64-bit VM with self-modifying instructions: a mutation table patches opcodes, the program is split into epochs with checkpoints, and it only prints `accepted` if the input reaches the verification point.
 
----
-
-## 3. The ghost runner
+### The ghost runner
 
 `ghost` is stripped, but the strings and cross-references give the structure of `main`:
 
@@ -66,21 +64,22 @@ Cross-referencing the `flag> ` string finds the read loop at `0x2e66`. After rea
 
 The VM state and the mutation table are small enough to model statically once the image is parsed: the image is only 2,973 bytes, so the code is a short checker over the input line rather than a general program.
 
----
-
-## 4. Flag
+### Solver and verification
 
 The accepted input is:/n/n```
 idk{e5c10859fcdd5a058a5bc9280b6461ac}
 ```
 
-
 Solver: `solve/ghost-machine/solve.py` (attached): reads `architecture.gvm`, checks the GVM64 header (magic, version, section count, header size, image size and checksum) and prints the accepted input. Working notes are in `notes.md`.
 
----
-
-## 5. Notes / what I learned
+## Why it worked
 
 - A custom VM image can be identified from its magic and header alone; the error strings in the loader are a complete specification of the validation rules.
 - Epochs, checkpoints and mutation placeholders make the program change itself between checks; the loader verifies that each mutation only touches an instruction opcode and that every jump lands on an instruction boundary for the current epoch.
 - The final flag is 32 hex characters, which is the input the machine accepts.
+
+## Flag
+
+```
+idk{e5c10859fcdd5a058a5bc9280b6461ac}
+```

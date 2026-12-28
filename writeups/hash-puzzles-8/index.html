@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hash Puzzles 8 · idktheCTF 2026 write-up · zham</title>
+<title>[Hash Puzzles] Hash Puzzles 8 — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A 40-bit truncated hash chain and 17 expandable-message collisions. Hash Puzzles, 600 pts, 65 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-8/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Hash Puzzles 8 · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Hash Puzzles] Hash Puzzles 8 — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A 40-bit truncated hash chain and 17 expandable-message collisions. Hash Puzzles, 600 pts, 65 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-8/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-8.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hash Puzzles 8 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Hash Puzzles] Hash Puzzles 8 — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A 40-bit truncated hash chain and 17 expandable-message collisions. Hash Puzzles, 600 pts, 65 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-8.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-hash-and-the-original-message">2. The hash and the original message</a></li><li class="toc-h2"><a href="#3-what-the-certificate-has-to-do">3. What the certificate has to do</a></li><li class="toc-h2"><a href="#4-finding-the-17-collisions">4. Finding the 17 collisions</a></li><li class="toc-h2"><a href="#5-bridging-into-the-original-message">5. Bridging into the original message</a></li><li class="toc-h2"><a href="#6-flag-the-certificate-and-verification">6. Flag: the certificate and verification</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-hash-and-the-original-message">The hash and the original message</a></li><li class="toc-h3"><a href="#what-the-certificate-has-to-do">What the certificate has to do</a></li><li class="toc-h3"><a href="#finding-the-17-collisions">Finding the 17 collisions</a></li><li class="toc-h3"><a href="#bridging-into-the-original-message">Bridging into the original message</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-hash-and-the-original-message">2. The hash and the original message</a></li><li class="toc-h2"><a href="#3-what-the-certificate-has-to-do">3. What the certificate has to do</a></li><li class="toc-h2"><a href="#4-finding-the-17-collisions">4. Finding the 17 collisions</a></li><li class="toc-h2"><a href="#5-bridging-into-the-original-message">5. Bridging into the original message</a></li><li class="toc-h2"><a href="#6-flag-the-certificate-and-verification">6. Flag: the certificate and verification</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300</code>
-    <button class="copy-btn" type="button" data-copy="103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-hash-and-the-original-message">The hash and the original message</a></li><li class="toc-h3"><a href="#what-the-certificate-has-to-do">What the certificate has to do</a></li><li class="toc-h3"><a href="#finding-the-17-collisions">Finding the 17 collisions</a></li><li class="toc-h3"><a href="#bridging-into-the-original-message">Bridging into the original message</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>One message. One hash.</p>
 <p>Surely there can't be another.</p>
@@ -95,8 +85,10 @@ orig block i: int.from_bytes(SHA256(b"HP9|original|" + BE32(i))[:4], "big")   fo
 commitment  : SHA256(b"HP9|FINAL|" || state || BE32(262144))
 </code></pre></div>
 <p>The original commitment is <code>8b6844e8fbed3c74302032708b2ec42e8bc1ee225322157e044dbec9dbc085d2</code>.</p>
-
-<h2 id="2-the-hash-and-the-original-message">2. The hash and the original message</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Read the certificate rules and the hash chain. Each stage is a 2^20 birthday collision between a short and a long branch; 17 of them plus a bridge block make the certificate.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-hash-and-the-original-message">The hash and the original message</h3>
 <p>The construction is a truncated SHA-256 chain. The state is only five bytes, so <code>F</code> hashes nine bytes (5 state + 4 block) and keeps the first five bytes of the digest; after 262,144 blocks the final state is wrapped once more with a domain-separated prefix and the block count. A 40-bit state means only 2^40 possible values, which is small enough for collisions, and that is the whole point of the challenge.</p>
 <p>Before building anything I checked my reading of the spec by recomputing the original message and its commitment:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">IV  = SHA256(b"HP9|IV")[:5]                       = d3dba3b619
@@ -104,8 +96,7 @@ state after 262,144 blocks                        = a08cc1a773
 SHA256(b"HP9|FINAL|" || state || BE32(262144))   = 8b6844e8...dbc085d2  (matches the dialog)
 </code></pre></div>
 <p>The recomputed commitment matches the one in the dialog, so BE32, the prefixes, the block derivation and the raw 5-byte truncation are read correctly. The dialog screenshot shows the commitment in a horizontally scrollable line, so the full value was taken from the text that came with the screenshots; the recomputation confirms it independently.</p>
-
-<h2 id="3-what-the-certificate-has-to-do">3. What the certificate has to do</h2>
+<h3 id="what-the-certificate-has-to-do">What the certificate has to do</h3>
 <p>The goal is a second message that has the same length (262,144 blocks), the same final state (so the same commitment) and differs from the original in at least 60,000 block positions. The certificate is an expandable message: 17 collision stages, then a bridge into the original chain, then the original tail.</p>
 <ul>
 <li>At stage i the current state is S. The short branch is one block <code>a[i]</code>, ending in <code>F(S, a[i])</code>. The long branch is <code>2^i</code> copies of <code>FILL(i)</code> followed by one block <code>b[i]</code>, ending in <code>F(T, b[i])</code> where T is the state after the fillers. Both branches must end in the same 40-bit state, and the next stage starts from that shared state.</li>
@@ -116,8 +107,7 @@ SHA256(b"HP9|FINAL|" || state || BE32(262144))   = 8b6844e8...dbc085d2  (matches
 <p>With the certificate found in this solve (j = 103759, bridge = 0010836e, mask = 103741 = 0b11001010100111101, 10 long branches and 7 short ones) the message looks like this:</p>
 <figure class="shot"><img alt="the certificate expands to 103,758 branch blocks, 1 bridge block and 158,385 original blocks" decoding="async" height="838" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-8/04-construction.webp" srcset="/assets/hash-puzzles-8/04-construction-720.webp 720w, /assets/hash-puzzles-8/04-construction.webp 1160w" width="1160"/></figure>
 <p>The arithmetic is exact: the long branches (stages 0, 2, 3, 4, 5, 8, 10, 12, 15, 16) give 2 + 5 + 9 + 17 + 33 + 257 + 1025 + 4097 + 32769 + 65537 = 103,751 blocks, the 7 short branches give 7 blocks, total 103,758 = j - 1. Adding the bridge and the 158,385 original blocks from index 103,759 gives 262,144 blocks. Every one of the 103,759 blocks before the tail differs from the original block at that position, so the difference count is 103,759, well above the 60,000 required, while the tail is shared with the original message.</p>
-
-<h2 id="4-finding-the-17-collisions">4. Finding the 17 collisions</h2>
+<h3 id="finding-the-17-collisions">Finding the 17 collisions</h3>
 <p>Each stage is a collision between two one-block functions into a 40-bit space:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">short side:  a -&gt; F(S, a)      a is a free 32-bit block
 long side:   b -&gt; F(T, b)      b is a free 32-bit block, T = state after the 2^i fillers
@@ -127,23 +117,18 @@ long side:   b -&gt; F(T, b)      b is a free 32-bit block, T = state after the 
 <p>The filler state T is computed directly by iterating F 2^i times with FILL(i); over the 17 stages that is 2^17 - 1 = 131,071 steps, negligible next to the collision search.</p>
 <p>The solver (<code>solve/hash-puzzles-8/solve.py</code>) does the search in Python with numpy and an 8-worker process pool over shared memory: each stage builds a sorted table of 2^20 short-side states (uint64, 5 bytes big-endian as an integer), then the workers scan disjoint ranges of b in chunks and look the outputs up with <code>numpy.searchsorted</code>. A stage normally hits within the first 2^20 to 2^21 long-side candidates; stage 15 was unlucky and needed a second short-side chunk (2,097,152 short hashes and 6,291,456 long-side candidates). Total for the 17 stages: 18,874,368 short-side hashes and 24,117,248 long-side hashes. Each stage asserts <code>F(S, a) == F(T, b)</code> and passes that shared state to the next stage; after stage 16 the state is S17 = <code>41cf73fa93</code>.</p>
 <figure class="shot"><img alt="terminal: 17 stage collisions, bridge, certificate and verification" decoding="async" height="1130" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-8/06-solver.webp" srcset="/assets/hash-puzzles-8/06-solver-720.webp 720w, /assets/hash-puzzles-8/06-solver.webp 1438w" width="1438"/></figure>
-
-<h2 id="5-bridging-into-the-original-message">5. Bridging into the original message</h2>
+<h3 id="bridging-into-the-original-message">Bridging into the original message</h3>
 <p>With S17 fixed, the bridge search is a lookup against the original chain. I computed the original states <code>H[j]</code> for all j in <code>[65536, 131089]</code> (65,554 five-byte targets), stored them sorted, and scanned <code>bridge = 0, 1, 2, ...</code>: for each bridge compute <code>F(S17, bridge)</code> and look it up. One bridge matches one of the targets with probability <code>65554 / 2^40</code>, so the expected scan is about 16.8 million bridges. This solve got lucky: <code>bridge = 0010836e</code> hit <code>H[103759] = 79f5b90ad8</code> after only 1,572,864 bridge candidates.</p>
 <p>The range of j is what makes the mask fit: <code>mask = j - 18</code> must be a 17-bit number, so <code>j &lt;= 131089 = 2^17 + 17</code>, and <code>j &gt;= 65536</code> keeps the number of differing blocks (the first j blocks) above 60,000 with room to spare.</p>
-
-<h2 id="6-flag-the-certificate-and-verification">6. Flag: the certificate and verification</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The complete submission line, 321 characters, is:</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300
-</code></pre></div>
 <p>Its header: j = 103759, bridge = 0010836e, 17 pairs, mask = 103741 = <code>11001010100111101</code> in binary. Expanding the branches gives 103,758 blocks, the bridge is block 103,758, and the original blocks 103,759..262,143 complete the 262,144-block message.</p>
 <p>The solver re-checks every rule in the dialog after expanding: the format (17 pairs, 8 lowercase hex chars each), the j range, the 17 stage collisions, the bridge equality, the message length, the difference count (103,759 differing blocks) and the final commitment, which equals the dialog value. As a second check I wrote <code>work/hash-puzzles-8/scr/independent_check.py</code> straight from the dialog text, sharing no code with the solver; it re-parses the certificate, replays the stages, expands the message and recomputes the commitment, and passes every check.</p>
 <figure class="shot"><img alt="terminal: independent verifier replays the certificate and matches the commitment" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-8/07-verify.webp" srcset="/assets/hash-puzzles-8/07-verify-720.webp 720w, /assets/hash-puzzles-8/07-verify.webp 1310w" width="1310"/></figure>
 <p>CyberChef can check the commitment step without any Python: the 19-byte preimage (the HP9 FINAL domain prefix, the 5-byte final state <code>a08cc1a773</code> and BE32(262144)) written as hex, through From Hex and SHA2 (Size 256), returns <code>8b6844e8...dbc085d2</code>, the commitment from the dialog. The 262,144-block chain itself stays in the scripts.</p>
 <figure class="shot"><img alt="CyberChef: From Hex and SHA2-256 on the 19-byte commitment preimage return the dialog commitment" decoding="async" height="748" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-8/08-cyberchef.webp" srcset="/assets/hash-puzzles-8/08-cyberchef-720.webp 720w, /assets/hash-puzzles-8/08-cyberchef.webp 1600w" width="1600"/></figure>
 <p>Solver: <code>solve/hash-puzzles-8/solve.py</code> (attached, certificate in <code>solve/hash-puzzles-8/certificate.txt</code>): recomputes the original commitment, finds the 17 stage collisions with a 40-bit birthday search, finds the bridge, expands the certificate and verifies the result; <code>--verify-only</code> re-checks a saved certificate, <code>--self-test</code> only recomputes the original commitment. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>An expandable message turns a small-state collision into a variable-length substitute message. Seventeen stages with long branches of <code>2^i + 1</code> blocks give 2^17 possible lengths, and a single bridge block connects any of those lengths to the original chain.</li>
 <li>The 40-bit state is the vulnerability: a collision costs about 2^20 work by the birthday bound, not 2^40. Both a and b have to be free search variables; fixing either side would turn the stage into a 2^40 preimage search.</li>
 <li>Each stage only needs the short-side table once and a scan on the long side; 2^20 states per stage is 8 MB as uint64, which fits comfortably in shared memory and makes the 8-process pool simple (the parent sorts, the workers hash into shared buffers).</li>
@@ -153,8 +138,20 @@ long side:   b -&gt; F(T, b)      b is a free 32-bit block, T = state after the 
 <li>The dialog title quirk (platform card "Hash Puzzles 8", description heading "Hash Puzzles 9: Second Opinion") is worth noting when searching for this challenge later; the write-up uses the platform name.</li>
 </ul></div>
 
+<h2 id="flag">Flag</h2>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300</code>
+<button class="copy-btn" data-copy="103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hash-puzzles-8/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/hash-puzzles-8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-8/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-8/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Hash Puzzles] Hash Puzzles 8 — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Hash Puzzles] Hash Puzzles 8 — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hash-puzzles-8/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/hash-puzzles-8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-8/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-8/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="hash-puzzles" href="/writeups/hash-puzzles-1/"><span class="next-dir">Older solve</span><span class="next-title">Hash Puzzles 1</span><span class="next-meta">Hash Puzzles · 300 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/otp-reuses-time/"><span class="next-dir">Newer solve</span><span class="next-title">OTP Reuses Time</span><span class="next-meta">Crypto · 300 pts</span></a></nav>
     </div>
   </div>

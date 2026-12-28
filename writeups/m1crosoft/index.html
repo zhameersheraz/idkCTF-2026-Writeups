@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M1cro$oft · idktheCTF 2026 write-up · zham</title>
+<title>[Rev] M1cro$oft — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A clocked NAND/NOR netlist in a workbook; a SAT model finds the route. Rev, 500 pts, 112 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/m1crosoft/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="M1cro$oft · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Rev] M1cro$oft — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A clocked NAND/NOR netlist in a workbook; a SAT model finds the route. Rev, 500 pts, 112 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/m1crosoft/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/m1crosoft.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="M1cro$oft · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Rev] M1cro$oft — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A clocked NAND/NOR netlist in a workbook; a SAT model finds the route. Rev, 500 pts, 112 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/m1crosoft.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-sheet-is-a-netlist">2. The sheet is a netlist</a></li><li class="toc-h2"><a href="#3-frames-lanes-and-crc-8">3. Frames, lanes and CRC-8</a></li><li class="toc-h2"><a href="#4-running-the-circuit-with-the-default-route">4. Running the circuit with the default route</a></li><li class="toc-h2"><a href="#5-what-the-frames-do-to-the-32-byte-buffer">5. What the frames do to the 32-byte buffer</a></li><li class="toc-h2"><a href="#6-recovering-the-route-with-sat">6. Recovering the route with SAT</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-sheet-is-a-netlist">The sheet is a netlist</a></li><li class="toc-h3"><a href="#frames-lanes-and-crc-8">Frames, lanes and CRC-8</a></li><li class="toc-h3"><a href="#running-the-circuit-with-the-default-route">Running the circuit with the default route</a></li><li class="toc-h3"><a href="#what-the-frames-do-to-the-32-byte-buffer">What the frames do to the 32-byte buffer</a></li><li class="toc-h3"><a href="#recovering-the-route-with-sat">Recovering the route with SAT</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-sheet-is-a-netlist">2. The sheet is a netlist</a></li><li class="toc-h2"><a href="#3-frames-lanes-and-crc-8">3. Frames, lanes and CRC-8</a></li><li class="toc-h2"><a href="#4-running-the-circuit-with-the-default-route">4. Running the circuit with the default route</a></li><li class="toc-h2"><a href="#5-what-the-frames-do-to-the-32-byte-buffer">5. What the frames do to the 32-byte buffer</a></li><li class="toc-h2"><a href="#6-recovering-the-route-with-sat">6. Recovering the route with SAT</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}</code>
-    <button class="copy-btn" type="button" data-copy="idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-sheet-is-a-netlist">The sheet is a netlist</a></li><li class="toc-h3"><a href="#frames-lanes-and-crc-8">Frames, lanes and CRC-8</a></li><li class="toc-h3"><a href="#running-the-circuit-with-the-default-route">Running the circuit with the default route</a></li><li class="toc-h3"><a href="#what-the-frames-do-to-the-32-byte-buffer">What the frames do to the 32-byte buffer</a></li><li class="toc-h3"><a href="#recovering-the-route-with-sat">Recovering the route with SAT</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>The hardware simulator license has expired, but the spreadsheet still holds a trace of the transmission. Recover it. Flag format: idk{&lt;64 lowercase hexadecimal characters&gt;}</p>
 </blockquote>
@@ -76,8 +66,10 @@
 <figure class="shot"><img alt="the M1cro$oft challenge dialog" decoding="async" height="590" loading="lazy" src="/assets/m1crosoft/01-challenge.webp" width="630"/></figure>
 <p>There is no macro, no VBA project and no external link in the file. <code>unzip -l</code> shows six XML parts, and <code>xl/worksheets/sheet1.xml</code> alone is 1.6 MB. The visible part of the sheet is small: <code>RESET</code> (B5) = 1, <code>TARGET</code> (C5) = 0, <code>LANE</code> (D5) = 0, <code>BATCH</code> (E5) = 0, a 64-character <code>ROUTE (A/B)</code> in B15 filled with A, a <code>STATUS</code> cell (C8), a <code>FRAMES</code> cell (H8), and a <code>SESSION</code> cell (B10) that joins K22:K55 with <code>TEXTJOIN</code> once the 32 flags L22:L55 are all 1. The instruction line reads <code>RESET 1 -&gt; 0, TARGET advances, LANE 0/1, recalculate</code>.</p>
 <p>Everything else sits in 15,660 hidden rows.</p>
-
-<h2 id="2-the-sheet-is-a-netlist">2. The sheet is a netlist</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Opened the workbook: it is a clocked NAND/NOR netlist. Ran the frames with the default route, then used a SAT model to recover the route bits.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-sheet-is-a-netlist">The sheet is a netlist</h3>
 <p>Unzipping the workbook and reading the formulas row by row gives a clocked logic circuit flattened into column B:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -119,8 +111,7 @@
 <li><code>B28</code> is <code>LANE</code>: with <code>BATCH</code> = 1 it takes one character of B15 every 57 frames (<code>MID(B15, INT((INT(B18/162)-1)/57)+1, 1) = "B"</code>), with <code>BATCH</code> = 0 it is the manual <code>LANE</code> cell D5.</li>
 </ul>
 <p>The outputs are the first 20 slave bits, B721..B740: E20, E18 <code>FRAME OK</code>, E19 <code>FRAME ERROR</code>, B724 (byte strobe), D18 (byte, B725..B732), F18 <code>DRAIN</code>, and F19 <code>FRAMES</code> (a 7-bit count).</p>
-
-<h2 id="3-frames-lanes-and-crc-8">3. Frames, lanes and CRC-8</h2>
+<h3 id="frames-lanes-and-crc-8">Frames, lanes and CRC-8</h3>
 <p>Each ROM frame is 57 symbols: one 0 symbol (sync) followed by 56 data symbols. A data symbol is a 3-bit value 4..7, which is <code>1 OR (laneA &lt;&lt; 1) OR laneB</code>; the receiver samples the bit of the lane selected by B28. That gives 56 bits per frame, and 56 bits are seven bytes read MSB first:</p>
 <ul>
 <li>b0..b4: payload</li>
@@ -129,13 +120,11 @@
 </ul>
 <figure class="shot"><img alt="one ROM frame: 57 symbols, symbol layout, 7 bytes" decoding="async" height="600" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/02-frame-format.webp" srcset="/assets/m1crosoft/02-frame-format-720.webp 720w, /assets/m1crosoft/02-frame-format.webp 1482w" width="1482"/></figure>
 <p>Frame 0 decodes to <code>96 42 00 be 8a 00 7a</code> on lane A and <code>96 42 00 be aa 00 d4</code> on lane B. Both are valid CRC-8 frames with index 00. That holds for all 64 frames on both lanes: every frame has a valid CRC-8 and the index counts 0..63. The 64 frames use 3,648 symbols; the ROM ends with 34 zeros: the sync at J[3648], the 32 zeros consumed by the drain frames, and one spare.</p>
-
-<h2 id="4-running-the-circuit-with-the-default-route">4. Running the circuit with the default route</h2>
+<h3 id="running-the-circuit-with-the-default-route">Running the circuit with the default route</h3>
 <p>I extracted the netlist from the XML and implemented the 162-tick frame model in Python (<code>solve/m1crosoft/solve.py</code>). With the default <code>ROUTE</code> of 64 A characters and <code>BATCH</code> = 1 the receiver reports 64 <code>FRAME OK</code>, 0 <code>FRAME ERROR</code>, F19 = 64, and then stops: <code>DRAIN</code> (F18) never becomes 1, the byte strobe B724 is never set, K22:K55 stay empty and <code>SESSION</code> stays empty.</p>
 <figure class="shot"><img alt="terminal: all-A route gives 64 FRAME OK but no drain" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/03-all-a.webp" srcset="/assets/m1crosoft/03-all-a-720.webp 720w, /assets/m1crosoft/03-all-a.webp 1112w" width="1112"/></figure>
 <p>The same happens with 64 B characters, with an alternating AB route, and with <code>BATCH</code> = 0 and either manual lane. <code>FRAME OK</code> is only the CRC-8 and frame-number check, and both lanes carry valid frames, so the status cell cannot tell the route apart. The route is what the receiver does with the frame contents after the CRC check.</p>
-
-<h2 id="5-what-the-frames-do-to-the-32-byte-buffer">5. What the frames do to the 32-byte buffer</h2>
+<h3 id="what-the-frames-do-to-the-32-byte-buffer">What the frames do to the 32-byte buffer</h3>
 <p>The capture cells are fed by a 32-byte buffer: 256 state bits (Q93..Q100, Q129..Q328, Q594..Q641) read through a 32:1 mux per bit, selected by the 5-bit counter Q58..Q62 during drain. The two opcodes split the 64 frames in two groups.</p>
 <p>Frames 0..47 (48 frames) have <code>b0 &gt;&gt; 5 = 4</code>, <code>b1 &gt;&gt; 5 = 2</code> and <code>b2 = 0</code>. Each of them performs two byte writes into the 32-byte buffer:</p>
 <ul>
@@ -147,30 +136,30 @@
 <p>Frames 48..63 (16 frames) have <code>b0 &gt;&gt; 5 = 6</code> and <code>b1 &gt;&gt; 5 = 1</code>. They do not write the buffer. They run checks and raise sticky error flags (Q690 and Q691). In the all-A run the first of them, frame 48, already sets Q690 = 1.</p>
 <p>The drain next-state logic checks the frame counter (F19 = 63), the sticky flags Q690 and Q691, and a data-dependent condition at the 64th frame check. When all of it passes, F18 (<code>DRAIN</code>) becomes 1 after the last data bit of frame 63. Then B724 is 1 for 32 consecutive spreadsheet frames (3650..3681), D18 carries the buffer bytes, and K22:K55 / L22:L55 fill <code>SESSION</code>.</p>
 <figure class="shot"><img alt="the 64-frame pipeline: 48 write frames, 16 check frames, 32 drain frames" decoding="async" height="610" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/04-pipeline.webp" srcset="/assets/m1crosoft/04-pipeline-720.webp 720w, /assets/m1crosoft/04-pipeline.webp 1554w" width="1554"/></figure>
-
-<h2 id="6-recovering-the-route-with-sat">6. Recovering the route with SAT</h2>
+<h3 id="recovering-the-route-with-sat">Recovering the route with SAT</h3>
 <p>The only unknown is the 64-character route: one bit per frame, choosing lane A or lane B. That is 2^64 routes, and the 48 write frames plus the 16 check frames mix those bits through the 32-byte buffer, so guessing or local search is hopeless.</p>
 <p>The sheet is already a Boolean netlist, so I modelled it as a SAT problem: every gate row becomes a Tseitin clause (NOT, NAND, NOR), the flip-flops are unrolled frame by frame with the 162-tick master/slave behaviour, the 64 route characters are left as free variables, and the capture condition (DRAIN and the 32 capture strobes L22:L55) is asserted. The solver returned:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">AAAAAAABABAAAAABBBABAABBBBBBBBBBABBABABBBBABBAABAAABBAABBBABABBB
 </code></pre></div>
 <p>The route has 29 A characters and 35 B characters. Flipping any single character I tried (0-based positions 0, 10, 24, 47, 48 and 63) keeps the 64 <code>FRAME OK</code> and 0 <code>FRAME ERROR</code> status but loses the drain, which is why the status display never gives the route away.</p>
-
-<h2 id="7-flag">7. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>Replaying the route through the extracted netlist gives <code>FRAME OK #64</code> with <code>DRAIN = 1</code> at frame 3649, then 32/32 captured bytes on frames 3650..3681:</p>
-<div class="flag-end"><details class="flag-spoiler">
-<summary>
-<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
-<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-<span class="fs-hint">spoiler</span>
-</summary>
-<div class="flag-body">
-<code>79 1e 4d a6 50 21 2d 4b 62 bc f3 e3 77 56 43 94
-5c fa fb 03 38 93 3f 8e da e8 ba 9e 83 c0 03 4f</code>
-<button class="copy-btn" data-copy="79 1e 4d a6 50 21 2d 4b 62 bc f3 e3 77 56 43 94
-5c fa fb 03 38 93 3f 8e da e8 ba 9e 83 c0 03 4f" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
-</div>
-</details></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">79 1e 4d a6 50 21 2d 4b 62 bc f3 e3 77 56 43 94
+5c fa fb 03 38 93 3f 8e da e8 ba 9e 83 c0 03 4f
+</code></pre></div>
 <p><code>SESSION</code> is their 64-character hex string, so the flag is:</p>
+<figure class="shot"><img alt="terminal: the solver with the recovered route captures 32 bytes and prints the flag" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/05-solver.webp" srcset="/assets/m1crosoft/05-solver-720.webp 720w, /assets/m1crosoft/05-solver.webp 1202w" width="1202"/></figure>
+<p>Solver: <code>solve/m1crosoft/solve.py</code> (attached): extracts the netlist from the workbook, replays the recovered route for the 3682 spreadsheet frames, decodes the first ROM frame on both lanes, checks the 64 FRAME OK, the DRAIN state and the 32 capture strobes, and prints the 32 bytes and the flag. The route itself is in <code>solve/m1crosoft/route.txt</code>; the SAT model that produced it treats the 64 route characters as unknowns and asserts the capture condition. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>A spreadsheet can be a netlist: this workbook has 692 master/slave flip-flops and 14,266 gates in hidden rows, no macros and no external links.</li>
+<li>The 162-tick frame with master loading at phase 83..161 and slave at phase 0..77 is how the sheet gets a clock out of iterative recalculation; the state advances once per frame.</li>
+<li><code>FRAME OK</code> is not acceptance. Both lanes carry valid CRC-8 frames, so every frame passes the CRC and index check whichever lane is selected.</li>
+<li>The 3-bit ROM symbols are a valid bit plus one bit per lane, and the route is one lane bit per 57-symbol frame; 64 frames give 64 route bits.</li>
+<li>64 unknown bits are far too many to brute force but small for SAT: bit-blast the gates, leave the route free and constrain the capture.</li>
+<li>The 16 check frames and the sticky error flag Q690 are the gate before DRAIN; the flag only appears when the 32-byte buffer satisfies them.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -182,20 +171,8 @@
 <button class="copy-btn" data-copy="idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<figure class="shot"><img alt="terminal: the solver with the recovered route captures 32 bytes and prints the flag" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/05-solver.webp" srcset="/assets/m1crosoft/05-solver-720.webp 720w, /assets/m1crosoft/05-solver.webp 1202w" width="1202"/></figure>
-<p class="file-note">Solver: <code>solve/m1crosoft/solve.py</code> (attached): extracts the netlist from the workbook, replays the recovered route for the 3682 spreadsheet frames, decodes the first ROM frame on both lanes, checks the 64 FRAME OK, the DRAIN state and the 32 capture strobes, and prints the 32 bytes and the flag. The route itself is in <code>solve/m1crosoft/route.txt</code>; the SAT model that produced it treats the 64 route characters as unknowns and asserts the capture condition. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
-<li>A spreadsheet can be a netlist: this workbook has 692 master/slave flip-flops and 14,266 gates in hidden rows, no macros and no external links.</li>
-<li>The 162-tick frame with master loading at phase 83..161 and slave at phase 0..77 is how the sheet gets a clock out of iterative recalculation; the state advances once per frame.</li>
-<li><code>FRAME OK</code> is not acceptance. Both lanes carry valid CRC-8 frames, so every frame passes the CRC and index check whichever lane is selected.</li>
-<li>The 3-bit ROM symbols are a valid bit plus one bit per lane, and the route is one lane bit per 57-symbol frame; 64 frames give 64 route bits.</li>
-<li>64 unknown bits are far too many to brute force but small for SAT: bit-blast the gates, leave the route free and constrain the capture.</li>
-<li>The 16 check frames and the sticky error flag Q690 are the gate before DRAIN; the flag only appears when the 32-byte buffer satisfies them.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/m1crosoft/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/m1crosoft" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/m1crosoft/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/m1crosoft/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Rev] M1cro$oft — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Rev] M1cro$oft — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/m1crosoft/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/m1crosoft" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/m1crosoft/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/m1crosoft/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/optimizationfast/"><span class="next-dir">Older solve</span><span class="next-title">optimizationfast</span><span class="next-meta">Rev · 500 pts</span></a><a class="next-card is-next" data-cat="web" href="/writeups/stale-cookies/"><span class="next-dir">Newer solve</span><span class="next-title">Stale Cookies</span><span class="next-meta">Web · 100 pts</span></a></nav>
     </div>
   </div>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pottuh · idktheCTF 2026 write-up · zham</title>
+<title>[OSINT] Pottuh — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A flagpole plaque names the donor; the trail ends at Lily Park in Indialantic. OSINT, 100 pts, 189 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/pottuh/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Pottuh · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[OSINT] Pottuh — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A flagpole plaque names the donor; the trail ends at Lily Park in Indialantic. OSINT, 100 pts, 189 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/pottuh/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/pottuh.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pottuh · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[OSINT] Pottuh — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A flagpole plaque names the donor; the trail ends at Lily Park in Indialantic. OSINT, 100 pts, 189 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/pottuh.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,29 +53,21 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photos">2. Reading the photos</a></li><li class="toc-h2"><a href="#3-chasing-gattos-tires">3. Chasing Gatto&#x27;s Tires</a></li><li class="toc-h2"><a href="#4-the-garden-club-connection">4. The garden club connection</a></li><li class="toc-h2"><a href="#5-matching-the-photos-to-lily-park">5. Matching the photos to Lily Park</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-photos">Reading the photos</a></li><li class="toc-h3"><a href="#chasing-gattos-tires">Chasing Gatto&#x27;s Tires</a></li><li class="toc-h3"><a href="#the-garden-club-connection">The garden club connection</a></li><li class="toc-h3"><a href="#matching-the-photos-to-lily-park">Matching the photos to Lily Park</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photos">2. Reading the photos</a></li><li class="toc-h2"><a href="#3-chasing-gattos-tires">3. Chasing Gatto&#x27;s Tires</a></li><li class="toc-h2"><a href="#4-the-garden-club-connection">4. The garden club connection</a></li><li class="toc-h2"><a href="#5-matching-the-photos-to-lily-park">5. Matching the photos to Lily Park</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{lily_park}</code>
-    <button class="copy-btn" type="button" data-copy="idk{lily_park}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-photos">Reading the photos</a></li><li class="toc-h3"><a href="#chasing-gattos-tires">Chasing Gatto&#x27;s Tires</a></li><li class="toc-h3"><a href="#the-garden-club-connection">The garden club connection</a></li><li class="toc-h3"><a href="#matching-the-photos-to-lily-park">Matching the photos to Lily Park</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>Harry Potter: oi, Ronald! Went to the park today to feel closer to my mothuh. Bet you can't find it!</p>
 </blockquote>
 <p>OSINT, 100 points, 189 solves, author Anna. Two photos: <code>1.jpg</code> (a gazebo in a small park) and <code>2.jpg</code> (a flagpole base in a flower bed).</p>
 <figure class="shot"><img alt="the Pottuh challenge dialog" decoding="async" height="353" loading="lazy" src="/assets/pottuh/01-challenge.webp" width="570"/></figure>
-
-<h2 id="2-reading-the-photos">2. Reading the photos</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Read both photos: a gazebo and a flagpole plaque naming Gatto's Tires. I searched the tire shop, then followed a garden club post about a donated flagpole to Lily Park and compared the gazebo.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="reading-the-photos">Reading the photos</h3>
 <p><code>1.jpg</code> shows a small roadside park: a wooden gazebo with a brown metal pyramid roof and red, white and blue bunting, a white concrete pedestal, a big green ceramic vase, crotons and other plants, a grey bench facing the street, and a light blue house across the road. <code>2.jpg</code> is a flagpole base set in a bed of variegated groundcover with red flowers and brick edging, with a concrete bench with a mosaic top nearby. Neither photo shows a park sign.</p>
 <figure class="shot"><img alt="handout 1.jpg: the park gazebo" decoding="async" height="1050" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/02-handout-1.webp" srcset="/assets/pottuh/02-handout-1-720.webp 720w, /assets/pottuh/02-handout-1.webp 1400w" width="1400"/></figure>
 <figure class="shot"><img alt="handout 2.jpg: the flagpole base and flower bed" decoding="async" height="1048" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/03-handout-2.webp" srcset="/assets/pottuh/03-handout-2-720.webp 720w, /assets/pottuh/03-handout-2.webp 1400w" width="1400"/></figure>
@@ -88,13 +80,11 @@ April 2021</p>
 </blockquote>
 <figure class="shot"><img alt="the plaque on the flagpole base" decoding="async" height="633" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/04-plaque.webp" srcset="/assets/pottuh/04-plaque-720.webp 720w, /assets/pottuh/04-plaque.webp 1600w" width="1600"/></figure>
 <p>That is the only written clue in the handout, so it is the place to start.</p>
-
-<h2 id="3-chasing-gattos-tires">3. Chasing Gatto's Tires</h2>
+<h3 id="chasing-gattos-tires">Chasing Gatto's Tires</h3>
 <p>Gatto's Tires &amp; Auto Service is a tyre and auto repair business in Brevard County, Florida: its site says it serves Melbourne, Cocoa, Palm Bay and Merritt Island, and a trade magazine piece calls it Melbourne-based with six locations. So the park should be somewhere in Brevard County.</p>
 <p>Finding which park was harder than expected. Gatto's own website sits behind Cloudflare, the local newspapers blocked automated searches, and my first searches for "Gatto's Tires flagpole" came back empty. I also pulled every park, garden and memorial in Brevard County from OpenStreetMap: 212 names, no Potter Park, and no Lily Park either (the park is too small to be mapped there).</p>
 <p>The title was a hint I had not used yet. "Pottuh" is "Potter" in a British accent, and the description is Harry Potter talking to Ronald. "Went to the park today to feel closer to my mothuh" then points at Harry's mother, Lily. A park named Lily would fit both the title and the line, but OpenStreetMap only had Lake Lily Park in Maitland, which is in Orange County, not Brevard.</p>
-
-<h2 id="4-the-garden-club-connection">4. The garden club connection</h2>
+<h3 id="the-garden-club-connection">The garden club connection</h3>
 <p>Searching for Gatto's Tires together with "flagpole" and "garden club" finally turned up a Facebook post by District VI of Florida Federation of Garden Clubs (the same text appears on a National Garden Clubs video):</p>
 <blockquote>
 <p>PLANT AMERICA month is proud to share the story behind the Garden Club by the Sea in Indialantic, Florida PLANT AMERICA $1000 Grant. The NGC Grant has allowed the club to transform their beloved Lily Park into a beautiful and educational park for the community and a serene location to honor our military.</p>
@@ -103,16 +93,24 @@ April 2021</p>
 <p>There it is: Gatto's Tires paid for the flagpole, and the park is Lily Park. The post is at <code>facebook.com/districtVIoffloridafederationofgardenclubs/posts/5088338464566134/</code>.</p>
 <p>The club's own site confirms the details. The beautification page says Lily Park is "a public park located at the corner of 8th Avenue and South Riverside Drive in Indialantic, Florida" and that it "was named after Lily Givens who was an early member of Garden Club by the Sea". The Blue Star page records that the club dedicated a Blue Star Memorial By-Way Marker at Lily Park on Veterans Day, 11 November 2021. The town's parks listing gives the address as 407 South Riverside Drive, Indialantic, FL 32903, and lists the amenities: a 6' x 6' gazebo, a sidewalk from the Magnolia Pedway to the gazebo, a bench, native plants, and the Blue Star Memorial Highway marker.</p>
 <figure class="shot"><img alt="Garden Club by the Sea page describing Lily Park" decoding="async" height="776" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/06-gcbs-lilypark.webp" srcset="/assets/pottuh/06-gcbs-lilypark-720.webp 720w, /assets/pottuh/06-gcbs-lilypark.webp 1600w" width="1600"/></figure>
-
-<h2 id="5-matching-the-photos-to-lily-park">5. Matching the photos to Lily Park</h2>
+<h3 id="matching-the-photos-to-lily-park">Matching the photos to Lily Park</h3>
 <p>The club's site has a photo of the Lily Park gazebo (labelled "Photo Gazebo Before") and it is the same gazebo as in <code>1.jpg</code>: brown metal pyramid roof, wooden posts, the same red, white and blue bunting, and the flagpole behind it.</p>
 <figure class="shot"><img alt="the handout gazebo next to the Lily Park gazebo photo" decoding="async" height="720" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/05-gazebo-match.webp" srcset="/assets/pottuh/05-gazebo-match-720.webp 720w, /assets/pottuh/05-gazebo-match.webp 1592w" width="1592"/></figure>
 <p>The park sign is the green "LILY PARK" sign with the "Garden Club by the Sea" board under it, and the Blue Star Memorial By-Way marker sits in the same flower bed as the flagpole. The plaque in <code>2.jpg</code> is on the flagpole that the garden club post says Gatto's paid for.</p>
 <figure class="shot"><img alt="Lily Park sign and Blue Star Memorial By-Way marker" decoding="async" height="1013" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pottuh/07-lilypark-sign.webp" srcset="/assets/pottuh/07-lilypark-sign-720.webp 720w, /assets/pottuh/07-lilypark-sign.webp 1600w" width="1600"/></figure>
 <p>So the park is Lily Park, 407 South Riverside Drive (corner of 8th Avenue), Indialantic, Florida.</p>
-
-<h2 id="6-flag">6. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The title "Pottuh" (Potter) and "feel closer to my mothuh" point at Lily, Harry Potter's mother, which matches the park's name. The flag is the park name in lower case with an underscore:</p>
+<p>No solver for this one: the answer is the name of the park, found from the plaque and the garden club pages. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>The plaque is the pivot: "GATTO'S TIRES AND AUTO SERVICE, April 2021" puts the park in Brevard County, Florida.</li>
+<li>Gatto's is a local business with several shops, so the flagpole alone does not name the park; the garden club post is what connects the donation to Lily Park.</li>
+<li>The title and the "mothuh" line are a second, independent hint: Potter -&gt; Lily (Harry's mother) -&gt; Lily Park. It agreed with the plaque path.</li>
+<li>Small pocket parks are often missing from OpenStreetMap (Lily Park is not mapped as a park there), so a web search for the donor plus "flagpole" was more useful than a map query.</li>
+<li>The photos match: the gazebo, the bunting and the Blue Star marker bed at Lily Park.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -124,18 +122,8 @@ April 2021</p>
 <button class="copy-btn" data-copy="idk{lily_park}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">No solver for this one: the answer is the name of the park, found from the plaque and the garden club pages. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
-<li>The plaque is the pivot: "GATTO'S TIRES AND AUTO SERVICE, April 2021" puts the park in Brevard County, Florida.</li>
-<li>Gatto's is a local business with several shops, so the flagpole alone does not name the park; the garden club post is what connects the donation to Lily Park.</li>
-<li>The title and the "mothuh" line are a second, independent hint: Potter -&gt; Lily (Harry's mother) -&gt; Lily Park. It agreed with the plaque path.</li>
-<li>Small pocket parks are often missing from OpenStreetMap (Lily Park is not mapped as a park there), so a web search for the donor plus "flagpole" was more useful than a map query.</li>
-<li>The photos match: the gazebo, the bunting and the Blue Star marker bed at Lily Park.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pottuh/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pottuh/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[OSINT] Pottuh — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [OSINT] Pottuh — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pottuh/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pottuh/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="osint" href="/writeups/washington/"><span class="next-dir">Older solve</span><span class="next-title">Washington</span><span class="next-meta">OSINT · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/adfgx-v2/"><span class="next-dir">Newer solve</span><span class="next-title">ADFGX_V2</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
     </div>
   </div>

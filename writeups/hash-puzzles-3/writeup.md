@@ -1,18 +1,10 @@
-# Hash Puzzles 3 - idktheCTF 2026
+# Hash Puzzles 3
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** the submission line is:
-
-```
-red_1138934|blue_32742|green_45798
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > Two was easy. How about three?
 >
@@ -35,9 +27,13 @@ Hash puzzles, 400 points, 107 solves, author Zemi. No handout, the dialog is the
 
 ![the Hash Puzzles 3 challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the rules
+Tried hashing prefixes by hand first; the space is 10M nonces each. Two prefix tables and a green scan find the 28-bit match.
+
+## Solution
+
+### Reading the rules
 
 - three ASCII strings with prefixes `red_`, `blue_` and `green_`, hashed separately;
 - each nonce is a canonical decimal integer in `[0, 9999999]`;
@@ -47,9 +43,7 @@ Hash puzzles, 400 points, 107 solves, author Zemi. No handout, the dialog is the
 
 The dialog example is a format sample only. Its three digests start with `8087588`, `173f44b` and `21d6235`, so it is not a collision.
 
----
-
-## 3. Why the search is easy
+### Why the search is easy
 
 28 bits is tiny: `2^28 = 268,435,456` possible prefixes. Each of the three lists has millions of candidates, and the first two can be precomputed into tables:
 
@@ -61,9 +55,7 @@ With 1,500,000 red and 1,500,000 blue strings, a given prefix is in the red tabl
 
 ![three prefixed lists, the two prefix tables, and the first triple hit](assets/02-search.png)
 
----
-
-## 4. The run
+### The run
 
 The builder is the three steps above, with the tables keyed by the 7-hex prefix. It hashes 1,500,000 red strings (1,495,913 distinct prefixes), 1,500,000 blue strings (1,495,791 distinct prefixes), then scans 45,799 green strings and stops at prefix `cc5be9d`:
 
@@ -75,9 +67,7 @@ flag    : red_1138934|blue_32742|green_45798
 
 ![terminal: the builder finds the first triple at green_45798 with prefix cc5be9d](assets/03-solver.png)
 
----
-
-## 5. Verification
+### Verification
 
 The three digests, computed separately:
 
@@ -101,24 +91,22 @@ CyberChef checks the three strings without any Python: the hex-encoded strings g
 
 Solver: `solve/hash-puzzles-3/solve.py` (attached, flag in `solve/hash-puzzles-3/flag.txt`): default builds the two tables and scans green nonces from 0, printing the first triple; `--verify` and `--verify-file` check a submission line against the dialog rules. Working notes are in `notes.md`.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The complete submission line to paste into the challenge dialog is:
 
 It satisfies every rule: three ASCII strings with the required prefixes, canonical nonces in 0..9999999 (1138934, 32742, 45798), no leading zeroes, each string hashed on its own, and all three SHA-256 digests start with `cc5be9d` (28 bits) while differing at the 8th character. The verifier and the independent check both accept it.
 
-```
-red_1138934|blue_32742|green_45798
-```
-
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The bound is 9999999 (seven nines), so a 7-digit nonce like 1,138,934 is in range. Zoom the bound line before choosing table sizes.
 - 28 bits is only `2^28 = 268,435,456` prefixes, so two tables of 1.5M strings already cover about 0.56% of the space each; a green nonce hits both with probability `3.1e-05`, and the first hit arrives after tens of thousands of green hashes.
 - The three strings must be hashed individually; hashing the pipe-joined submission would be a different message and would not match anything.
 - The digests only need to agree on the first 7 hex characters. The 8th characters (`2`, `8`, `9`) differ, which confirms the truncation is 28 bits.
 - The answer is the pipe-joined triple line, not an `idk{...}` flag.
+
+## Flag
+
+```
+red_1138934|blue_32742|green_45798
+```

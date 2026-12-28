@@ -1,14 +1,10 @@
-# Hash Puzzles 1 - idktheCTF 2026
+# Hash Puzzles 1
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** `idktheCTF-2026:19382417`
-
----
-
-## 1. What we got
+## Challenge
 
 > I've got a hash. You've got a computer.
 >
@@ -43,9 +39,13 @@ Hash puzzles, 300 points, 95 solves, author Zemi. There is no handout file: the 
 
 ![the Hash Puzzles 1 challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the rules
+The first sweep read the bound as 2,000,000 and missed. The range is 20,000,001 nonces; a linear sweep hits at 19382417.
+
+## Solution
+
+### Reading the rules
 
 The four bullets pin the problem down completely:
 
@@ -56,9 +56,7 @@ The four bullets pin the problem down completely:
 
 That is 20,000,001 candidate strings. SHA-256 is one-way, so there is no formula that turns the target digest back into the nonce. What makes the challenge solvable is the small range: the nonce is a number between 0 and 20,000,000, so we can simply try all of them, hash each candidate and keep the one whose digest equals the target.
 
----
-
-## 3. First attempt: the too-short sweep
+### First attempt: the too-short sweep
 
 The dialog arrived as a 485x912 phone screenshot, and on the first read I noted the nonce bound as 2,000,000, dropping one zero from `20000000`. I wrote the solver and ran a sweep over 0..2,000,000: 2,000,001 hashes, no match. The highlighted lines in the terminal capture are the command, the empty result and the hint that the real range is ten times larger:
 
@@ -68,9 +66,7 @@ Before suspecting the range I checked the other easy explanation, the format: th
 
 Zooming into the dialog showed the actual line: `<nonce> is a decimal integer between 0 and 20000000, inclusive`, which is 20 million, not 2 million. The example candidate also checked out at that zoom: `sha256("idktheCTF-2026:12345")` is `ec2d4c37...`, not the target, exactly as the dialog says.
 
----
-
-## 4. The full sweep, and where 19382417 comes from
+### The full sweep, and where 19382417 comes from
 
 With the right bound the solver is the same loop run to 20,000,000. The loop is the whole solution, and it is only a few lines:
 
@@ -100,15 +96,9 @@ There is no structure to exploit along the way: SHA-256's avalanche means neighb
 
 That took 19,382,418 hashes and 74.5 seconds in plain Python, about 260,000 hashes per second. Exactly one nonce in the range matches: a second match would need a second preimage of a 256-bit digest among 20 million candidates, which has probability about `20,000,000 / 2^256`.
 
----
-
-## 5. Flag
+### Solver and verification
 
 The complete string to submit is:
-
-```
-idktheCTF-2026:19382417
-```
 
 It is verified twice: the solver recomputes the digest, checks that the nonce is in range and canonical decimal, and compares the string with the expected answer; and CyberChef's SHA2 operation (Size 256) on `idktheCTF-2026:19382417` returns the target digest byte for byte.
 
@@ -116,9 +106,7 @@ It is verified twice: the solver recomputes the digest, checks that the nonce is
 
 Solver: `solve/hash-puzzles-1/solve.py` (attached): sweeps nonces 0..20000000, hashes `idktheCTF-2026:<nonce>` with `hashlib.sha256`, stops at the first digest equal to the target and re-checks the digest, the range and the canonical decimal rule. Passing `--max 2000000` reproduces the too-short first search. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - A SHA-256 preimage is infeasible in general, but the challenge caps the nonce at 20,000,000, so the intended solution is enumeration: 20,000,001 candidates, about 75 seconds in pure Python.
 - The nonce `19382417` is not derived from the target digest. It is the loop counter value at the first iteration where `sha256("idktheCTF-2026:<n>")` equals the target, so the search itself produces the answer. The target was generated from that nonce, which is why a match is guaranteed to exist in the range.
@@ -127,3 +115,9 @@ Solver: `solve/hash-puzzles-1/solve.py` (attached): sweeps nonces 0..20000000, h
 - SHA-256 avalanche is visible even in a five-row table: 19382416 and 19382418 share zero leading hex characters with the target, so there is no shortcut other than hashing each candidate.
 - The submission is the preimage string `idktheCTF-2026:19382417`, not the hash and not the script. This challenge does not use the `idk{...}` wrapper.
 - For the CyberChef check the `input=` parameter has to be unpadded base64: with a padded or plain value the page loaded with an empty input and showed `e3b0c442...`, the SHA-256 of the empty string. Removing the `=` padding made CyberChef keep the string and bake the right digest.
+
+## Flag
+
+```
+idktheCTF-2026:19382417
+```

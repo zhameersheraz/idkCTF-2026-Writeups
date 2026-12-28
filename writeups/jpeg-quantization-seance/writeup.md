@@ -1,14 +1,10 @@
-# JPEG Quantization Seance - idktheCTF 2026
+# JPEG Quantization Seance
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Forensics |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{qu4nt_t4bl3s_wh1sp3r_b3tw33n_sc4ns}`
-
----
-
-## 1. What we got
+## Challenge
 
 > The image previews cleanly, but its quantization tables have a second opinion.
 
@@ -16,9 +12,13 @@ Forensics, 300 points, 57 solves, author zemi. One handout, `portrait.jpg`, 2,95
 
 ![the JPEG Quantization Seance challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Inside the JPEG
+Looked inside the 1x1 JPEG. The 39 DQT tables each hold 64 copies of one byte; XORing consecutive table bytes gives the flag.
+
+## Solution
+
+### Inside the JPEG
 
 There is no EXIF, no APPn, no COM segment and no data after EOI. The file is just a header-heavy JPEG:
 
@@ -38,9 +38,7 @@ The size adds up: `2 + 39 * (69 + 6) + 13 + 10 + 1 + 2 = 2953` bytes.
 
 ![portrait.jpg: SOI, 39 x (DQT + DRI), SOF0 1x1, SOS, 1 scan byte, EOI](assets/02-structure.png)
 
----
-
-## 3. The 39 table bytes
+### The 39 table bytes
 
 Taking the repeated byte from each of the 39 DQT tables in file order gives:
 
@@ -92,26 +90,24 @@ idx   v[i]  v[i-1]  xor  char      idx   v[i]  v[i-1]  xor  char
 
 ![the 39 quantization tables: each table byte XOR the previous one gives one flag character](assets/03-tables.png)
 
----
-
-## 4. Flag
+### Solver and verification
 
 The decoded 39-character string is the flag:
-
-```
-idk{qu4nt_t4bl3s_wh1sp3r_b3tw33n_sc4ns}
-```
 
 ![terminal: solver output, 39 DQT tables, XOR difference, flag](assets/04-solver.png)
 
 Solver: `solve/jpeg-quantization-seance/solve.py` (attached): parses the JPEG markers, checks that every DQT table is 64 copies of one byte, takes the 39 table bytes, XORs each with the previous one, verifies that the prefix XOR of the flag reproduces all 39 bytes and checks the flag. Working notes are in `notes.md`.
 
----
-
-## 5. Notes / what I learned
+## Why it worked
 
 - A JPEG can legally carry any number of DQT segments for the same table id; a decoder only needs the last definition before the scan, so extra tables are free hiding space. Here there are 39 DQT tables for a 1x1 image, which is the giveaway.
 - All 64 entries of each table are the same byte, so each table really carries just one byte of data; the repeated value is the signal, not noise.
 - The table bytes are not the flag text: they are the running XOR (prefix XOR) of the flag, so the flag is the XOR difference between consecutive tables (`v[i] ^ v[i-1]`, with the first table XORed against zero).
 - The first table byte `0x69` = `i` matching the flag prefix was enough to guess the differential XOR; the next three differences immediately produced `d`, `k`, `{`.
 - The 39 DRI segments (restart interval 8) and the single zero scan byte are filler that keeps the file a valid, previewable 1x1 JPEG.
+
+## Flag
+
+```
+idk{qu4nt_t4bl3s_wh1sp3r_b3tw33n_sc4ns}
+```

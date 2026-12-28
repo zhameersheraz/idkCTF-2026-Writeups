@@ -1,14 +1,10 @@
-# Hidden Song - idktheCTF 2026
+# Hidden Song
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, NumPy, Shazam
 
-**Flag:** `idk{i_just_wanna_run_200710islandmanremains}`
-
----
-
-## 1. What we got
+## Challenge
 
 > The Institute needs your help! We recovered an MP3 from the Island but we can't tell what the song is. We recovered a cryptographic clue left by the guy who scrambled it though. Recover the song and the key left by the guy who made it!
 >
@@ -20,9 +16,13 @@ Crypto, 400 points, 110 solves.
 
 ![the Hidden Song challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading enc.py
+Looked at the silent frames first. They leak MT19937 output, so I recovered the state, subtracted the noise and identified the song; the spoken message gives the flag.
+
+## Solution
+
+### Reading enc.py
 
 `enc.py` pads `original.wav` with four frames of 4096 zeros at the start, then takes each 4096-sample frame through an FFT:
 
@@ -39,9 +39,7 @@ The noise is additive in the frequency domain: bins 1 through 2047 get a complex
 
 The four leading frames of zeros are the leak. Their original signal is zero, so their FFT is exactly the noise, and `SEED = secrets.randbits(256)` is the key we need to recover.
 
----
-
-## 3. Extracting the noise
+### Extracting the noise
 
 For frame 0, `real(X[1:-1]) / 1000` and `imag(X[1:-1]) / 1000` are the exact `k` values. Mapping them back with `round(k * 128 + 128)` recovers the `getrandbits(8)` bytes; the float32 rounding error is about `2e-7`, far from the 1/128 quantisation boundaries.
 
@@ -49,9 +47,7 @@ One detail matters: `k[0::2]` is the real part and `k[1::2]` is the imaginary pa
 
 In CPython, `getrandbits(8)` returns the top 8 bits of one 32-bit MT output word, so each byte gives 8 linear equations over GF(2) in the 624-word state.
 
----
-
-## 4. Recovering the MT state and the seed
+### Recovering the MT state and the seed
 
 I represented every state bit as a Python integer mask and propagated the masks through the MT twist and tempering steps. Four blocks of 624 known bytes (2496 bytes total) give a linear system of rank 19945 over the 19968 state bits, leaving a 23-dimensional nullspace.
 
@@ -67,9 +63,7 @@ SEED = 4d6e979f51b140c106631a66f0b746387dcd85219d3e09516d47cb932bdb2322
 
 The seed reproduces all 16376 noise bytes from the first four silent frames, so the RNG state is fully cloned.
 
----
-
-## 5. Recovering the song
+### Recovering the song
 
 With the seed, I regenerated the full noise stream, subtracted it from bins 1 through 2047 of every frame, and inverse-FFT'd each frame back to audio. The first silent frames return to RMS around `1e-6`, and the rest of the file becomes a normal song.
 
@@ -89,21 +83,13 @@ There is also a faint voice over the recovered music. Listening to the denoised 
 
 So the flag message is `200710islandmanremains`, not the seed hex. The six digits were the clearest part; the letters were checked by ear, especially the `M` in `MAN`, which can sound like `N`. For the song name I used `i_just_wanna_run`, dropping the Shazam title's "(EP Version)" suffix and using lowercase with underscores, matching the example format.
 
----
-
-## 6. Flag
+### Solver and verification
 
 ![terminal: recovered MT seed, silent-frame verification, and flag](assets/04-solve.png)
 
-```
-idk{i_just_wanna_run_200710islandmanremains}
-```
-
 Solver: `solve/hidden-song/solve.py` (attached): extracts the interleaved noise bytes from the four silent frames, builds the GF(2) MT equations, filters the 23-bit nullspace with the key-consistency checks at steps 227 and 228, inverts Python's seeding to recover the 256-bit seed, subtracts the regenerated noise from `enc.wav`, and writes `recovered.wav` plus `recovered_pcm16.wav`. The song name and spoken message are constants in the solver after identification and listening. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - Python's `random.Random` is Mersenne Twister, so its outputs are linear over GF(2). Top-byte outputs still give enough equations to recover the observable part of the state.
 - The four frames of silence at the start are a deliberate leak: they expose the noise without any song signal mixed in.
@@ -111,3 +97,9 @@ Solver: `solve/hidden-song/solve.py` (attached): extracts the interleaved noise 
 - The state array has redundant bits, so the equation rank stops at 19945 rather than 19968. The nullspace still had to be resolved with the seeding constraints, which is what made the seed unique.
 - The "key left by the guy who made it" is the 256-bit `SEED`, but the flag message is the faint spoken voice in the recovered track: `200710islandmanremains`.
 - The seed is what lets you remove the noise and hear the message; it is not the message itself. My first flag attempt used the seed hex and was rejected.
+
+## Flag
+
+```
+idk{i_just_wanna_run_200710islandmanremains}
+```

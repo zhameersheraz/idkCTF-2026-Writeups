@@ -1,18 +1,10 @@
-# Hash Puzzles 8 - idktheCTF 2026
+# Hash Puzzles 8
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, NumPy, CyberChef
 
-**Flag:** the 321-character certificate line to submit is:
-
-```
-103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > One message. One hash.
 >
@@ -52,9 +44,13 @@ commitment  : SHA256(b"HP9|FINAL|" || state || BE32(262144))
 
 The original commitment is `8b6844e8fbed3c74302032708b2ec42e8bc1ee225322157e044dbec9dbc085d2`.
 
----
+## What I tried
 
-## 2. The hash and the original message
+Read the certificate rules and the hash chain. Each stage is a 2^20 birthday collision between a short and a long branch; 17 of them plus a bridge block make the certificate.
+
+## Solution
+
+### The hash and the original message
 
 The construction is a truncated SHA-256 chain. The state is only five bytes, so `F` hashes nine bytes (5 state + 4 block) and keeps the first five bytes of the digest; after 262,144 blocks the final state is wrapped once more with a domain-separated prefix and the block count. A 40-bit state means only 2^40 possible values, which is small enough for collisions, and that is the whole point of the challenge.
 
@@ -68,9 +64,7 @@ SHA256(b"HP9|FINAL|" || state || BE32(262144))   = 8b6844e8...dbc085d2  (matches
 
 The recomputed commitment matches the one in the dialog, so BE32, the prefixes, the block derivation and the raw 5-byte truncation are read correctly. The dialog screenshot shows the commitment in a horizontally scrollable line, so the full value was taken from the text that came with the screenshots; the recomputation confirms it independently.
 
----
-
-## 3. What the certificate has to do
+### What the certificate has to do
 
 The goal is a second message that has the same length (262,144 blocks), the same final state (so the same commitment) and differs from the original in at least 60,000 block positions. The certificate is an expandable message: 17 collision stages, then a bridge into the original chain, then the original tail.
 
@@ -85,9 +79,7 @@ With the certificate found in this solve (j = 103759, bridge = 0010836e, mask = 
 
 The arithmetic is exact: the long branches (stages 0, 2, 3, 4, 5, 8, 10, 12, 15, 16) give 2 + 5 + 9 + 17 + 33 + 257 + 1025 + 4097 + 32769 + 65537 = 103,751 blocks, the 7 short branches give 7 blocks, total 103,758 = j - 1. Adding the bridge and the 158,385 original blocks from index 103,759 gives 262,144 blocks. Every one of the 103,759 blocks before the tail differs from the original block at that position, so the difference count is 103,759, well above the 60,000 required, while the tail is shared with the original message.
 
----
-
-## 4. Finding the 17 collisions
+### Finding the 17 collisions
 
 Each stage is a collision between two one-block functions into a 40-bit space:
 
@@ -106,23 +98,15 @@ The solver (`solve/hash-puzzles-8/solve.py`) does the search in Python with nump
 
 ![terminal: 17 stage collisions, bridge, certificate and verification](assets/06-solver.png)
 
----
-
-## 5. Bridging into the original message
+### Bridging into the original message
 
 With S17 fixed, the bridge search is a lookup against the original chain. I computed the original states `H[j]` for all j in `[65536, 131089]` (65,554 five-byte targets), stored them sorted, and scanned `bridge = 0, 1, 2, ...`: for each bridge compute `F(S17, bridge)` and look it up. One bridge matches one of the targets with probability `65554 / 2^40`, so the expected scan is about 16.8 million bridges. This solve got lucky: `bridge = 0010836e` hit `H[103759] = 79f5b90ad8` after only 1,572,864 bridge candidates.
 
 The range of j is what makes the mask fit: `mask = j - 18` must be a 17-bit number, so `j <= 131089 = 2^17 + 17`, and `j >= 65536` keeps the number of differing blocks (the first j blocks) above 60,000 with room to spare.
 
----
-
-## 6. Flag: the certificate and verification
+### Solver and verification
 
 The complete submission line, 321 characters, is:
-
-```
-103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300
-```
 
 Its header: j = 103759, bridge = 0010836e, 17 pairs, mask = 103741 = `11001010100111101` in binary. Expanding the branches gives 103,758 blocks, the bridge is block 103,758, and the original blocks 103,759..262,143 complete the 262,144-block message.
 
@@ -136,9 +120,7 @@ CyberChef can check the commitment step without any Python: the 19-byte preimage
 
 Solver: `solve/hash-puzzles-8/solve.py` (attached, certificate in `solve/hash-puzzles-8/certificate.txt`): recomputes the original commitment, finds the 17 stage collisions with a 40-bit birthday search, finds the bridge, expands the certificate and verifies the result; `--verify-only` re-checks a saved certificate, `--self-test` only recomputes the original commitment. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - An expandable message turns a small-state collision into a variable-length substitute message. Seventeen stages with long branches of `2^i + 1` blocks give 2^17 possible lengths, and a single bridge block connects any of those lengths to the original chain.
 - The 40-bit state is the vulnerability: a collision costs about 2^20 work by the birthday bound, not 2^40. Both a and b have to be free search variables; fixing either side would turn the stage into a 2^40 preimage search.
@@ -147,3 +129,9 @@ Solver: `solve/hash-puzzles-8/solve.py` (attached, certificate in `solve/hash-pu
 - The bridge search is the other birthday-style trade: 65,554 targets in a 2^40 space, expected ~16.8M tries, found after 1.57M. A fixed j would have been a 2^40 preimage search.
 - The first blocks of the constructed message are certificate blocks, the first blocks of the original are hash-derived, so all 103,759 positions before the shared tail differ; the minimum of 60,000 is what forces j >= 65536 and therefore the lower end of the allowed j range.
 - The dialog title quirk (platform card "Hash Puzzles 8", description heading "Hash Puzzles 9: Second Opinion") is worth noting when searching for this challenge later; the write-up uses the platform name.
+
+## Flag
+
+```
+103759|0010836e|00020d55,00076fc8;0009ab71,000cfcaf;000914a3,0002db19;000a9f40,00051df9;000de8e2,0002210b;00028e73,0008639d;000dacdd,000d174b;000a4a0d,00247012;00041a2a,001148dc;000c7225,001283b3;00032e3f,0009cf6f;000e2e12,000f0654;000cc140,000b7822;000b00bd,001c07b1;000bed96,000a4ece;000170c7,005aa06f;000ab7fc,00070300
+```

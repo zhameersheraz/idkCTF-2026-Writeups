@@ -1,14 +1,10 @@
-# Easy Math - idktheCTF 2026
+# Easy Math
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc |
+**Category:** Misc
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** `idk{110}`
-
----
-
-## 1. What we got
+## Challenge
 
 The whole challenge is three lines:
 
@@ -22,17 +18,19 @@ Misc, 50 points, 223 solves. No files, no endpoint.
 
 ![the Easy Math challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The clue picks the base
+Tried the sum in base 10 first, which gives 55, not the 10 in the clue. The clue fixes the base: 2 + 3 = 10 only works in base 5, so I rewrote both numbers in base 5 and added them.
+
+## Solution
+
+### The clue picks the base
 
 `2+3=10` is false in base 10, so the `10` on the right has to be a numeral in a smaller base. In base *b*, `10` is worth *b*, so the clue reads `2+3 = b` and gives *b* = 5. No other base fits: bases 2 and 3 do not have the digits 2 and 3, base 4 writes the sum as `11`, and base 6 writes it as `5`.
 
 The digits in `22` and `33` are both below 5, so they are valid base-5 numerals and the question stays in the same base as the clue.
 
----
-
-## 3. Adding 22 and 33 in base 5
+### Adding 22 and 33 in base 5
 
 Converting to decimal is a quick check: `22` in base 5 is `2*5 + 2 = 12`, `33` is `3*5 + 3 = 18`, and `12 + 18 = 30`. In base 5, 30 is `1*25 + 1*5 + 0 = 110`.
 
@@ -50,19 +48,17 @@ The transcript below is the solver script doing the same arithmetic in the termi
 
 ![offline base-5 verification](assets/05-offline-check.png)
 
----
+### Solver and verification
 
-## 4. Flag
+Solver: `solve/easy-math/solve.py` (attached): finds the base from the clue, converts `22` and `33` from base 5, checks the column addition and prints the flag. Working notes are in `notes.md`.
+
+## Why it worked
+
+- `2+3=10` is only true in base 5. Once the base is fixed, `22` and `33` have to be read in the same base.
+- Other readings fail: `210` comes from treating `22` and `33` as decimal and converting 55 to base 5, `1210` comes from the viral `a*(a+b)` operator, and `10` comes from taking the base to be the sum itself.
+
+## Flag
 
 ```
 idk{110}
 ```
-
-Solver: `solve/easy-math/solve.py` (attached): finds the base from the clue, converts `22` and `33` from base 5, checks the column addition and prints the flag. Working notes are in `notes.md`.
-
----
-
-## 5. Notes / what I learned
-
-- `2+3=10` is only true in base 5. Once the base is fixed, `22` and `33` have to be read in the same base.
-- Other readings fail: `210` comes from treating `22` and `33` as decimal and converting 55 to base 5, `1210` comes from the viral `a*(a+b)` operator, and `10` comes from taking the base to be the sum itself.

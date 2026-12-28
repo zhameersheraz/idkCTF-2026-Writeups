@@ -1,14 +1,10 @@
-# Dead Reckoning - idktheCTF 2026
+# Dead Reckoning
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > A courier network contains weighted, two-way roads. You have one express pass that can be used on at most one road. When used, that road costs floor(weight / 2) instead of its normal weight.
 >
@@ -59,9 +55,13 @@ Programming, 200 points, 128 solves, author Zemi. Like Bad Ledger there is no ha
 
 ![the Dead Reckoning dialog, part 2: constraints, sample input and output, source editor](assets/02-dialog-format.png)
 
----
+## What I tried
 
-## 2. Modeling the express pass
+Tried Dijkstra on the plain graph first. The express pass halves one road, so the state is (node, pass used) and the layered graph handles it.
+
+## Solution
+
+### Modeling the express pass
 
 The pass can be spent on at most one road, so the relevant state is not just the current node: it also matters whether the pass is still available. Split every node into two states:
 
@@ -82,9 +82,7 @@ All costs are non-negative (`w >= 1`, so `w // 2 >= 0`), so Dijkstra's algorithm
 
 The tempting shortcut is to run one Dijkstra, take the shortest route and halve its heaviest road. That is wrong, because the best route with the pass can be a route that was not the shortest without it. A small example: a direct road `s-t` of weight 12, and a detour `s-a-t` with weights 5 and 5. The ordinary shortest route is the detour at cost 10 (with the pass, 7), but spending the pass on the direct road costs 6. Only the layered search finds that, because it compares states with and without the pass at every node.
 
----
-
-## 3. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted Python program is `solve/dead-reckoning/solve.py`, 53 lines. The figure below shows the executable part (lines 14-53, the docstring at the top is skipped) with each block highlighted and explained in the matching numbered box:
 
@@ -108,9 +106,7 @@ Details that matter:
 
 Complexity: `O((n + m) log n)` time and `O(n + m)` memory, comfortably inside `n <= 100000`, `m <= 200000`.
 
----
-
-## 4. Running it in an online compiler
+### Running it in an online compiler
 
 There is no Kali terminal needed for a programming challenge: the accepted Python source was pasted into Try It Online (tio.run, Python 3) with the sample input as stdin, and the output is `10`:
 
@@ -118,9 +114,7 @@ There is no Kali terminal needed for a programming challenge: the accepted Pytho
 
 The sample works out as route `1-3-2-5`: `2 + 3 + 10 = 15` without the pass, and spending the pass on the `2-5` road (10 becomes 5) gives 10. The other candidate routes are 14 (`1-3-4-5` with the pass on `4-5`) and 15 (`1-2-5` with the pass on either road), so 10 is the minimum.
 
----
-
-## 5. Testing
+### Testing
 
 A test script in `work/dead-reckoning/scr/test_solve.py` checks the solver against more than the sample:
 
@@ -150,15 +144,11 @@ chain  : n=100000 chain, expected 500099998, got 500099998  OK
 RESULT: sample, edge cases, 300 random stress graphs, max-size and chain tests all passed
 ```
 
----
-
-## 6. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted. Solver: `solve/dead-reckoning/solve.py`. The test script and logs are in `work/dead-reckoning/`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - "At most one special edge" is the classic layered-graph trick: duplicate every node for each state of the special resource, here `used in {0, 1}`, and run ordinary Dijkstra.
 - Halving the heaviest road of the ordinary shortest path is not always optimal; the pass can make a longer route cheaper, so the search has to compare states with and without the pass at every node.
@@ -166,3 +156,7 @@ The source was submitted through the challenge form and accepted. Solver: `solve
 - Both target states are candidates because the pass may stay unused; for `s == t` the answer is 0.
 - Comparing `ans == INF` with `float("inf")` is safe here because every reachable distance is an integer.
 - Programming challenges read better with an online compiler run and a highlighted code walkthrough than with a Kali terminal: the code, the input and the output are all in one picture.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/dead-reckoning/`.

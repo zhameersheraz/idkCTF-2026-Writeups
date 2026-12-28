@@ -1,14 +1,10 @@
-# Huh? Huh! - idktheCTF 2026
+# Huh? Huh!
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, ffmpeg
 
-**Flag:** `idk{minecraft_is_the_most_fun_game}`
-
----
-
-## 1. What we got
+## Challenge
 
 > 'Huh? Huh!'
 
@@ -25,9 +21,13 @@ comment : 35 Minecraft mob sounds; 0.1 seconds of silence between characters
 
 ![the Huh? Huh! challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. First look: no hidden payload
+Checked the clips for a hidden payload first and found none. The 35 clips are Minecraft sounds; identifying them gives a substitution cryptogram.
+
+## Solution
+
+### First look: no hidden payload
 
 Before treating the audio as a code, I checked for a stego layer:
 
@@ -38,9 +38,7 @@ Before treating the audio as a code, I checked for a stego layer:
 
 So the message really is the sequence of sounds itself.
 
----
-
-## 3. Cutting the 35 clips
+### Cutting the 35 clips
 
 I decoded the MP3 to mono 44.1 kHz PCM with ffmpeg and cut it at silent runs (RMS below a threshold in 1 ms windows).
 
@@ -55,9 +53,7 @@ silent runs >=30 ms at RMS<1e-05: 34  -> 35 clips
 
 Only RMS < 1e-5 gives exactly 34 gaps, hence 35 clips, which is what the comment promises. After the sounds were identified, the clip boundaries turned out to sit about 0.10 s apart (for example cow/say1 ends at 0.880 s and bee/loop1 starts at 0.984 s), so the extra length of a few gaps is the clips' own quiet padding. Clip lengths range from 0.16 s (dolphin) to 5.94 s (bee loop).
 
----
-
-## 4. Identifying the 35 sounds
+### Identifying the 35 sounds
 
 This is Minecraft, so the reference sounds are public. I pulled the Minecraft 26.4.1 asset index from Mojang (`piston-meta.mojang.com`, index id 36): 5404 objects and 5231 sound files: 2269 under `mob/`, 2869 other non-music/non-record sounds and 93 music/record tracks. Every file was decoded to mono 44.1 kHz and each of the 35 segments was compared against the library with normalized waveform cross-correlation.
 
@@ -81,9 +77,7 @@ All 35 clips, with the matched source and the character it stands for, are in th
 
 The result is 35 clips drawn from 19 distinct sound sources: 18 mobs plus the generic entity source. Nine sources carry more than one occurrence: husk (5), cow (3), blaze (3), drowned (3), generic (3), then ender_dragon, frog, allay and camel (2 each); the other ten are used once.
 
----
-
-## 5. The substitution is a cryptogram
+### The substitution is a cryptogram
 
 The first guess was an acrostic on the mob initials. Read in audio order the initials are `cbdidcebbfacghcfhgcbhdefghcgehcadbi`, which is not text. It also cannot be a fixed letter substitution on initials, because `bat`, `bee` and `blaze` all start with `b` but stand for different flag characters. The subtitle initials ("Cow moos", "Bee buzzes", ...) and the sound file initials give equally meaningless strings. Volume and pitch are not used either: every clip matches its reference at the same global gain of 0.6859 with correlation about 1.0.
 
@@ -123,9 +117,7 @@ The full key is:
 | fox | `r` | iron_golem | `}` |
 | allay | `a` | | |
 
----
-
-## 6. The author's table
+### The author's table
 
 There is a neat structure in the key that is not needed to solve the cryptogram but confirms it. Sort the 19 distinct sound sources alphabetically and sort the 19 distinct characters of the flag in `a-z _ { }` order, then pair them one to one:
 
@@ -138,26 +130,24 @@ ghast=u  husk=_  illusioner={  iron_golem=}
 
 All 19 pairs agree. That is how the author built the substitution table: the k-th source by name stands for the k-th distinct flag character. The `generic` source (entity.generic.explode, eat, burn) sorts between `frog` and `ghast`, which is exactly the slot of the letter `t`. The cryptogram is still solvable without noticing this; the sorted-zip table just rules out any mistake in the key.
 
----
-
-## 7. Flag
+### Solver and verification
 
 ![terminal: solver output with the 35 matches, the cryptogram, the sorted-zip check and the flag](assets/04-solve.png)
-
-```
-idk{minecraft_is_the_most_fun_game}
-```
 
 The analysis above reconstructs the flag from `Hrmm.mp3` alone.
 
 Solver: `solve/huh-huh/solve.py` (attached): decodes `Hrmm.mp3` with ffmpeg, cuts it at the 34 silent gaps, matches each of the 35 segments against the 35 reference clips in `solve/huh-huh/refs/` (copied from the Minecraft 26.4.1 asset index) by normalized cross-correlation, prints the identification table, the cryptogram pattern and key, checks the sorted-zip table and prints the flag. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - The metadata comment was the real challenge statement. Check `ffprobe` and the ID3 frames before assuming steganography; here the L/R channels are identical and the gaps are digital zero, so there was nothing hidden in the container.
 - Threshold choice decides the segmentation. A 60 ms gap rule gave 38 clips; only RMS < 1e-5 in 1 ms windows gives the 34 gaps and 35 clips the comment promises.
 - Not all clips came from `mob/`. The three generic entity sounds (`random/explode1`, `random/eat1`, `random/fizz`) live outside that folder, and searching only `mob/` left three segments unexplained until the whole sound index was searched.
 - Repetition turns an audio quiz into a cryptogram. Once one symbol is assigned per distinct source, the `idk{` prefix and a thematic nine-letter word with all distinct letters are enough to read the whole message.
 - The author's table is a sorted zip of sources and distinct characters, which is a nice confirmation but not required: the pattern and the flag format already determine the plaintext.
+
+## Flag
+
+```
+idk{minecraft_is_the_most_fun_game}
+```

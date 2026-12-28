@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>It Doesn&#x27;t Sleep · idktheCTF 2026 write-up · zham</title>
+<title>[OSINT] It Doesn&#x27;t Sleep — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A removed forum post, recovered from Wayback, signs a name. OSINT, 200 pts, 59 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/it-doesnt-sleep/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="It Doesn&#x27;t Sleep · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[OSINT] It Doesn&#x27;t Sleep — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A removed forum post, recovered from Wayback, signs a name. OSINT, 200 pts, 59 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/it-doesnt-sleep/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/it-doesnt-sleep.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="It Doesn&#x27;t Sleep · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[OSINT] It Doesn&#x27;t Sleep — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A removed forum post, recovered from Wayback, signs a name. OSINT, 200 pts, 59 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/it-doesnt-sleep.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-forum-and-the-three-accounts">2. The forum and the three accounts</a></li><li class="toc-h2"><a href="#3-the-post-that-was-deleted">3. The post that was deleted</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-forum-and-the-three-accounts">The forum and the three accounts</a></li><li class="toc-h3"><a href="#the-post-that-was-deleted">The post that was deleted</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-forum-and-the-three-accounts">2. The forum and the three accounts</a></li><li class="toc-h2"><a href="#3-the-post-that-was-deleted">3. The post that was deleted</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{ozrevael}</code>
-    <button class="copy-btn" type="button" data-copy="idk{ozrevael}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-forum-and-the-three-accounts">The forum and the three accounts</a></li><li class="toc-h3"><a href="#the-post-that-was-deleted">The post that was deleted</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>Three accounts on a small Bitcoin forum say they are him. One of them isn't a person.</p>
 <p>Once, it slipped and signed a post with its real name. Then it deleted the post.</p>
@@ -79,16 +69,17 @@
 <p>OSINT, 200 points, 59 solves, author ForeverFlames. No handout: the challenge is the text and the forum link again.</p>
 <figure class="shot"><img alt="the It Doesn't Sleep challenge dialog" decoding="async" height="947" loading="lazy" src="/assets/it-doesnt-sleep/01-challenge.webp" width="800"/></figure>
 <p>The flag is a lowercase name, and the example <code>idk{beelzebub}</code> is a demon name. The description says one of the three accounts on the forum is not a person, that it signed one post with its real name, and then deleted the post.</p>
-
-<h2 id="2-the-forum-and-the-three-accounts">2. The forum and the three accounts</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Read the forum and the three accounts again. The removed post is still in a Wayback capture, signed with a name.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-forum-and-the-three-accounts">The forum and the three accounts</h3>
 <p>The link is the same Blockhearth forum as Copycat: 3 boards, 7 threads, 9 members, 79 posts. Posts are base64 in <code>data-b</code> spans and exact UTC times are in <code>&lt;time datetime&gt;</code>.</p>
 <figure class="shot"><img alt="the Blockhearth forum home page" decoding="async" height="706" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/02-forum-home.webp" srcset="/assets/it-doesnt-sleep/02-forum-home-720.webp 720w, /assets/it-doesnt-sleep/02-forum-home.webp 1600w" width="1600"/></figure>
 <p>In General Discussion the thread "Is Satoshi back?" (28 November 2026) has three Newbie accounts claiming to be Satoshi Nakamuda: <code>satoshi_nakamuda</code> (2 November 2026, location Japan, signature "Pacta sunt servanda."), <code>nakamuda</code> (1 November 2026, no location) and <code>S.Nakamuda</code> (30 October 2026, location Osaka, JP).</p>
 <figure class="shot"><img alt="the thread Is Satoshi back? with the three accounts" decoding="async" height="894" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/03-thread-back.webp" srcset="/assets/it-doesnt-sleep/03-thread-back-720.webp 720w, /assets/it-doesnt-sleep/03-thread-back.webp 1600w" width="1600"/></figure>
 <figure class="shot"><img alt="the members page with the three new accounts" decoding="async" height="746" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/04-members.webp" srcset="/assets/it-doesnt-sleep/04-members-720.webp 720w, /assets/it-doesnt-sleep/04-members.webp 1600w" width="1600"/></figure>
 <p>Which one isn't a person? Reading the threads, <code>satoshi_nakamuda</code> talks like the thing from the mountain: "A deal is a deal. He knows the terms.", "Only one of them made a promise to me. He knows which one.", "He has not paid. I would know.", "It is not paid. Die Natali, mane. Non diutius exspectabo.", and every post is signed "Pacta sunt servanda." The other two are people: <code>nakamuda</code> lives near Fujiyoshida, and <code>S.Nakamuda</code> is a fan who claims Osaka.</p>
-
-<h2 id="3-the-post-that-was-deleted">3. The post that was deleted</h2>
+<h3 id="the-post-that-was-deleted">The post that was deleted</h3>
 <p>In the same thread, post <code>p1112</code> by <code>satoshi_nakamuda</code> (posted 20 December 2026 16:06:06 UTC) has been edited: the text is now "[post removed by its author]", with "Last edit: Dec 23, 2026 by satoshi_nakamuda" (23 December 2026 02:41:09 UTC).</p>
 <figure class="shot"><img alt="the removed post p1112 on the current page" decoding="async" height="442" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/05-thread-back-removed.webp" srcset="/assets/it-doesnt-sleep/05-thread-back-removed-720.webp 720w, /assets/it-doesnt-sleep/05-thread-back-removed.webp 1600w" width="1600"/></figure>
 <p>The text is gone from the page, but not from the web. The Wayback Machine has 11 captures of the forum from 23-24 December 2026, and the capture of this thread from 23 December 2026 02:18:07 UTC was taken 23 minutes before the edit. The archived post still has the original text:</p>
@@ -99,9 +90,19 @@
 <figure class="shot"><img alt="the Wayback Machine snapshot with the original post signed Ozrevael" decoding="async" height="1348" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/06-wayback-removed.webp" srcset="/assets/it-doesnt-sleep/06-wayback-removed-720.webp 720w, /assets/it-doesnt-sleep/06-wayback-removed.webp 1600w" width="1600"/></figure>
 <p>The last line is the signature: <strong>Ozrevael</strong>. "You wrote my name down at the top of the mountain" fits the challenge text: Satoshi climbed Mt. Fuji, made a deal with "something", and the something is the account <code>satoshi_nakamuda</code>, which slipped and signed the post with its real name, then edited the post to remove it.</p>
 <p>Two details on the way there: the raw HTML only shows <code>[enable JavaScript to read posts]</code> until the <code>data-b</code> base64 is decoded, and the Wayback <code>id_</code> payload came back zstd-compressed (no gzip magic; decompress before decoding the base64).</p>
-
-<h2 id="4-flag">4. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The flag format is <code>idk{name}</code>, lowercase. The name is Ozrevael:</p>
+<p>Solver: <code>solve/it-doesnt-sleep/solve.py</code> (attached): it reads the saved pages in <code>solve/it-doesnt-sleep/forum/</code>, decodes the base64 posts, prints the current p1112 (removed, last edit 2026-12-23 02:41:09 UTC) next to the Wayback copy (posted 2026-12-20 16:06:06 UTC), takes the last line as the signature and prints <code>idk{ozrevael}</code>. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="the solver comparing the current post with the Wayback copy and printing idk{ozrevael}" decoding="async" height="471" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/07-solver.webp" srcset="/assets/it-doesnt-sleep/07-solver-720.webp 720w, /assets/it-doesnt-sleep/07-solver.webp 1600w" width="1600"/></figure>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>A deleted post is still a published post. The edit removes the text from the live forum, but the Wayback capture from 23 minutes earlier has it.</li>
+<li>The edit timestamp is in the page ("Last edit" title attribute); comparing it with the capture time (02:18:07 vs 02:41:09 UTC) is what tells you the snapshot is the right one.</li>
+<li>The signature is the last line of the post: "Ozrevael", the name Satoshi wrote down at the top of the mountain.</li>
+<li>The example in the flag format (<code>idk{beelzebub}</code>) is a demon name, which matches the "not a person" line.</li>
+<li>The same forum is used by Copycat (100 points), where the same post identifies the three accounts; this challenge only needs the signature.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -113,19 +114,8 @@
 <button class="copy-btn" data-copy="idk{ozrevael}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/it-doesnt-sleep/solve.py</code> (attached): it reads the saved pages in <code>solve/it-doesnt-sleep/forum/</code>, decodes the base64 posts, prints the current p1112 (removed, last edit 2026-12-23 02:41:09 UTC) next to the Wayback copy (posted 2026-12-20 16:06:06 UTC), takes the last line as the signature and prints <code>idk{ozrevael}</code>. Working notes are in <code>notes.md</code>.</p>
-<figure class="shot"><img alt="the solver comparing the current post with the Wayback copy and printing idk{ozrevael}" decoding="async" height="471" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/it-doesnt-sleep/07-solver.webp" srcset="/assets/it-doesnt-sleep/07-solver-720.webp 720w, /assets/it-doesnt-sleep/07-solver.webp 1600w" width="1600"/></figure>
-
-<div class="notes-block"><h2 id="5-notes-what-i-learned">5. Notes / what I learned</h2><ul>
-<li>A deleted post is still a published post. The edit removes the text from the live forum, but the Wayback capture from 23 minutes earlier has it.</li>
-<li>The edit timestamp is in the page ("Last edit" title attribute); comparing it with the capture time (02:18:07 vs 02:41:09 UTC) is what tells you the snapshot is the right one.</li>
-<li>The signature is the last line of the post: "Ozrevael", the name Satoshi wrote down at the top of the mountain.</li>
-<li>The example in the flag format (<code>idk{beelzebub}</code>) is a demon name, which matches the "not a person" line.</li>
-<li>The same forum is used by Copycat (100 points), where the same post identifies the three accounts; this challenge only needs the signature.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/it-doesnt-sleep/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/it-doesnt-sleep" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/it-doesnt-sleep/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/it-doesnt-sleep/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[OSINT] It Doesn&#x27;t Sleep — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [OSINT] It Doesn&#x27;t Sleep — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/it-doesnt-sleep/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/it-doesnt-sleep" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/it-doesnt-sleep/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/it-doesnt-sleep/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="osint" href="/writeups/copycat/"><span class="next-dir">Older solve</span><span class="next-title">Copycat</span><span class="next-meta">OSINT · 100 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/debitum/"><span class="next-dir">Newer solve</span><span class="next-title">Debitum</span><span class="next-meta">OSINT · 200 pts</span></a></nav>
     </div>
   </div>

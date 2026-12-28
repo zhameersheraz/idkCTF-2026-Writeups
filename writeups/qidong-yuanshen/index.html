@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qidong Yuanshen · idktheCTF 2026 write-up · zham</title>
+<title>[Forensics] Qidong Yuanshen — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A 67 MB Irminsul dump; page tables, a tree reduction and a gate pair. Forensics, 300 pts, 89 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/qidong-yuanshen/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Qidong Yuanshen · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Forensics] Qidong Yuanshen — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A 67 MB Irminsul dump; page tables, a tree reduction and a gate pair. Forensics, 300 pts, 89 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/qidong-yuanshen/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/qidong-yuanshen.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Qidong Yuanshen · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Forensics] Qidong Yuanshen — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A 67 MB Irminsul dump; page tables, a tree reduction and a gate pair. Forensics, 300 pts, 89 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/qidong-yuanshen.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-dump-format">2. The dump format</a></li><li class="toc-h2"><a href="#3-walking-the-five-roots">3. Walking the five roots</a></li><li class="toc-h2"><a href="#4-the-leyline-map-and-lam">4. The leyline map and lam</a></li><li class="toc-h2"><a href="#5-the-archon-parameters-cores-and-the-flag">5. The archon parameters, cores and the flag</a></li><li class="toc-h2"><a href="#6-verifying-without-sage">6. Verifying without Sage</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-dump-format">The dump format</a></li><li class="toc-h3"><a href="#walking-the-five-roots">Walking the five roots</a></li><li class="toc-h3"><a href="#the-leyline-map-and-lam">The leyline map and lam</a></li><li class="toc-h3"><a href="#the-archon-parameters-cores-and-the-flag">The archon parameters, cores and the flag</a></li><li class="toc-h3"><a href="#verifying-without-sage">Verifying without Sage</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-dump-format">2. The dump format</a></li><li class="toc-h2"><a href="#3-walking-the-five-roots">3. Walking the five roots</a></li><li class="toc-h2"><a href="#4-the-leyline-map-and-lam">4. The leyline map and lam</a></li><li class="toc-h2"><a href="#5-the-archon-parameters-cores-and-the-flag">5. The archon parameters, cores and the flag</a></li><li class="toc-h2"><a href="#6-verifying-without-sage">6. Verifying without Sage</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{c4e29708f2a96c30901efbe08dfdf5db}</code>
-    <button class="copy-btn" type="button" data-copy="idk{c4e29708f2a96c30901efbe08dfdf5db}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-dump-format">The dump format</a></li><li class="toc-h3"><a href="#walking-the-five-roots">Walking the five roots</a></li><li class="toc-h3"><a href="#the-leyline-map-and-lam">The leyline map and lam</a></li><li class="toc-h3"><a href="#the-archon-parameters-cores-and-the-flag">The archon parameters, cores and the flag</a></li><li class="toc-h3"><a href="#verifying-without-sage">Verifying without Sage</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>You click Launch. The screen flashes white.</p>
 <p>Tonight, however, you are not opening the game; Teyvat is opening you.</p>
@@ -102,8 +92,10 @@
 </table></div>
 <p><code>chall.sage</code> expects <code>archon_params.bin</code> next to it, but that file is not in the handout: it is encrypted inside the dump. Sage is not installed here either, so instead of running <code>chall.sage</code> we re-implemented its checks in Python and matched every value against a hash stored in the blob.</p>
 <figure class="shot"><img alt="the Qidong Yuanshen challenge dialog" decoding="async" height="1861" loading="lazy" src="/assets/qidong-yuanshen/01-challenge.webp" width="666"/></figure>
-
-<h2 id="2-the-dump-format">2. The dump format</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Parsed the dump and walked the five roots; four fail the checks. Root 1 gives the leyline map, the tree reduction and the gate pair.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-dump-format">The dump format</h3>
 <p>Decompressing <code>irminsul_dump.raw.zst</code> gives 67,256,320 bytes, i.e. exactly 16,420 pages of 4,096 bytes. Page 0 is a header that carries the whole specification as a 4,029-byte ASCII hint ("teyvat frame ledger v5"):</p>
 <ul>
 <li><code>"IRMSDMP\x01"</code>, <code>u32le n_pages = 16420</code>, <code>u32le n_roots = 5</code>, five <code>u64le</code> candidate roots <code>15415, 15918, 15383, 1, 15411</code>, a <code>u32le</code> crc32 over the preceding bytes (matches), <code>u16le hint_len = 4029</code>, then the hint text.</li>
@@ -143,8 +135,7 @@ plain = (chunk_0 || ... || chunk_{K-1}) XOR KS
 </code></pre></div>
 <p>The plaintext is one zstd frame holding <code>u64le leyline_len</code>, <code>u64le archon_len</code>, <code>leyline_map.bin</code> (magic <code>IRML</code>) and <code>archon_params.bin</code> (magic <code>ARCN</code>, 561 bytes).</p>
 <figure class="shot"><img alt="Qidong Yuanshen: dump layout, page-table entry bits, root walk results and keystream" decoding="async" height="840" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/02-dump-format.webp" srcset="/assets/qidong-yuanshen/02-dump-format-720.webp 720w, /assets/qidong-yuanshen/02-dump-format.webp 1160w" width="1160"/></figure>
-
-<h2 id="3-walking-the-five-roots">3. Walking the five roots</h2>
+<h3 id="walking-the-five-roots">Walking the five roots</h3>
 <p>Five candidate roots are given. Walking all of them gives:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -203,8 +194,7 @@ plain = (chunk_0 || ... || chunk_{K-1}) XOR KS
 <p>Three roots give a clean walk and a valid zstd payload, but only root 1 reduces to a spanning tree. Roots 15415 and 15918 are small <code>n = 80000</code> parallel instances: the first has 80,000 distinct reduced pairs for 80,000 nodes (one cycle), the second has 79,998 (one node too many or disconnected), so both fail the tree invariant. Root 15383 has the same shape as root 1 (28 pages, 12,775 leaves) but its leaves carry bit 61 instead of bit 62; because the tag bit is part of the <code>u64le</code> leaf entry, its <code>E</code> produces a different keystream and the decryption is garbage. Root 15411's leaves do not decode to a contiguous ordinal range at all.</p>
 <figure class="shot"><img alt="terminal: walking all five candidate roots, decrypting and reducing each payload" decoding="async" height="580" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/03-walk.webp" srcset="/assets/qidong-yuanshen/03-walk-720.webp 720w, /assets/qidong-yuanshen/03-walk.webp 1478w" width="1478"/></figure>
 <p>Root 1 gives <code>K = 12775</code> chunks, a 234,742,253-byte zstd frame, <code>leyline_len = 234,741,676</code>, <code>archon_len = 561</code>, and both embedded CRCs check out.</p>
-
-<h2 id="4-the-leyline-map-and-lam">4. The leyline map and <code>lam</code></h2>
+<h3 id="the-leyline-map-and-lam">The leyline map and <code>lam</code></h3>
 <p><code>leyline_map.bin</code> (<code>IRML</code>, version 2, tier 1, flags 0) has <code>n = 2,000,000</code> nodes, <code>nrec = 10,670,067</code> records and a 120-digit decimal string <code>bob</code>. After the 56-byte target list come the records: <code>u32le u</code>, <code>u32le v</code>, seven <code>u16le</code> weights <code>w[0..6]</code>, then a <code>u32le</code> crc32. Records repeat edges: for each unordered pair <code>{u, v}</code> the true weight vector is the per-position XOR of all payloads of that pair.</p>
 <p>Reduction with numpy (10.67M records sorted by the packed 64-bit key <code>min(u,v) * 2^32 + max(u,v)</code>, then <code>bitwise_xor.reduceat</code> over each weight column) gives exactly 1,999,999 distinct pairs for 2,000,000 nodes. The reduced graph is connected and acyclic, so it is a spanning tree:</p>
 <ul>
@@ -220,8 +210,7 @@ plain = (chunk_0 || ... || chunk_{K-1}) XOR KS
     = 10ed3433528945b4a89ec2ff9858bc462a2083b27ea40a29f1010bacce16669f
 </code></pre></div>
 <p>and <code>SHA256(b"beta" + lam)</code> equals the 32-byte <code>beta</code> field of <code>archon_params.bin</code>, which confirms the walk, the reduction, the spanning tree and all seven path-sum counts at once.</p>
-
-<h2 id="5-the-archon-parameters-cores-and-the-flag">5. The archon parameters, cores and the flag</h2>
+<h3 id="the-archon-parameters-cores-and-the-flag">The archon parameters, cores and the flag</h3>
 <p><code>archon_params.bin</code> (<code>ARCN</code>, 561 bytes, version 4, tier 1) holds <code>u128be n</code>, <code>u128be A</code>, <code>beta</code>, <code>alpha</code>, <code>SHA256(b"alpha" + bytes([alpha]))</code>, eight header bytes <code>[k, nvars, 12, 32, 20, 16, minus, m] = [4, 64, 12, 32, 20, 16, 2, 14]</code>, <code>u16le poly = 0x11d</code>, the 56-byte <code>tprime</code>, <code>SHA256(tprime)</code>, four 32-byte core hashes, <code>whip_cnt = 0</code>, <code>core_cnt = 0</code> and a crc32.</p>
 <p><strong>Gate pair.</strong> <code>P(x) = x^2 + a*x + b</code> must have two distinct integer roots and <code>P(P(x)) = 0</code> must have four. Every valid pair is <code>(-(r1+r2), r1*r2)</code> with <code>r1 = (p1^2 - u^2)/4</code>, <code>r2 = (p2^2 - u^2)/4</code>, <code>u = 4m</code>, <code>p1 = 2(c+d)</code>, <code>p2 = 2(d-c)</code> for a divisor pair <code>c &lt; d</code> of <code>m</code>. Starting from <code>rho = u64le(lam[:8]) mod 2^32</code>, <code>m</code> steps by <code>2^32</code> until a divisor pair works; the instance uses that <code>m</code>'s valid pair with smallest <code>abs(a) + abs(b)</code>, ties by smallest <code>a</code>. This gives</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">a0 = 4428384653558662654
@@ -251,8 +240,7 @@ flag = "idk{" + SHA256(mat).hexdigest()[:32] + "}"
 </code></pre></div>
 <p><code>SHA256(mat) = c4e29708f2a96c30901efbe08dfdf5db59c71adb0d10a4c8e6c614e6b74adcd5</code>, so the flag is <code>idk{c4e29708f2a96c30901efbe08dfdf5db}</code>.</p>
 <figure class="shot"><img alt="Qidong Yuanshen: leyline map to lam, gate pair, roots, whip, cores and flag" decoding="async" height="770" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/05-archon.webp" srcset="/assets/qidong-yuanshen/05-archon-720.webp 720w, /assets/qidong-yuanshen/05-archon.webp 1160w" width="1160"/></figure>
-
-<h2 id="6-verifying-without-sage">6. Verifying without Sage</h2>
+<h3 id="verifying-without-sage">Verifying without Sage</h3>
 <p><code>chall.sage</code> cannot be run here (no Sage) and it expects <code>archon_params.bin</code> in the handout directory, which is not shipped; that blob only exists after decrypting the dump. So the checker's assertions were re-implemented in plain Python (<code>solve/qidong-yuanshen/solve.py</code>). Every value that can be tested against a hash stored in the blob matches:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">page 0 header crc32, IRML crc32, ARCN crc32
 SHA256(b"beta" || lam) == beta
@@ -263,8 +251,20 @@ r^2 == A mod n for all four roots, p*q == n, p, q == 3 mod 4
 </code></pre></div>
 <p>The full solver run (one command, about 61 s, including the numba centroid decomposition) is:</p>
 <figure class="shot"><img alt="terminal: the complete solver run ending in the flag" decoding="async" height="1055" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/04-solve.webp" srcset="/assets/qidong-yuanshen/04-solve-720.webp 720w, /assets/qidong-yuanshen/04-solve.webp 1444w" width="1444"/></figure>
+<h3 id="solver-and-verification">Solver and verification</h3>
+<p>Solver: <code>solve/qidong-yuanshen/solve.py</code> (needs <code>numpy</code>, <code>numba</code>, <code>zstandard</code>): <code>python solve.py &lt;handout_dir&gt;</code> reads the zst dump, walks all five roots, picks the spanning-tree payload, counts <code>R_0..R_6</code>, derives <code>lam</code>, the gate pair, the roots, the cores and the flag. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>The first page of the dump is a self-describing format hint; reading it before writing any parsing code turned a 67 MB blob into a clear pipeline: frames, page tables, walk, keystream, zstd, <code>IRML</code> + <code>ARCN</code>.</li>
+<li>Decoys are cheap when the key is the walk itself: the same 12,775 ordinals exist under a second tag bit (root 15383), and two small complete instances (15415, 15918) decrypt and parse perfectly but fail the spanning-tree invariant after duplicate-edge reduction.</li>
+<li>The tag bit is part of <code>e_k</code>, so using the "wrong" tree of leaves does not just relabel chunks, it changes the SHAKE256 keystream completely; only the tree whose leaves decode to a spanning tree gives a zstd frame.</li>
+<li>Duplicate-edge XOR reduction on 10.67M records is easy with numpy: sort by the packed unordered pair key, then <code>bitwise_xor.reduceat</code> per weight column. The reduced graph is a tree with 2,000,000 nodes and diameter 66.</li>
+<li>Counting pairs with a fixed path sum on a 2M-node tree needs centroid decomposition; doing it in Python is too slow (the distance-limited ball is huge), so the kernel was compiled with numba and prunes subtrees as soon as all 7 distances exceed their targets. 23 s.</li>
+<li><code>lam</code> pins the whole tree computation through <code>beta</code>, and the cores are pinned by <code>core_hash_i</code>; <code>V · f_minus == tprime</code> plus <code>tph</code> closes the loop. Re-implementing <code>chall.sage</code>'s checks in Python was enough to be confident in the flag even without Sage or <code>archon_params.bin</code>.</li>
+<li>Fermat with <code>a = ceil(sqrt(n))</code> factored <code>n</code> in zero steps because <code>abs(p - q) &lt; 2^256</code>; both primes are <code>3 mod 4</code>, which makes the four square roots of <code>A</code> immediate via CRT.</li>
+<li>For <code>u^2 + u = f</code> in <code>GF(2^8)</code> the kernel is <code>{0, 1}</code>, so each of the 12 equations has exactly two roots; <code>2^12</code> candidates per member is small enough to brute force, and the two extra linear rows plus the core hash leave exactly one.</li>
+</ul></div>
 
-<h2 id="7-flag">7. Flag</h2>
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -276,21 +276,8 @@ r^2 == A mod n for all four roots, p*q == n, p, q == 3 mod 4
 <button class="copy-btn" data-copy="idk{c4e29708f2a96c30901efbe08dfdf5db}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/qidong-yuanshen/solve.py</code> (needs <code>numpy</code>, <code>numba</code>, <code>zstandard</code>): <code>python solve.py &lt;handout_dir&gt;</code> reads the zst dump, walks all five roots, picks the spanning-tree payload, counts <code>R_0..R_6</code>, derives <code>lam</code>, the gate pair, the roots, the cores and the flag. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
-<li>The first page of the dump is a self-describing format hint; reading it before writing any parsing code turned a 67 MB blob into a clear pipeline: frames, page tables, walk, keystream, zstd, <code>IRML</code> + <code>ARCN</code>.</li>
-<li>Decoys are cheap when the key is the walk itself: the same 12,775 ordinals exist under a second tag bit (root 15383), and two small complete instances (15415, 15918) decrypt and parse perfectly but fail the spanning-tree invariant after duplicate-edge reduction.</li>
-<li>The tag bit is part of <code>e_k</code>, so using the "wrong" tree of leaves does not just relabel chunks, it changes the SHAKE256 keystream completely; only the tree whose leaves decode to a spanning tree gives a zstd frame.</li>
-<li>Duplicate-edge XOR reduction on 10.67M records is easy with numpy: sort by the packed unordered pair key, then <code>bitwise_xor.reduceat</code> per weight column. The reduced graph is a tree with 2,000,000 nodes and diameter 66.</li>
-<li>Counting pairs with a fixed path sum on a 2M-node tree needs centroid decomposition; doing it in Python is too slow (the distance-limited ball is huge), so the kernel was compiled with numba and prunes subtrees as soon as all 7 distances exceed their targets. 23 s.</li>
-<li><code>lam</code> pins the whole tree computation through <code>beta</code>, and the cores are pinned by <code>core_hash_i</code>; <code>V · f_minus == tprime</code> plus <code>tph</code> closes the loop. Re-implementing <code>chall.sage</code>'s checks in Python was enough to be confident in the flag even without Sage or <code>archon_params.bin</code>.</li>
-<li>Fermat with <code>a = ceil(sqrt(n))</code> factored <code>n</code> in zero steps because <code>abs(p - q) &lt; 2^256</code>; both primes are <code>3 mod 4</code>, which makes the four square roots of <code>A</code> immediate via CRT.</li>
-<li>For <code>u^2 + u = f</code> in <code>GF(2^8)</code> the kernel is <code>{0, 1}</code>, so each of the 12 equations has exactly two roots; <code>2^12</code> candidates per member is small enough to brute force, and the two extra linear rows plus the core hash leave exactly one.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/qidong-yuanshen/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/qidong-yuanshen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/qidong-yuanshen/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/qidong-yuanshen/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Forensics] Qidong Yuanshen — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Forensics] Qidong Yuanshen — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/qidong-yuanshen/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/qidong-yuanshen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/qidong-yuanshen/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/qidong-yuanshen/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="programming" href="/writeups/no-common-ground/"><span class="next-dir">Older solve</span><span class="next-title">No Common ground</span><span class="next-meta">Programming · 800 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/koreaboo/"><span class="next-dir">Newer solve</span><span class="next-title">koreaboo</span><span class="next-meta">OSINT · 150 pts</span></a></nav>
     </div>
   </div>

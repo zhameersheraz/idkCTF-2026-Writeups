@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vernamvernamvernam · idktheCTF 2026 write-up · zham</title>
+<title>[Crypto] vernamvernamvernam — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A reused one-time pad: XOR pairs cancel and crib dragging does the rest. Crypto, 200 pts, 84 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/vernamvernamvernam/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="vernamvernamvernam · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Crypto] vernamvernamvernam — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A reused one-time pad: XOR pairs cancel and crib dragging does the rest. Crypto, 200 pts, 84 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/vernamvernamvernam/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/vernamvernamvernam.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="vernamvernamvernam · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Crypto] vernamvernamvernam — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A reused one-time pad: XOR pairs cancel and crib dragging does the rest. Crypto, 200 pts, 84 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/vernamvernamvernam.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,36 +53,27 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-many-time-pad">2. Many-time pad</a></li><li class="toc-h2"><a href="#3-recovering-the-plaintexts">3. Recovering the plaintexts</a></li><li class="toc-h2"><a href="#4-running-the-solver">4. Running the solver</a></li><li class="toc-h2"><a href="#5-decrypting-the-flag-region-in-cyberchef">5. Decrypting the flag region in CyberChef</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#many-time-pad">Many-time pad</a></li><li class="toc-h3"><a href="#recovering-the-plaintexts">Recovering the plaintexts</a></li><li class="toc-h3"><a href="#running-the-solver">Running the solver</a></li><li class="toc-h3"><a href="#decrypting-the-flag-region-in-cyberchef">Decrypting the flag region in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-many-time-pad">2. Many-time pad</a></li><li class="toc-h2"><a href="#3-recovering-the-plaintexts">3. Recovering the plaintexts</a></li><li class="toc-h2"><a href="#4-running-the-solver">4. Running the solver</a></li><li class="toc-h2"><a href="#5-decrypting-the-flag-region-in-cyberchef">5. Decrypting the flag region in CyberChef</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}</code>
-    <button class="copy-btn" type="button" data-copy="idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#many-time-pad">Many-time pad</a></li><li class="toc-h3"><a href="#recovering-the-plaintexts">Recovering the plaintexts</a></li><li class="toc-h3"><a href="#running-the-solver">Running the solver</a></li><li class="toc-h3"><a href="#decrypting-the-flag-region-in-cyberchef">Decrypting the flag region in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>I was told the Vernam Cipher is impossible to break. My random number generator takes too long to generate the key though, so I just reused it. No big deal, right?</p>
 </blockquote>
 <p>Three raw binary files: <code>ciphertext1.bin</code> (505 bytes), <code>ciphertext2.bin</code> (501 bytes) and <code>ciphertext3.bin</code> (488 bytes).</p>
 <p>Crypto, 200 points, author pork_roast/Highest-Climber, 84 solves.</p>
 <figure class="shot"><img alt="the vernamvernamvernam challenge dialog" decoding="async" height="348" loading="lazy" src="/assets/vernamvernamvernam/01-challenge.webp" width="629"/></figure>
-
-<h2 id="2-many-time-pad">2. Many-time pad</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>XORed pairs of ciphertexts to cancel the key and looked for English. Crib dragging one word at a time recovered the key slice and the flag region.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="many-time-pad">Many-time pad</h3>
 <p>The description says the Vernam key was reused. For a one-time pad, XORing two ciphertexts cancels the shared key:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">C1 xor C2 = (P1 xor K) xor (P2 xor K) = P1 xor P2
 </code></pre></div>
 <p>The pairwise XORs are full of small values (letter against letter) and values around <code>0x40</code> to <code>0x5f</code> (a space against a lowercase letter), which is exactly what English plaintext XOR looks like. <code>ciphertext2.bin</code> and <code>ciphertext3.bin</code> even share their first four bytes, so plaintexts 2 and 3 start with the same four characters.</p>
-
-<h2 id="3-recovering-the-plaintexts">3. Recovering the plaintexts</h2>
+<h3 id="recovering-the-plaintexts">Recovering the plaintexts</h3>
 <p>I used the XOR relations as a many-time-pad puzzle: guess a short word at one position in one ciphertext, derive the key bytes for that span, decrypt the other two ciphertexts at the same positions, and keep the guesses that make all three plaintexts readable English.</p>
 <p>Some of the recovered text:</p>
 <ul>
@@ -98,8 +89,7 @@
 <li>Plaintext 1: "through a mathematical operation, such as modular addition or ex"</li>
 <li>Plaintext 2: "ibuting and storing large quantities of random keys limits its p"</li>
 </ul>
-
-<h2 id="4-running-the-solver">4. Running the solver</h2>
+<h3 id="running-the-solver">Running the solver</h3>
 <p>The solver reads the three ciphertexts, shows the XOR cancellation, and decrypts the flag region with the recovered key slice:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">$ python3 solve/vernamvernamvernam/solve.py
 C1 xor C2 (first 32 bytes): 01060949180043181d1a00594501055218501b070a4354040811481f05170c44
@@ -112,8 +102,7 @@ P2 same region: ibuting and storing large quantities of random keys limits its p
 
 flag: idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
 </code></pre></div>
-
-<h2 id="5-decrypting-the-flag-region-in-cyberchef">5. Decrypting the flag region in CyberChef</h2>
+<h3 id="decrypting-the-flag-region-in-cyberchef">Decrypting the flag region in CyberChef</h3>
 <p>The flag slice also comes out in CyberChef once the 64 key bytes are known. Take bytes 424 to 487 of <code>ciphertext3.bin</code> as hex (<code>a1b4f2d1...15832d</code>), paste them as the Input, and add:</p>
 <ol>
 <li><code>From Hex</code> with delimiter <code>Auto</code>.</li>
@@ -121,8 +110,18 @@ flag: idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
 </ol>
 <p>The Output pane reads <code>idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}</code>. The same recipe with <code>ciphertext1.bin</code> or <code>ciphertext2.bin</code> at the same offsets gives the English fragments quoted above, which is the quick cross-check without running the script.</p>
 <figure class="shot"><img alt="CyberChef: From Hex then XOR with the recovered key slice decrypts the flag region" decoding="async" height="950" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/03-cyberchef.webp" srcset="/assets/vernamvernamvernam/03-cyberchef-720.webp 720w, /assets/vernamvernamvernam/03-cyberchef.webp 1600w" width="1600"/></figure>
+<h3 id="solver-and-verification">Solver and verification</h3>
+<p>Solver: <code>solve/vernamvernamvernam/solve.py</code> (attached): reads the three ciphertexts, shows that <code>C1 xor C2</code> cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="terminal: C1 xor C2 cancels the key, P3 shows the flag region, and the flag is printed" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/02-solver.webp" srcset="/assets/vernamvernamvernam/02-solver-720.webp 720w, /assets/vernamvernamvernam/02-solver.webp 1266w" width="1266"/></figure>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>Reusing a one-time pad is fatal: the key cancels in pairs and the plaintexts become a solvable XOR puzzle.</li>
+<li>English text XOR has a recognisable shape: small values for letter-letter pairs, <code>0x40</code>-<code>0x5f</code> for space-letter pairs.</li>
+<li>A single recovered word gives key bytes for its span, which immediately decrypts the other ciphertexts at the same positions; that cross-check makes crib dragging fast.</li>
+<li>The flag is in plaintext 3, but the key slice is confirmed by the readable English it produces in plaintexts 1 and 2.</li>
+<li>My first read of the flag stopped at offset 483 because I guessed the next plaintext letters as <code>s</code> and <code>u</code> (from <code>such</code> / <code>using</code>); that gave a plausible-looking <code>}</code> but cut off the last five hex characters. The correct continuation is <code>or ex...</code> / <code>its p...</code>, which moves the closing brace to offset 487 and adds <code>a894</code> to the suffix. Lesson: check the closing brace against the whole plaintext continuation, not just the flag format.</li>
+</ul></div>
 
-<h2 id="6-flag">6. Flag</h2>
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -134,19 +133,8 @@ flag: idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
 <button class="copy-btn" data-copy="idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/vernamvernamvernam/solve.py</code> (attached): reads the three ciphertexts, shows that <code>C1 xor C2</code> cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. Working notes are in <code>notes.md</code>.</p>
-<figure class="shot"><img alt="terminal: C1 xor C2 cancels the key, P3 shows the flag region, and the flag is printed" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/02-solver.webp" srcset="/assets/vernamvernamvernam/02-solver-720.webp 720w, /assets/vernamvernamvernam/02-solver.webp 1266w" width="1266"/></figure>
-
-<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
-<li>Reusing a one-time pad is fatal: the key cancels in pairs and the plaintexts become a solvable XOR puzzle.</li>
-<li>English text XOR has a recognisable shape: small values for letter-letter pairs, <code>0x40</code>-<code>0x5f</code> for space-letter pairs.</li>
-<li>A single recovered word gives key bytes for its span, which immediately decrypts the other ciphertexts at the same positions; that cross-check makes crib dragging fast.</li>
-<li>The flag is in plaintext 3, but the key slice is confirmed by the readable English it produces in plaintexts 1 and 2.</li>
-<li>My first read of the flag stopped at offset 483 because I guessed the next plaintext letters as <code>s</code> and <code>u</code> (from <code>such</code> / <code>using</code>); that gave a plausible-looking <code>}</code> but cut off the last five hex characters. The correct continuation is <code>or ex...</code> / <code>its p...</code>, which moves the closing brace to offset 487 and adds <code>a894</code> to the suffix. Lesson: check the closing brace against the whole plaintext continuation, not just the flag format.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/vernamvernamvernam/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/vernamvernamvernam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 3 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/vernamvernamvernam/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/vernamvernamvernam/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Crypto] vernamvernamvernam — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Crypto] vernamvernamvernam — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/vernamvernamvernam/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/vernamvernamvernam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 3 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/vernamvernamvernam/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/vernamvernamvernam/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/pentimento/"><span class="next-dir">Older solve</span><span class="next-title">Pentimento</span><span class="next-meta">Crypto · 300 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/hidden-song/"><span class="next-dir">Newer solve</span><span class="next-title">Hidden Song</span><span class="next-meta">Crypto · 400 pts</span></a></nav>
     </div>
   </div>

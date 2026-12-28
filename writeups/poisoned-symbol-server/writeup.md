@@ -1,14 +1,10 @@
-# poisoned symbol server - idktheCTF 2026
+# poisoned symbol server
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, readelf, objdump
 
-**Flag:** `idk{symb0ls_c4n_b3_s0c14l_3ng1n33r1ng}`
-
----
-
-## 1. What we got
+## Challenge
 
 > The symbol map is helpful in exactly the way a malicious symbol server would be helpful. Hints: - "Parse the block table before trusting the function names."
 
@@ -19,9 +15,13 @@ Rev, 300 points, 23 solves, author zemi. Two handouts:
 
 ![the poisoned symbol server challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The poisoned symbol map
+Compared the symbol map with the binary. All 38 names disagree with the block table; sorting by address and inverting each operation gives the flag.
+
+## Solution
+
+### The poisoned symbol map
 
 `symbols.map` lists 38 addresses from `0x1000` to `0x14a0` in steps of `0x20`, each with a name like `validate_xor_block_h179a`, `validate_rol_block_h16e9` or `validate_add_block_h1aa8`. The names look like exactly what a symbol server would hand a debugger, and the `_h<hex>` suffix looks like a per-function hash tag (it is not a CRC32 or MD5 prefix of the name or address).
 
@@ -37,9 +37,7 @@ The catch is that every single name is wrong. The real operation for each addres
 
 Decoding with the map's claimed operations produces gibberish (only 11 of 38 characters are printable), which is the "malicious symbol server" trap: the names are poisoned, the block table is the truth.
 
----
-
-## 3. binary.bin layout
+### binary.bin layout
 
 `binary.bin` is 315 bytes: an 11-byte header followed by 38 records of 8 bytes each (`11 + 38 * 8 = 315`).
 
@@ -61,9 +59,7 @@ The records start at offset 11 and are sorted by address (`0x1000`, `0x1020`, ..
 
 ![binary.bin: 11-byte header, 8-byte records, and the three decode rules](assets/02-format.png)
 
----
-
-## 4. Decoding the block table
+### Decoding the block table
 
 Sort the 38 records by address. Each block is one character, and the stored value `b` is the encoded character:
 
@@ -129,26 +125,24 @@ Re-encoding the flag characters with the same table reproduces `b` for all 38 bl
 
 ![all 38 blocks sorted by address, one flag character per block](assets/03-table.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 38-character string is the flag:
-
-```
-idk{symb0ls_c4n_b3_s0c14l_3ng1n33r1ng}
-```
 
 ![terminal: solver output, 0/38 names agree, poisoned map gives gibberish, block table gives the flag](assets/04-solver.png)
 
 Solver: `solve/poisoned-symbol-server/solve.py` (attached): parses the 11-byte header and 38 records of `binary.bin`, sorts by address, compares the block types with the claimed operations in `symbols.map`, decodes each block with the block table, checks the re-encoding of all 38 characters and the flag. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - A symbol server is just a name-to-address lookup; if its names are attacker-controlled, every name is a hint you cannot trust. The description says it directly: parse the block table before trusting the function names.
 - The two files share the same 38 addresses, which makes the map look consistent; the disagreement is only in the operation names, and it is total (0/38 agree).
 - The `_h<hex>` suffix on each symbol name is a red herring: it is not a CRC32 or MD5 prefix of the name or address, and nothing in the decode depends on it.
 - The 11-byte header is `PSYM1` + count + 5 reserved bytes; the record table starts at offset 11, which is easy to miss if you assume a 16-byte aligned header.
 - The three operations are simple invertible byte maps (XOR, add mod 256, rotate left), so the decode is just the inverse of each: XOR, subtract mod 256, rotate right.
+
+## Flag
+
+```
+idk{symb0ls_c4n_b3_s0c14l_3ng1n33r1ng}
+```

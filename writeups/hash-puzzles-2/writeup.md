@@ -1,18 +1,10 @@
-# Hash Puzzles 2 - idktheCTF 2026
+# Hash Puzzles 2
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** the pair line to submit is:
-
-```
-left_1803188|right_53580
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > Two different messages. One matching fingerprint.
 >
@@ -38,9 +30,13 @@ The bound line at 6x zoom, with the seven nines boxed:
 
 ![zoomed bound line of the dialog: 9999999, seven nines, not 999999](assets/02-bound.png)
 
----
+## What I tried
 
-## 2. Reading the rules
+The first read of the bound gave 999,999 and the wrong pair. With nonces up to 9,999,999 a 2M-entry left table hits right_53580 against left_1803188.
+
+## Solution
+
+### Reading the rules
 
 The dialog pins the problem down completely:
 
@@ -54,9 +50,7 @@ A full SHA-256 collision is out of reach (birthday bound 2^128), but the challen
 
 The example pair in the dialog is only a format sample. Hashing its two strings shows how far apart unrelated digests are: `left_12345` starts with `604969f61` and `right_67890` starts with `7f8418a27`, so the example is not a collision, exactly as the dialog says.
 
----
-
-## 3. Why 10^14 pairs beat 2^36 values
+### Why 10^14 pairs beat 2^36 values
 
 If one string were fixed and only the other nonce free, a 36-bit prefix match would be a preimage search: 2^36 hashes expected, about 68.7 billion. At roughly 300,000 hashes per second in Python that is around 64 hours, and the free nonce range (10,000,000 values) could not cover it.
 
@@ -72,9 +66,7 @@ expected collisions. A birthday search does not need all of that: the classic ba
 
 Scanning the right nonces from 0, the first hit is expected near right nonce `2^36 / 2,000,000 = 34,360`.
 
----
-
-## 4. First attempt: the six-nine misread
+### First attempt: the six-nine misread
 
 My first read of the 332x842 screenshot took the bound as 999,999 (six nines), so the first search built a table from `left_0..left_999999` and scanned `right_0..right_999999`. That space is `10^6 x 10^6 = 10^12` pairs, `10^12 / 2^36 = 14.55` expected collisions, and the run found 12 pairs in 7.1 seconds. The first was:
 
@@ -89,9 +81,7 @@ That pair really does share the first 9 hex characters (`eb655fd58`, 10th chars 
 
 With the real bound the same idea applies at a larger scale: a 2,000,000-entry left table (`left_0..left_1999999`, the first 2M nonces) collides with the right list after only tens of thousands of right hashes, and the first hit is the pair the platform accepts.
 
----
-
-## 5. The accepted search
+### The accepted search
 
 The search that reproduces the flag:
 
@@ -113,15 +103,9 @@ Both digests of the accepted pair begin with `727398a83`. The 10th hex character
 
 ![the accepted pair: shared 9-hex prefix 727398a83, divergence at the 10th hex character, and the two bound reads side by side](assets/06-collision.png)
 
----
-
-## 6. Flag
+### Solver and verification
 
 The complete submission line to paste into the challenge dialog is:
-
-```
-left_1803188|right_53580
-```
 
 It satisfies every requirement in the dialog: both strings are ASCII and follow the `left_<nonce>` and `right_<nonce>` formats; the nonces 1803188 and 53580 are canonical decimals in `0..9999999`; the two strings differ; each string is hashed on its own and never the pipe-joined submission; and the first 9 hex characters of the two digests are both `727398a83`.
 
@@ -139,9 +123,7 @@ A third check runs in CyberChef, without any Python: the two strings are written
 
 Solver: `solve/hash-puzzles-2/solve.py` (attached): by default builds the 2,000,000-entry left prefix table over `0..1999999` and scans right nonces from 0 to 9999999, stopping at the first hit (left_1803188 with right_53580); `--all` scans the whole right range and lists every pair, `--left-max` and `--right-max` reproduce the 1M x 1M misread, and `--verify` checks any pair line in the submission format. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - Read bounds at high zoom. The dialog's bound line is `9999999` (seven nines); at phone-screenshot size six and seven nines look almost identical, and the six-nine misread cost a full search and produced a pair that hashes correctly but is not the flag.
 - Truncation turns a SHA-256 collision into a birthday problem. 36 bits is only `2^36` values, and with 10,000,000 nonces per side the full space holds `10^14 / 2^36 = 1455.2` expected collisions.
@@ -151,3 +133,9 @@ Solver: `solve/hash-puzzles-2/solve.py` (attached): by default builds the 2,000,
 - 9 hex characters is 36 bits, not 32 or 40. The accepted pair matches on exactly those 9 characters (`727398a83`) and differs on the 10th (`b` vs `0`).
 - Hash only the individual strings. Hashing the pipe-joined submission as one message gives a different digest and matches nothing.
 - The answer is the pipe-joined pair line, not an `idk{...}` flag.
+
+## Flag
+
+```
+left_1803188|right_53580
+```

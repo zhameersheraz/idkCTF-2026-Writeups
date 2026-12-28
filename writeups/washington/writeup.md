@@ -1,14 +1,10 @@
-# Washington - idktheCTF 2026
+# Washington
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** TheCashTracker, web search
 
-**Flag:** `idk{4_3_2_5948_460}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Money talks, but this one has quite the story.
 >
@@ -20,17 +16,19 @@ OSINT, 100 points, 270 solves. One handout: `washington.png`, a photo of a $1 bi
 
 ![the Washington challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the bill
+Pulled the serial from the bill photo and tried Where's George first. Its serial lookup needs a key I do not have, so I switched to TheCashTracker and read the sighting history for the serial.
+
+## Solution
+
+### Reading the bill
 
 The note is a series 2017 A one-dollar Federal Reserve Note with Washington's portrait. The part that matters is the serial number, printed twice in green: `L 39718421J`, at the upper right and lower left. On a $1 bill the first letter names the issuing Federal Reserve Bank (L is the twelfth district, San Francisco), but the whole string L39718421J is the bill's unique ID. Every quantity the challenge asks for is a property of that serial number.
 
 ![the bill with both serial printings boxed](assets/02-bill-serial.png)
 
----
-
-## 3. Finding the bill's record
+### Finding the bill's record
 
 "Spotted", "unique cities and states", "miles traveled", "days its journey lasted": the question describes a currency-tracking record. Bill trackers keep exactly this per serial number.
 
@@ -40,9 +38,7 @@ The serial itself is the way in. A search for `L39718421J` returns TheCashTracke
 
 ![TheCashTracker Track a bill page with the serial typed in](assets/03-tracker-search.png)
 
----
-
-## 4. The live page is not the record
+### The live page is not the record
 
 The bill page shows three headline numbers (Sightings, Total miles, Total days), a map, and a sighting log ordered by date. When I first opened it on 26 December 2026 it said 39 sightings, 84,769 miles and 2,489 days.
 
@@ -52,9 +48,7 @@ That is not the bill's journey. The sighting log starts with four rows dated 202
 
 The flag that went round for the challenge came with the note "refer to discord as of why", and this is the why: the live headline counts the day-of noise, and only the original record gives the numbers the challenge expects.
 
----
-
-## 5. The four original sightings
+### The four original sightings
 
 The four rows that make up the record:
 
@@ -73,13 +67,7 @@ Counting them:
 - Miles: 0 + 1.593 + 2,973.047 + 2,973.038 = 5,947.678, which rounds to 5,948. The page rounds each leg first (0 + 2 + 2,973 + 2,973) and gets the same 5,948.
 - Days: 0 + 459.770 + 0.001 + 0.000 = 459.771, which rounds to 460. The page's rounded legs (0 + 460 + 0 + 0) agree.
 
----
-
-## 6. Flag
-
-```
-idk{4_3_2_5948_460}
-```
+### Solver and verification
 
 Solver: `solve/washington/solve.py` (attached): reads `tracker_snapshot.json` (saved from the site's public read-only endpoint), keeps only rows created before 26 December 2026, counts sightings, cities and states, adds up the miles and days, and prints the flag. Working notes are in `notes.md`.
 
@@ -89,12 +77,16 @@ The flag as it was posted for the challenge:
 
 ![the Washington flag message with the note about Discord](assets/07-flag-message.png)
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - A bill's serial number is its tracking ID. On a $1 bill the first letter is the Federal Reserve Bank (L = San Francisco), but the whole string L39718421J is what gets looked up.
 - Where's George is the famous tracker, but it has no public serial search and hides bills behind opaque keys. TheCashTracker accepts the serial directly in the URL, and a search for the bare serial finds it.
 - Public trackers are editable by anyone. In the snapshot 36 of the 40 rows were added on the day the challenge opened; the creation timestamps in the API, and the old sighting dates, are what separate the real record from the noise.
 - The site rounds every leg before summing, and here the rounded legs happen to add up to the same totals as the exact sums (5,947.678 -> 5,948 and 459.771 -> 460).
 - When a live data source looks wrong, look at the raw rows and their timestamps before trusting the headline.
+
+## Flag
+
+```
+idk{4_3_2_5948_460}
+```

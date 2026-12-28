@@ -1,14 +1,10 @@
-# Stonkfish - idktheCTF 2026
+# Stonkfish
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, C (TinyCC), CyberChef, SageMathCell
 
-**Flag:** `idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Tuff mango phonk sigma edit 🔥🔥💀🍇🪨
 
@@ -29,9 +25,20 @@ The HTML is 7,933,836 bytes, but almost all of that is base64 audio and sprites.
 
 The page's own decrypt function takes the 32 hex characters as 16 raw key bytes and calls AES-128-GCM with that IV and ciphertext. If the tag checks out, the page shows the flag. So the seed is not a hash preimage: it is literally the AES-128 key.
 
----
+## What I tried
 
-## 2. Summary and the path that worked
+Read the page and the engine first. The PRNG output is b1 & b2 from two LFSR steps; top-two move choices give linear equations for the seed.
+
+- The chess games are not a puzzle to solve move by move. The board is the carrier for the PRNG choices; the actual flag is encrypted with AES-GCM and the seed is the key.
+- The 128-bit seed cannot be brute-forced. The linear structure of `gf2_mul` and the `b1 & b2` output is what makes it recoverable from about a thousand bits.
+- The opponent hash is not XORed with the seed. `reset_prng` uses `gf2_mul(seed, h)`, a field multiplication; treating it as `seed ^ h` gives the wrong state for every game.
+- The `c = 0` choices are not linear equations. Only `c = 1` gives two linear equations; the zero choices are clauses and are checked during replay instead.
+- Forced moves must be skipped. The C code returns before `prng_next_bit` when there is only one legal move, so counting those as PRNG steps would desynchronise the LFSR.
+- The description `Tuff mango phonk sigma edit` is brainrot flavor, not a hint about the cipher. The real hint is the page's `32 hex char seed` box and the downloadable engine source.
+
+## Solution
+
+### Summary and the path that worked
 
 The page is a chess broadcast plus a seed box. The 100 games record Stonkfish's moves, and the C engine chooses between its top two moves using a 128-bit GF(2) PRNG whose state is `seed * SHA256(opponent)[:16]`. Replaying the games and running the engine with `MultiPV=2` recovers 2,038 choice bits; the 496 top-2 choices give 992 linear equations in the seed, with rank 128/128. The unique seed is the AES-128-GCM key for the flag blob, and the page accepts it and displays the flag.
 
@@ -49,9 +56,7 @@ The two things that make this work are the forced-move skip and the AND output. 
 
 A one-sentence analogy: the seed is a 128-bit lock combination, each game shows a different scrambled copy of it, and every time Stonkfish chose its second-best move, it leaked two linear clues about that combination. Enough clues solve it directly.
 
----
-
-## 3. The SFG2 broadcast format
+### The SFG2 broadcast format
 
 The 100 games are packed into an `SFG2` byte stream. The format is simple enough to decode by hand:
 
@@ -73,9 +78,7 @@ After replaying all 100 games:
 
 The opponent names are brainrot versions of real chess players, for example `Moggnus Skibidi`, `Nodirbek Abdu-sussy-rov`, `Hikarizz Gyattamura` and `Garry Kaspa-mog`. Each name is unique, and that matters because the engine hashes the opponent name into the PRNG state.
 
----
-
-## 4. The engine and its PRNG
+### The engine and its PRNG
 
 The downloaded C source is a small but complete UCI chess engine: move generation, Zobrist hashing, quiescence search, negamax with alpha-beta, history/killer heuristics and a depth-6 search. The crypto-relevant part is much shorter.
 
@@ -104,9 +107,7 @@ In `handle_go`, the engine first computes its legal moves. If there is only one,
 
 This is the whole challenge. The broadcast records which of the two moves was played, so every non-forced Stonkfish move leaks one bit of the PRNG output. Because the output is `b1 & b2`, a 1 means **both** LFSR output bits were 1, which gives two linear equations over GF(2) in the seed. A 0 only says at least one of the two bits was 0, which is a clause to check later.
 
----
-
-## 5. Getting the engine's top two moves
+### Getting the engine's top two moves
 
 The games only store the move that was played, not the two candidates. I had to run the engine on every Stonkfish position to recover the pair.
 
@@ -123,9 +124,7 @@ The batch covered all 2,044 positions across 8 workers in 551 seconds. It found:
 
 The 496 top-2 choices are the useful ones. Each gives two linear equations, so there are 992 equations for 128 seed bits.
 
----
-
-## 6. Recovering the seed
+### Recovering the seed
 
 For a fixed game, let `S0 = h * seed` in `GF(2^128)`. The output after `t` LFSR steps is `msb(x^t * S0)`, which is a linear function of `seed` because both multiplication by `h` and the LFSR step are linear over GF(2).
 
@@ -152,9 +151,7 @@ The seed is also the AES-128 key. The solver decrypts the 60-byte `FLAG_CT_B64` 
 idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}
 ```
 
----
-
-## 7. Verifying it in the page
+### Verifying it in the page
 
 The strongest check is the page's own code. I opened the local copy of `stonkfish.html` in a headless browser, entered the recovered seed into the `32 hex char seed` box, and clicked `FLAG GET`. The page's JavaScript ran its own AES-128-GCM decrypt, accepted the tag, printed `Key verified! Wait for it...`, and then showed the flag banner:
 
@@ -162,34 +159,7 @@ The strongest check is the page's own code. I opened the local copy of `stonkfis
 
 I also decrypted the same blob independently with Node's `crypto.createDecipheriv('aes-128-gcm', key, iv)`, which returned the same 44-character flag. So the seed, the PRNG replay, the GCM tag and the page all agree.
 
----
-
-## 8. Flag
-
-The flag is the following string:
-
-```
-idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}
-```
-
-It reads "I hope you enjoyed my final fishy challenge", which fits the challenge's `Stonkfish` name and the page's `A Qu1ck5h0t production` footer.
-
-Solver: `solve/stonkfish/solve.py` (attached): it parses the SFG2 header from `stonkfish.html`, loads the precomputed `engine_moves.json` top-two table, builds the GF(2) linear system from the 496 top-2 choices, solves for the 128-bit seed, replays all 2,038 choices, decrypts `FLAG_CT_B64` with AES-128-GCM, and asserts the expected flag. Working notes are in `notes.md`.
-
----
-
-## 9. Ruled out
-
-- The chess games are not a puzzle to solve move by move. The board is the carrier for the PRNG choices; the actual flag is encrypted with AES-GCM and the seed is the key.
-- The 128-bit seed cannot be brute-forced. The linear structure of `gf2_mul` and the `b1 & b2` output is what makes it recoverable from about a thousand bits.
-- The opponent hash is not XORed with the seed. `reset_prng` uses `gf2_mul(seed, h)`, a field multiplication; treating it as `seed ^ h` gives the wrong state for every game.
-- The `c = 0` choices are not linear equations. Only `c = 1` gives two linear equations; the zero choices are clauses and are checked during replay instead.
-- Forced moves must be skipped. The C code returns before `prng_next_bit` when there is only one legal move, so counting those as PRNG steps would desynchronise the LFSR.
-- The description `Tuff mango phonk sigma edit` is brainrot flavor, not a hint about the cipher. The real hint is the page's `32 hex char seed` box and the downloadable engine source.
-
----
-
-## 10. Other tool paths: Kali and online tools
+### Other tool paths: Kali and online tools
 
 The solve is mostly plumbing, so different parts can be done with different tools. The only part that really needs the engine is the 2,044-position top-two batch; everything else can be done on Kali or with public online tools.
 
@@ -203,9 +173,19 @@ CyberChef can do the last step cleanly. Its `AES Decrypt` operation takes the se
 
 What online tools cannot do is the heavy part: the 2,044 depth-6 engine searches and the full replay. CyberChef and dCode have no chess engine, and running the batch through a web compiler is much slower than compiling locally. The realistic split is a script or Kali for the game/engine/linear algebra, and CyberChef or a one-line library call for the final AES-GCM decrypt.
 
----
+### Files and evidence
 
-## 11. Notes / what I learned
+The eight figures in `assets/` are the annotated challenge dialog, the broadcast page, the SFG2 format/totals diagram, the PRNG diagram, the engine demo and batch summary, the solver terminal, the page's flag banner, and the CyberChef AES-GCM check. Originals are in `assets/raw/`. The solver is `solve/stonkfish/solve.py`; the handout copy is `solve/stonkfish/stonkfish.html`; the extracted engine source is `solve/stonkfish/stonkfish.c`; the precomputed top-two table is `solve/stonkfish/engine_moves.json`; the engine batch, CyberChef capture and figure scripts are in `work/stonkfish/scr/`.
+
+### Solver and verification
+
+The flag is the following string:
+
+It reads "I hope you enjoyed my final fishy challenge", which fits the challenge's `Stonkfish` name and the page's `A Qu1ck5h0t production` footer.
+
+Solver: `solve/stonkfish/solve.py` (attached): it parses the SFG2 header from `stonkfish.html`, loads the precomputed `engine_moves.json` top-two table, builds the GF(2) linear system from the 496 top-2 choices, solves for the 128-bit seed, replays all 2,038 choices, decrypts `FLAG_CT_B64` with AES-128-GCM, and asserts the expected flag. Working notes are in `notes.md`.
+
+## Why it worked
 
 - A "crypto" challenge can hide its cipher inside a game replay format. The move list is a side channel: the played move tells you which of two engine candidates was chosen, and that choice is the PRNG output.
 - `b1 & b2` looks nonlinear, but a 1 output is a conjunction of two linear bits. Those 1s are enough to build a linear system; the 0s only need to be checked after solving. This is the same trick as filtering noisy linear data for the positions where the nonlinear mask is guaranteed to be 1.
@@ -214,8 +194,8 @@ What online tools cannot do is the heavy part: the 2,044 depth-6 engine searches
 - The exact C integer conventions matter: the seed hex is big-endian into `(hi, lo)`, the LFSR shifts left and reduces with `0x87`, and the opponent hash is the first 16 bytes of SHA-256 in big-endian order. A one-bit endianness mistake would break the replay.
 - Compiling the engine and running it with `MultiPV=2` was the slow part (551 seconds over 8 workers with TinyCC), but it removed all guesswork about the top two moves.
 
----
+## Flag
 
-## 12. Files and evidence
-
-The eight figures in `assets/` are the annotated challenge dialog, the broadcast page, the SFG2 format/totals diagram, the PRNG diagram, the engine demo and batch summary, the solver terminal, the page's flag banner, and the CyberChef AES-GCM check. Originals are in `assets/raw/`. The solver is `solve/stonkfish/solve.py`; the handout copy is `solve/stonkfish/stonkfish.html`; the extracted engine source is `solve/stonkfish/stonkfish.c`; the precomputed top-two table is `solve/stonkfish/engine_moves.json`; the engine batch, CyberChef capture and figure scripts are in `work/stonkfish/scr/`.
+```
+idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}
+```

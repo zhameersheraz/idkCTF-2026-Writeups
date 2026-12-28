@@ -1,14 +1,10 @@
-# Relic Duel 1 - idktheCTF 2026
+# Relic Duel 1
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Web / Gamehacking |
+**Category:** Web
+**Author or team:** zham (0xZen)
+**Tools:** wasmtime, wabt, Python 3
 
-**Flag:** `idk{sum_pr0duct_x0r_1s_n0t_4_s3t_892e83b6}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Ten relics, ten cards, and an opponent who never seems to lose: the Warden copies every move you make, so the best you can do is tie. Beat him. The server checks your match before it believes you.
 >
@@ -23,9 +19,13 @@ Web / gamehacking, 100 points, 156 solves, by `__jason__`. This is part 1 of the
 
 The handout contains `relic.wasm` (the game server as deployed), the Cloudflare Worker that runs it (`worker/`), a terminal client `relic_duel.py`, and a README with the rules and limits.
 
----
+## What I tried
 
-## 2. The game and its protocol
+Played the easy game in the browser and got a tie every time. The wasm check accepts a second multiset, so bidding 10 twice beats the copy-cat Warden.
+
+## Solution
+
+### The game and its protocol
 
 The site at `https://idkthectf-relic-duel.chals.io/` has two parts: an **Easy** section where you play the Warden in the browser, and a **Terminal** section that talks to the same WebSocket (`wss://idkthectf-relic-duel.chals.io/ws`).
 
@@ -51,9 +51,7 @@ The browser's Warden (`wardenBid`) is three lines: if it holds your card, copy i
 ![an honest browser match ends 0-0](assets/05-site-tie.png)  
 *Playing the Easy game honestly: every round is a tie, the page reports "You did not win (0-0)", and the server answers "the Warden is pleased (0-0)".*
 
----
-
-## 3. Disassembling relic.wasm
+### Disassembling relic.wasm
 
 `wabt`'s `wasm_to_wat` turns the 38 KB module into a 487 KB `relic.wat` (`work/relic-duel-1/out/relic.wat`). The exports `a` to `m` are thin wrappers (scratch buffer, set flag, timers, connection open/line/close); the game logic sits in functions 39 to 53, and the `PLAY` handler is function 46.
 
@@ -68,9 +66,7 @@ product(v) == 3628800        (= 10!)
 
 The Warden's move is function 23 (copy if the mask holds the card, else the smallest card above, else the lowest card), and functions 12, 13 and 14 do the scoring: each round the winner of the round adds the relic's value to their total, and you win the match only if your total is strictly greater than the Warden's.
 
----
-
-## 4. The check has a second solution
+### The check has a second solution
 
 `sum == 55`, `xor == 11` and `product == 10!` looks like a cheap way to say "the ten values are a permutation of 1..10", but a product, a sum and an xor do not determine a set. Enumerating all ten-element multisets over 1..10 that pass the three tests gives exactly two:
 
@@ -94,9 +90,7 @@ PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10
 
 That is 10 points won against 1 + 2 + 3 = 6 lost, so the server should see a 10-6 win.
 
----
-
-## 5. Checking it on a local oracle
+### Checking it on a local oracle
 
 The handout ships the real `relic.wasm`, so the check can be replayed offline. `work/relic-duel-1/scr/local_sim.py` instantiates the module with wasmtime and the five WASI shims the Worker provides (`clock_time_get`, `random_get`, `fd_write`, `fd_close`, `fd_seek`), sets fake flags through export `b`, feeds lines through export `f`, and decodes the module's send/close events. `oracle_demo.py` wraps that into a readable session.
 
@@ -105,9 +99,7 @@ The handout ships the real `relic.wasm`, so the check can be replayed offline. `
 
 A true permutation with the same Warden gives `the Warden is pleased (0-0)`, and the duplicate line gives the win, so the hole is in the wasm check and not in the live server.
 
----
-
-## 6. The live run
+### The live run
 
 `solve/relic-duel-1/solve.py` opens `wss://idkthectf-relic-duel.chals.io/ws`, waits for the banner and the `> ` prompt, sends `MODE easy`, then the `PLAY` line, and prints what comes back.
 
@@ -119,23 +111,21 @@ The same line works in the site's own Terminal panel: Connect, `HELP` to see the
 ![the browser terminal returning the flag](assets/06-site-terminal-flag.png)  
 *The Terminal panel on the live site: `MODE easy` and the duplicate-bid `PLAY` line typed into the page, and the server answers with the flag.*
 
----
-
-## 7. Flag
+### Solver and verification
 
 The server's reply is the flag:
 
-```
-idk{sum_pr0duct_x0r_1s_n0t_4_s3t_892e83b6}
-```
-
 Solver: `solve/relic-duel-1/solve.py` (attached): connects to the WebSocket, sends `MODE easy` and `PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10`, and prints the server's answer. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - `sum`, `xor` and `product` do not make a set check: the multiset `1,3,3,4,4,4,7,9,10,10` has the same sum (55), xor (11) and product (10!) as `1..10`. The flag name says it outright.
 - The duplicate multiset is what beats the copy-cat Warden: the first `10` is copied and removed from its hand, the second `10` finds nothing at or above it and it has to sacrifice its lowest card.
 - Ordering the relics matters as much as the bids: the won round carries 10, the three lost rounds carry 1, 2 and 3, the ties carry the rest.
 - A wasm module with WASI imports is easy to run locally with wasmtime; a handful of shims turns the deployed server into a fast offline oracle.
+
+## Flag
+
+```
+idk{sum_pr0duct_x0r_1s_n0t_4_s3t_892e83b6}
+```

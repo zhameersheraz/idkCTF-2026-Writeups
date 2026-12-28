@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>optimization2 · idktheCTF 2026 write-up · zham</title>
+<title>[Rev] optimization2 — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="An affine multiply and an LFSR, both invertible, run up to a million times. Rev, 200 pts, 187 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/optimization2/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="optimization2 · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Rev] optimization2 — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="An affine multiply and an LFSR, both invertible, run up to a million times. Rev, 200 pts, 187 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/optimization2/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimization2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="optimization2 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Rev] optimization2 — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="An affine multiply and an LFSR, both invertible, run up to a million times. Rev, 200 pts, 187 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimization2.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,29 +53,21 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-a-stripped-binary">2. A stripped binary</a></li><li class="toc-h2"><a href="#3-reading-scramble">3. Reading scramble</a></li><li class="toc-h2"><a href="#4-inverting-it">4. Inverting it</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#a-stripped-binary">A stripped binary</a></li><li class="toc-h3"><a href="#reading-scramble">Reading scramble</a></li><li class="toc-h3"><a href="#inverting-it">Inverting it</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-a-stripped-binary">2. A stripped binary</a></li><li class="toc-h2"><a href="#3-reading-scramble">3. Reading scramble</a></li><li class="toc-h2"><a href="#4-inverting-it">4. Inverting it</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}</code>
-    <button class="copy-btn" type="button" data-copy="idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#a-stripped-binary">A stripped binary</a></li><li class="toc-h3"><a href="#reading-scramble">Reading scramble</a></li><li class="toc-h3"><a href="#inverting-it">Inverting it</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>I've saved so much time through compiler optimization. I've saved so much memory through stripping. But you're going to spend so much time because of it.</p>
 </blockquote>
 <p>Rev, 200 points, 187 solves, created by pork_roast/Highest-Climber. Two files: <code>optimization2</code>, a 14,496-byte x86-64 PIE ELF, and <code>output.txt</code>, one line of 128 hex characters.</p>
 <figure class="shot"><img alt="the optimization2 challenge dialog" decoding="async" height="401" loading="lazy" src="/assets/optimization2/01-challenge.webp" width="595"/></figure>
-
-<h2 id="2-a-stripped-binary">2. A stripped binary</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>The binary is stripped, so I read scramble from the disassembly. It is a mix, an affine multiply and an LFSR, all invertible word by word.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="a-stripped-binary">A stripped binary</h3>
 <p>There is no <code>.symtab</code> this time: only <code>.dynsym</code>, with <code>printf</code>, <code>fgets</code>, <code>memmove</code>, <code>sprintf</code> and <code>stdin</code>. <code>.rodata</code> still holds <code>Enter flag:</code>, <code>%s</code> and <code>%02x</code>, and the entry point 0x1080 loads <code>main</code> at 0x1169 before calling <code>__libc_start_main</code>. <code>main</code> is the same wrapper as in the first two challenges: <code>fgets(buf, 0x41, stdin)</code>, <code>scramble(buf, out)</code> at 0x12f0, <code>printf("%s", out)</code>.</p>
 <p>What changed is the code itself. It is optimized: <code>scramble</code> keeps everything in registers, walks the input with pointer arithmetic and uses <code>memmove</code> from the PLT. The helper functions are still there, but with no names, so they were identified by reading the call graph:</p>
 <div class="table-wrap"><table>
@@ -108,8 +100,7 @@
 </tr>
 </tbody>
 </table></div>
-
-<h2 id="3-reading-scramble">3. Reading scramble</h2>
+<h3 id="reading-scramble">Reading scramble</h3>
 <p>The mix at 0x12a0 is the simplest part. It updates the 64-byte state in place:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">c</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
@@ -133,8 +124,7 @@ n2 = ((b * 0x38de82) ^ 0x5bd1) &amp; 0xfffff
 </code></pre></div>
 <p>After the eight words, the 64-byte state is printed as 128 hex characters, which is <code>output.txt</code>.</p>
 <p>The bit shift is a 64-bit LFSR. With <code>bits[0]</code> as the MSB, the taps are bits 50, 42, 29, 28, 20, 18, 12 and 0 of the word, so one step is <code>w = (parity(w &amp; FEED) &lt;&lt; 63) OR (w &gt;&gt; 1)</code> with <code>FEED</code> holding those eight bits. The loop counts are large (up to about 10^6 per word, printed by the solver), which is the "spend so much time" part of the description.</p>
-
-<h2 id="4-inverting-it">4. Inverting it</h2>
+<h3 id="inverting-it">Inverting it</h3>
 <p>Every step is a bijection, so the whole thing is undone in reverse, word by word from 7 down to 0:</p>
 <ul>
 <li>The LFSR step backwards: <code>old[k] = new[k+1]</code> for k = 0..62, and bit 63 follows from the feedback parity. Instead of looping <code>n2</code> times, the step is a 64x64 linear map over GF(2) and is raised to the <code>n2</code>-th power by squaring.</li>
@@ -143,9 +133,17 @@ n2 = ((b * 0x38de82) ^ 0x5bd1) &amp; 0xfffff
 </ul>
 <p><code>solve/optimization2/solve.py</code> implements the forward transform and its inverse, decodes <code>output.txt</code>, and checks itself twice: the forward transform of the recovered flag must equal <code>output.txt</code>, and <code>inverse(forward(raw))</code> must equal <code>raw</code>.</p>
 <figure class="shot"><img alt="running the solver" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization2/02-solver.webp" srcset="/assets/optimization2/02-solver-720.webp 720w, /assets/optimization2/02-solver.webp 962w" width="962"/></figure>
-
-<h2 id="5-flag">5. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
+<p>Solver: <code>solve/optimization2/solve.py</code> (attached): reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>Stripping removes the names, not the structure: <code>_start</code> still passes <code>main</code> to <code>__libc_start_main</code>, and the two bit-array helpers and the mix are found from the calls inside <code>scramble</code>.</li>
+<li>Optimized code hides the intent: <code>memmove(bits + 1, bits, 63)</code> inside a loop is a 1-bit shift register, and eight XORs at fixed bit positions are an LFSR feedback polynomial. In the unoptimized versions the same loop would have been obvious array code.</li>
+<li>The iteration counts are masked to 20 bits and differ per word (up to about 10^6), so a naive loop over every step would be slow; affine composition and GF(2) matrix exponentiation do each word in microseconds.</li>
+<li>The inverse order matters: forward is mix, multiply, mix, LFSR per word, so backwards it is LFSR, mix, multiply, mix for word 7 first, then word 6, and so on.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -157,17 +155,8 @@ n2 = ((b * 0x38de82) ^ 0x5bd1) &amp; 0xfffff
 <button class="copy-btn" data-copy="idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/optimization2/solve.py</code> (attached): reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
-<li>Stripping removes the names, not the structure: <code>_start</code> still passes <code>main</code> to <code>__libc_start_main</code>, and the two bit-array helpers and the mix are found from the calls inside <code>scramble</code>.</li>
-<li>Optimized code hides the intent: <code>memmove(bits + 1, bits, 63)</code> inside a loop is a 1-bit shift register, and eight XORs at fixed bit positions are an LFSR feedback polynomial. In the unoptimized versions the same loop would have been obvious array code.</li>
-<li>The iteration counts are masked to 20 bits and differ per word (up to about 10^6), so a naive loop over every step would be slow; affine composition and GF(2) matrix exponentiation do each word in microseconds.</li>
-<li>The inverse order matters: forward is mix, multiply, mix, LFSR per word, so backwards it is LFSR, mix, multiply, mix for word 7 first, then word 6, and so on.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/optimization2/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/optimization2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization2/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization2/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Rev] optimization2 — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Rev] optimization2 — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/optimization2/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/optimization2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization2/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization2/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/optimization1/"><span class="next-dir">Older solve</span><span class="next-title">optimization1</span><span class="next-meta">Rev · 100 pts</span></a><a class="next-card is-next" data-cat="rev" href="/writeups/optimization3/"><span class="next-dir">Newer solve</span><span class="next-title">optimization3</span><span class="next-meta">Rev · 300 pts</span></a></nav>
     </div>
   </div>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>koreaboo · idktheCTF 2026 write-up · zham</title>
+<title>[OSINT] koreaboo — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="ILLIT, a police concept and a rhythm game: leagueoflegends_illit. OSINT, 150 pts, 117 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/koreaboo/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="koreaboo · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[OSINT] koreaboo — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="ILLIT, a police concept and a rhythm game: leagueoflegends_illit. OSINT, 150 pts, 117 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/koreaboo/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/koreaboo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="koreaboo · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[OSINT] koreaboo — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="ILLIT, a police concept and a rhythm game: leagueoflegends_illit. OSINT, 150 pts, 117 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/koreaboo.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-three-lines">2. Reading the three lines</a></li><li class="toc-h2"><a href="#3-the-wrong-turn-blackpink">3. The wrong turn: BLACKPINK</a></li><li class="toc-h2"><a href="#4-illit-the-whistle-and-the-arrest">4. ILLIT: the whistle and the arrest</a></li><li class="toc-h2"><a href="#5-the-game-league-of-legends">5. The game: League of Legends</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-three-lines">Reading the three lines</a></li><li class="toc-h3"><a href="#the-wrong-turn-blackpink">The wrong turn: BLACKPINK</a></li><li class="toc-h3"><a href="#illit-the-whistle-and-the-arrest">ILLIT: the whistle and the arrest</a></li><li class="toc-h3"><a href="#the-game-league-of-legends">The game: League of Legends</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-three-lines">2. Reading the three lines</a></li><li class="toc-h2"><a href="#3-the-wrong-turn-blackpink">3. The wrong turn: BLACKPINK</a></li><li class="toc-h2"><a href="#4-illit-the-whistle-and-the-arrest">4. ILLIT: the whistle and the arrest</a></li><li class="toc-h2"><a href="#5-the-game-league-of-legends">5. The game: League of Legends</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{leagueoflegends_illit}</code>
-    <button class="copy-btn" type="button" data-copy="idk{leagueoflegends_illit}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-three-lines">Reading the three lines</a></li><li class="toc-h3"><a href="#the-wrong-turn-blackpink">The wrong turn: BLACKPINK</a></li><li class="toc-h3"><a href="#illit-the-whistle-and-the-arrest">ILLIT: the whistle and the arrest</a></li><li class="toc-h3"><a href="#the-game-league-of-legends">The game: League of Legends</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>I've recently been so obsessed with the sound of their whistle.. I really hope I don't get arrested... Maybe I'll queue that game they played with them next round?</p>
 <p>Flag format: idk{gamename_groupname}</p>
@@ -76,8 +66,10 @@
 <p>OSINT, 150 points, 117 solves, author VelTa. No handout: the whole challenge is the three lines, the title and the flag format.</p>
 <figure class="shot"><img alt="the koreaboo challenge dialog" decoding="async" height="380" loading="lazy" src="/assets/koreaboo/01-challenge.webp" width="486"/></figure>
 <p>The title is the first hint. Koreaboo (koreaboo.com) is a K-pop news site, so the answer is a K-pop group, and the two articles that carry the clues are Koreaboo articles.</p>
-
-<h2 id="2-reading-the-three-lines">2. Reading the three lines</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Read the three lines and tried BLACKPINK's Whistle first; nothing in it explains the arrest. ILLIT's police concept and the League of Legends episode fit.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="reading-the-three-lines">Reading the three lines</h3>
 <p>Each line is a separate clue about the same group:</p>
 <ul>
 <li>"so obsessed with the sound of their whistle" is about a song with a whistle hook.</li>
@@ -85,15 +77,13 @@
 <li>"Maybe I'll queue that game they played with them next round?" is about a video game the group played in some show. "Queue" is the word you use to enter a match in a competitive online game.</li>
 </ul>
 <p>The flag format <code>idk{gamename_groupname}</code> confirms that the answer is a game plus a group, in lower case with an underscore between them. That is the same pattern as <code>fortnite world tour 1</code> (<code>idk{fortnite_location_state}</code>), also by VelTa.</p>
-
-<h2 id="3-the-wrong-turn-blackpink">3. The wrong turn: BLACKPINK</h2>
+<h3 id="the-wrong-turn-blackpink">The wrong turn: BLACKPINK</h3>
 <p>The first name that comes to mind for "K-pop group with a whistle song" is BLACKPINK. "Whistle" (휘파람) is the group's debut single from 8 August 2016, released on the single album SQUARE ONE, and the whole hook is a whistle. The official music video has 974 million views.</p>
 <figure class="shot"><img alt="BLACKPINK Whistle M/V on YouTube" decoding="async" height="934" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/02-blackpink-whistle.webp" srcset="/assets/koreaboo/02-blackpink-whistle-720.webp 720w, /assets/koreaboo/02-blackpink-whistle.webp 1280w" width="1280"/></figure>
 <p>BLACKPINK also has a game connection. In November 2020 PUBG MOBILE ran a "FUN MATCH" gameplay show with the group: the members dropped into Erangel 2.0 with MC Kim Heechul and the streamers DDEDDEDDEDDE and BEENU. The official upload has 43 million views.</p>
 <figure class="shot"><img alt="PUBG MOBILE X BLACKPINK FUN MATCH on YouTube" decoding="async" height="934" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/03-pubg-funmatch.webp" srcset="/assets/koreaboo/03-pubg-funmatch-720.webp 720w, /assets/koreaboo/03-pubg-funmatch.webp 1280w" width="1280"/></figure>
 <p>So the first guesses went down this road, something like <code>idk{pubgmobile_blackpink}</code>. They explain line 1 and they give a game for line 3, but they leave line 2 completely unexplained. "Whistle" is about a crush and the whistle is a signal of attraction; nobody is arrested, and no BLACKPINK song is about an arrest. A reading that ignores the most specific line is the wrong reading.</p>
-
-<h2 id="4-illit-the-whistle-and-the-arrest">4. ILLIT: the whistle and the arrest</h2>
+<h3 id="illit-the-whistle-and-the-arrest">ILLIT: the whistle and the arrest</h3>
 <p>The group that fits all three lines is ILLIT. Their fifth mini album, BREAK EVEN, came out on 26 October 2026, and the title track is called "You're Under Arrest" (체포하겠어).</p>
 <p>The whistle is not just in the song. Before the release there was a whistle-themed pre-release challenge, and on 8 October 2026 the group launched "Break Whistle", a mobile rhythm game built around that whistle sound. Seoul Vibes reported that more than 40,000 people worldwide played the game within four days of launch.</p>
 <figure class="shot"><img alt="Seoul Vibes: whistle teaser and Break Whistle" decoding="async" height="406" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/04-seoulvibes-whistle.webp" srcset="/assets/koreaboo/04-seoulvibes-whistle-720.webp 720w, /assets/koreaboo/04-seoulvibes-whistle.webp 1280w" width="1280"/></figure>
@@ -104,8 +94,7 @@
 <p>Koreaboo's second article is about the lyrics. The pre-chorus starts with "Read him his rights, I got a lot of questions" in the official English translation; the Korean line is "Call Miranda, I've got a lot to ask". Some posts claimed the song was naming Ernesto Miranda, while fans pointed out that it is the Miranda warning that police read when they arrest someone.</p>
 <figure class="shot"><img alt="Koreaboo: the Miranda pre-chorus" decoding="async" height="191" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/07-koreaboo-miranda.webp" srcset="/assets/koreaboo/07-koreaboo-miranda-720.webp 720w, /assets/koreaboo/07-koreaboo-miranda.webp 1280w" width="1280"/></figure>
 <p>So line 1 is the whistle of "You're Under Arrest" and line 2 is the arrest in the title and the Miranda pre-chorus. One line left.</p>
-
-<h2 id="5-the-game-league-of-legends">5. The game: League of Legends</h2>
+<h3 id="the-game-league-of-legends">The game: League of Legends</h3>
 <p>ILLIT's own variety show is SUPER ILLIT, and one episode is a gaming episode. Episode 14 is called "LITgue of Legends", published on 17 March 2025 and 29 minutes 52 seconds long. It has 2.9 million views at the time I looked.</p>
 <figure class="shot"><img alt="SUPER ILLIT EP.14 LITgue of Legends" decoding="async" height="934" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/08-yt-episode.webp" srcset="/assets/koreaboo/08-yt-episode-720.webp 720w, /assets/koreaboo/08-yt-episode.webp 1280w" width="1280"/></figure>
 <p>The thumbnail already shows the punchline: the in-game scoreboard has Minju on Katarina at 47 kills, 1 death and 2 assists, a 49.0 KDA, with the caption "롤 여신" (League of Legends goddess). The description has the fans asking for Minju playing League of Legends, the staff saying no, and then giving in.</p>
@@ -116,13 +105,22 @@
 <p>Minju's role as the group's League of Legends player is not a one-off. Her own KBS Kpop web show, Minju's Pink Cabinet, has an episode titled "LOL goddess Minju Rina vs Overwatch goddess Sull General" with NMIXX's Sullyoon and Jiwoo.</p>
 <figure class="shot"><img alt="Minju's Pink Cabinet EP.13 with NMIXX" decoding="async" height="934" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/koreaboo/11-pink-cabinet.webp" srcset="/assets/koreaboo/11-pink-cabinet-720.webp 720w, /assets/koreaboo/11-pink-cabinet.webp 1280w" width="1280"/></figure>
 <p>"Queue" in the challenge is the matchmaking verb of League of Legends, and "next round" is the next match after the one in the episode. "Them" fits the five elementary school kids ILLIT faced. The same episode also ends with Goose Goose Duck, so <code>idk{goosegooseduck_illit}</code> was the runner-up; "queue" and the 47-kill match are what point at League of Legends.</p>
-
-<h2 id="6-flag">6. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The format is <code>idk{gamename_groupname}</code>: game name first, group name second, lower case and joined with an underscore.</p>
 <ul>
 <li>Game: League of Legends -&gt; <code>leagueoflegends</code></li>
 <li>Group: ILLIT -&gt; <code>illit</code></li>
 </ul>
+<p>No solver for this one: the answer is the game and the group, found from the articles and the episode. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>The title is a hint. "koreaboo" is the site where the police-uniform and Miranda stories were published.</li>
+<li>"Whistle" alone points at BLACKPINK, and BLACKPINK even has a PUBG Mobile game show. The second line is the discriminator: "You're Under Arrest" is a literal song title, and BLACKPINK's "Whistle" has no arrest in it.</li>
+<li>"Queue" is League of Legends language. "Next round" fits another match.</li>
+<li>The same episode contains two games (League of Legends and Goose Goose Duck), so line 3 needed the verb "queue" and the flag format to pick the right one.</li>
+<li>The episode chapter list is a fast way to check what happens in a long video: 17:43 for the elementary school match and 24:04 for Goose Goose Duck.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -134,18 +132,8 @@
 <button class="copy-btn" data-copy="idk{leagueoflegends_illit}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">No solver for this one: the answer is the game and the group, found from the articles and the episode. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
-<li>The title is a hint. "koreaboo" is the site where the police-uniform and Miranda stories were published.</li>
-<li>"Whistle" alone points at BLACKPINK, and BLACKPINK even has a PUBG Mobile game show. The second line is the discriminator: "You're Under Arrest" is a literal song title, and BLACKPINK's "Whistle" has no arrest in it.</li>
-<li>"Queue" is League of Legends language. "Next round" fits another match.</li>
-<li>The same episode contains two games (League of Legends and Goose Goose Duck), so line 3 needed the verb "queue" and the flag format to pick the right one.</li>
-<li>The episode chapter list is a fast way to check what happens in a long video: 17:43 for the elementary school match and 24:04 for Goose Goose Duck.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/koreaboo/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/koreaboo/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[OSINT] koreaboo — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [OSINT] koreaboo — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/koreaboo/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/koreaboo/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="forensics" href="/writeups/qidong-yuanshen/"><span class="next-dir">Older solve</span><span class="next-title">Qidong Yuanshen</span><span class="next-meta">Forensics · 300 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/hill-climbing/"><span class="next-dir">Newer solve</span><span class="next-title">Hill_Climbing</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
     </div>
   </div>

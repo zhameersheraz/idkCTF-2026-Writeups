@@ -1,14 +1,10 @@
-# SigmaHash - idktheCTF 2026
+# SigmaHash
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Scratch, Python 3
 
-**Flag:** `idk{d4mn_5cr4tch_R3_1s_he11_o7!}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Sigma sigma hash, sigma hash, sigma hash Every girl wants to crack the hash Sigma sigma hash, sigma hash, sigma hash It's the kind of hash you need a year to crack
 >
@@ -18,9 +14,13 @@ Rev, 500 points, 109 solves, author Qu1ck5h0t. The handout is a Scratch project,
 
 ![the SigmaHash challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Getting the project
+Opened the Scratch project and pulled the blocks out. The custom hash is absorb/mix/finish; four part hashes form the AES-192 key.
+
+## Solution
+
+### Getting the project
 
 The Scratch page blocks plain downloads, but the public API returns a `project_token` for the project:
 
@@ -42,9 +42,7 @@ Two of the costumes carry the challenge text (rendered below from the project's 
 
 The `cancel` sprite also has a block comment with a decoy: `idk{1f_y0u_5ubm1t_th1s_u_BANNED}`.
 
----
-
-## 3. The sprites
+### The sprites
 
 The editor view (below) shows the sprites `Sprite2`, `GetFlag`, `NewHash`, `Information`, `OK`, `cancel`, `1` and `Funcs`, and the `Sprite2` scripts that only switch costumes on the `process`, `results`, `openflag` and `window` broadcasts.
 
@@ -55,9 +53,7 @@ The editor view (below) shows the sprites `Sprite2`, `GetFlag`, `NewHash`, `Info
 - **Funcs** receives `hash`: it sets the hash input to the decimal string, calls `decode decimal ASCII` (the decimal string is split back into bytes, 2 digits normally, 3 digits when the next digit is `1`), `initialize and absorb`, `mix 25`, `finish hex`, and broadcasts `results`.
 - **Sprite2** only switches between the `Hash`, `Hash2`, `Hash3`, `info` and `info2` costumes; **1** displays the 16 output characters as clones.
 
----
-
-## 4. The hash, reconstructed from the blocks
+### The hash, reconstructed from the blocks
 
 The Funcs sprite has 7 custom blocks. Their blocks give this algorithm:
 
@@ -97,23 +93,20 @@ The Scratch project's saved state still holds the last input the author tested, 
 
 ![terminal: Funcs custom blocks, saved project state and solver output](assets/05-blocks.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The encrypted flag is two AES blocks (32 bytes). With the 24-byte key assembled from the four 12-hex-character hashes of the four password parts, AES decryption gives the flag plaintext:
 
-```
-idk{d4mn_5cr4tch_R3_1s_he11_o7!}
-```
-
-
 Solver: `solve/sigmahash/solve.py` (attached): implements the reconstructed `sigmahash` (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input `fndziut3` and the flag plaintext. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - A Scratch project is a readable JSON file plus SVG/PNG/WAV assets; `api.scratch.mit.edu` hands out the `project_token` needed to fetch `project.json` directly.
 - The hash is not meant to be inverted. The weakness is in how the key is built: each of the four password parts is hashed on its own to only 48 bits, and the four results are concatenated into the 24-byte AES key.
 - `finish hex` keeps only 12 hex digits (48 bits), so the "unbreakable hash" is a 48-bit hash per part.
+
+## Flag
+
+```
+idk{d4mn_5cr4tch_R3_1s_he11_o7!}
+```

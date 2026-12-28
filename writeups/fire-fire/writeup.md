@@ -1,14 +1,10 @@
-# FIRE_FIRE - idktheCTF 2026
+# FIRE_FIRE
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{26_l3t7er5_4nd_10_numb3r5_m4k3_6_t1me5_6_e9773ab1edd0fc515b}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Torches, torches on either side. A total of 12 I can see reside.
 
@@ -22,17 +18,19 @@ Crypto, 100 points, 160 solves.
 
 ![the FIRE_FIRE challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Six torches on each side
+Tried reading the pairs as ordinary Polybius coordinates first; the alphabet is unknown. The flag prefix and word patterns work as a substitution crib to rebuild the 6x6 square.
+
+## Solution
+
+### Six torches on each side
 
 The numbers come in pairs from 11 to 66, and 35 of the 36 possible pairs appear (everything except 42). Twelve torches, six on either side, is a 6x6 Polybius square: each character is a row digit and a column digit, 1 to 6. The text mentions fire signals, which is where the Polybius square was first used.
 
 Spaces and punctuation are not encoded, so the ciphertext keeps the word and sentence layout of the plaintext.
 
----
-
-## 3. Recovering the square
+### Recovering the square
 
 The square is not the plain alphabet, so the first step is a substitution attack on the 35 pair-symbols:
 
@@ -53,9 +51,7 @@ The recovered square:
  6  4 5 6 7 8 9
 ```
 
----
-
-## 4. Reading the message
+### Reading the message
 
 Decoding every pair with the square gives a short text about the Polybius square and its use for fire signals, ending with the flag:
 
@@ -65,20 +61,18 @@ The body reads "26 letters and 10 numbers make 6 times 6", and the closing line 
 
 ![terminal: Polybius decode of ciphertext.txt](assets/02-decode.png)
 
----
-
-## 5. Flag
-
-```
-idk{26_l3t7er5_4nd_10_numb3r5_m4k3_6_t1me5_6_e9773ab1edd0fc515b}
-```
+### Solver and verification
 
 Solver: `solve/fire-fire/solve.py` (attached): applies the recovered 6x6 square to `ciphertext.txt`, prints the plaintext and extracts the flag. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - Two-digit numbers with digits 1 to 6, 35 of 36 used, means a 6x6 Polybius square, not a 5x5 one.
 - The flag prefix `idk{` is a free crib whenever the plaintext has a known wrapper; the rest of the square fell out of word patterns.
 - The hint "8 * 8 characters long" is a check on the result: the decoded flag is exactly 64 characters.
+
+## Flag
+
+```
+idk{26_l3t7er5_4nd_10_numb3r5_m4k3_6_t1me5_6_e9773ab1edd0fc515b}
+```

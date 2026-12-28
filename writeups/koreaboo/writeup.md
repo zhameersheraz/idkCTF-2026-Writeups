@@ -1,14 +1,10 @@
-# koreaboo - idktheCTF 2026
+# koreaboo
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Web search, YouTube
 
-**Flag:** `idk{leagueoflegends_illit}`
-
----
-
-## 1. What we got
+## Challenge
 
 > I've recently been so obsessed with the sound of their whistle.. I really hope I don't get arrested... Maybe I'll queue that game they played with them next round?
 >
@@ -20,9 +16,13 @@ OSINT, 150 points, 117 solves, author VelTa. No handout: the whole challenge is 
 
 The title is the first hint. Koreaboo (koreaboo.com) is a K-pop news site, so the answer is a K-pop group, and the two articles that carry the clues are Koreaboo articles.
 
----
+## What I tried
 
-## 2. Reading the three lines
+Read the three lines and tried BLACKPINK's Whistle first; nothing in it explains the arrest. ILLIT's police concept and the League of Legends episode fit.
+
+## Solution
+
+### Reading the three lines
 
 Each line is a separate clue about the same group:
 
@@ -32,9 +32,7 @@ Each line is a separate clue about the same group:
 
 The flag format `idk{gamename_groupname}` confirms that the answer is a game plus a group, in lower case with an underscore between them. That is the same pattern as `fortnite world tour 1` (`idk{fortnite_location_state}`), also by VelTa.
 
----
-
-## 3. The wrong turn: BLACKPINK
+### The wrong turn: BLACKPINK
 
 The first name that comes to mind for "K-pop group with a whistle song" is BLACKPINK. "Whistle" (휘파람) is the group's debut single from 8 August 2016, released on the single album SQUARE ONE, and the whole hook is a whistle. The official music video has 974 million views.
 
@@ -46,9 +44,7 @@ BLACKPINK also has a game connection. In November 2020 PUBG MOBILE ran a "FUN MA
 
 So the first guesses went down this road, something like `idk{pubgmobile_blackpink}`. They explain line 1 and they give a game for line 3, but they leave line 2 completely unexplained. "Whistle" is about a crush and the whistle is a signal of attraction; nobody is arrested, and no BLACKPINK song is about an arrest. A reading that ignores the most specific line is the wrong reading.
 
----
-
-## 4. ILLIT: the whistle and the arrest
+### ILLIT: the whistle and the arrest
 
 The group that fits all three lines is ILLIT. Their fifth mini album, BREAK EVEN, came out on 26 October 2026, and the title track is called "You're Under Arrest" (체포하겠어).
 
@@ -70,9 +66,7 @@ Koreaboo's second article is about the lyrics. The pre-chorus starts with "Read 
 
 So line 1 is the whistle of "You're Under Arrest" and line 2 is the arrest in the title and the Miranda pre-chorus. One line left.
 
----
-
-## 5. The game: League of Legends
+### The game: League of Legends
 
 ILLIT's own variety show is SUPER ILLIT, and one episode is a gaming episode. Episode 14 is called "LITgue of Legends", published on 17 March 2025 and 29 minutes 52 seconds long. It has 2.9 million views at the time I looked.
 
@@ -94,27 +88,25 @@ Minju's role as the group's League of Legends player is not a one-off. Her own K
 
 "Queue" in the challenge is the matchmaking verb of League of Legends, and "next round" is the next match after the one in the episode. "Them" fits the five elementary school kids ILLIT faced. The same episode also ends with Goose Goose Duck, so `idk{goosegooseduck_illit}` was the runner-up; "queue" and the 47-kill match are what point at League of Legends.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The format is `idk{gamename_groupname}`: game name first, group name second, lower case and joined with an underscore.
 
 - Game: League of Legends -> `leagueoflegends`
 - Group: ILLIT -> `illit`
 
-```
-idk{leagueoflegends_illit}
-```
-
 No solver for this one: the answer is the game and the group, found from the articles and the episode. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The title is a hint. "koreaboo" is the site where the police-uniform and Miranda stories were published.
 - "Whistle" alone points at BLACKPINK, and BLACKPINK even has a PUBG Mobile game show. The second line is the discriminator: "You're Under Arrest" is a literal song title, and BLACKPINK's "Whistle" has no arrest in it.
 - "Queue" is League of Legends language. "Next round" fits another match.
 - The same episode contains two games (League of Legends and Goose Goose Duck), so line 3 needed the verb "queue" and the flag format to pick the right one.
 - The episode chapter list is a fast way to check what happens in a long video: 17:43 for the elementary school match and 24:04 for Goose Goose Duck.
+
+## Flag
+
+```
+idk{leagueoflegends_illit}
+```

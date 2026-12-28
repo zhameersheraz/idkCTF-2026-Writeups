@@ -1,14 +1,10 @@
-# No Common ground - idktheCTF 2026
+# No Common ground
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > **1. Initial State**
 >
@@ -272,9 +268,13 @@ Programming, 800 points, 105 solves, author Zemi. Dialog only (five screenshots)
 
 The sample by hand: version 0 is empty and `main -> 0`. `SET 5 10` makes version 1 `{5:10}`. `FORK dev` points `dev` at 1. `SET 5 20` on `main` makes version 2 `{5:20}`. `SWITCH dev` selects `dev` (still at 1); `SET 7 3` makes version 3 `{5:10, 7:3}`. `MERGE main` from `dev`: heads 3 and 2 have common ancestors `{1, 0}`, so the base is 1 with `B = {5:10}`, `O = {5:10, 7:3}`, `T = {5:20}`. Key 5: `O == B`, take `T = 20`. Key 7: `T == B` (both absent), keep `O = 3`. No conflict, so version 4 with parents `(3, 2)` is created and `dev` moves to 4. Then `SUM 1 10 = 23`, `KTH 2 = 7 3`, `HGET 1 5 = 10`, `DIFF main = 1` (only key 7 differs), `HEAD = 4`.
 
----
+## What I tried
 
-## 2. How a version is stored
+Tried copying the map per version first; too much memory. Persistent segment tree roots with count, sum and hash per node handle DIFF, MERGE and PICK.
+
+## Solution
+
+### How a version is stored
 
 The program reads all commands first, collects every key that appears in `SET` or `DEL`, and sorts the distinct keys once (`keys[0..K-1]`, with a sentinel `4000000000` appended so `K >= 1`). A leaf of the tree covers 16 consecutive keys: block index `idx >> 4`, slot `idx & 15`, and `N = ceil(K/16)` leaves.
 
@@ -284,9 +284,7 @@ Hashes make whole subtrees comparable: `leafh(idx, val)` hashes one stored pair 
 
 ![No Common ground: compressed keys, 16-slot blocks, path copying, node fields and rollback](assets/06-tree.png)
 
----
-
-## 3. Versions, merge base, three-way merge and PICK
+### Versions, merge base, three-way merge and PICK
 
 Versions form a DAG: `SET`, `DEL` and `PICK` versions have one parent (`p1`), `MERGE` versions have two (`p1` = the current branch's previous head, `p2` = the source branch's head), and version 0 has none. For `MERGE name`, the merge base is the common ancestor of the two heads with the greatest version id. Because ids grow with every created version, marking all ancestors of both heads with bit 1 and bit 2 and scanning ids from `max(head)` downwards finds that base at the first id carrying both bits.
 
@@ -296,9 +294,7 @@ The code performs the merge directly on the persistent trees (`m3(b, o, t)`): if
 
 ![No Common ground: sample version DAG, merge base, three-way rules, m3 shortcuts and the sample merge](assets/07-merge.png)
 
----
-
-## 4. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted C++ program is `solve/no-common-ground/solve.cpp`. The submitted text was reformatted (the long one-line statements were wrapped, indentation kept); the logic is unchanged, 425 lines became 485. Eight figures show the whole file with each block highlighted and explained in the matching numbered box.
 
@@ -373,17 +369,13 @@ The accepted C++ program is `solve/no-common-ground/solve.cpp`. The submitted te
 - **3. PICK.** `v` is the picked version; `B = root[p1[v]]`, `O = root[hv]`, `T = root[v]`. Same `m3` and same rollback; on success the new version has only the current head as parent and prints `PICKED nv`.
 - **4. End.** End of the switch, the command loop and `main`.
 
----
-
-## 5. Running it in an online compiler
+### Running it in an online compiler
 
 The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample input; the output matches the statement exactly (`0`, `1`, `OK`, `2`, `OK`, `3`, `MERGED 4`, `23`, `7 3`, `10`, `1`, `4`):
 
 ![Try It Online: the accepted C++ source, the sample stdin and the sample stdout](assets/16-online-compiler.png)
 
----
-
-## 6. Testing
+### Testing
 
 The test script `solve/no-common-ground/run_tests.py` (which runs `work/no-common-ground/scr/test_solve.py`) compiles and runs the source through the Compiler Explorer (godbolt.org) API with `g++ 13.2 -O2` and compares it with an independent Python reference that stores every version as a plain `dict` (copied on write), computes merge bases by walking parent links and intersects the ancestor sets, and applies the three-way rules literally with a unique `ABSENT` sentinel.
 
@@ -427,15 +419,11 @@ largeC : q=100000, 1000-key conflict, exec 302 ms, 6772 output lines checked (st
 total time 46 s; RESULT: sample, 19 edge cases, 60 small + 20 medium random, q=1500 full, q=100000 performance and q=100000 conflict tests all passed
 ```
 
----
-
-## 7. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted (105 solves). Solver: `solve/no-common-ground/solve.cpp`. Test scripts, capture scripts and figure sources are in `work/no-common-ground/`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - Persistent segment trees over compressed keys give every version its own root while sharing untouched subtrees, so `SET` and `DEL` cost `O(log N)` new nodes plus one 16-slot block, and historical queries are just a lookup starting from another root.
 - Packing 16 keys per leaf keeps the node count low (about 12 levels for 50,000 keys) and makes a leaf a small fixed-size mask plus a value array; hashing leaves by summing per-key hashes makes updating `h` in `O(1)`.
@@ -444,3 +432,7 @@ The source was submitted through the challenge form and accepted (105 solves). S
 - Bump allocation plus saving `ncnt`/`bcnt` before a merge gives an exact rollback for failed merges and picks; no partially built nodes or blocks can leak into later versions.
 - "Absent" must be a distinct value from 0 everywhere (merge rules, `DIFF`, `GET`), and a no-op `SET`/`DEL`/`MERGE`/`PICK` still consumes a version id, while a failed one consumes none; testing those two rules separately caught nothing here but they are the easiest places for a persistent structure to go wrong.
 - Writing an independent reference that copies dictionaries is slow but simple, and it is the right oracle for a structure this intricate: 19 hand-written cases plus 80 random sequences agreed on every output line.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/no-common-ground/`.

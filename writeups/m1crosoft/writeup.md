@@ -1,14 +1,10 @@
-# M1cro$oft - idktheCTF 2026
+# M1cro$oft
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, SAT solver
 
-**Flag:** `idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}`
-
----
-
-## 1. What we got
+## Challenge
 
 > The hardware simulator license has expired, but the spreadsheet still holds a trace of the transmission. Recover it. Flag format: idk{<64 lowercase hexadecimal characters>}
 
@@ -20,9 +16,13 @@ There is no macro, no VBA project and no external link in the file. `unzip -l` s
 
 Everything else sits in 15,660 hidden rows.
 
----
+## What I tried
 
-## 2. The sheet is a netlist
+Opened the workbook: it is a clocked NAND/NOR netlist. Ran the frames with the default route, then used a SAT model to recover the route bits.
+
+## Solution
+
+### The sheet is a netlist
 
 Unzipping the workbook and reading the formulas row by row gives a clocked logic circuit flattened into column B:
 
@@ -44,9 +44,7 @@ The inputs are packed into a few cells:
 
 The outputs are the first 20 slave bits, B721..B740: E20, E18 `FRAME OK`, E19 `FRAME ERROR`, B724 (byte strobe), D18 (byte, B725..B732), F18 `DRAIN`, and F19 `FRAMES` (a 7-bit count).
 
----
-
-## 3. Frames, lanes and CRC-8
+### Frames, lanes and CRC-8
 
 Each ROM frame is 57 symbols: one 0 symbol (sync) followed by 56 data symbols. A data symbol is a 3-bit value 4..7, which is `1 OR (laneA << 1) OR laneB`; the receiver samples the bit of the lane selected by B28. That gives 56 bits per frame, and 56 bits are seven bytes read MSB first:
 
@@ -58,9 +56,7 @@ Each ROM frame is 57 symbols: one 0 symbol (sync) followed by 56 data symbols. A
 
 Frame 0 decodes to `96 42 00 be 8a 00 7a` on lane A and `96 42 00 be aa 00 d4` on lane B. Both are valid CRC-8 frames with index 00. That holds for all 64 frames on both lanes: every frame has a valid CRC-8 and the index counts 0..63. The 64 frames use 3,648 symbols; the ROM ends with 34 zeros: the sync at J[3648], the 32 zeros consumed by the drain frames, and one spare.
 
----
-
-## 4. Running the circuit with the default route
+### Running the circuit with the default route
 
 I extracted the netlist from the XML and implemented the 162-tick frame model in Python (`solve/m1crosoft/solve.py`). With the default `ROUTE` of 64 A characters and `BATCH` = 1 the receiver reports 64 `FRAME OK`, 0 `FRAME ERROR`, F19 = 64, and then stops: `DRAIN` (F18) never becomes 1, the byte strobe B724 is never set, K22:K55 stay empty and `SESSION` stays empty.
 
@@ -68,9 +64,7 @@ I extracted the netlist from the XML and implemented the 162-tick frame model in
 
 The same happens with 64 B characters, with an alternating AB route, and with `BATCH` = 0 and either manual lane. `FRAME OK` is only the CRC-8 and frame-number check, and both lanes carry valid frames, so the status cell cannot tell the route apart. The route is what the receiver does with the frame contents after the CRC check.
 
----
-
-## 5. What the frames do to the 32-byte buffer
+### What the frames do to the 32-byte buffer
 
 The capture cells are fed by a 32-byte buffer: 256 state bits (Q93..Q100, Q129..Q328, Q594..Q641) read through a 32:1 mux per bit, selected by the 5-bit counter Q58..Q62 during drain. The two opcodes split the 64 frames in two groups.
 
@@ -87,9 +81,7 @@ The drain next-state logic checks the frame counter (F19 = 63), the sticky flags
 
 ![the 64-frame pipeline: 48 write frames, 16 check frames, 32 drain frames](assets/04-pipeline.png)
 
----
-
-## 6. Recovering the route with SAT
+### Recovering the route with SAT
 
 The only unknown is the 64-character route: one bit per frame, choosing lane A or lane B. That is 2^64 routes, and the 48 write frames plus the 16 check frames mix those bits through the 32-byte buffer, so guessing or local search is hopeless.
 
@@ -101,9 +93,7 @@ AAAAAAABABAAAAABBBABAABBBBBBBBBBABBABABBBBABBAABAAABBAABBBABABBB
 
 The route has 29 A characters and 35 B characters. Flipping any single character I tried (0-based positions 0, 10, 24, 47, 48 and 63) keeps the 64 `FRAME OK` and 0 `FRAME ERROR` status but loses the drain, which is why the status display never gives the route away.
 
----
-
-## 7. Flag
+### Solver and verification
 
 Replaying the route through the extracted netlist gives `FRAME OK #64` with `DRAIN = 1` at frame 3649, then 32/32 captured bytes on frames 3650..3681:
 
@@ -114,17 +104,11 @@ Replaying the route through the extracted netlist gives `FRAME OK #64` with `DRA
 
 `SESSION` is their 64-character hex string, so the flag is:
 
-```
-idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}
-```
-
 ![terminal: the solver with the recovered route captures 32 bytes and prints the flag](assets/05-solver.png)
 
 Solver: `solve/m1crosoft/solve.py` (attached): extracts the netlist from the workbook, replays the recovered route for the 3682 spreadsheet frames, decodes the first ROM frame on both lanes, checks the 64 FRAME OK, the DRAIN state and the 32 capture strobes, and prints the 32 bytes and the flag. The route itself is in `solve/m1crosoft/route.txt`; the SAT model that produced it treats the 64 route characters as unknowns and asserts the capture condition. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - A spreadsheet can be a netlist: this workbook has 692 master/slave flip-flops and 14,266 gates in hidden rows, no macros and no external links.
 - The 162-tick frame with master loading at phase 83..161 and slave at phase 0..77 is how the sheet gets a clock out of iterative recalculation; the state advances once per frame.
@@ -132,3 +116,9 @@ Solver: `solve/m1crosoft/solve.py` (attached): extracts the netlist from the wor
 - The 3-bit ROM symbols are a valid bit plus one bit per lane, and the route is one lane bit per 57-symbol frame; 64 frames give 64 route bits.
 - 64 unknown bits are far too many to brute force but small for SAT: bit-blast the gates, leave the route free and constrain the capture.
 - The 16 check frames and the sticky error flag Q690 are the gate before DRAIN; the flag only appears when the 32-byte buffer satisfies them.
+
+## Flag
+
+```
+idk{791e4da650212d4b62bcf3e3775643945cfafb0338933f8edae8ba9e83c0034f}
+```

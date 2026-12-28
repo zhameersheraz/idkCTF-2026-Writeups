@@ -1,14 +1,10 @@
-# Qidong Yuanshen - idktheCTF 2026
+# Qidong Yuanshen
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc/Forensics |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, NumPy, Numba, zstandard
 
-**Flag:** `idk{c4e29708f2a96c30901efbe08dfdf5db}`
-
----
-
-## 1. What we got
+## Challenge
 
 > You click Launch. The screen flashes white.
 >
@@ -35,9 +31,13 @@ Misc/Forensics, 300 points, 89 solves (the dialog shows the title as "Qidòng Yu
 
 ![the Qidong Yuanshen challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The dump format
+Parsed the dump and walked the five roots; four fail the checks. Root 1 gives the leyline map, the tree reduction and the gate pair.
+
+## Solution
+
+### The dump format
 
 Decompressing `irminsul_dump.raw.zst` gives 67,256,320 bytes, i.e. exactly 16,420 pages of 4,096 bytes. Page 0 is a header that carries the whole specification as a 4,029-byte ASCII hint ("teyvat frame ledger v5"):
 
@@ -66,9 +66,7 @@ The plaintext is one zstd frame holding `u64le leyline_len`, `u64le archon_len`,
 
 ![Qidong Yuanshen: dump layout, page-table entry bits, root walk results and keystream](assets/02-dump-format.png)
 
----
-
-## 3. Walking the five roots
+### Walking the five roots
 
 Five candidate roots are given. Walking all of them gives:
 
@@ -86,9 +84,7 @@ Three roots give a clean walk and a valid zstd payload, but only root 1 reduces 
 
 Root 1 gives `K = 12775` chunks, a 234,742,253-byte zstd frame, `leyline_len = 234,741,676`, `archon_len = 561`, and both embedded CRCs check out.
 
----
-
-## 4. The leyline map and `lam`
+### The leyline map and `lam`
 
 `leyline_map.bin` (`IRML`, version 2, tier 1, flags 0) has `n = 2,000,000` nodes, `nrec = 10,670,067` records and a 120-digit decimal string `bob`. After the 56-byte target list come the records: `u32le u`, `u32le v`, seven `u16le` weights `w[0..6]`, then a `u32le` crc32. Records repeat edges: for each unordered pair `{u, v}` the true weight vector is the per-position XOR of all payloads of that pair.
 
@@ -113,9 +109,7 @@ lam = SHA256(b"irminsul" || u64le(gamma) || u64le(U) || u64le(R_0..R_6))
 
 and `SHA256(b"beta" + lam)` equals the 32-byte `beta` field of `archon_params.bin`, which confirms the walk, the reduction, the spanning tree and all seven path-sum counts at once.
 
----
-
-## 5. The archon parameters, cores and the flag
+### The archon parameters, cores and the flag
 
 `archon_params.bin` (`ARCN`, 561 bytes, version 4, tier 1) holds `u128be n`, `u128be A`, `beta`, `alpha`, `SHA256(b"alpha" + bytes([alpha]))`, eight header bytes `[k, nvars, 12, 32, 20, 16, minus, m] = [4, 64, 12, 32, 20, 16, 2, 14]`, `u16le poly = 0x11d`, the 56-byte `tprime`, `SHA256(tprime)`, four 32-byte core hashes, `whip_cnt = 0`, `core_cnt = 0` and a crc32.
 
@@ -166,9 +160,7 @@ flag = "idk{" + SHA256(mat).hexdigest()[:32] + "}"
 
 ![Qidong Yuanshen: leyline map to lam, gate pair, roots, whip, cores and flag](assets/05-archon.png)
 
----
-
-## 6. Verifying without Sage
+### Verifying without Sage
 
 `chall.sage` cannot be run here (no Sage) and it expects `archon_params.bin` in the handout directory, which is not shipped; that blob only exists after decrypting the dump. So the checker's assertions were re-implemented in plain Python (`solve/qidong-yuanshen/solve.py`). Every value that can be tested against a hash stored in the blob matches:
 
@@ -185,19 +177,11 @@ The full solver run (one command, about 61 s, including the numba centroid decom
 
 ![terminal: the complete solver run ending in the flag](assets/04-solve.png)
 
----
-
-## 7. Flag
-
-```
-idk{c4e29708f2a96c30901efbe08dfdf5db}
-```
+### Solver and verification
 
 Solver: `solve/qidong-yuanshen/solve.py` (needs `numpy`, `numba`, `zstandard`): `python solve.py <handout_dir>` reads the zst dump, walks all five roots, picks the spanning-tree payload, counts `R_0..R_6`, derives `lam`, the gate pair, the roots, the cores and the flag. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - The first page of the dump is a self-describing format hint; reading it before writing any parsing code turned a 67 MB blob into a clear pipeline: frames, page tables, walk, keystream, zstd, `IRML` + `ARCN`.
 - Decoys are cheap when the key is the walk itself: the same 12,775 ordinals exist under a second tag bit (root 15383), and two small complete instances (15415, 15918) decrypt and parse perfectly but fail the spanning-tree invariant after duplicate-edge reduction.
@@ -207,3 +191,9 @@ Solver: `solve/qidong-yuanshen/solve.py` (needs `numpy`, `numba`, `zstandard`): 
 - `lam` pins the whole tree computation through `beta`, and the cores are pinned by `core_hash_i`; `V · f_minus == tprime` plus `tph` closes the loop. Re-implementing `chall.sage`'s checks in Python was enough to be confident in the flag even without Sage or `archon_params.bin`.
 - Fermat with `a = ceil(sqrt(n))` factored `n` in zero steps because `abs(p - q) < 2^256`; both primes are `3 mod 4`, which makes the four square roots of `A` immediate via CRT.
 - For `u^2 + u = f` in `GF(2^8)` the kernel is `{0, 1}`, so each of the 12 equations has exactly two roots; `2^12` candidates per member is small enough to brute force, and the two extra linear rows plus the core hash leave exactly one.
+
+## Flag
+
+```
+idk{c4e29708f2a96c30901efbe08dfdf5db}
+```

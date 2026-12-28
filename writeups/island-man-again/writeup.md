@@ -1,14 +1,10 @@
-# Come on.. not Island Man again! - idktheCTF 2026
+# Come on.. not Island Man again!
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, gpg
 
-**Flag:** `idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Investigate the Epstein contacts PDF for hidden data he may have stored inside.
 
@@ -16,9 +12,13 @@ Misc/forensics, 300 points, 135 solves, author zemi. The handout is `contracts.p
 
 ![the Come on.. not Island Man again! challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Inside the PDF
+Searched the 95-page PDF for text and hidden data. Page 94 carries the XOR key, the trailer comment the passphrase and an appended OpenPGP blob.
+
+## Solution
+
+### Inside the PDF
 
 The 95 pages are scanned page images with an OCR text layer on top: 92 images are 1584x1224 JPEGs and the last three handwritten pages are 1039x1344 JPEGs. The file has 98 image XObjects, 4,839 structure elements and 5,285 objects. There are no embedded files, no annotations (`/Annots` is empty), no JavaScript, no links, and no XMP fields beyond the LibreOffice metadata.
 
@@ -38,9 +38,7 @@ The same text is in the page text layer and in the extra content stream (stream 
 
 ![terminal: PDF inspection, page 94 has five content streams and the text layer ends with XOR_KEY GHISLAINE](assets/03-inspect.png)
 
----
-
-## 3. The trailer comment
+### The trailer comment
 
 At the end of the file, after the trailer and `startxref`, there is a PDF comment right before `%%EOF`:
 
@@ -59,9 +57,7 @@ The comment holds 17 bytes of hex. XORing them with the page 94 key `GHISLAINE` 
 
 XORing the bytes after `%%EOF` directly with `GHISLAINE` or with `stormcellardoor42` gives random-looking bytes, so the appended data is not a plain XOR ciphertext.
 
----
-
-## 4. The appended OpenPGP blob
+### The appended OpenPGP blob
 
 Immediately after `%%EOF` there is a newline (`0x0a`) followed by 133 more bytes:
 
@@ -82,9 +78,7 @@ The blob has to start at `0x8c`, not at the newline after `%%EOF`; starting at t
 
 ![terminal: the 133-byte OpenPGP blob after %%EOF, gpg reports AES256.CFB and prints vqx{...}](assets/05-gpg.png)
 
----
-
-## 5. ROT13 + ROT5
+### ROT13 + ROT5
 
 The plaintext is still encoded: `vqx{...}` becomes `idk{...}` under ROT13 on letters, and the digits are shifted by ROT5 (9 to 4, 6 to 1, 2 to 7, 5 to 0, 8 to 3, 0 to 5). The result is the flag.
 
@@ -92,26 +86,24 @@ The plaintext is still encoded: `vqx{...}` becomes `idk{...}` under ROT13 on let
 
 ![the solve chain: trailer comment, passphrase, OpenPGP blob, ROT13/ROT5, flag](assets/07-chain.png)
 
----
-
-## 6. Flag
+### Solver and verification
 
 The decoded 64-character string is the flag:
-
-```
-idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}
-```
 
 ![terminal: solver output, from the XOR passphrase to the decrypted blob and the flag](assets/08-solver.png)
 
 Solver: `solve/island-man-again/solve.py` (attached): reads `contracts.pdf`, pulls the XOR key from the page text (`XOR_KEY GHISLAINE`), XORs the `/Hidden` trailer comment to recover `stormcellardoor42`, slices the OpenPGP blob after `%%EOF` starting at `0x8c`, decrypts it with `gpg` in a temporary home using the passphrase, applies ROT13 to letters and ROT5 to digits and checks the flag. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - A PDF trailer can carry a plain-text comment before `%%EOF`, and readers ignore bytes appended after `%%EOF`; both are easy places to hide data without breaking the document.
 - The page 94 clue is real text in an added content stream, so it also shows up in the OCR text layer even though it is drawn in a white box over a redaction bar.
 - A 17-byte hex comment XORed with a 9-byte key is enough to hide a passphrase; the key was visible on the page and the comment was in the trailer.
 - The appended blob looked like random bytes until the first byte after the newline was read as an OpenPGP old-format packet header (`0x8c`, tag 3). `gpg` then handled the AES-256 session key and the integrity-protected data packet.
 - ROT13 on letters plus ROT5 on digits (ROT18) keeps the `{...}` shape and turns `vqx{...}` into `idk{...}`.
+
+## Flag
+
+```
+idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}
+```

@@ -1,14 +1,10 @@
-# optimization2 - idktheCTF 2026
+# optimization2
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, objdump
 
-**Flag:** `idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}`
-
----
-
-## 1. What we got
+## Challenge
 
 > I've saved so much time through compiler optimization. I've saved so much memory through stripping. But you're going to spend so much time because of it.
 
@@ -16,9 +12,13 @@ Rev, 200 points, 187 solves, created by pork_roast/Highest-Climber. Two files: `
 
 ![the optimization2 challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. A stripped binary
+The binary is stripped, so I read scramble from the disassembly. It is a mix, an affine multiply and an LFSR, all invertible word by word.
+
+## Solution
+
+### A stripped binary
 
 There is no `.symtab` this time: only `.dynsym`, with `printf`, `fgets`, `memmove`, `sprintf` and `stdin`. `.rodata` still holds `Enter flag: `, `%s` and `%02x`, and the entry point 0x1080 loads `main` at 0x1169 before calling `__libc_start_main`. `main` is the same wrapper as in the first two challenges: `fgets(buf, 0x41, stdin)`, `scramble(buf, out)` at 0x12f0, `printf("%s", out)`.
 
@@ -32,9 +32,7 @@ What changed is the code itself. It is optimized: `scramble` keeps everything in
 | 0x12a0 | 64-byte state mix |
 | 0x12f0 | `scramble` |
 
----
-
-## 3. Reading scramble
+### Reading scramble
 
 The mix at 0x12a0 is the simplest part. It updates the 64-byte state in place:
 
@@ -69,9 +67,7 @@ After the eight words, the 64-byte state is printed as 128 hex characters, which
 
 The bit shift is a 64-bit LFSR. With `bits[0]` as the MSB, the taps are bits 50, 42, 29, 28, 20, 18, 12 and 0 of the word, so one step is `w = (parity(w & FEED) << 63) OR (w >> 1)` with `FEED` holding those eight bits. The loop counts are large (up to about 10^6 per word, printed by the solver), which is the "spend so much time" part of the description.
 
----
-
-## 4. Inverting it
+### Inverting it
 
 Every step is a bijection, so the whole thing is undone in reverse, word by word from 7 down to 0:
 
@@ -83,23 +79,21 @@ Every step is a bijection, so the whole thing is undone in reverse, word by word
 
 ![running the solver](assets/02-solver.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 64 bytes are the flag:
 
-```
-idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}
-```
-
 Solver: `solve/optimization2/solve.py` (attached): reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - Stripping removes the names, not the structure: `_start` still passes `main` to `__libc_start_main`, and the two bit-array helpers and the mix are found from the calls inside `scramble`.
 - Optimized code hides the intent: `memmove(bits + 1, bits, 63)` inside a loop is a 1-bit shift register, and eight XORs at fixed bit positions are an LFSR feedback polynomial. In the unoptimized versions the same loop would have been obvious array code.
 - The iteration counts are masked to 20 bits and differ per word (up to about 10^6), so a naive loop over every step would be slow; affine composition and GF(2) matrix exponentiation do each word in microseconds.
 - The inverse order matters: forward is mix, multiply, mix, LFSR per word, so backwards it is LFSR, mix, multiply, mix for word 7 first, then word 6, and so on.
+
+## Flag
+
+```
+idk{G3tT1ng_f4stEr_f0R_m3_4nd_S10w3r_For_y0U_7cb495cd50e9082f15}
+```

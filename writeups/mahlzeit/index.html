@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mahlzeit · idktheCTF 2026 write-up · zham</title>
+<title>[Forensics] Mahlzeit — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A rogue USB keyboard, bash line editing and an encrypted archive. Forensics, 400 pts, 84 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/mahlzeit/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Mahlzeit · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Forensics] Mahlzeit — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A rogue USB keyboard, bash line editing and an encrypted archive. Forensics, 400 pts, 84 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/mahlzeit/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/mahlzeit.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mahlzeit · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Forensics] Mahlzeit — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A rogue USB keyboard, bash line editing and an encrypted archive. Forensics, 400 pts, 84 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/mahlzeit.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-usb-capture-and-the-rogue-device">2. The USB capture and the rogue device</a></li><li class="toc-h2"><a href="#3-a-german-keyboard-and-a-lunch-break">3. A German keyboard, and a lunch break</a></li><li class="toc-h2"><a href="#4-held-keys-the-line-that-openssl-actually-got">4. Held keys: the line that openssl actually got</a></li><li class="toc-h2"><a href="#5-the-drive-fat32-timestamps-and-the-shredded-key">5. The drive: FAT32, timestamps and the shredded key</a></li><li class="toc-h2"><a href="#6-decrypting-the-archive">6. Decrypting the archive</a></li><li class="toc-h3"><a href="#the-same-decryption-in-cyberchef">The same decryption in CyberChef</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-usb-capture-and-the-rogue-device">The USB capture and the rogue device</a></li><li class="toc-h3"><a href="#a-german-keyboard-and-a-lunch-break">A German keyboard, and a lunch break</a></li><li class="toc-h3"><a href="#held-keys-the-line-that-openssl-actually-got">Held keys: the line that openssl actually got</a></li><li class="toc-h3"><a href="#the-drive-fat32-timestamps-and-the-shredded-key">The drive: FAT32, timestamps and the shredded key</a></li><li class="toc-h3"><a href="#decrypting-the-archive">Decrypting the archive</a></li><li class="toc-h3"><a href="#the-same-decryption-in-cyberchef">The same decryption in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-usb-capture-and-the-rogue-device">2. The USB capture and the rogue device</a></li><li class="toc-h2"><a href="#3-a-german-keyboard-and-a-lunch-break">3. A German keyboard, and a lunch break</a></li><li class="toc-h2"><a href="#4-held-keys-the-line-that-openssl-actually-got">4. Held keys: the line that openssl actually got</a></li><li class="toc-h2"><a href="#5-the-drive-fat32-timestamps-and-the-shredded-key">5. The drive: FAT32, timestamps and the shredded key</a></li><li class="toc-h2"><a href="#6-decrypting-the-archive">6. Decrypting the archive</a></li><li class="toc-h3"><a href="#the-same-decryption-in-cyberchef">The same decryption in CyberChef</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}</code>
-    <button class="copy-btn" type="button" data-copy="idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-usb-capture-and-the-rogue-device">The USB capture and the rogue device</a></li><li class="toc-h3"><a href="#a-german-keyboard-and-a-lunch-break">A German keyboard, and a lunch break</a></li><li class="toc-h3"><a href="#held-keys-the-line-that-openssl-actually-got">Held keys: the line that openssl actually got</a></li><li class="toc-h3"><a href="#the-drive-fat32-timestamps-and-the-shredded-key">The drive: FAT32, timestamps and the shredded key</a></li><li class="toc-h3"><a href="#decrypting-the-archive">Decrypting the archive</a></li><li class="toc-h3"><a href="#the-same-decryption-in-cyberchef">The same decryption in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>A visitor sat at our release engineer's unlocked workstation for about two minutes at lunch. They left with the USB stick they plugged in. We happened to be capturing USB traffic for a keyboard driver bug, so we have the whole visit. Answer the incident team's questions to get the flag.</p>
 </blockquote>
@@ -114,8 +104,10 @@
 </ol>
 <p><code>ir_questions.py</code> is also a local oracle: <code>verdict(i, answer)</code> normalizes one answer and compares its scrypt digest, so every candidate can be checked offline. Only when all ten are right does <code>open_flag()</code> derive a key from the ten normalized answers and decrypt the flag box.</p>
 <figure class="shot"><img alt="the Mahlzeit challenge dialog" decoding="async" height="590" loading="lazy" src="/assets/mahlzeit/01-challenge.webp" width="464"/></figure>
-
-<h2 id="2-the-usb-capture-and-the-rogue-device">2. The USB capture and the rogue device</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Opened the USB capture and found a rogue HID keyboard. Replaying the German-layout keystrokes and the SCSI writes rebuilds the drive and the archive passphrase.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-usb-capture-and-the-rogue-device">The USB capture and the rogue device</h3>
 <p><code>capture.pcapng</code> is pcapng with one interface of linktype 220 (<code>USB_LINUX_MMAPPED</code>), 8,396 packets from 12:30:04.529 to 12:46:52.913 UTC. Each packet is a 64-byte <code>mon_bin_hdr</code> (id, type S/C, xfer type, endpoint, device, bus, flags, timestamp, status, length, len_cap, 8-byte setup, ...) followed by the data; the setup packet lives inside the header.</p>
 <p>There are four devices on the bus:</p>
 <div class="table-wrap"><table>
@@ -151,8 +143,7 @@
 </table></div>
 <p>Device 7 is the stick the visitor plugged in. Its device descriptor is <code>12 01 00 02 00 00 00 40 81 07 67 55 26 01 01 02 03 01</code>: VID <code>0x0781</code>, PID <code>0x5567</code>, strings "SanDisk", "Cruzer Blade", and a serial number. Its configuration has two interfaces: interface 0 is mass storage (class 08/06/50, bulk-only, 512-byte endpoints 0x02 and 0x81) and interface 1 is a HID boot keyboard (class 03/01/01, interrupt IN 0x83, 8 bytes, a standard boot-keyboard report descriptor). It is a BadUSB stick: a real SanDisk controller plus a hidden keyboard that types the payload.</p>
 <p>So Q1 is <code>0781:5567</code>.</p>
-
-<h2 id="3-a-german-keyboard-and-a-lunch-break">3. A German keyboard, and a lunch break</h2>
+<h3 id="a-german-keyboard-and-a-lunch-break">A German keyboard, and a lunch break</h3>
 <p>The HID reports are 8-byte boot-keyboard reports (modifier byte, reserved, six keycodes). The first thing the rogue keyboard does at 12:41:01.330 is press LCtrl+LAlt+T (<code>05</code> then key <code>0x17</code>), which opens a terminal on this desktop. The text that follows only makes sense with a German QWERTZ layout: Y and Z are swapped, Shift+2 is <code>"</code>, Shift+4 <code>$</code>, Shift+7 <code>/</code>, Shift+8 <code>(</code>, Shift+9 <code>)</code>, Shift+0 <code>=</code>, AltGr+<code>&lt;</code> is <code>|</code>, AltGr+<code>+</code> is <code>~</code>, AltGr+Q is <code>@</code>, and 0x36 is <code>,</code> while 0x37 is <code>.</code>.</p>
 <p>Two more details are easy to miss:</p>
 <ul>
@@ -161,8 +152,7 @@
 </ul>
 <p>CapsLock and NumLock come from the keyboard LED output reports (<code>SET_REPORT</code>, bmRequestType 0x21, wValue 0x0200, one byte: bit0 NumLock, bit1 CapsLock). At plug-in the LEDs are 0x03, so CapsLock was left on by the engineer, who had typed <code>MAHLZEIT</code> on the real keyboard at 12:30:27 (<code>bin kurz essen, bis gleich</code> before that, with a couple of backspaces). The payload turns CapsLock off, types <code>$</code>, turns it on for <code>USER</code>, off, on for <code>CONF-SWAG</code>, and off again before Enter.</p>
 <p>The rogue device types five command lines. The first is <code>cd /media/$USER/CONF-SWAG</code> (with CapsLock toggles for the capitals). The second is <code>openssl rand -hex 32 &gt; k</code>. The third is a decoy that is cancelled with Ctrl+C: a full <code>tar czf - -C ~ .ssh .aws .config/gh | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass "pass:$(cat k)"...</code> line, no Enter. The fourth is the real one, typed in a hurry with random noise after the passphrase and repaired with Backspace, Ctrl+W and Ctrl+Y. The last three are <code>openssl pkeyutl -encrypt -pubin -inkey .sys/pub.pem -in k -out .sys/k.bin</code> (recalled from history with Up Up, Home, Right x8, DEL x16), <code>shred -n1 -z -u k</code>, and <code>cd; history -c; exit</code>.</p>
-
-<h2 id="4-held-keys-the-line-that-openssl-actually-got">4. Held keys: the line that openssl actually got</h2>
+<h3 id="held-keys-the-line-that-openssl-actually-got">Held keys: the line that openssl actually got</h3>
 <p>The HID reports only show a key going down and later coming up. When a key is held, the host repeats it: with the GNOME defaults of 500 ms delay and 30 ms period, three keys in this capture auto-repeat although each appears as one press:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -210,8 +200,7 @@
 </code></pre></div>
 <p>The path from the noise to the passphrase is the part that took the longest. My first guess was that the passphrase is just the key: Q9 rejected it and the archive did not decrypt. A zsh model of Ctrl+W (which kills back to the start of the word using <code>$WORDCHARS</code>) gave only the key, the key plus a space, <code>$ (cat k)</code> or an empty substitution, none of which matched. Only the bash <code>unix-word-rubout</code> model with the held Left key and the yank reproduced the exact passphrase, and the checker accepted it.</p>
 <figure class="shot"><img alt="HID reports to passphrase: German dead keys, held keys, bash Ctrl+W and Ctrl+Y" decoding="async" height="820" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/03-keystrokes.webp" srcset="/assets/mahlzeit/03-keystrokes-720.webp 720w, /assets/mahlzeit/03-keystrokes.webp 1280w" width="1280"/></figure>
-
-<h2 id="5-the-drive-fat32-timestamps-and-the-shredded-key">5. The drive: FAT32, timestamps and the shredded key</h2>
+<h3 id="the-drive-fat32-timestamps-and-the-shredded-key">The drive: FAT32, timestamps and the shredded key</h3>
 <p>The mass-storage interface is SCSI bulk-only: a 31-byte CBW (<code>USBC</code>), a data phase, and a 13-byte CSW (<code>USBS</code>). READ(10) and WRITE(10) carry an LBA and a sector count; replaying the writes in order rebuilds the drive. The partition starts at LBA 2048: FAT32, 16 sectors per cluster, 32 reserved sectors, two FATs of 14,649 sectors, root cluster 2, data at LBA 31378.</p>
 <ul>
 <li>Q2: the boot sector's label field is <code>CONF-SWAG</code> (the directory entry's short name looks odd because the label is 9 characters).</li>
@@ -221,8 +210,7 @@
 <li>Q8: <code>k</code> was created by <code>openssl rand -hex 32 &gt; k</code> and lived in cluster 11. <code>shred -n1 -z -u k</code> overwrote the cluster with random bytes and then zeros and unlinked the entry, but the original write at 12:41:11.730 is still in the capture: 64 hex characters and a newline. The key is <code>daae0c607a7c10bbd468fd2ae60ee17d3d82e392d27f2367f18c1f3c14b86c2a</code>.</li>
 </ul>
 <figure class="shot"><img alt="timeline of the drive writes and the clock offset" decoding="async" height="620" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/04-timeline.webp" srcset="/assets/mahlzeit/04-timeline-720.webp 720w, /assets/mahlzeit/04-timeline.webp 1280w" width="1280"/></figure>
-
-<h2 id="6-decrypting-the-archive">6. Decrypting the archive</h2>
+<h3 id="decrypting-the-archive">Decrypting the archive</h3>
 <p>With the passphrase from Q9, the archive decrypts at 482000 PBKDF2-HMAC-SHA256 iterations with AES-256-CBC (salt <code>ef7e16d9ac317ca1</code>) to a gzip stream, and the tar inside holds what the payload took from the home directory:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -260,8 +248,7 @@
 <figure class="shot"><img alt="CyberChef: Derive PBKDF2 key with the Q9 passphrase, salt and 482000 iterations" decoding="async" height="902" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/05-cyberchef-pbkdf2.webp" srcset="/assets/mahlzeit/05-cyberchef-pbkdf2-720.webp 720w, /assets/mahlzeit/05-cyberchef-pbkdf2.webp 1600w" width="1600"/></figure>
 <figure class="shot"><img alt="CyberChef: AES Decrypt, Gunzip and Untar listing the 11 files from the archive" decoding="async" height="1127" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/07-cyberchef-untar.webp" srcset="/assets/mahlzeit/07-cyberchef-untar-720.webp 720w, /assets/mahlzeit/07-cyberchef-untar.webp 1600w" width="1600"/></figure>
 <figure class="shot"><img alt="CyberChef: AES Decrypt, Gunzip, Strings and Find/Replace showing the .aws/credentials block with AKIAP5AW4CPHDZFEACTG" decoding="async" height="930" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/06-cyberchef-credentials.webp" srcset="/assets/mahlzeit/06-cyberchef-credentials-720.webp 720w, /assets/mahlzeit/06-cyberchef-credentials.webp 1600w" width="1600"/></figure>
-
-<h2 id="7-flag">7. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>All ten answers in order:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -314,6 +301,19 @@
 </tbody>
 </table></div>
 <p><code>python3 ir_questions.py --answers answers.txt</code> prints <code>All 10 right</code> and the flag:</p>
+<figure class="shot"><img alt="terminal: solver output, ten answers and the flag" decoding="async" height="1380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/02-solver.webp" srcset="/assets/mahlzeit/02-solver-720.webp 720w, /assets/mahlzeit/02-solver.webp 1510w" width="1510"/></figure>
+<p>Solver: <code>solve/mahlzeit/solve.py</code> (attached): parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers <code>k</code> from the write before the shred, decrypts the archive and extracts the <code>[build]</code> key, then checks all ten answers with <code>ir_questions.py</code> and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>A usbmon capture is a complete record of what a USB device did: descriptors, HID reports and every mass-storage sector written. <code>shred</code> only helps if the overwrite is not captured.</li>
+<li>A held key appears once in the HID stream, but the host repeats it. The 0 key held 545 ms turned 4820 into 482000, and the Left key held 1.7 s moved the cursor 42 columns.</li>
+<li>Layout matters: on German QWERTZ the Y key is where a US keyboard has Z, so Ctrl+Z and Ctrl+Y are swapped, the keypad decimal key is a comma, and <code>^</code> and <code>´</code> are dead keys that compose with the next character.</li>
+<li>The shell's line editor is part of the evidence. bash's <code>unix-word-rubout</code> kills to whitespace and concatenates consecutive kills; zsh's <code>backward-kill-word</code> uses <code>$WORDCHARS</code> and gives a different result. The passphrase openssl got was the key plus the noise that the yank put inside the <code>-pass</code> word.</li>
+<li>Adjacent quoted strings are one shell word. <code>"pass:$(cat k)"'noise'</code> passes <code>pass:&lt;key&gt;noise</code> to openssl, tab included.</li>
+<li>CyberChef can finish the job once the passphrase is known: <code>Derive PBKDF2 key</code> (384 bits, 482000 iterations, SHA256, salt <code>ef7e16d9ac317ca1</code>) gives key and IV, then <code>AES Decrypt</code> (CBC, Hex) -&gt; <code>Gunzip</code> -&gt; <code>Untar</code> / <code>Strings</code>. It cannot parse the usbmon capture, the HID reports or the FAT image, so the capture analysis stays in code.</li>
+<li>The AWS profile that can assume the role names a <code>source_profile</code>; the access key to submit is the source profile's key, not the role's account.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -325,21 +325,8 @@
 <button class="copy-btn" data-copy="idk{th3_c4ptur3_r3m3mb3rs_wh4t_shr3d_f0rg0t_a8089bc9}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<figure class="shot"><img alt="terminal: solver output, ten answers and the flag" decoding="async" height="1380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/02-solver.webp" srcset="/assets/mahlzeit/02-solver-720.webp 720w, /assets/mahlzeit/02-solver.webp 1510w" width="1510"/></figure>
-<p class="file-note">Solver: <code>solve/mahlzeit/solve.py</code> (attached): parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers <code>k</code> from the write before the shred, decrypts the archive and extracts the <code>[build]</code> key, then checks all ten answers with <code>ir_questions.py</code> and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
-<li>A usbmon capture is a complete record of what a USB device did: descriptors, HID reports and every mass-storage sector written. <code>shred</code> only helps if the overwrite is not captured.</li>
-<li>A held key appears once in the HID stream, but the host repeats it. The 0 key held 545 ms turned 4820 into 482000, and the Left key held 1.7 s moved the cursor 42 columns.</li>
-<li>Layout matters: on German QWERTZ the Y key is where a US keyboard has Z, so Ctrl+Z and Ctrl+Y are swapped, the keypad decimal key is a comma, and <code>^</code> and <code>´</code> are dead keys that compose with the next character.</li>
-<li>The shell's line editor is part of the evidence. bash's <code>unix-word-rubout</code> kills to whitespace and concatenates consecutive kills; zsh's <code>backward-kill-word</code> uses <code>$WORDCHARS</code> and gives a different result. The passphrase openssl got was the key plus the noise that the yank put inside the <code>-pass</code> word.</li>
-<li>Adjacent quoted strings are one shell word. <code>"pass:$(cat k)"'noise'</code> passes <code>pass:&lt;key&gt;noise</code> to openssl, tab included.</li>
-<li>CyberChef can finish the job once the passphrase is known: <code>Derive PBKDF2 key</code> (384 bits, 482000 iterations, SHA256, salt <code>ef7e16d9ac317ca1</code>) gives key and IV, then <code>AES Decrypt</code> (CBC, Hex) -&gt; <code>Gunzip</code> -&gt; <code>Untar</code> / <code>Strings</code>. It cannot parse the usbmon capture, the HID reports or the FAT image, so the capture analysis stays in code.</li>
-<li>The AWS profile that can assume the role names a <code>source_profile</code>; the access key to submit is the source profile's key, not the role's account.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/mahlzeit/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/mahlzeit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 4 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/mahlzeit/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/mahlzeit/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Forensics] Mahlzeit — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Forensics] Mahlzeit — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/mahlzeit/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/mahlzeit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 4 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/mahlzeit/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/mahlzeit/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/hill-climbing/"><span class="next-dir">Older solve</span><span class="next-title">Hill_Climbing</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/personal-bombe/"><span class="next-dir">Newer solve</span><span class="next-title">Personal_Bombe</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
     </div>
   </div>

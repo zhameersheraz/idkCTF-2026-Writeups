@@ -1,18 +1,10 @@
-# Hash Puzzles 12 - idktheCTF 2026
+# Hash Puzzles 12
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** the thirty-two nonces are:
-
-```
-14ca86,19863b,04c349,191c01,0e1188,1e0167,05f622,1790dd,0e73d4,01fb58,1194a0,0c863d,0486c2,1bc3ef,05b129,04bd9b,12c9e5,04c575,095bc2,1ec63f,039993,0d0c2c,1aa755,040e86,042d23,137bcd,009f90,084479,12fcd9,0d348e,0c7423,17169f
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > Hash Puzzles 12: Carry Chain
 >
@@ -49,9 +41,13 @@ Hash puzzles, 1000 points, 96 solves, author Zemi. Dialog only, three screenshot
 
 One glyph needs care: the screenshot font draws zero with a slash, so the leading `0` of the target and the `0` in `...a830...` look like `8` at low resolution. The sum of the submitted nonces ends in `0e7b7e0b4cf7a8308a1dd067f00c7f`, which confirms the target is read with zeros there.
 
----
+## What I tried
 
-## 2. Verifying the submitted thirty-two-tuple
+Read the modular-sum rules and built the five-level Wagner builder. The level-1 lists need about 1 GB of RAM; the flag is verified by replay.
+
+## Solution
+
+### Verifying the submitted thirty-two-tuple
 
 The verifier parses the 32 nonces, checks that each is six lowercase hex characters, below 2,097,152 and pairwise distinct, then computes each lane's 120-bit value and the sum modulo 2^120:
 
@@ -61,9 +57,7 @@ The sum is `0e7b7e0b4cf7a8308a1dd067f00c7f`, exactly the target T. A second impl
 
 ![terminal: the independent check recomputes all thirty-two lanes and the sum modulo 2^120](assets/05-independent-check.png)
 
----
-
-## 3. Wagner's attack with carries
+### Wagner's attack with carries
 
 Thirty-two lanes of 120-bit values and modular addition instead of XOR. The generalized birthday attack still applies, because matching the low bits of partial sums is carry-safe: if two partial sums agree modulo `2^k`, any further additions preserve that agreement modulo `2^k`.
 
@@ -77,21 +71,13 @@ With `2^20` nonces per lane (a subset of the allowed 0..2^21-1 range), every rou
 
 ![the Wagner merge ladder for thirty-two lanes with 20-bit chunks and a final 40-bit match](assets/03-carry.png)
 
----
-
-## 4. About the builder
+### About the builder
 
 `solve/hash-puzzles-12/solve.py` contains the full Wagner builder described above (fold T into lane 0, five merge rounds, addition mod 2^120, `--verify` for the submitted flag). It was not run to completion on this machine: the level-1 output is 16 lists of about `2^20` entries (roughly 1 GB of Python integers), and the machine had less than 1 GB of free memory while this write-up was assembled. The submitted flag was verified by replay and by the independent implementation above; the builder is the same algorithm the flag was produced with.
 
----
-
-## 5. Flag
+### Solver and verification
 
 The complete submission line to paste into the challenge dialog is:
-
-```
-14ca86,19863b,04c349,191c01,0e1188,1e0167,05f622,1790dd,0e73d4,01fb58,1194a0,0c863d,0486c2,1bc3ef,05b129,04bd9b,12c9e5,04c575,095bc2,1ec63f,039993,0d0c2c,1aa755,040e86,042d23,137bcd,009f90,084479,12fcd9,0d348e,0c7423,17169f
-```
 
 It satisfies every rule: 32 comma-separated nonces, 6 lowercase hex characters each, all below 2,097,152 and pairwise distinct, lane order, no spaces, and the 32 hash values sum to `0e7b7e0b4cf7a8308a1dd067f00c7f` modulo 2^120.
 
@@ -101,12 +87,16 @@ CyberChef spot-checks four of the lanes (0, 1, 30 and 31): the 15-byte inputs (H
 
 Solver: `solve/hash-puzzles-12/solve.py` (attached, flag in `solve/hash-puzzles-12/flag.txt`): `--verify` and `--verify-file` replay a submission against the dialog rules; the default mode runs the modular-sum Wagner builder. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - Addition modulo 2^120 replaces XOR, but the generalized birthday attack still works: matching the low bits of partial sums is carry-safe, so each merge round can zero 20 more bits.
 - Folding the target into lane 0 (`H(0,n) - T mod 2^120`) turns "sum equals T" into "sum equals zero", exactly as XORing the target into lane 0 does for the XOR puzzles.
 - With 32 lanes and 120 bits, five levels of 20 + 20 + 20 + 20 + 40 bits keep the lists at about `2^20` and leave one expected solution at the end.
 - The slashed zero glyph again: the target starts with `0` and has `a830` in the middle, both easy to misread as `8`; the replayed sum settles the reading.
 - The answer is the 32 comma-separated 6-hex nonces, not an `idk{...}` flag.
+
+## Flag
+
+```
+14ca86,19863b,04c349,191c01,0e1188,1e0167,05f622,1790dd,0e73d4,01fb58,1194a0,0c863d,0486c2,1bc3ef,05b129,04bd9b,12c9e5,04c575,095bc2,1ec63f,039993,0d0c2c,1aa755,040e86,042d23,137bcd,009f90,084479,12fcd9,0d348e,0c7423,17169f
+```

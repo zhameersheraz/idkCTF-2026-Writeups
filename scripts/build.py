@@ -281,6 +281,7 @@ def md_to_html(md_text, slug):
         count=1,
         flags=re.M | re.S,
     )
+    md_text = re.sub(r"^\*\*(?:Category|Difficulty|Author or team|Tools):\*\*[^\n]*\n", "", md_text, flags=re.M)
     md_text = re.sub(r"^\s*---\s*\n", "", md_text, count=1)
 
     blocks = []
@@ -336,7 +337,7 @@ def md_to_html(md_text, slug):
 
     # the closing Flag section: code block -> spoiler, solver paragraph -> file note
     for h2 in soup.find_all("h2"):
-        if re.match(r"^\d+\.\s*(?:Flag|Result)\s*$", h2.get_text(strip=True)):
+        if re.match(r"^(?:\d+\.\s*)?(?:Flag|Result)\s*$", h2.get_text(strip=True)):
             sib = h2.find_next_sibling()
             while sib is not None and sib.name != "h2":
                 nxt = sib.find_next_sibling()
@@ -354,7 +355,7 @@ def md_to_html(md_text, slug):
 
     # the closing Notes section gets its own panel
     for h2 in soup.find_all("h2"):
-        if "Notes / what I learned" in h2.get_text():
+        if h2.get_text(strip=True) == "Why it worked" or "Notes / what I learned" in h2.get_text():
             box = soup.new_tag("div", attrs={"class": "notes-block"})
             h2.insert_before(box)
             node = h2
@@ -596,11 +597,16 @@ def build_writeup(idx, ch):
             f'<span class="next-meta">{esc(CAT_LABEL[newer["category"]])} · {newer["points"]} pts</span></a>'
         )
 
-    title = f'{ch["name"]} · idktheCTF 2026 write-up · zham'
+    forum_title = f'[{cat["name"]}] {ch["name"]} — 0xZen'
+    title = f'{forum_title} · idktheCTF 2026'
     desc = f'{ch["hook"]} {cat["name"]}, {ch["points"]} pts, {ch["solves"]} solves at idktheCTF 2026.'
     canonical = f"{SITE}/writeups/{slug}/"
     og = f"{SITE}/assets/og/{slug}.jpg"
-    spoiler = f'<div class="wu-flag">{flag_spoiler(flag)}</div>' if flag else ""
+    spoiler = ""
+    file_links.insert(
+        0,
+        f'<button class="file-link forum-title" type="button" data-copy="{esc(forum_title)}" title="Copy the forum post title">{ICON["copy"]} {esc(forum_title)}</button>',
+    )
 
     out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css?v=3">\n')
     out += topbar("")

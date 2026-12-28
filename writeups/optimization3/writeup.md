@@ -1,14 +1,10 @@
-# optimization3 - idktheCTF 2026
+# optimization3
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, objdump
 
-**Flag:** `idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Everyone knows Rivest because of RSA. A little known paper from 2001 helped me write this challenge.
 
@@ -18,9 +14,13 @@ Rev, 300 points, 161 solves, created by pork_roast/Highest-Climber. Two files: `
 
 The paper is Ron Rivest's "Permutation Polynomials Modulo 2^w" (Finite Fields and Their Applications, 2001). It characterizes when a polynomial with integer coefficients is a permutation of Z/2^w: a1 is odd, the sum of the even-degree coefficients is even, and the sum of the odd-degree coefficients (degree 3 and up) is even.
 
----
+## What I tried
 
-## 2. The binary
+Tried decoding the output directly and got a wrong count. The binary is a permutation polynomial; inverting g needs a 2^20 table and Newton lifting.
+
+## Solution
+
+### The binary
 
 There is no `.symtab`: only `.dynsym` (`printf`, `fgets`, `sprintf`, `stdin`) and the strings `Enter flag: `, `%s`, `%02x`. `_start` passes `main` at 0x1169 to `__libc_start_main`, and `main` is the same wrapper as before: `fgets(buf, 0x41, stdin)`, `scramble(buf, out)` at 0x13d0, `printf("%s", out)`. Following the call graph gives:
 
@@ -56,9 +56,7 @@ g(x) = (((x^6 & 0xa9c0) + (x^2 | 0xa8f4b) + f(x)) ^ 0x1bf0) + ((x^13 << 3) ^ 0x5
 
 `g` is not a polynomial because of the AND, OR and XOR terms, but it is a compatible bijection mod 2^64: `g(x) = x mod 2` and `g(x + 2^k) = g(x) + 2^k mod 2^(k+1)`. That was checked on random inputs and later against the binary itself.
 
----
-
-## 3. First decode and a wrong count
+### First decode and a wrong count
 
 The inverse has the same shape as in the previous challenge: for b = 7 down to 0, apply `g^-n_b` to the word and then `mix^-1`.
 
@@ -68,9 +66,7 @@ The shortcut is to split `g` into a polynomial plus a low-bit correction: `g(x) 
 
 The first full run produced 64 bytes of noise. The bug was the count formula: I had read `4b OR b` as `5b`, but the OR equals `5b` only for b = 0, 1, 2, 3, 4 and 6. For b = 5, `4*5 OR 5 = 21`, not 25, and for b = 7, `4*7 OR 7 = 31`, not 35.
 
----
-
-## 4. Checking against the binary
+### Checking against the binary
 
 To settle the count question, the `scramble` function was emulated straight from the ELF with unicorn (`work/optimization3/scr/emu.py` and the `emu*.py` scripts). The emulated `f`, `g` and `mix` match the Python versions, and reading `ebx` at the g-loop entry gives the counts `((4b OR b) * 0x4eec6) ^ 0x95caa`, confirming 7260820 for word 5 and 9549136 for word 7. With the count constants patched to 1 and 3, the emulated `scramble` also matches the model exactly.
 
@@ -80,23 +76,21 @@ With the corrected counts the solver recovers the flag in about six and a half m
 
 ![emulated scramble of the flag equals output.txt](assets/05-verify.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 64 bytes are the flag:
 
-```
-idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}
-```
-
 Solver: `solve/optimization3/solve.py` (attached): builds the 2^20 tables, inverts `g` with the polynomial split and Newton lifting, and walks the eight words backwards with `mix^-1`. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - Rivest's 2001 criterion is easy to apply: the coefficients of `f` make it a permutation polynomial mod 2^w, which is what the description was pointing at.
 - `g` is a compatible bijection rather than a polynomial, but the bitwise terms only touch low bits, so `g(x) = P(x) + C(x mod 2^20)` with `P'(x)` odd everywhere, and Newton lifting works on `P`.
 - 43.7 million inverses is the "so much time" of the challenge: with the polynomial split each `g^-1` costs about 7 microseconds, and the full decode still takes about 6.5 minutes in CPython.
 - The count bug (`4b OR b` read as `5b`) only hit two of the eight words. Emulating the actual binary was the quickest way to see the real counts and to verify the flag end to end.
+
+## Flag
+
+```
+idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}
+```

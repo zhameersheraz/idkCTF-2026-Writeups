@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laurel_Wreath · idktheCTF 2026 write-up · zham</title>
+<title>[Crypto] Laurel_Wreath — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="Laurel wreath to Julius Caesar to a Caesar shift of -3. Crypto, 100 pts, 146 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/laurel-wreath/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Laurel_Wreath · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Crypto] Laurel_Wreath — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="Laurel wreath to Julius Caesar to a Caesar shift of -3. Crypto, 100 pts, 146 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/laurel-wreath/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/laurel-wreath.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Laurel_Wreath · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Crypto] Laurel_Wreath — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="Laurel wreath to Julius Caesar to a Caesar shift of -3. Crypto, 100 pts, 146 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/laurel-wreath.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-who-wore-the-laurel-wreath">2. Who wore the laurel wreath?</a></li><li class="toc-h2"><a href="#3-shifting-back-by-3-in-cyberchef">3. Shifting back by 3 in CyberChef</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#who-wore-the-laurel-wreath">Who wore the laurel wreath?</a></li><li class="toc-h3"><a href="#shifting-back-by-3-in-cyberchef">Shifting back by 3 in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-who-wore-the-laurel-wreath">2. Who wore the laurel wreath?</a></li><li class="toc-h2"><a href="#3-shifting-back-by-3-in-cyberchef">3. Shifting back by 3 in CyberChef</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{1_S4w_Jul1u5_C4e5ar_w1Th_7hE_l4ur31_wr3a7h!_2a1f96ebda3d4c6}</code>
-    <button class="copy-btn" type="button" data-copy="idk{1_S4w_Jul1u5_C4e5ar_w1Th_7hE_l4ur31_wr3a7h!_2a1f96ebda3d4c6}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#who-wore-the-laurel-wreath">Who wore the laurel wreath?</a></li><li class="toc-h3"><a href="#shifting-back-by-3-in-cyberchef">Shifting back by 3 in CyberChef</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>I remember seeing a laurel wreath somewhere. Who wore it?</p>
 </blockquote>
@@ -77,17 +67,26 @@
 </code></pre></div>
 <p>Crypto, 100 points, 146 solves.</p>
 <figure class="shot"><img alt="the Laurel_Wreath challenge dialog" decoding="async" height="206" loading="lazy" src="/assets/laurel-wreath/01-challenge.webp" width="640"/></figure>
-
-<h2 id="2-who-wore-the-laurel-wreath">2. Who wore the laurel wreath?</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Followed the hint from laurel wreath to Julius Caesar to a Caesar cipher, then tried shifts by hand until -3 gave readable text.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="who-wore-the-laurel-wreath">Who wore the laurel wreath?</h3>
 <p>Julius Caesar. That points at the Caesar cipher, which shifts every letter by a fixed amount. The wrapper gives the shift away: <code>lgn</code> is <code>idk</code> moved forward by 3, so decrypting means shifting every letter back by 3.</p>
-
-<h2 id="3-shifting-back-by-3-in-cyberchef">3. Shifting back by 3 in CyberChef</h2>
+<h3 id="shifting-back-by-3-in-cyberchef">Shifting back by 3 in CyberChef</h3>
 <p>Paste the ciphertext into CyberChef and add <code>ROT13</code> from the Operations panel (search "rot13"), then set Amount to -3 with lower and upper case rotation on. The output is the flag:</p>
 <p><code>idk{1_S4w_Jul1u5_C4e5ar_w1Th_7hE_l4ur31_wr3a7h!_2a1f96ebda3d4c6}</code></p>
 <p>The body reads "1 S4w Jul1u5 C4e5ar w1Th 7hE l4ur31 wr3a7h!", "I saw Julius Caesar with the laurel wreath", followed by a hex tail.</p>
 <figure class="shot"><img alt="CyberChef ROT13 with amount -3 on the ciphertext" decoding="async" height="847" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/laurel-wreath/02-cyberchef.webp" srcset="/assets/laurel-wreath/02-cyberchef-720.webp 720w, /assets/laurel-wreath/02-cyberchef.webp 1600w" width="1600"/></figure>
+<h3 id="solver-and-verification">Solver and verification</h3>
+<p>Solver: <code>solve/laurel-wreath/solve.py</code> (attached): tries all 26 Caesar shifts, keeps the one that starts with <code>idk{</code>, and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="terminal: solve.py finds shift -3, prints the plaintext and the flag" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/laurel-wreath/03-solver.webp" srcset="/assets/laurel-wreath/03-solver-720.webp 720w, /assets/laurel-wreath/03-solver.webp 978w" width="978"/></figure>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>The riddle names the cipher: laurel wreath -&gt; Julius Caesar -&gt; Caesar cipher.</li>
+<li>The known prefix <code>idk{</code> gives the shift immediately (<code>l</code> back 3 is <code>i</code>), so no brute force is needed by hand.</li>
+<li>CyberChef's ROT13 operation accepts a negative amount, which turns it into a Caesar decrypt.</li>
+</ul></div>
 
-<h2 id="4-flag">4. Flag</h2>
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -99,17 +98,8 @@
 <button class="copy-btn" data-copy="idk{1_S4w_Jul1u5_C4e5ar_w1Th_7hE_l4ur31_wr3a7h!_2a1f96ebda3d4c6}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/laurel-wreath/solve.py</code> (attached): tries all 26 Caesar shifts, keeps the one that starts with <code>idk{</code>, and prints the flag. Working notes are in <code>notes.md</code>.</p>
-<figure class="shot"><img alt="terminal: solve.py finds shift -3, prints the plaintext and the flag" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/laurel-wreath/03-solver.webp" srcset="/assets/laurel-wreath/03-solver-720.webp 720w, /assets/laurel-wreath/03-solver.webp 978w" width="978"/></figure>
-
-<div class="notes-block"><h2 id="5-notes-what-i-learned">5. Notes / what I learned</h2><ul>
-<li>The riddle names the cipher: laurel wreath -&gt; Julius Caesar -&gt; Caesar cipher.</li>
-<li>The known prefix <code>idk{</code> gives the shift immediately (<code>l</code> back 3 is <code>i</code>), so no brute force is needed by hand.</li>
-<li>CyberChef's ROT13 operation accepts a negative amount, which turns it into a Caesar decrypt.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/laurel-wreath/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/laurel-wreath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/laurel-wreath/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/laurel-wreath/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Crypto] Laurel_Wreath — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Crypto] Laurel_Wreath — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/laurel-wreath/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/laurel-wreath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/laurel-wreath/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/laurel-wreath/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/fire-fire/"><span class="next-dir">Older solve</span><span class="next-title">FIRE_FIRE</span><span class="next-meta">Crypto · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/first-cryptanalysis/"><span class="next-dir">Newer solve</span><span class="next-title">First_Cryptanalysis</span><span class="next-meta">Crypto · 100 pts</span></a></nav>
     </div>
   </div>

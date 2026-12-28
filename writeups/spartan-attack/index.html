@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spartan_Attack · idktheCTF 2026 write-up · zham</title>
+<title>[Crypto] Spartan_Attack — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A 561-character scytale; 17 columns puts the plaintext back in order. Crypto, 100 pts, 196 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/spartan-attack/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Spartan_Attack · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Crypto] Spartan_Attack — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A 561-character scytale; 17 columns puts the plaintext back in order. Crypto, 100 pts, 196 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/spartan-attack/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/spartan-attack.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spartan_Attack · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Crypto] Spartan_Attack — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A 561-character scytale; 17 columns puts the plaintext back in order. Crypto, 100 pts, 196 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/spartan-attack.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-spartan-scytale">2. The Spartan scytale</a></li><li class="toc-h2"><a href="#3-reading-the-17-column-strip">3. Reading the 17-column strip</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-spartan-scytale">The Spartan scytale</a></li><li class="toc-h3"><a href="#reading-the-17-column-strip">Reading the 17-column strip</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-spartan-scytale">2. The Spartan scytale</a></li><li class="toc-h2"><a href="#3-reading-the-17-column-strip">3. Reading the 17-column strip</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{S3nd_Th15_f14g_t0_Ly5and3r_3e89636e333529e53e27d71629b6a25a}</code>
-    <button class="copy-btn" type="button" data-copy="idk{S3nd_Th15_f14g_t0_Ly5and3r_3e89636e333529e53e27d71629b6a25a}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-spartan-scytale">The Spartan scytale</a></li><li class="toc-h3"><a href="#reading-the-17-column-strip">Reading the 17-column strip</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>Do you like anagrams? The Spartans sure did!</p>
 </blockquote>
@@ -77,18 +67,26 @@
 </code></pre></div>
 <p>Crypto, 100 points, 196 solves.</p>
 <figure class="shot"><img alt="the Spartan_Attack challenge dialog" decoding="async" height="160" loading="lazy" src="/assets/spartan-attack/01-challenge.webp" width="640"/></figure>
-
-<h2 id="2-the-spartan-scytale">2. The Spartan scytale</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Looked at the 561-character line as an anagram. I tried a few column counts by hand, then looped 2 to 560 in Python; 17 columns gives English.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-spartan-scytale">The Spartan scytale</h3>
 <p>Anagrams plus Spartans points at the scytale, the Spartan transposition cipher: the message was written across a strip of parchment wrapped around a rod, and the strip was then read down the columns. Decrypting means guessing how many columns the strip had, laying the ciphertext back out column by column and reading it row by row.</p>
 <p>The length is 561, and one width gives English immediately: 17 columns.</p>
-
-<h2 id="3-reading-the-17-column-strip">3. Reading the 17-column strip</h2>
+<h3 id="reading-the-17-column-strip">Reading the 17-column strip</h3>
 <p>With 17 columns, the 561 characters make 33 rows. Putting the letters back row by row gives a short text about the scytale, ending with "Good job figuring that out! Enjoy the flag!", the flag, and nine X's of padding.</p>
 <p>The grid below shows the whole strip laid out: each column is one 33-character chunk of the ciphertext, and reading across a row gives the plaintext. The flag starts at offset 488, row 28 column 12.</p>
 <figure class="shot"><img alt="the 17 x 33 scytale grid, column 0 in orange, row 0 in green, the flag cells in yellow" decoding="async" height="1018" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/spartan-attack/03-scytale.webp" srcset="/assets/spartan-attack/03-scytale-720.webp 720w, /assets/spartan-attack/03-scytale.webp 1160w" width="1160"/></figure>
 <figure class="shot"><img alt="terminal: scytale decode with 17 columns" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/spartan-attack/02-decode.webp" srcset="/assets/spartan-attack/02-decode-720.webp 720w, /assets/spartan-attack/02-decode.webp 1286w" width="1286"/></figure>
+<h3 id="solver-and-verification">Solver and verification</h3>
+<p>Solver: <code>solve/spartan-attack/solve.py</code> (attached): tries every column width, keeps the one whose plaintext contains <code>idk{</code>, and prints the plaintext and the flag. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>"Anagrams" is the tell for a transposition cipher: the letters are the same as the plaintext, only their positions changed.</li>
+<li>Scytale has one parameter (the column count), so a loop over 2 to length-1 finds it in a moment.</li>
+<li>The nine X's at the end are padding to fill the last row of the 17-column grid.</li>
+</ul></div>
 
-<h2 id="4-flag">4. Flag</h2>
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -100,16 +98,8 @@
 <button class="copy-btn" data-copy="idk{S3nd_Th15_f14g_t0_Ly5and3r_3e89636e333529e53e27d71629b6a25a}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/spartan-attack/solve.py</code> (attached): tries every column width, keeps the one whose plaintext contains <code>idk{</code>, and prints the plaintext and the flag. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="5-notes-what-i-learned">5. Notes / what I learned</h2><ul>
-<li>"Anagrams" is the tell for a transposition cipher: the letters are the same as the plaintext, only their positions changed.</li>
-<li>Scytale has one parameter (the column count), so a loop over 2 to length-1 finds it in a moment.</li>
-<li>The nine X's at the end are padding to fill the last row of the 17-column grid.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/spartan-attack/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/spartan-attack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/spartan-attack/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/spartan-attack/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Crypto] Spartan_Attack — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Crypto] Spartan_Attack — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/spartan-attack/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/spartan-attack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/spartan-attack/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/spartan-attack/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/esrever/"><span class="next-dir">Older solve</span><span class="next-title">esrever</span><span class="next-meta">Crypto · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/fire-fire/"><span class="next-dir">Newer solve</span><span class="next-title">FIRE_FIRE</span><span class="next-meta">Crypto · 100 pts</span></a></nav>
     </div>
   </div>

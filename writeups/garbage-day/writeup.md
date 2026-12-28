@@ -1,14 +1,10 @@
-# Garbage Day - idktheCTF 2026
+# Garbage Day
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > You are implementing a tiny deterministic memory allocator. The memory arena contains addresses from 0 through capacity - 1. Initially, the entire arena is one free block.
 >
@@ -81,9 +77,13 @@ Programming, 300 points, 110 solves, author Zemi. Like the other programming cha
 
 ![the Garbage Day dialog, part 2: constraints, sample input and output, source editor](assets/02-dialog-format.png)
 
----
+## What I tried
 
-## 2. The allocator model
+Read the allocator rules and simulated the free list. Sorted intervals, coalescing on free, and the four query values.
+
+## Solution
+
+### The allocator model
 
 The arena is kept as a list of disjoint free intervals `[start, end)` sorted by start, initially the single interval `[0, capacity)`. Allocations are kept in a small table of `(id, address, size, active)` entries.
 
@@ -108,9 +108,7 @@ A failed allocation prints `-1` and leaves the free list untouched. A duplicate 
 
 With `q <= 10000`, the free list has at most `1 + 2q <= 20001` intervals (every allocation can split one interval into two), so a flat array of `2 * M = 20010` entries with linear scans is plenty: `O(q^2)` simple operations, far under a second in C++.
 
----
-
-## 3. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted C++ program is `solve/garbage-day/solve.cpp`, 114 lines. The two figures below show the whole file with each block highlighted and explained in the matching numbered box.
 
@@ -136,9 +134,7 @@ The accepted C++ program is `solve/garbage-day/solve.cpp`, 114 lines. The two fi
 - **4. Coalesce with the previous block.** If the previous interval ends exactly at `s`, extend it to `e` and remove this one. Doing next first and previous second means a hole with free neighbours on both sides becomes one block in one free.
 - **5. `Q`: statistics.** Sum the interval lengths, take the maximum, count the intervals (`fn`) and the active allocations; print the four integers.
 
----
-
-## 4. Running it in an online compiler
+### Running it in an online compiler
 
 The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample input. The output matches the statement line for line: `0`, `16`, `16 8 2 2`, `OK`, `0`, `12 8 2 2`.
 
@@ -146,9 +142,7 @@ The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample 
 
 The sample by hand: `A x 8 16` puts x at 0 (`[0,8)`, free `[8,32)`); `A y 8 16` rounds 8 up to 16, so y is at 16 (`[16,24)`, free `[8,16)` and `[24,32)`), giving `Q = 16 8 2 2`. `F x` frees `[0,8)` and coalesces it with `[8,16)` into `[0,16)`. `A z 12 8` fits in `[0,16)` at 0 (`[0,12)` used, `[12,16)` free), so `Q = 12 8 2 2`.
 
----
-
-## 5. Testing
+### Testing
 
 The test script `solve/garbage-day/run_tests.py` (which runs `work/garbage-day/scr/test_solve.py`) compiles and runs the accepted source through the Compiler Explorer (godbolt.org) API with `g++ 13.2 -O2` and compares the output with a naive Python allocator that keeps the free list as a list of intervals:
 
@@ -180,15 +174,11 @@ large  : q=10000, capacity 10^9, exec 141 ms, 2745 output lines checked against 
 total time 47 s; RESULT: sample, 10 edge cases, 60 random + 1 medium + 1 large test all passed
 ```
 
----
-
-## 6. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted. Solver: `solve/garbage-day/solve.cpp`. Test scripts, capture scripts and figure sources are in `work/garbage-day/`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - First fit with alignment is a single scan: for each free interval in address order compute `x = (start + al - 1) / al * al` and take the first one with `x + size <= end`.
 - Cutting `[x, x+size)` out of `[s, e)` leaves zero, one or two free intervals; tracking `cnt` and shifting the array by `cnt - 1` handles all three cases uniformly.
@@ -196,3 +186,7 @@ The source was submitted through the challenge form and accepted. Solver: `solve
 - The free list size is bounded by `1 + 2q <= 20001`, so `M = 10005` allocations and `2 * M` free intervals are enough and `O(q^2)` linear scans are fast for `q <= 10000`.
 - Addresses, sizes and statistics need `long long`: `capacity` is up to `10^9` and `free_bytes` can reach `capacity`.
 - Alignment gaps and suffixes must stay in the free list; ignoring the gap would return unaligned addresses or lose memory for later first-fit scans.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/garbage-day/`.

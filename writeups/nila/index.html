@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nila · idktheCTF 2026 write-up · zham</title>
+<title>[Crypto] nila — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A SHA-256 on the plate cracks to brown; hash + browns. Crypto, 100 pts, 209 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/nila/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="nila · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Crypto] nila — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A SHA-256 on the plate cracks to brown; hash + browns. Crypto, 100 pts, 209 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/nila/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/nila.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nila · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Crypto] nila — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A SHA-256 on the plate cracks to brown; hash + browns. Crypto, 100 pts, 209 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/nila.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-one-hash-not-four">2. One hash, not four</a></li><li class="toc-h2"><a href="#3-cracking-the-hash">3. Cracking the hash</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#one-hash-not-four">One hash, not four</a></li><li class="toc-h3"><a href="#cracking-the-hash">Cracking the hash</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-one-hash-not-four">2. One hash, not four</a></li><li class="toc-h2"><a href="#3-cracking-the-hash">3. Cracking the hash</a></li><li class="toc-h2"><a href="#4-flag">4. Flag</a></li><li class="toc-h2"><a href="#5-notes-what-i-learned">5. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{brown}</code>
-    <button class="copy-btn" type="button" data-copy="idk{brown}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#one-hash-not-four">One hash, not four</a></li><li class="toc-h3"><a href="#cracking-the-hash">Cracking the hash</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>This is one of my favorite foods, but can you figure out what it is?</p>
 <p>flag format idk{original_text}</p>
@@ -82,20 +72,28 @@
 <p>Crypto, 100 points, 209 solves.</p>
 <figure class="shot"><img alt="the nila challenge dialog" decoding="async" height="220" loading="lazy" src="/assets/nila/01-challenge.webp" width="600"/></figure>
 <figure class="shot"><img alt="chall.png with the hex string on the plate" decoding="async" height="656" loading="lazy" src="/assets/nila/02-image.webp" width="716"/></figure>
-
-<h2 id="2-one-hash-not-four">2. One hash, not four</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Tried reading the four hex lines as a cipher. They are four chunks of one SHA-256 hash; a wordlist crack on CrackStation gives brown, and hash + brown = hash browns.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="one-hash-not-four">One hash, not four</h3>
 <p>The hex text is in a proportional font, so the four lines are one 64-character string that the text box wrapped:</p>
 <p><code>5eb67f9f8409b9c3f739735633cbdf92121393d0e13bd0f464b1b2a6a15ad2dc</code></p>
 <p>64 hex characters is 32 bytes, the size of a SHA-256 digest. The plate is carrying a hash.</p>
-
-<h2 id="3-cracking-the-hash">3. Cracking the hash</h2>
+<h3 id="cracking-the-hash">Cracking the hash</h3>
 <p>The digest is a plain unsalted SHA-256 of one common word, so the quick way is CrackStation's online lookup: paste the hash, press "Crack Hashes", and it comes back as an exact match for <code>brown</code>.</p>
 <figure class="shot"><img alt="CrackStation result: the sha256 hash cracks to brown" decoding="async" height="769" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/nila/03-crackstation.webp" srcset="/assets/nila/03-crackstation-720.webp 720w, /assets/nila/03-crackstation.webp 1600w" width="1600"/></figure>
 <p>The plate holds a hash, and the hash's original text is brown: hash + brown = hash browns, the breakfast from the caption.</p>
 <p>The local script gets the same word offline by hashing every entry of an English wordlist until the digest matches: <code>solve/nila/solve.py</code> with <code>solve/nila/words.txt.gz</code>.</p>
-
-<h2 id="4-flag">4. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The dialog asks for the original text, so the flag is the cracked word:</p>
+<p>Solver: <code>solve/nila/solve.py</code> (attached): reads the SHA-256 from the plate and cracks it against <code>solve/nila/words.txt.gz</code>, the same answer CrackStation gives in the browser. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>Four lines of hex in a proportional font can be a single wrapped string: join them before counting. 17 + 16 + 16 + 15 = 64 characters.</li>
+<li>64 hex characters is a SHA-256 digest, and the plaintext is an ordinary English word, so a wordlist crack is enough.</li>
+<li>The answer is the original text ("brown"), not the food ("hash browns"); the food name is the hash plus the word.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -107,16 +105,8 @@
 <button class="copy-btn" data-copy="idk{brown}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/nila/solve.py</code> (attached): reads the SHA-256 from the plate and cracks it against <code>solve/nila/words.txt.gz</code>, the same answer CrackStation gives in the browser. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="5-notes-what-i-learned">5. Notes / what I learned</h2><ul>
-<li>Four lines of hex in a proportional font can be a single wrapped string: join them before counting. 17 + 16 + 16 + 15 = 64 characters.</li>
-<li>64 hex characters is a SHA-256 digest, and the plaintext is an ordinary English word, so a wordlist crack is enough.</li>
-<li>The answer is the original text ("brown"), not the food ("hash browns"); the food name is the hash plus the word.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/nila/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/nila" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/nila/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/nila/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Crypto] nila — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Crypto] nila — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/nila/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/nila" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/nila/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/nila/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/mystical-magic-number/"><span class="next-dir">Older solve</span><span class="next-title">Mystical Magic Number</span><span class="next-meta">Crypto · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/esrever/"><span class="next-dir">Newer solve</span><span class="next-title">esrever</span><span class="next-meta">Crypto · 100 pts</span></a></nav>
     </div>
   </div>

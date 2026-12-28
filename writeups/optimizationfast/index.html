@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>optimizationfast · idktheCTF 2026 write-up · zham</title>
+<title>[Rev] optimizationfast — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="Margolus bit-LFSRs and a 64x8 block CA, run backwards. Rev, 500 pts, 128 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/optimizationfast/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="optimizationfast · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Rev] optimizationfast — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="Margolus bit-LFSRs and a 64x8 block CA, run backwards. Rev, 500 pts, 128 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/optimizationfast/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimizationfast.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="optimizationfast · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Rev] optimizationfast — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="Margolus bit-LFSRs and a 64x8 block CA, run backwards. Rev, 500 pts, 128 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimizationfast.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,30 +53,22 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-binary">2. The binary</a></li><li class="toc-h2"><a href="#3-inverting">3. Inverting</a></li><li class="toc-h2"><a href="#4-checking-against-the-binary">4. Checking against the binary</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-binary">The binary</a></li><li class="toc-h3"><a href="#inverting">Inverting</a></li><li class="toc-h3"><a href="#checking-against-the-binary">Checking against the binary</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-binary">2. The binary</a></li><li class="toc-h2"><a href="#3-inverting">3. Inverting</a></li><li class="toc-h2"><a href="#4-checking-against-the-binary">4. Checking against the binary</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}</code>
-    <button class="copy-btn" type="button" data-copy="idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#the-binary">The binary</a></li><li class="toc-h3"><a href="#inverting">Inverting</a></li><li class="toc-h3"><a href="#checking-against-the-binary">Checking against the binary</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>This challenge is about a marvelous, animated, revolutionary, gargantuan, obscure, legendary, unforgettable, and spectacular neighborhood.</p>
 </blockquote>
 <p>Rev, 500 points, 128 solves, created by pork_roast/Highest-Climber. Two files: <code>optimizationfast</code>, an 18,592-byte stripped x86-64 PIE ELF, and <code>output.txt</code>, 128 hex characters (64 bytes).</p>
 <p>The adjectives are an acrostic: M-A-R-G-O-L-U-S. Margolus, as in the Margolus neighborhood of block cellular automata, and the "neighborhood" the description talks about. The rule in the binary turns out to be Critters.</p>
 <figure class="shot"><img alt="the optimizationfast challenge dialog" decoding="async" height="356" loading="lazy" src="/assets/optimizationfast/01-challenge.webp" width="605"/></figure>
-
-<h2 id="2-the-binary">2. The binary</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Read the binary and the description; the adjectives spell MARGOLUS. Reversed the block CA and the bit-LFSRs to get the input back.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="the-binary">The binary</h3>
 <p>Stripped PIE, imports <code>printf</code>, <code>fgets</code>, <code>memmove</code>, <code>sprintf</code>, <code>stdin</code>, and <code>.rodata</code> with <code>Enter flag:</code>, <code>%s</code>, <code>%02x</code>. <code>_start</code> passes <code>main</code> at 0x1169, the same wrapper as the rest of the series: <code>fgets(buf, 0x41, stdin)</code>, <code>scramble</code> at 0x14b0, <code>printf("%s", out)</code>. The code is 0x160f bytes, a good part of it SSE vectorization (the "fast" of the title).</p>
 <p>Following the calls from <code>scramble</code>:</p>
 <div class="table-wrap"><table>
@@ -109,8 +101,7 @@
 <figure class="shot"><img alt="disassembly of the feedback function F at 0x1400" decoding="async" height="1605" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/03-feedback.webp" srcset="/assets/optimizationfast/03-feedback-720.webp 720w, /assets/optimizationfast/03-feedback.webp 890w" width="890"/></figure>
 <figure class="shot"><img alt="disassembly of part A and part B" decoding="async" height="3405" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/04-partab.webp" srcset="/assets/optimizationfast/04-partab-720.webp 720w, /assets/optimizationfast/04-partab.webp 866w" width="866"/></figure>
 <figure class="shot"><img alt="disassembly of the Critters block update" decoding="async" height="1030" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/05-ca.webp" srcset="/assets/optimizationfast/05-ca-720.webp 720w, /assets/optimizationfast/05-ca.webp 882w" width="882"/></figure>
-
-<h2 id="3-inverting">3. Inverting</h2>
+<h3 id="inverting">Inverting</h3>
 <p>All three stages are bijections.</p>
 <ul>
 <li>The LFSR step is invertible because bit 63 enters F only as the final XOR: old bits 0..62 are the new bits 1..63, and old bit 63 = new bit 0 ^ F(old bits with bit 63 = 0).</li>
@@ -119,13 +110,20 @@
 </ul>
 <p>The work is dominated by the LFSRs: 39,233,856 steps in part A and 5,640,808 in part B, 44,874,664 in total. <code>solve/optimizationfast/solve.py</code> does the CA in numpy (86,272 steps of 128 blocks, about 12 seconds) and the LFSR inverses in an inlined Python loop at about 7 microseconds per step, 313 seconds in all.</p>
 <figure class="shot"><img alt="running the solver" decoding="async" height="305" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/02-solver.webp" srcset="/assets/optimizationfast/02-solver-720.webp 720w, /assets/optimizationfast/02-solver.webp 1256w" width="1256"/></figure>
-
-<h2 id="4-checking-against-the-binary">4. Checking against the binary</h2>
+<h3 id="checking-against-the-binary">Checking against the binary</h3>
 <p>The binary was emulated with unicorn (<code>work/optimizationfast/scr/emu*.py</code>): the translation of F matches the emulated 0x1400 on random bit arrays, the forward model matches the emulated <code>scramble</code> for patched counts (1, 1, 1), (2, 1, 1), (1, 2, 1), (1, 1, 2) and (3, 5, 7), and the real counts read from the emulated loop match the formula. As a final check the forward model maps the recovered flag to <code>output.txt</code> byte for byte.</p>
 <figure class="shot"><img alt="forward model of the flag equals output.txt" decoding="async" height="212" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/06-verify.webp" srcset="/assets/optimizationfast/06-verify-720.webp 720w, /assets/optimizationfast/06-verify.webp 1600w" width="1600"/></figure>
-
-<h2 id="5-flag">5. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
+<p>Solver: <code>solve/optimizationfast/solve.py</code> (attached): builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>The description was an acrostic: Margolus. The Margolus neighborhood alternates two block partitions (offset 0 and offset 1) and makes block cellular automata reversible when the block rule is a bijection.</li>
+<li>Critters' rule is its own inverse once swap and flip are done in the right order, so the CA can be run backwards with the same partition schedule.</li>
+<li>A nonlinear feedback shift register is still invertible when the new bit depends on the oldest bit only linearly, which is the case here.</li>
+<li>Vectorized code is tedious to read, but the structure (counts, loops, memory accesses) is still visible; emulating the binary was the quickest way to confirm the model and the counts.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -137,17 +135,8 @@
 <button class="copy-btn" data-copy="idk{Th15_1s_T00_f4St_F0r_m3_8ut_h0W_Ab0ut_Y0u_cd1a8ee7fcae02f53}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/optimizationfast/solve.py</code> (attached): builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
-<li>The description was an acrostic: Margolus. The Margolus neighborhood alternates two block partitions (offset 0 and offset 1) and makes block cellular automata reversible when the block rule is a bijection.</li>
-<li>Critters' rule is its own inverse once swap and flip are done in the right order, so the CA can be run backwards with the same partition schedule.</li>
-<li>A nonlinear feedback shift register is still invertible when the new bit depends on the oldest bit only linearly, which is the case here.</li>
-<li>Vectorized code is tedious to read, but the structure (counts, loops, memory accesses) is still visible; emulating the binary was the quickest way to confirm the model and the counts.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/optimizationfast/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/optimizationfast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimizationfast/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimizationfast/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Rev] optimizationfast — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Rev] optimizationfast — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/optimizationfast/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/optimizationfast" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimizationfast/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimizationfast/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/optimization3/"><span class="next-dir">Older solve</span><span class="next-title">optimization3</span><span class="next-meta">Rev · 300 pts</span></a><a class="next-card is-next" data-cat="rev" href="/writeups/m1crosoft/"><span class="next-dir">Newer solve</span><span class="next-title">M1cro$oft</span><span class="next-meta">Rev · 500 pts</span></a></nav>
     </div>
   </div>

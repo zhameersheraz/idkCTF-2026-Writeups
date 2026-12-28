@@ -1,14 +1,10 @@
-# CinaaaR0okit - idktheCTF 2026
+# CinaaaR0okit
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Misc |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, Linux disk tools
 
-**Flag:** `idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}`
-
----
-
-## 1. What we got
+## Challenge
 
 > A compromised file server was snapshotted during an incident response. The attackers left behind a "kernel module" that doesn't quite behave like one, and the better part of their second stage vanished from the filesystem. What remains is a raw disk image.
 
@@ -16,9 +12,13 @@ Misc/Forensics, 200 points, 108 solves, author Yuu-chan. The handout is `challen
 
 ![the CinaaaR0okit challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The disk image
+Looked at the disk image first and found a suspicious kernel module. It is an ELF; the config byte, the wiped stage2 and the pin-seeded permutation unseal the rules.
+
+## Solution
+
+### The disk image
 
 `challenge.img` is an ext4 filesystem (12 MiB, block size 4096, label `CINAA_ROOKIT`, UUID `8c131ca55c8b2c0e35991f9aea5eb226`, no journal). 7-Zip lists 124 files in 33 folders. The interesting ones:
 
@@ -49,9 +49,7 @@ abyss_smb: anti-forensic wipe (dirent+inode) done for stage2 program
 abyss_smb: incident reference: abyss-smb-incident-2026
 ```
 
----
-
-## 3. The "kernel module" is an ELF executable
+### The "kernel module" is an ELF executable
 
 `abyss_smb.ko` is not a relocatable kernel object: it is a normal x86-64 PIE with `main`, `vm_run` and an interpreter (`/lib64/ld-linux-x86-64.so.2`). Its symbol names give it away: `stage1.c`, `vm_run`, `runvm`, `bad code file`, `vm error`.
 
@@ -82,9 +80,7 @@ The emit instruction is the interesting one: starting from a register seed and t
 
 The initial state is derived from the pin: `state = ((lo << 16) ^ hi ^ lo ^ (lo >> 11) ^ (hi >> 16))`, bitwise-ORed with 1 with `lo`/`hi` the two halves of the 64-bit pin.
 
----
-
-## 4. The boot log and the config byte
+### The boot log and the config byte
 
 `var/log/bootkit.log` starts with 256 bytes of random data and then records the setup:
 
@@ -110,9 +106,7 @@ So the **conf cipher byte** is `0x42`, and the port matches the logs. `seed=mirr
 
 The other two terms of the key derivation are the **boot mirror** (`bc1c56e0f59ac372`) and the **reference digest**, the md5 `37fd3ed14ad0e76d13e2789836969326` from the first log line.
 
----
-
-## 5. Recovering the wiped stage2 program
+### Recovering the wiped stage2 program
 
 The ext4 inode table has no trace of the second stage (the inode and dirent were wiped), but the block bitmap shows 22 free blocks with residual data: blocks 841 to 862. Block 841 starts with 83 bytes that decode cleanly as VM instructions:
 
@@ -132,9 +126,7 @@ d52c13d1fa2450a1173f81e00819cb282f83076a81226174fc3405b373673f67
 71b818d0ee064c5c1d42830bf733490d2a1d741bc
 ```
 
----
-
-## 6. Unsealing the rules
+### Unsealing the rules
 
 The rules are 148-byte files (`rules.dat`, `rules.bak`, `rules.old`), plus 20 small fragments in `var/lib/smb/rules.d/`. `bootkit.log` describes them as "sealed by stream and position":
 
@@ -143,25 +135,23 @@ The rules are 148-byte files (`rules.dat`, `rules.bak`, `rules.old`), plus 20 sm
 
 Applying the stream and the position permutation to `rules.dat` / `rules.bak` / `rules.old` and the fragments in `rules.d` yields the rules text and, with it, the flag.
 
----
-
-## 7. Flag
+### Solver and verification
 
 The carved program, the seal and the stream come out as follows:/n/n![terminal: carving, seal, stream and flag](assets/02-solve.png)
-
-```
-idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}
-```
 
 The flag is 164 characters: the prefix `f0r3ns1cs_r3v_c1naaa_r00k1t`, 34 question marks, 50 dots, `lol_easy`, 40 question marks.
 
 Solver: `solve/cinaaa-rookit/solve.py` (attached): opens `challenge.img`, extracts the 83-byte stage2 program from free block 841 and checks its md5, emulates the GVM interpreter with the recovered state `0xf8ce06ef` to print the seal and the 148-byte stream, and prints the flag. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - `abyss_smb.ko` is an ELF executable disguised as a kernel module; `file`/section headers and the `stage1.c` symbol give it away. Its `verbose` mode is a deliberate hint printer.
 - The deleted inode is gone, but the ext4 block bitmap and the free blocks still hold the second stage; the reference md5 in the log identifies the carved program.
 - The 8-byte boot mirror and the md5 digest are XOR-ed with a single config byte (`0x42`) that is itself hidden by single-byte XOR in `smb.conf`; the port number from the logs confirms the decryption.
 - The VM emits a 4-byte seal first so a wrong key fails fast; the seal gives 32 bits of known output for a 31-bit state, so the state can be brute-forced even without the pin.
+
+## Flag
+
+```
+idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}
+```

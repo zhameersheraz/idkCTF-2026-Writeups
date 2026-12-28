@@ -1,14 +1,10 @@
-# Smooth_Paint - idktheCTF 2026
+# Smooth_Paint
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, FactorDB, SageMathCell, CyberChef, primefac
 
-**Flag:** `idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}`
-
----
-
-## 1. What we got
+## Challenge
 
 > I love to paint my keys a silky smooth yellow.
 
@@ -18,9 +14,13 @@ Crypto, 200 points, 65 solves, author pork_roast/Highest-Climber. Two handouts: 
 
 `encrypt.py` is a Diffie-Hellman handshake over the multiplicative group of a **2048-bit prime field**, followed by AES-256-ECB. `output.txt` has the modulus `p`, the generator `g`, the two public values `A` and `B`, and the ciphertext as 160 hex characters (**80 bytes, five AES blocks**). The numbers `p`, `g`, `A` and `B` are all **617-digit values**.
 
----
+## What I tried
 
-## 2. Reading encrypt.py
+Tried factoring p-1 with FactorDB first; it only knew 2. ECM and SageCell factor it, then Pohlig-Hellman gives the shared secret.
+
+## Solution
+
+### Reading encrypt.py
 
 The handout is short and does exactly this:
 
@@ -32,9 +32,7 @@ The handout is short and does exactly this:
 
 So recovering the flag means recovering Alice's exponent **`a = log_g(A) mod p`**. Once `a` is known, `shared = B^a mod p`, the key is one SHA-256 away, and AES-ECB decryption is immediate. The description's "silky smooth" is the hint: **`p - 1` is smooth**, so the discrete logarithm splits into small pieces.
 
----
-
-## 3. Factoring p - 1
+### Factoring p - 1
 
 `p` is 2048 bits. `p - 1` is even, and `(p - 1) / 2` is a 2047-bit composite. I first pasted `p - 1` into FactorDB. The page shows status **CF** ("Composite, factor known") and **only the factor 2**:
 
@@ -56,9 +54,7 @@ The product of the 65 primes equals `p - 1` exactly. As an online cross-check, S
 
 I also checked the order of `g`: `g^((p - 1) / q) != 1 mod p` for every one of the 65 primes, so **`ord(g) = p - 1`**. `g` is a primitive root and Pohlig-Hellman applies to every factor.
 
----
-
-## 4. The path that worked: Pohlig-Hellman
+### The path that worked: Pohlig-Hellman
 
 Because `p - 1` is squarefree, the discrete log `a = log_g(A)` splits into one discrete log modulo each prime `q | p - 1`:
 
@@ -90,9 +86,7 @@ I also tried a pure-Python Pollard rho with gmpy2, to avoid the 1 GiB table. On 
 - **Pure-Python Pollard rho with gmpy2**: 11.3 seconds for a 32-bit factor scales to hours for 52 bits.
 - **Naive CRT `a = x_small + M_small * x_Q`**: fails `g^a == A` (see section 5).
 
----
-
-## 5. CRT, the shared secret and the key
+### CRT, the shared secret and the key
 
 The **first CRT attempt was wrong**: I combined `a = x_small + M_small * x_Q` directly, where `x_small` is the CRT residue modulo `M_small = (p - 1) / Q` and `x_Q` is the residue modulo `Q`. That gave **`pow(g, a, p) != A`**. The residues live modulo different moduli, so the combination needs the correction term:
 
@@ -115,9 +109,7 @@ key = 989e4e6706db412de845271a02e1fa844bd51684682a0f1bc149bdb15fac62b8
 
 With the key, the **80-byte ciphertext** decrypts under AES-256-ECB and PKCS#7 unpadding to the **64-byte flag**.
 
----
-
-## 6. Decrypting online in CyberChef
+### Decrypting online in CyberChef
 
 The last two steps are easy to reproduce in CyberChef, which is also a useful independent check that the recovered shared secret and key are right.
 
@@ -131,15 +123,9 @@ Then paste the ciphertext hex into CyberChef and run **`From Hex` followed by `A
 
 Both CyberChef outputs **match the local solver exactly**: the SHA2 output is `989e4e67...5fac62b8`, and the AES output is the flag below.
 
----
-
-## 7. Flag
+### Solver and verification
 
 The decrypted flag is the following **64-character string**:
-
-```
-idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}
-```
 
 It reads **"a group is only as strong as its largest prime"**: the 2048-bit modulus looks strong, but the largest prime factor of `p - 1` is only **52 bits**, so the discrete log costs about **`2^26` operations** rather than `2^1024`.
 
@@ -153,9 +139,7 @@ Solver: **`solve/smooth-paint/solve.py`** (attached): parses `output.txt`, check
 
 ![terminal: the final CRT check, shared secret, key and decrypted flag, with yellow boxes and labels](assets/07-solver.png)
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - **The modulus size is not the security level.** The largest prime factor of the group order is: here `p - 1` has 63 factors of 32 bits and one of 52 bits, so the whole 2048-bit discrete log falls to a **52-bit one**.
 - FactorDB had `p - 1` (the entry was created on 2026-12-26) but **only the factor 2**. "Smooth" does not mean "already factored in public databases"; **SageCell factored it online in 8 seconds**, and local ECM did it in **14 seconds**.
@@ -165,3 +149,9 @@ Solver: **`solve/smooth-paint/solve.py`** (attached): parses `output.txt`, check
 - **CRT over squarefree moduli needs the correction term** `((x_Q - x_small) * M_small^(-1)) mod Q`; adding `M_small * x_Q` directly is wrong and fails the `g^a == A` check.
 - **The AES key is SHA-256 of the decimal string** of the shared secret (`str(shared).encode()`), not of the integer in big-endian bytes. The handout spells this out.
 - **The description's "silky smooth yellow" is the hint** for the whole challenge: smooth `p - 1`, and a flag about the group being only as strong as its largest prime.
+
+## Flag
+
+```
+idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}
+```

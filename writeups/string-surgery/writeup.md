@@ -1,14 +1,10 @@
-# String Surgery - idktheCTF 2026
+# String Surgery
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > You are given a mutable sequence of integers. Process a stream of range operations and answer the requested queries.
 >
@@ -64,9 +60,13 @@ Programming, 300 points, 116 solves, author Zemi. Like the other programming cha
 
 ![the String Surgery dialog, part 2: constraints, sample input and output, source editor](assets/02-dialog-format.png)
 
----
+## What I tried
 
-## 2. Why an implicit treap
+Tried a list for the operations first; 200,000 operations is too slow. An implicit FHQ treap with lazy reverse does each operation in log time.
+
+## Solution
+
+### Why an implicit treap
 
 With `n` and `q` up to 200000, moving or reversing slices of a plain array costs `O(n)` per operation, so the worst case is `O(nq) = 4 * 10^10` element moves. The sequence needs a balanced binary tree where the position of an element is its in-order rank.
 
@@ -87,9 +87,7 @@ Reversing a range is lazy: `app(t)` swaps the two children of `t` and toggles `r
 
 ![implicit treap: in-order sequence, split and merge, lazy reverse, and how the five operations map to them](assets/03-treap.png)
 
----
-
-## 3. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted C++ program is `solve/string-surgery/solve.cpp`, 144 lines. The two figures below show the whole file with each block highlighted in a different colour and explained in the matching numbered box.
 
@@ -124,9 +122,7 @@ Two details that are easy to miss in the code:
 - `split(b, len, &b, &d)` passes `b` as the input treap and `&b` as an output pointer. This is safe because the parameter `t` is passed by value and copied before `*a` or `*b` is written.
 - `printf("%lld\n", ...)` is required for the 64-bit sums: a range of 200000 values near `10^9` sums to about `2 * 10^14`, far past 32-bit.
 
----
-
-## 4. Running it in an online compiler
+### Running it in an online compiler
 
 There is no local C++ compiler on this machine, so the accepted source was compiled and executed in Try It Online (tio.run, C++ gcc) with the sample input as stdin. The output is `15`, `4`, `10`, `2`, exactly the sample output:
 
@@ -134,9 +130,7 @@ There is no local C++ compiler on this machine, so the accepted source was compi
 
 The sample by hand: the sequence starts as `[1,2,3,4,5]`. `S 1 5` prints 15. `R 2 4` gives `[1,4,3,2,5]`, so `G 2` prints 4. `C 1 5 2` rotates right by two: `[2,5,1,4,3]`, so `S 2 4` prints `5 + 1 + 4 = 10` and `G 1` prints 2.
 
----
-
-## 5. Testing
+### Testing
 
 The test script `solve/string-surgery/run_tests.py` (which runs `work/string-surgery/scr/test_solve.py`) compiles and runs the accepted source through the Compiler Explorer (godbolt.org) API with `g++ 13.2 -O2`, and compares the output with a naive Python list simulation:
 
@@ -168,15 +162,11 @@ invariant: final S 1 n = 508959733606, sum of the initial array = 508959733606  
 total time 37 s; RESULT: sample, 10 edge cases, 60 random + 1 medium + 1 large test all passed
 ```
 
----
-
-## 6. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted. Solver: `solve/string-surgery/solve.cpp`. Test scripts, capture scripts and figures source are in `work/string-surgery/`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - An implicit treap stores a sequence in its in-order traversal: there is no explicit key, the position of a node is the size of its left subtree. `split` and `merge` are the only structural operations, and every one of `R`, `C`, `M`, `S`, `G` is two to four of them.
 - Lazy reverse is what keeps `R` at `O(log n)`: `app` swaps two children and flips a bit, `push` forwards the flip only when the code actually walks into a child.
@@ -185,3 +175,7 @@ The source was submitted through the challenge form and accepted. Solver: `solve
 - Use `long long` for values and sums (`2 * 10^14` possible), and `%lld` in `printf`; node indices and sizes fit in `int`.
 - Recursion depth is expected `O(log n)` because priorities are random; a xorshift32 generator is enough to produce them without any library.
 - Programming challenges do not need a Kali terminal: the accepted code, an online compiler run with stdin/stdout, and highlighted code walkthroughs explain the solution much more directly.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/string-surgery/`.

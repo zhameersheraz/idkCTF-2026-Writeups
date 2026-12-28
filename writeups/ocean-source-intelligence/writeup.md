@@ -1,14 +1,10 @@
-# Ocean Source Intelligence - idktheCTF 2026
+# Ocean Source Intelligence
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Google Maps, Wikipedia, reverse image search
 
-**Flag:** `idk{Deans_Blue_Hole}`
-
----
-
-## 1. What we got
+## Challenge
 
 > While touring the Caribbean, I couldn't resist taking a picture of the beautiful waters! Could you identify the natural tourist attraction I was visiting?
 >
@@ -20,9 +16,13 @@ OSINT, 300 points, 187 solves, author blzzxrd. The handout is `chall.png`, a 146
 
 The image is grayscale: the red, green and blue channels are identical for every pixel, and alpha is constant at 255. There are 223 distinct gray levels, so it is a grayscale conversion of a colour photo.
 
----
+## What I tried
 
-## 2. Reading the handout
+Tried the obvious landmark guesses first, all wrong. Reverse image search by URL identifies Dean's Blue Hole, confirmed on Google Maps and Wikipedia.
+
+## Solution
+
+### Reading the handout
 
 ![the handout image](assets/02-handout.png)
 
@@ -30,9 +30,7 @@ At first glance the scene looks like a wide tidal channel or lagoon under a heav
 
 The monochrome filter removed the colour cue that would have made this obvious. In colour the dark water is the deep blue hole, the pale area on the right is the shallow turquoise cove and beach, and the dark rim on the left is the limestone edge of the sinkhole. The "white boat" is a small dive boat sitting at the rim of the hole. The description's "touring the Caribbean" was accurate: this is Long Island in The Bahamas.
 
----
-
-## 3. The wrong turns
+### The wrong turns
 
 The grayscale image is a strong lookalike for other tidal channels and sandbars. Several plausible candidates were checked and rejected by the platform:
 
@@ -41,17 +39,13 @@ The grayscale image is a strong lookalike for other tidal channels and sandbars.
 
 Those names were all wrong. The lesson is that the grayscale conversion made a blue hole look like a tidal channel, and visual similarity alone was not enough.
 
----
-
-## 4. The right pivot: reverse image search by URL
+### The right pivot: reverse image search by URL
 
 The key step was a reverse image search on a short public URL for the handout. Yandex by URL returned Dean's Blue Hole on Long Island, The Bahamas. The same search is what the OSINT kit's URL-based workflow is for.
 
 One tool gotcha mattered here: a long signed image URL (about 1060 characters) made the fetch step fail silently, so every reverse-search call returned nothing. A short public image URL (about 90 characters, for example the CTFd file URL) worked. Shorten the image URL before reverse-searching.
 
----
-
-## 5. Confirming on Google Maps and Wikipedia
+### Confirming on Google Maps and Wikipedia
 
 Google Maps lists the place as **Dean's Blue Hole**, rated 4.7 from 338 reviews and categorised as a **Tourist attraction**. Its description reads: "Plunging 202 m., the world's second-deepest saltwater blue hole is a popular spot for free-diving." The address is 4X4R+GGH, Clarence Town, Bahamas.
 
@@ -81,26 +75,24 @@ The reference pages agree on the location and depth:
 - FindTourGuide, typed Natural Scenery: https://www.findtourguide.com/destinations/bahamas/long-island-7247/dean's-blue-hole-7283
 - Google Maps: https://www.google.com/maps/@23.10639,-75.00861,15z
 
----
-
-## 6. Flag
+### Solver and verification
 
 Google Maps and the attraction listings call it "Dean's Blue Hole". The flag format `idk{attraction_name}` means the apostrophe is dropped and the spaces become underscores, keeping the capitals:
-
-```
-idk{Deans_Blue_Hole}
-```
 
 Not `idk{Dean's Blue Hole}` and not `idk{Deans Blue Hole}`. The exact string is `idk{Deans_Blue_Hole}`.
 
 No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The grayscale filter removed the turquoise water that makes a blue hole recognisable. In black and white, a blue hole in a shallow cove can look exactly like a tidal channel with a sandbar.
 - Reverse image search by URL worked once the URL was short. A 1060-character signed URL made the fetch step fail silently; a short public URL fixed it.
 - The Google Maps listing name is the flag source. "Dean's Blue Hole" becomes `Deans_Blue_Hole`: apostrophe dropped, spaces to underscores, capitals kept.
 - The Google Maps photo of the white dive boat in the blue hole was the decisive visual match. The cliff rim, boat, pale cove beach and low headland line up with the handout.
 - Several plausible lookalikes in Curaçao and Exuma were wrong. A rejected flag rules out the whole candidate, and the next step should be a new search method, not another spelling of the same theory.
+
+## Flag
+
+```
+idk{Deans_Blue_Hole}
+```

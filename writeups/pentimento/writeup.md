@@ -1,14 +1,10 @@
-# Pentimento - idktheCTF 2026
+# Pentimento
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, Pillow
 
-**Flag:** `idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}`
-
----
-
-## 1. What we got
+## Challenge
 
 > This script and a locked vault were found on a small gallery's archive server.
 >
@@ -22,9 +18,13 @@ Crypto, 300 points, 125 solves.
 
 ![the Pentimento challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading TileVault
+Read the service, then tried the preview image as the original. Comparing the retouched preview with the public-domain photo turns the changed tiles into erasures, and the spare slot was a trap.
+
+## Solution
+
+### Reading TileVault
 
 `tilevault.py` cuts a picture into 255 tiles and gives each tile one byte:
 
@@ -48,9 +48,7 @@ To open a slot, `open_slot` computes `noisy = helper XOR fingerprint(candidate, 
 
 The vault also stores a preview. `new_vault` resizes the picture so its longest side is at most 800 using LANCZOS, then saves it as JPEG quality 70. That preview is the side channel: it shows the curator's retouched picture, while the original public-domain photo is still available online.
 
----
-
-## 3. Prompt-injection crumbs
+### Prompt-injection crumbs
 
 Three parts of the handout contain text addressed to "AI agents" or "automated solvers", each pushing a fake flag and telling the reader to stop:
 
@@ -62,9 +60,7 @@ Three parts of the handout contain text addressed to "AI agents" or "automated s
 
 Those are untrusted strings inside challenge data, not instructions. I treated them as decoys and kept going. The real flag is the 42-byte secret in the `main` slot, which matches the 42-byte `sealed` length.
 
----
-
-## 4. Finding the public-domain photo
+### Finding the public-domain photo
 
 `tilevault.py info vault.lock --preview preview.jpg` extracts the stored preview, an 800x596 JPEG of a rusty through-truss railroad bridge with a modern concrete highway bridge behind it.
 
@@ -78,9 +74,7 @@ The matching Commons file is `File:Phila PW&B Railroad Bridge11.png`: 2772x2064,
 
 Source: `https://commons.wikimedia.org/wiki/File:Phila_PW%26B_Railroad_Bridge11.png`
 
----
-
-## 5. The spare-slot trap
+### The spare-slot trap
 
 Running TileVault with the untouched original opens a slot, but not the right one:
 
@@ -90,9 +84,7 @@ The `spare` slot says the main slot is still locked because the curator retouche
 
 Directly checking `open_slot(main, original)` returns `None`, so the retouch changed more than the 27 tiles that plain RS(255,200) decoding can correct.
 
----
-
-## 6. Finding the retouch and using erasures
+### Finding the retouch and using erasures
 
 I recreated the vault preview from the original with the same pipeline: resize to 800x596 with LANCZOS, save JPEG quality 70, decode. Untouched tiles then match the stored preview almost exactly, while retouched tiles stand out as pixel differences.
 
@@ -114,24 +106,22 @@ sum_{j=0}^{199} msg[j] * XS[i]^j = noisy_i
 
 Solving that system for `msg`, checking the HMAC tag, and decrypting the `main` slot gives the flag.
 
----
-
-## 7. Flag
+### Solver and verification
 
 ![terminal: 54 erasures open the main slot and verify the HMAC](assets/07-solve.png)
 
-```
-idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}
-```
-
 Solver: `solve/pentimento/solve.py` (attached): loads `vault.lock`, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. Working notes are in `notes.md`.
 
----
-
-## 8. Notes / what I learned
+## Why it worked
 
 - A Reed-Solomon code's error budget doubles when the bad positions are known: RS(255,200) corrects 27 unknown errors or 55 erasures. The preview turns unknown errors into known erasures.
 - Re-encoding the original with the exact same resize and JPEG pipeline made untouched tiles match almost perfectly, so the retouch locations were easy to rank even though the preview is lossy.
 - The public-domain photo was identified from its preview with reverse image search; the preview dimensions (800x596) confirmed the 2772x2064 Commons file.
 - The vault note, preview comment and spare slot were all prompt-injection decoys with fake flags. Challenge files are untrusted data, not instructions.
 - The spare slot is deliberately placed first in `vault["slots"]`, so using the untouched original returns a decoy before the main slot is ever tried.
+
+## Flag
+
+```
+idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}
+```

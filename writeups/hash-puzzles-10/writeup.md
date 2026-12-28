@@ -1,18 +1,10 @@
-# Hash Puzzles 10 - idktheCTF 2026
+# Hash Puzzles 10
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Hash Puzzles |
+**Category:** Hash-Puzzles
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** the eight nonces are:
-
-```
-27ea2,107fe,3285b,183c8,1ba84,22a68,00007,17a01
-```
-
----
-
-## 1. What we got
+## Challenge
 
 > Hash Puzzles 10: Eightfold
 >
@@ -40,9 +32,13 @@ Hash puzzles, 800 points, 98 solves, author Zemi. Dialog only, two screenshots (
 
 ![the Hash Puzzles 10 dialog, part 2: the zero-XOR objective, range, submission format, restrictions](assets/02-dialog-rules.png)
 
----
+## What I tried
 
-## 2. Verifying the submitted eight-tuple
+Tried the 18/18/36 Wagner split first and got no final candidate. The 17/18/37 fallback finds seven valid eight-tuples.
+
+## Solution
+
+### Verifying the submitted eight-tuple
 
 With the flag from the player, each lane hashes to a 72-bit value:
 
@@ -59,9 +55,7 @@ lane 7  n= 96769  H=dd17dd5a1fc9c75311
 
 XORing all eight gives `000000000000000000`. All nonces are distinct and below 262,144. The structure of the solution is visible in the values: lanes (0,1), (2,3), (4,5) and (6,7) already cancel the low 18 bits (`...40d7`, `...c7eb`, `...2654`, `...5311`), and the pairs combine in two groups of four that cancel the next 18 bits, leaving the top 36 bits to cancel between the two halves.
 
----
-
-## 3. Wagner's generalized birthday attack
+### Wagner's generalized birthday attack
 
 Eight lanes of `2^18 = 262,144` nonces each, 72-bit values, XOR target zero. Brute force over the 8-tuples is `2^144`. Wagner's algorithm splits the lanes into pairs and merges on chunks of the XOR:
 
@@ -72,9 +66,7 @@ Eight lanes of `2^18 = 262,144` nonces each, 72-bit values, XOR target zero. Bru
 
 ![the Wagner merge ladder for eight lanes: 18 + 18 + 36 bits](assets/03-wagner.png)
 
----
-
-## 4. The builder run
+### The builder run
 
 The builder hashes the 2,097,152 lane values (about 12 seconds), then runs the three merge levels with sorted lists. The first plan, 18 + 18 + 36 bits, produced zero candidates at the final 36-bit match: the expected number is one, so a zero is a perfectly ordinary Poisson draw (probability `e^-1 = 37%`). The builder falls back to 17 + 18 + 37 bits, where the lists are twice as large and the final match is expected to yield about eight candidates:
 
@@ -90,9 +82,7 @@ flag    : 3295f,2a0ae,35f7f,19398,0c233,3e98e,3aa0e,0b3a6
 
 That printed flag is a valid eight-tuple found by our builder, different from the submitted one; any distinct in-range tuple whose XOR is zero satisfies the dialog. The submitted flag is verified by replay below.
 
----
-
-## 5. Verification
+### Verification
 
 The verifier parses the eight 5-hex nonces, checks range and distinctness, re-hashes each lane and XORs the values:
 
@@ -108,24 +98,22 @@ CyberChef spot-checks the custom hash: the eight 9-byte inputs (HP10 prefix, lan
 
 Solver: `solve/hash-puzzles-10/solve.py` (attached, flag in `solve/hash-puzzles-10/flag.txt`): default runs Wagner's algorithm with the fallback plans and prints a valid eight-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. Working notes are in `notes.md`.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The complete submission line to paste into the challenge dialog is:
 
 It satisfies every rule: eight comma-separated nonces, five lowercase hex characters each, all below 262,144 and distinct, lane order, no spaces, and the XOR of the eight 72-bit lane values is `000000000000000000`.
 
-```
-27ea2,107fe,3285b,183c8,1ba84,22a68,00007,17a01
-```
-
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - Eight lanes of 72-bit values look impossible for brute force (`2^144`), but the generalized birthday attack only needs about `2^18` work per lane per level.
 - The final match is a Poisson draw with mean 1: the 18/18/36 plan gave zero candidates, and switching to 17/18/37 gave seven. A fallback plan is part of the algorithm, not a bug.
 - The submitted flag shows the merge structure directly in its hex values: four lane pairs cancel the low 18 bits, two groups of four cancel the next 18, and the two halves cancel the remaining 36.
 - The nonce is encoded as four big-endian bytes (`BE32`), and the lane index as one raw byte, so `bytes([i])` is not ASCII.
 - The answer is the eight comma-separated 5-hex nonces, not an `idk{...}` flag.
+
+## Flag
+
+```
+27ea2,107fe,3285b,183c8,1ba84,22a68,00007,17a01
+```

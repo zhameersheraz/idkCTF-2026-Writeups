@@ -1,14 +1,10 @@
-# Hill_Climbing - idktheCTF 2026
+# Hill_Climbing
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** CyberChef, dCode, Python 3
 
-**Flag:** `idk{y0u_c4nt_u53_h1l1_c1imb1ng_f0r_h11l_c1ph3r_dd76d36d84555c79}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Will a hill climbing algorithm crack the Hill cipher? Go climb the hill to find out!
 
@@ -26,9 +22,13 @@ nn cak{p0j_s4my_c53_z1g1_u1bcx1gz_j0z_j11y_b1mm3d_sx76k36d84555l79} lsm
 
 `cak` has to decrypt to `idk`, and the digits sit exactly where a leetspeak flag would have them, which confirms that digits and punctuation are not encrypted.
 
----
+## What I tried
 
-## 2. First attempt: 3x3 does not fit
+Tried a 3x3 Hill cipher first; it does not fit. Duplicate 9-letter blocks fix the block size at 9, and nine known blocks give the matrix.
+
+## Solution
+
+### First attempt: 3x3 does not fit
 
 The natural first guess is a 3x3 Hill cipher. The first sentence has word lengths
 
@@ -40,9 +40,7 @@ which reads as "The Hill cipher is a polygraphic substitution cipher that uses m
 
 I tried constant matrices of size 2 to 10, both vector conventions, affine variants (the A=1..26 convention turns the map affine), and CBC-style chaining on block differences. Every one of those tests failed on my initial word guesses, and none of the 3x3 variants fitted. The block size was not going to come from guessing words alone; the clue was in the ciphertext itself.
 
----
-
-## 3. The block size is 9
+### The block size is 9
 
 The first real clue is repeated blocks. 4,617 letters divide evenly by 9 (513 blocks) and by 3 (1,539 blocks). Splitting the letters into 9-letter blocks and counting duplicates gives **9 duplicate groups, 10 extra blocks**:
 
@@ -60,9 +58,7 @@ For 513 random blocks over 26^9 = 5,429,503,678,976 values, a birthday collision
 
 ![block size 9: the repeated 9-letter block WFLJXBZYZ at blocks 0, 146 and 386](assets/02-blocks.png)
 
----
-
-## 4. Known-plaintext attack: nine full blocks
+### Known-plaintext attack: nine full blocks
 
 The plaintext article itself describes the weakness being used here: a dimension-n Hill cipher has n^2 key entries, and a known-plaintext attack needs about n^2 corresponding plaintext and ciphertext characters to set up linear equations. For n = 9 that is 81 known letters. The "hill climbing" in the title and description is a red herring; the flag text makes the joke explicit ("you can't use hill climbing for Hill cipher").
 
@@ -110,9 +106,7 @@ P =
 
 Both matrices are invertible modulo 26: **det(C) = 1 mod 26 and det(P) = 25 mod 26**. Blocks 0-8 alone were not enough, because their ciphertext block matrix has rank 7 modulo 2 (it is invertible mod 13 but not mod 2); adding blocks 17 and 18 from the name phrase fixes that. The rest of this write-up computes K = C P^-1 mod 26 with CyberChef and dCode, then decrypts the whole file with dCode's Hill decoder; the local script is kept as a cross-check and for the row-by-row mod 2 / mod 13 alternative.
 
----
-
-## 5. Doing the linear algebra online
+### Doing the linear algebra online
 
 CyberChef has no Hill cipher operation. dCode has a Hill cipher tool that decrypts with a known NxN matrix, and it also has a "Matrix Calculation from Known Plaintext" form, but that form did not accept a 3x3 test (it returned "No result"), so for the 9x9 case the key recovery is split into a modular inverse and a matrix product on dCode. The steps below are all point-and-click.
 
@@ -184,9 +178,7 @@ final flag:    idk{y0u_c4nt_u53_h1l1_c1imb1ng_f0r_h11l_c1ph3r_dd76d36d84555c79}
 
 Overlaying the letters of the dCode output onto the original ciphertext positions reproduces the complete plaintext, with all 43 digits, and matches the output of the attached script exactly.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The last paragraph decrypts to:
 
@@ -194,22 +186,22 @@ The last paragraph decrypts to:
 
 The decrypted flag is the following 64-character string:
 
-```
-idk{y0u_c4nt_u53_h1l1_c1imb1ng_f0r_h11l_c1ph3r_dd76d36d84555c79}
-```
-
 It reads "you can't use hill climbing for Hill cipher", which matches the "all lowercase" note: every letter in the flag is lowercase, with digits and underscores.
 
 As a cross-check, the attached script `solve/hill-climbing/solve.py` does the same attack a different way: it uses 132 known letters (the opening sentence, `AMERICANMATHEMATICIANLESTERSHILL` at letter 146 and `ADVANCEDENCRYPTIONSTANDARDAES` at letter 2566), solves each row of D = K^-1 modulo 2 and modulo 13 and combines the results with CRT. It recovers the same K, decrypts all 513 blocks, and re-encrypting the plaintext with K reproduces the 4,617-letter ciphertext exactly. The terminal capture below is that script's output; working notes are in `notes.md`.
 
 ![terminal: solver output with repeated blocks, decryption matrix, plaintext and flag](assets/09-solver.png)
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - CyberChef has no Hill cipher operation, but it is the right tool for the small preprocessing step: a `Find / Replace` with regex `[0-9]` removes the digits while leaving the letter stream and block alignment intact.
 - dCode's "Matrix Calculation from Known Plaintext" handled a 2x2 example but returned "No result" for 3x3, so for a 9x9 Hill cipher the key recovery is done with dCode's Matrix Modular Inverse (P mod 26 -> P^-1) and Matrix Product (C * P^-1 -> M), then the Hill Decoder decrypts with M. The decoder reduces matrix entries mod 26 itself, so M does not need manual reduction.
 - dCode's Hill decoder preserves spaces, punctuation, braces and underscores and keeps block alignment across them, but digits are not in the 26-letter alphabet and cause an error. That is why the digits are stripped in CyberChef and copied back from the ciphertext at the end.
 - Nine full blocks are enough for the matrix route only if both C and P are invertible mod 26. Blocks 0-8 alone have rank 7 mod 2; adding blocks 17 and 18 from "American mathematician Lester S. Hill" makes det(C) = 1 and det(P) = 25 mod 26.
 - The "hill climbing" wording is a decoy. The article and the flag both point at the real weakness: the map is linear, so enough known plaintext turns key recovery into linear algebra.
+
+## Flag
+
+```
+idk{y0u_c4nt_u53_h1l1_c1imb1ng_f0r_h11l_c1ph3r_dd76d36d84555c79}
+```

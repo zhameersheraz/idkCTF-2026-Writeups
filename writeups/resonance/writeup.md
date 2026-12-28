@@ -1,14 +1,10 @@
-# Resonance - idktheCTF 2026
+# Resonance
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Rev
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, NumPy
 
-**Flag:** `idk{zjngb}`
-
----
-
-## 1. What we got
+## Challenge
 
 > A lab has recovered recordings from an acoustic computing apparatus. The notes are sparse and the machine has no conventional instruction stream. Reconstruct the synchronized state transitions from its measurements and recover the flag.
 >
@@ -30,9 +26,13 @@ The notebook extract is short and gives the whole experimental setup:
 
 The last paragraph of the notes describes how the archivist reads the terminal bank: pack each lane as three bits, lane 0 least significant, then read successive five-bit groups least-significant first through a 32-mark stencil that omits I and O.
 
----
+## What I tried
 
-## 2. Reading the recordings
+Read the WAVs and measured amplitude and phase. The phase is Z_8 arithmetic; replaying the 43 session ticks gives the terminal bank and the stencil.
+
+## Solution
+
+### Reading the recordings
 
 Every WAV has 8 channels at 48 kHz and 16 bits. Dividing the sample counts by 4096 gives whole ticks: 12 for `01`, 19 for `02`, 8 for each probe and interference file, and 43 for `05`. A tick is therefore 4096 samples, about 85.33 ms.
 
@@ -47,9 +47,7 @@ So every tick is eight lanes, each carrying a 3-bit amplitude level `L` and a 3-
 
 ![terminal: WAV format, carriers, grids and the first decoded states](assets/02-decode.png)
 
----
-
-## 3. Amplitude and phase are two views of one 24-bit state
+### Amplitude and phase are two views of one 24-bit state
 
 The 16 values per tick are not independent. Over the 158 ticks of `02` to `05` the 48 observed bits only span a 32-dimensional space over GF(2), and the 16 relations are the same on every lane `c`:
 
@@ -77,9 +75,7 @@ Unmixing the reset tick gives `x = [1, 2, 2, 5, 4, 4, 0, 0]`.
 
 This filter is why the first attempts stalled. Treating `(L, m)` as eight independent 6-bit lanes and fitting affine GF(2) maps, Z_8-linear maps, real-linear maps or complex-linear maps of the tick-to-tick transition all failed; so did the same fits on packed nibbles. The filter multiplies by 2 and 4 mod 8, so its carries look nonlinear in the observed bits. The GF(2) rank of 32 was the first relation that survived, and unmixing removed the problem.
 
----
-
-## 4. The transition rule
+### The transition rule
 
 In the `x` basis the control is diagonal and multiplicative. Holding line `l` at level 1 changes `x[l]` by `1 + x[l-1]` each tick. At the reset state those gains are `[1, 2, 3, 3, 6, 5, 5, 1]`, which is exactly what the eight probe files show at tick 1. The interference files fix the pairs of lines and the level scaling: line 1 at level 1 with line 2 at level 2, line 2 with line 4, line 3 with line 6, and line 5 with line 8.
 
@@ -103,9 +99,7 @@ The terminal capture below is the solver output: decode, relation check, all rep
 
 ![terminal: solver output with all replay checks and the decoded label](assets/03-solver.png)
 
----
-
-## 5. Terminal bank and the stencil
+### Terminal bank and the stencil
 
 Pack the final lanes as three bits each with lane 0 least significant:
 
@@ -125,24 +119,22 @@ The notes only say the 32-mark stencil omits I and O; they do not give the order
 
 Only the third order, letters a-z without i and o followed by digits 2-9, gives a readable label: `zjngb`.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The archivist label of the terminal bank is `zjngb`, so the flag is:
 
-```
-idk{zjngb}
-```
-
 Solver: `solve/resonance/solve.py` (attached): reads the 15 WAVs, fits the three tones per tick, decodes `(L, m)`, checks the lane relation, unmixes the phase to the lanes `x`, replays the startup, probe, interference and session captures, and prints the terminal label. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The recording is a modem, not a tape: 4096-sample ticks, prime carriers, and two pilot tones (the second harmonic and the sum of neighboring carriers) phase-locked to the carriers. Amplitude and phase are quantized to eight levels each.
 - The 48 observed bits only span 32 bits. The phase is a linear filter of the state with carries (coefficients 1, 2, 4 mod 8), which is why GF(2), Z_8 and real linear fits on `(L, m)` fail until the state is unmixed.
 - The control term is multiplicative, `u[l] * (1 + x[l+7])`, and the gains measured at reset are just `1 + x[l-1]` of the reset state.
 - Operator precedence in the schedule formula matters: `7*n//3` is `(7*n)//3`; reading it as `7*(n//3)` breaks the replay at tick 2.
 - The stencil order is the last ambiguity: three candidate orders give `rae83`, `rae61` and `zjngb`; only the third reads as a flag body.
+
+## Flag
+
+```
+idk{zjngb}
+```

@@ -1,14 +1,10 @@
-# vernamvernamvernam - idktheCTF 2026
+# vernamvernamvernam
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, CyberChef
 
-**Flag:** `idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}`
-
----
-
-## 1. What we got
+## Challenge
 
 > I was told the Vernam Cipher is impossible to break. My random number generator takes too long to generate the key though, so I just reused it. No big deal, right?
 
@@ -18,9 +14,13 @@ Crypto, 200 points, author pork_roast/Highest-Climber, 84 solves.
 
 ![the vernamvernamvernam challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Many-time pad
+XORed pairs of ciphertexts to cancel the key and looked for English. Crib dragging one word at a time recovered the key slice and the flag region.
+
+## Solution
+
+### Many-time pad
 
 The description says the Vernam key was reused. For a one-time pad, XORing two ciphertexts cancels the shared key:
 
@@ -30,9 +30,7 @@ C1 xor C2 = (P1 xor K) xor (P2 xor K) = P1 xor P2
 
 The pairwise XORs are full of small values (letter against letter) and values around `0x40` to `0x5f` (a space against a lowercase letter), which is exactly what English plaintext XOR looks like. `ciphertext2.bin` and `ciphertext3.bin` even share their first four bytes, so plaintexts 2 and 3 start with the same four characters.
 
----
-
-## 3. Recovering the plaintexts
+### Recovering the plaintexts
 
 I used the XOR relations as a many-time-pad puzzle: guess a short word at one position in one ciphertext, derive the key bytes for that span, decrypt the other two ciphertexts at the same positions, and keep the guesses that make all three plaintexts readable English.
 
@@ -53,9 +51,7 @@ The same slice decrypts ciphertext 1 and ciphertext 2 to readable English at the
 - Plaintext 1: "through a mathematical operation, such as modular addition or ex"
 - Plaintext 2: "ibuting and storing large quantities of random keys limits its p"
 
----
-
-## 4. Running the solver
+### Running the solver
 
 The solver reads the three ciphertexts, shows the XOR cancellation, and decrypts the flag region with the recovered key slice:
 
@@ -72,9 +68,7 @@ P2 same region: ibuting and storing large quantities of random keys limits its p
 flag: idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
 ```
 
----
-
-## 5. Decrypting the flag region in CyberChef
+### Decrypting the flag region in CyberChef
 
 The flag slice also comes out in CyberChef once the 64 key bytes are known. Take bytes 424 to 487 of `ciphertext3.bin` as hex (`a1b4f2d1...15832d`), paste them as the Input, and add:
 
@@ -85,24 +79,22 @@ The Output pane reads `idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab002
 
 ![CyberChef: From Hex then XOR with the recovered key slice decrypts the flag region](assets/03-cyberchef.png)
 
----
-
-## 6. Flag
-
-```
-idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
-```
+### Solver and verification
 
 Solver: `solve/vernamvernamvernam/solve.py` (attached): reads the three ciphertexts, shows that `C1 xor C2` cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. Working notes are in `notes.md`.
 
 ![terminal: C1 xor C2 cancels the key, P3 shows the flag region, and the flag is printed](assets/02-solver.png)
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - Reusing a one-time pad is fatal: the key cancels in pairs and the plaintexts become a solvable XOR puzzle.
 - English text XOR has a recognisable shape: small values for letter-letter pairs, `0x40`-`0x5f` for space-letter pairs.
 - A single recovered word gives key bytes for its span, which immediately decrypts the other ciphertexts at the same positions; that cross-check makes crib dragging fast.
 - The flag is in plaintext 3, but the key slice is confirmed by the readable English it produces in plaintexts 1 and 2.
 - My first read of the flag stopped at offset 483 because I guessed the next plaintext letters as `s` and `u` (from `such` / `using`); that gave a plausible-looking `}` but cut off the last five hex characters. The correct continuation is `or ex...` / `its p...`, which moves the closing brace to offset 487 and adds `a894` to the suffix. Lesson: check the closing brace against the whole plaintext continuation, not just the flag format.
+
+## Flag
+
+```
+idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
+```

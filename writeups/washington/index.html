@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Washington · idktheCTF 2026 write-up · zham</title>
+<title>[OSINT] Washington — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="A $1 bill serial on TheCashTracker: four sightings, 5,948 miles, 460 days. OSINT, 100 pts, 270 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/washington/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Washington · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[OSINT] Washington — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="A $1 bill serial on TheCashTracker: four sightings, 5,948 miles, 460 days. OSINT, 100 pts, 270 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/washington/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/washington.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Washington · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[OSINT] Washington — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="A $1 bill serial on TheCashTracker: four sightings, 5,948 miles, 460 days. OSINT, 100 pts, 270 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/washington.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-bill">2. Reading the bill</a></li><li class="toc-h2"><a href="#3-finding-the-bills-record">3. Finding the bill&#x27;s record</a></li><li class="toc-h2"><a href="#4-the-live-page-is-not-the-record">4. The live page is not the record</a></li><li class="toc-h2"><a href="#5-the-four-original-sightings">5. The four original sightings</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-bill">Reading the bill</a></li><li class="toc-h3"><a href="#finding-the-bills-record">Finding the bill&#x27;s record</a></li><li class="toc-h3"><a href="#the-live-page-is-not-the-record">The live page is not the record</a></li><li class="toc-h3"><a href="#the-four-original-sightings">The four original sightings</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-bill">2. Reading the bill</a></li><li class="toc-h2"><a href="#3-finding-the-bills-record">3. Finding the bill&#x27;s record</a></li><li class="toc-h2"><a href="#4-the-live-page-is-not-the-record">4. The live page is not the record</a></li><li class="toc-h2"><a href="#5-the-four-original-sightings">5. The four original sightings</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{4_3_2_5948_460}</code>
-    <button class="copy-btn" type="button" data-copy="idk{4_3_2_5948_460}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#reading-the-bill">Reading the bill</a></li><li class="toc-h3"><a href="#finding-the-bills-record">Finding the bill&#x27;s record</a></li><li class="toc-h3"><a href="#the-live-page-is-not-the-record">The live page is not the record</a></li><li class="toc-h3"><a href="#the-four-original-sightings">The four original sightings</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>Money talks, but this one has quite the story.</p>
 <p>Find out how many times it was spotted, how many unique cities and states it visited, how many miles it reportedly traveled, and how many days its recorded journey lasted.</p>
@@ -76,24 +66,23 @@
 </blockquote>
 <p>OSINT, 100 points, 270 solves. One handout: <code>washington.png</code>, a photo of a $1 bill.</p>
 <figure class="shot"><img alt="the Washington challenge dialog" decoding="async" height="296" loading="lazy" src="/assets/washington/01-challenge.webp" width="625"/></figure>
-
-<h2 id="2-reading-the-bill">2. Reading the bill</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Pulled the serial from the bill photo and tried Where's George first. Its serial lookup needs a key I do not have, so I switched to TheCashTracker and read the sighting history for the serial.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="reading-the-bill">Reading the bill</h3>
 <p>The note is a series 2017 A one-dollar Federal Reserve Note with Washington's portrait. The part that matters is the serial number, printed twice in green: <code>L 39718421J</code>, at the upper right and lower left. On a $1 bill the first letter names the issuing Federal Reserve Bank (L is the twelfth district, San Francisco), but the whole string L39718421J is the bill's unique ID. Every quantity the challenge asks for is a property of that serial number.</p>
 <figure class="shot"><img alt="the bill with both serial printings boxed" decoding="async" height="646" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/02-bill-serial.webp" srcset="/assets/washington/02-bill-serial-720.webp 720w, /assets/washington/02-bill-serial.webp 1400w" width="1400"/></figure>
-
-<h2 id="3-finding-the-bills-record">3. Finding the bill's record</h2>
+<h3 id="finding-the-bills-record">Finding the bill's record</h3>
 <p>"Spotted", "unique cities and states", "miles traveled", "days its journey lasted": the question describes a currency-tracking record. Bill trackers keep exactly this per serial number.</p>
 <p>I tried Where's George first, since it is the best known US bill tracker. It did not work for this bill. The site has no public serial search, its bill pages use opaque keys like <code>/b:Zvk4wKmsb</code>, and building the URL from the serial (<code>/b:L39718421J</code>) lands on <code>error.php?err=nokey</code>. The "enter a WG bill you found" wizard does take a serial, but it is also the form that registers a new hit, and the page warns not to enter bills found online, so I left it alone.</p>
 <p>The serial itself is the way in. A search for <code>L39718421J</code> returns TheCashTracker's page for the bill, and the site's own "Track a bill" form takes the serial and opens <code>https://thecashtracker.com/bill/L39718421J</code>.</p>
 <figure class="shot"><img alt="TheCashTracker Track a bill page with the serial typed in" decoding="async" height="709" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/03-tracker-search.webp" srcset="/assets/washington/03-tracker-search-720.webp 720w, /assets/washington/03-tracker-search.webp 1480w" width="1480"/></figure>
-
-<h2 id="4-the-live-page-is-not-the-record">4. The live page is not the record</h2>
+<h3 id="the-live-page-is-not-the-record">The live page is not the record</h3>
 <p>The bill page shows three headline numbers (Sightings, Total miles, Total days), a map, and a sighting log ordered by date. When I first opened it on 26 December 2026 it said 39 sightings, 84,769 miles and 2,489 days.</p>
 <figure class="shot"><img alt="the live bill page header on 26 December 2026" decoding="async" height="339" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/04-tracker-live.webp" srcset="/assets/washington/04-tracker-live-720.webp 720w, /assets/washington/04-tracker-live.webp 1600w" width="1600"/></figure>
 <p>That is not the bill's journey. The sighting log starts with four rows dated 2020 and 2021, and everything below them is dated 26 December 2026, the day the challenge opened. Anyone can log a sighting on the site, and by the time I looked visitors had added dozens of sightings for this serial (ZIP codes 10001, 20001, 12345, 09892, 96336 and so on). The rows' creation timestamps in the site's public data endpoint confirm it: the first four rows were created on 16 June 2026, while the other 36 were created on 26 December 2026 between 01:08 UTC and 13:45 UTC, when the snapshot was saved. The page was still growing while I worked, which is why the snapshot has 40 rows where the first screenshot showed 39.</p>
 <p>The flag that went round for the challenge came with the note "refer to discord as of why", and this is the why: the live headline counts the day-of noise, and only the original record gives the numbers the challenge expects.</p>
-
-<h2 id="5-the-four-original-sightings">5. The four original sightings</h2>
+<h3 id="the-four-original-sightings">The four original sightings</h3>
 <p>The four rows that make up the record:</p>
 <ol>
 <li>Herriman, UT (84096), 3 March 2020. First entry, user utahmike78. No travel yet: 0 miles, 0 days.</li>
@@ -110,8 +99,20 @@
 <li>Miles: 0 + 1.593 + 2,973.047 + 2,973.038 = 5,947.678, which rounds to 5,948. The page rounds each leg first (0 + 2 + 2,973 + 2,973) and gets the same 5,948.</li>
 <li>Days: 0 + 459.770 + 0.001 + 0.000 = 459.771, which rounds to 460. The page's rounded legs (0 + 460 + 0 + 0) agree.</li>
 </ul>
+<h3 id="solver-and-verification">Solver and verification</h3>
+<p>Solver: <code>solve/washington/solve.py</code> (attached): reads <code>tracker_snapshot.json</code> (saved from the site's public read-only endpoint), keeps only rows created before 26 December 2026, counts sightings, cities and states, adds up the miles and days, and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="solver output" decoding="async" height="530" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/06-solver.webp" srcset="/assets/washington/06-solver-720.webp 720w, /assets/washington/06-solver.webp 1450w" width="1450"/></figure>
+<p>The flag as it was posted for the challenge:</p>
+<figure class="shot"><img alt="the Washington flag message with the note about Discord" decoding="async" height="225" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/07-flag-message.webp" srcset="/assets/washington/07-flag-message-720.webp 720w, /assets/washington/07-flag-message.webp 1600w" width="1600"/></figure>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>A bill's serial number is its tracking ID. On a $1 bill the first letter is the Federal Reserve Bank (L = San Francisco), but the whole string L39718421J is what gets looked up.</li>
+<li>Where's George is the famous tracker, but it has no public serial search and hides bills behind opaque keys. TheCashTracker accepts the serial directly in the URL, and a search for the bare serial finds it.</li>
+<li>Public trackers are editable by anyone. In the snapshot 36 of the 40 rows were added on the day the challenge opened; the creation timestamps in the API, and the old sighting dates, are what separate the real record from the noise.</li>
+<li>The site rounds every leg before summing, and here the rounded legs happen to add up to the same totals as the exact sums (5,947.678 -&gt; 5,948 and 459.771 -&gt; 460).</li>
+<li>When a live data source looks wrong, look at the raw rows and their timestamps before trusting the headline.</li>
+</ul></div>
 
-<h2 id="6-flag">6. Flag</h2>
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -123,21 +124,8 @@
 <button class="copy-btn" data-copy="idk{4_3_2_5948_460}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p class="file-note">Solver: <code>solve/washington/solve.py</code> (attached): reads <code>tracker_snapshot.json</code> (saved from the site's public read-only endpoint), keeps only rows created before 26 December 2026, counts sightings, cities and states, adds up the miles and days, and prints the flag. Working notes are in <code>notes.md</code>.</p>
-<figure class="shot"><img alt="solver output" decoding="async" height="530" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/06-solver.webp" srcset="/assets/washington/06-solver-720.webp 720w, /assets/washington/06-solver.webp 1450w" width="1450"/></figure>
-<p>The flag as it was posted for the challenge:</p>
-<figure class="shot"><img alt="the Washington flag message with the note about Discord" decoding="async" height="225" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/washington/07-flag-message.webp" srcset="/assets/washington/07-flag-message-720.webp 720w, /assets/washington/07-flag-message.webp 1600w" width="1600"/></figure>
-
-<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
-<li>A bill's serial number is its tracking ID. On a $1 bill the first letter is the Federal Reserve Bank (L = San Francisco), but the whole string L39718421J is what gets looked up.</li>
-<li>Where's George is the famous tracker, but it has no public serial search and hides bills behind opaque keys. TheCashTracker accepts the serial directly in the URL, and a search for the bare serial finds it.</li>
-<li>Public trackers are editable by anyone. In the snapshot 36 of the 40 rows were added on the day the challenge opened; the creation timestamps in the API, and the old sighting dates, are what separate the real record from the noise.</li>
-<li>The site rounds every leg before summing, and here the rounded legs happen to add up to the same totals as the exact sums (5,947.678 -&gt; 5,948 and 459.771 -&gt; 460).</li>
-<li>When a live data source looks wrong, look at the raw rows and their timestamps before trusting the headline.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/washington/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/washington" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/washington/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/washington/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[OSINT] Washington — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [OSINT] Washington — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/washington/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/washington" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/washington/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/washington/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/hidden-song/"><span class="next-dir">Older solve</span><span class="next-title">Hidden Song</span><span class="next-meta">Crypto · 400 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/pottuh/"><span class="next-dir">Newer solve</span><span class="next-title">Pottuh</span><span class="next-meta">OSINT · 100 pts</span></a></nav>
     </div>
   </div>

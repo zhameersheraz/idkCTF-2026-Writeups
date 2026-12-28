@@ -1,14 +1,10 @@
-# The fastest runner receives the crown - idktheCTF 2026
+# The fastest runner receives the crown
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Rev |
+**Category:** Forensics
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, web search
 
-**Flag:** `IDK{REVERSING_BSFUCATED_JS}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Did you know Run 3 was ported to HTML? My friends and I were racing to 100% the game when we mysteriously received the following numbers:
 >
@@ -24,9 +20,13 @@ The link opens the HTML port of Run 3. The title screen is the game itself; the 
 
 ![Run 3 HTML port title screen](assets/02-site.png)
 
----
+## What I tried
 
-## 2. The numbers are achievement IDs
+The 23 numbers looked like IDs; they are Run 3 achievement IDs. Taking the first letter of each achievement name spells the flag.
+
+## Solution
+
+### The numbers are achievement IDs
 
 The HTML port of Run 3 loads its data from `text/` on the same site. Two files describe the game levels (`ExploreLevels.txt`, `InfiniteLevels.txt`), and the `text/content/` JSON files describe achievements:
 
@@ -51,9 +51,7 @@ _0x5e5fd8["fallingToPieces"] = new _0x40cbe2(0x17, "Falling to Pieces", ...);
 
 ![terminal: base achievements decoded from Run3.js](assets/03-decode.png)
 
----
-
-## 3. Taking the first letter of each achievement
+### Taking the first letter of each achievement
 
 Each number maps to one achievement; the first letter of its name gives one character:
 
@@ -89,22 +87,20 @@ That spells `IDKREVERSINGBSFUCATEDJS`. The flag format adds the braces and separ
 IDK{REVERSING_BSFUCATED_JS}
 ```
 
----
-
-## 4. Flag
+### Solver and verification
 
 ![terminal: solver output with the 23 achievement lookups and the flag](assets/04-solve.png)
 
-```
-IDK{REVERSING_BSFUCATED_JS}
-```
-
 Solver: `solve/fastest-runner/solve.py` (attached): loads the achievement tables copied from `text/content/*.json` plus the base achievement table from `Run3.js`, maps the 23 IDs to names, takes the first letter of each and prints the flag. Working notes are in `notes.md`.
 
----
-
-## 5. Notes / what I learned
+## Why it worked
 
 - Run 3's HTML port keeps its data as plain text under `https://player03.com/run/3/beta/text/`; the achievement IDs are global across the DLC files and the base game table.
 - The base achievements (IDs 0 to 10, 22, 23) are not in the `text/content` JSON files; they are constructed in `Run3.js`. The file is obfuscated with a rotated string array, but the array and the decoder can be extracted and run on their own.
 - The three large IDs in the sequence (2302, 2001, 2004) are the hook: they only exist in `infiniteAchieve.json`, which shows the numbers are achievement IDs and not level IDs or indices.
+
+## Flag
+
+```
+IDK{REVERSING_BSFUCATED_JS}
+```

@@ -1,14 +1,10 @@
-# Square_and_Fair - idktheCTF 2026
+# Square_and_Fair
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** dCode, Python 3
 
-**Flag:** `idk{p14yf41r_mu5tv3_rea1ly_l0v3d_squ4r35_0c5620c8c785ad46a5b7f5}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Who doesn't like squares? The bigger, the better!
 
@@ -22,9 +18,13 @@ Crypto, 200 points, author pork_roast/Highest-Climber, 102 solves.
 
 ![the Square_and_Fair challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. First look
+Tried Playfair with the obvious key first and got near-misses. The crib from the description fixes the square, and the reversed shifts are then undone.
+
+## Solution
+
+### First look
 
 The text keeps word lengths and punctuation, but mixes letters and digits, which rules out a plain 26-letter cipher. The token `ebp{...}` is almost certainly `idk{...}` under the cipher.
 
@@ -32,9 +32,7 @@ The index of coincidence of the letters is 0.048 (English is about 0.067), and 0
 
 The title and description are the hint: `Square_and_Fair` points at Playfair, and "the bigger, the better" points at a 6x6 square instead of the usual 5x5, which gives exactly 36 cells for a-z and 0-9.
 
----
-
-## 3. The crib
+### The crib
 
 The first words, `vgf lwi0rsxe bxlcne si s`, read as `the playfair cipher is a`. The end of the first paragraph, `cz bjuekri vjmikq1gmf ue 2765`, reads as `by charles wheatstone in 1854`; the date confirms `2765` is `1854`.
 
@@ -45,9 +43,7 @@ the playfair cipher is a method of secret-key encryption invented by charles whe
 it takes its name from lord playfair, who promoted its use.
 ```
 
----
-
-## 4. First Playfair attempts and the near-miss
+### First Playfair attempts and the near-miss
 
 I first tried ordinary Playfair with keyword squares (`square`, `fair`, `playfair`, `squareandfair`, `bigger`, `wheatstone`, ...) using the usual right/down encryption rules. None of them matched.
 
@@ -64,9 +60,7 @@ It was readable, but wrong in places: `playfiqr`, `ix`, `eothod`, `4nown`, `anal
 
 The cause was the shift direction. This cipher is Playfair with the shifts reversed: encryption shifts left on the same row and up on the same column (rectangle pairs still swap columns), so decryption shifts right and down. With the usual direction, the crib was partly satisfied and produced a convincing near-miss.
 
----
-
-## 5. Recovering the exact square
+### Recovering the exact square
 
 I reconstructed the full plaintext from the readable near-miss and re-ran the constraint solver with the reversed direction. The solver narrowed to 2 case assignments and 36 candidate grids; the correct one decrypts the flag prefix to `idk{` and gives clean text. The recovered square is:
 
@@ -95,23 +89,21 @@ The same square in the dCode Playfair tool, with "Cell on the right" and "Cell b
 
 The solver also verifies the forward direction: encrypting the plaintext with left/up shifts reproduces the ciphertext alphanumeric stream exactly.
 
----
-
-## 6. Flag
-
-```
-idk{p14yf41r_mu5tv3_rea1ly_l0v3d_squ4r35_0c5620c8c785ad46a5b7f5}
-```
+### Solver and verification
 
 Solver: `solve/square-and-fair/solve.py` (attached): decrypts `ciphertext.txt` with the recovered 6x6 Playfair square, restores the punctuation, prints the plaintext and the flag, and checks that left/up encryption reproduces the ciphertext. Working notes are in `notes.md`.
 
 ![terminal: solve.py prints the 6x6 square, the plaintext and the flag](assets/03-solver.png)
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - "The bigger, the better" was literal: a 6x6 Playfair square gives 36 cells for a-z0-9, which is why digits appear in the ciphertext.
 - The near-miss was more useful than a complete failure: readable text with a few wrong letters told me the square was close and the rule direction was wrong.
 - Playfair decryption is not symmetric in direction: getting left/right and up/down backwards still satisfies some pairs, which is exactly how the wrong square stayed readable.
 - An online Playfair tool (dCode) was useful as an independent check once the square was known; a local solver was still needed to recover the square from the crib.
+
+## Flag
+
+```
+idk{p14yf41r_mu5tv3_rea1ly_l0v3d_squ4r35_0c5620c8c785ad46a5b7f5}
+```

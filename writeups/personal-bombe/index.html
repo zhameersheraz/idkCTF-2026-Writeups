@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal_Bombe · idktheCTF 2026 write-up · zham</title>
+<title>[Crypto] Personal_Bombe — 0xZen · idktheCTF 2026</title>
 <meta name="description" content="Enigma I with five plugboard cables, recovered by index of coincidence. Crypto, 200 pts, 67 solves at idktheCTF 2026.">
 <link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/personal-bombe/">
 <meta name="theme-color" content="#0b0b0e">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="idktheCTF 2026 write-ups">
-<meta property="og:title" content="Personal_Bombe · idktheCTF 2026 write-up · zham">
+<meta property="og:title" content="[Crypto] Personal_Bombe — 0xZen · idktheCTF 2026">
 <meta property="og:description" content="Enigma I with five plugboard cables, recovered by index of coincidence. Crypto, 200 pts, 67 solves at idktheCTF 2026.">
 <meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/personal-bombe/">
 <meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/personal-bombe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Personal_Bombe · idktheCTF 2026 write-up · zham">
+<meta name="twitter:title" content="[Crypto] Personal_Bombe — 0xZen · idktheCTF 2026">
 <meta name="twitter:description" content="Enigma I with five plugboard cables, recovered by index of coincidence. Crypto, 200 pts, 67 solves at idktheCTF 2026.">
 <meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/personal-bombe.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -53,22 +53,12 @@
   <img class="banner-flag" src="/assets/banner-flag.svg" alt="">
 </section><div class="wrap">
   <div class="wu-layout">
-    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-enigma-in-one-page">2. Enigma in one page</a></li><li class="toc-h2"><a href="#3-the-path-that-worked-index-of-coincidence">3. The path that worked: index of coincidence</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h2"><a href="#4-recovering-the-plugboard">4. Recovering the plugboard</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#enigma-in-one-page">Enigma in one page</a></li><li class="toc-h3"><a href="#the-path-that-worked-index-of-coincidence">The path that worked: index of coincidence</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h3"><a href="#recovering-the-plugboard">Recovering the plugboard</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></aside>
     <div>
-      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-enigma-in-one-page">2. Enigma in one page</a></li><li class="toc-h2"><a href="#3-the-path-that-worked-index-of-coincidence">3. The path that worked: index of coincidence</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h2"><a href="#4-recovering-the-plugboard">4. Recovering the plugboard</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
-      <div class="wu-flag"><details class="flag-spoiler">
-  <summary>
-    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
-    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
-    <span class="fs-hint">spoiler</span>
-  </summary>
-  <div class="flag-body">
-    <code>idk{m0dern_c0mput3r5_4r3_b3t73r_7h4n_b0mbe5_f46eb5bd4bf1dc1d3ce}</code>
-    <button class="copy-btn" type="button" data-copy="idk{m0dern_c0mput3r5_4r3_b3t73r_7h4n_b0mbe5_f46eb5bd4bf1dc1d3ce}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
-  </div>
-</details></div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#challenge">Challenge</a></li><li class="toc-h2"><a href="#what-i-tried">What I tried</a></li><li class="toc-h2"><a href="#solution">Solution</a></li><li class="toc-h3"><a href="#enigma-in-one-page">Enigma in one page</a></li><li class="toc-h3"><a href="#the-path-that-worked-index-of-coincidence">The path that worked: index of coincidence</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h3"><a href="#recovering-the-plugboard">Recovering the plugboard</a></li><li class="toc-h3"><a href="#solver-and-verification">Solver and verification</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#why-it-worked">Why it worked</a></li><li class="toc-h2"><a href="#flag">Flag</a></li></ol></details>
+      
       <article class="prose">
-<h2 id="1-what-we-got">1. What we got</h2>
+<h2 id="challenge">Challenge</h2>
 <blockquote>
 <p>I just got my hands on a beautiful Enigma machine from a German army veteran. Unfortunately, half of the plugboard cables were lost over the years.</p>
 </blockquote>
@@ -76,13 +66,14 @@
 <figure class="shot"><img alt="the Personal_Bombe challenge dialog" decoding="async" height="759" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/personal-bombe/01-challenge.webp" srcset="/assets/personal-bombe/01-challenge-720.webp 720w, /assets/personal-bombe/01-challenge.webp 870w" width="870"/></figure>
 <p>The file has <strong>2,608 letters</strong> and <strong>30 digits</strong>. Spaces, punctuation, digits and case are preserved; only letters are encrypted. The index of coincidence over the letters is <strong>0.03858</strong>, essentially 1/26, so this is a polyalphabetic machine cipher. Several short cribs are visible immediately: <code>pfi</code> should decrypt to <code>idk</code>, <code>wqv vro xlmitdupg.</code> to "and all lowercase.", and <code>ul wqx 20sf fxgqmka</code> to "in the 20th century". Enigma also has the no-self-encryption property: no letter can encrypt to itself. After solving, none of the 2,608 positions has the same plaintext and ciphertext letter.</p>
 <p>The machine is a three-rotor Enigma I: rotors I-V, reflector B or C, three ring settings, three window positions, and a plugboard. "Half of the plugboard cables were lost" means <strong>five cables</strong> remain (ten letters swapped, the other sixteen fixed).</p>
-
-<h2 id="2-enigma-in-one-page">2. Enigma in one page</h2>
+<h2 id="what-i-tried">What I tried</h2>
+<p>Tried crib-based bombe scans with guessed phrases first; the guesses were wrong. Index of coincidence over rotor orders and reflectors finds the settings, then the plugboard.</p>
+<h2 id="solution">Solution</h2>
+<h3 id="enigma-in-one-page">Enigma in one page</h3>
 <figure class="shot"><img alt="Enigma I signal path and recovered settings" decoding="async" height="820" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/personal-bombe/02-enigma.webp" srcset="/assets/personal-bombe/02-enigma-720.webp 720w, /assets/personal-bombe/02-enigma.webp 1160w" width="1160"/></figure>
 <p>Each letter goes through the plugboard, the right, middle and left rotors, the reflector, and back through the rotors and plugboard to a lamp. The right rotor steps before every letter; the middle rotor steps when the right rotor is at its notch or the middle rotor is at its own notch (double-step); the left rotor steps when the middle rotor is at its notch. For rotors I-V the notches are at Q, E, V, J and Z.</p>
 <p>The key is the rotor order (left to right), the reflector, three ring settings, three window positions and the plugboard pairs. A rotor's ring setting and window position combine into its core offset, offset = window - ring mod 26, which is the electrical shift; the window letters also decide when the notches fire.</p>
-
-<h2 id="3-the-path-that-worked-index-of-coincidence">3. The path that worked: index of coincidence</h2>
+<h3 id="the-path-that-worked-index-of-coincidence">The path that worked: index of coincidence</h3>
 <p>The plugboard is the annoying part, so ignore it at first. Without the plugboard the machine is just the three rotors and reflector, and the search space is small enough for a personal computer: <strong>60 rotor orders</strong> (three of I-V) x <strong>2 reflectors</strong> x <strong>26^3 starting positions</strong> = <strong>2,109,120 configurations</strong>.</p>
 <p>The score is the index of coincidence (IC) of the decrypted letter stream. A random stream has IC about 1/26 = 0.03846; English has IC about 0.066. The ciphertext IC is 0.03858. The plugboard is a monoalphabetic layer around the rotors, so the correct rotor settings still push the unsteckered decryption above the noise floor.</p>
 <p>The scan singled out <strong>reflector C</strong> and <strong>rotor order II, V, I</strong> (left to right). The initial hit scored IC <strong>0.0407</strong>, about <strong>21 sigma</strong> above the random noise floor (the standard deviation of IC for 2,608 random letters is about 0.000104). Refining the ring/position timing raised the unsteckered IC to <strong>0.0474</strong>.</p>
@@ -127,8 +118,7 @@
 <figure class="shot"><img alt="index of coincidence: ciphertext 0.0386, unsteckered 0.0474, plaintext 0.0654" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/personal-bombe/03-ic.webp" srcset="/assets/personal-bombe/03-ic-720.webp 720w, /assets/personal-bombe/03-ic.webp 1160w" width="1160"/></figure>
 <h3 id="what-was-ruled-out">What was ruled out</h3>
 <p>Before this IC search I tried a crib-based bombe/menu attack with guessed phrases from the plaintext. Two guesses were wrong: <code>THEFIRSTUSEDINTHETHCENTURY</code> at letters 78-103 and <code>TOSAFEGUARDMILITARYDIPLOMATICANDWARTIMECOMMUNICATIONS</code> at 104-156 both produced zero consistent rotor configurations, with and without double-stepping. The decrypted text later showed why: the actual phrases are "during the first half of the 20th century" and "to safeguard business, diplomatic, and defense correspondence." A bombe menu needs the exact crib; the IC search does not need any plaintext.</p>
-
-<h2 id="4-recovering-the-plugboard">4. Recovering the plugboard</h2>
+<h3 id="recovering-the-plugboard">Recovering the plugboard</h3>
 <p>With the rotors fixed, the plugboard can be recovered greedily. Start with no cables, try each possible pair, keep the pair that raises the score the most, and repeat. The greedy search stopped after exactly five pairs:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">HI  CL  BM  ST  EG
 </code></pre></div>
@@ -137,9 +127,23 @@
 <blockquote>
 <p>you don't have your own personal bombe, do you? if you did, you'd know the flag is idk{m0dern_c0mput3r5_4r3_b3t73r_7h4n_b0mbe5_f46eb5bd4bf1dc1d3ce} and all lowercase.</p>
 </blockquote>
-
-<h2 id="5-flag">5. Flag</h2>
+<h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decrypted flag is the following 64-character string:</p>
+<p>It reads <strong>"modern computers are better than bombes"</strong>, which fits the title: instead of building a bombe, the 2.1 million rotor configurations can be swept on a modern machine by scoring IC. The "all lowercase" note matches: the flag is lowercase letters, digits and underscores only.</p>
+<h3 id="evidence">Evidence</h3>
+<p>The annotated challenge dialog is <code>01-challenge.png</code>, the Enigma signal path and recovered settings are in <code>02-enigma.png</code>, the IC comparison and search summary are in <code>03-ic.png</code>, and the highlighted solver capture is below.</p>
+<figure class="shot"><img alt="terminal: solver output with key, IC values, plaintext and flag" decoding="async" height="843" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/personal-bombe/04-solver.webp" srcset="/assets/personal-bombe/04-solver-720.webp 720w, /assets/personal-bombe/04-solver.webp 1600w" width="1600"/></figure>
+<p>Solver: <code>solve/personal-bombe/solve.py</code> (attached): it implements the Enigma I rotors, reflector, stepping and plugboard, decrypts with the recovered key (rotors II V I, reflector C, window A R A, rings Y M N, plugboard HI CL BM ST EG), prints the IC values for the ciphertext, the unsteckered decryption and the plaintext, restores the original spacing and punctuation, prints the first and last paragraphs and the flag, and verifies that <strong>re-encrypting the plaintext reproduces the exact 2,608-letter ciphertext</strong>. Working notes are in <code>notes.md</code>.</p>
+<div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
+<li>Enigma has <strong>no self-encryption</strong>: no letter can map to itself. That makes many plaintext guesses easy to reject and is a quick sanity check on any recovered plaintext.</li>
+<li>The plugboard is a monoalphabetic layer around the rotors. Ignoring it and scoring by IC turns rotor recovery into a <strong>2,109,120-configuration search</strong> (60 rotor orders x 2 reflectors x 26^3 starting positions). Reflector C with rotor order II-V-I stands about <strong>21 sigma</strong> above the random noise floor (0.0407 vs 0.0385).</li>
+<li>Ring settings and window positions are not the same thing: <strong>ring = window - core offset mod 26</strong>. The left rotor's window is a gauge choice because it never drives another rotor.</li>
+<li>Five plugboard cables can be recovered greedily by adding the pair that raises the English score the most at each step. The result <strong>HI CL BM ST EG</strong> matches "half of the plugboard cables were lost".</li>
+<li>A bombe menu needs the exact crib. My guessed phrases were wrong by a few words, and every rotor configuration failed the menu test; the IC search, which needs no plaintext, found the rotors directly.</li>
+<li>The title "Personal_Bombe" and the flag "modern computers are better than bombes" are the joke: a 2.1M-configuration IC sweep on a modern computer replaces the bombe.</li>
+</ul></div>
+
+<h2 id="flag">Flag</h2>
 <div class="flag-end"><details class="flag-spoiler">
 <summary>
 <span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
@@ -151,23 +155,8 @@
 <button class="copy-btn" data-copy="idk{m0dern_c0mput3r5_4r3_b3t73r_7h4n_b0mbe5_f46eb5bd4bf1dc1d3ce}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
 </div>
 </details></div>
-<p>It reads <strong>"modern computers are better than bombes"</strong>, which fits the title: instead of building a bombe, the 2.1 million rotor configurations can be swept on a modern machine by scoring IC. The "all lowercase" note matches: the flag is lowercase letters, digits and underscores only.</p>
-<h3 id="evidence">Evidence</h3>
-<p>The annotated challenge dialog is <code>01-challenge.png</code>, the Enigma signal path and recovered settings are in <code>02-enigma.png</code>, the IC comparison and search summary are in <code>03-ic.png</code>, and the highlighted solver capture is below.</p>
-<figure class="shot"><img alt="terminal: solver output with key, IC values, plaintext and flag" decoding="async" height="843" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/personal-bombe/04-solver.webp" srcset="/assets/personal-bombe/04-solver-720.webp 720w, /assets/personal-bombe/04-solver.webp 1600w" width="1600"/></figure>
-<p class="file-note">Solver: <code>solve/personal-bombe/solve.py</code> (attached): it implements the Enigma I rotors, reflector, stepping and plugboard, decrypts with the recovered key (rotors II V I, reflector C, window A R A, rings Y M N, plugboard HI CL BM ST EG), prints the IC values for the ciphertext, the unsteckered decryption and the plaintext, restores the original spacing and punctuation, prints the first and last paragraphs and the flag, and verifies that <strong>re-encrypting the plaintext reproduces the exact 2,608-letter ciphertext</strong>. Working notes are in <code>notes.md</code>.</p>
-
-<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
-<li>Enigma has <strong>no self-encryption</strong>: no letter can map to itself. That makes many plaintext guesses easy to reject and is a quick sanity check on any recovered plaintext.</li>
-<li>The plugboard is a monoalphabetic layer around the rotors. Ignoring it and scoring by IC turns rotor recovery into a <strong>2,109,120-configuration search</strong> (60 rotor orders x 2 reflectors x 26^3 starting positions). Reflector C with rotor order II-V-I stands about <strong>21 sigma</strong> above the random noise floor (0.0407 vs 0.0385).</li>
-<li>Ring settings and window positions are not the same thing: <strong>ring = window - core offset mod 26</strong>. The left rotor's window is a gauge choice because it never drives another rotor.</li>
-<li>Five plugboard cables can be recovered greedily by adding the pair that raises the English score the most at each step. The result <strong>HI CL BM ST EG</strong> matches "half of the plugboard cables were lost".</li>
-<li>A bombe menu needs the exact crib. My guessed phrases were wrong by a few words, and every rotor configuration failed the menu test; the IC search, which needs no plaintext, found the rotors directly.</li>
-<li>The title "Personal_Bombe" and the flag "modern computers are better than bombes" are the joke: a 2.1M-configuration IC sweep on a modern computer replaces the bombe.</li>
-</ul></div>
-
       </article>
-      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/personal-bombe/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/personal-bombe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/personal-bombe/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/personal-bombe/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><button class="file-link forum-title" type="button" data-copy="[Crypto] Personal_Bombe — 0xZen" title="Copy the forum post title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> [Crypto] Personal_Bombe — 0xZen</button><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/personal-bombe/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/personal-bombe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/personal-bombe/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/personal-bombe/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
       <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="forensics" href="/writeups/mahlzeit/"><span class="next-dir">Older solve</span><span class="next-title">Mahlzeit</span><span class="next-meta">Forensics · 400 pts</span></a><a class="next-card is-next" data-cat="misc" href="/writeups/feedback/"><span class="next-dir">Newer solve</span><span class="next-title">FEEDBACK</span><span class="next-meta">Misc · 1234 pts</span></a></nav>
     </div>
   </div>

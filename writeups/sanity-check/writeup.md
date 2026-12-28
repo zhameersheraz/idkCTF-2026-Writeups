@@ -1,14 +1,10 @@
-# Sanity Check - idktheCTF 2026
+# Sanity Check
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Web search, flight schedules
 
-**Flag:** `idk{CCA818}`
-
----
-
-## 1. What we got
+## Challenge
 
 > What's my flight number?
 >
@@ -20,9 +16,13 @@ OSINT, 200 points, 170 solves, author Qu1ck5h0t. One handout: `aeroplanee.jpg`, 
 
 The question is short: the author is at an airport and wants us to work out the flight number from the photo. The example format `idk{JBU191}` uses the three-letter ICAO airline code (JBU is JetBlue), not the two-letter IATA code, which matters at the end.
 
----
+## What I tried
 
-## 2. Reading the photo
+Read the lock screen date and the gate sign B47, then tried to match the flight from the time and the aircraft type. The first route through Europe did not fit; the Washington Dulles to Beijing schedule did.
+
+## Solution
+
+### Reading the photo
 
 The photo is taken from inside an airport terminal, looking out through a large window at the apron. In the foreground, a black hard-shell suitcase and a laptop sitting on top of it. The laptop is on its lock screen: the top bar shows the hostname `kali` at the left and the date and time in the middle, and the login dialog is for the user `Qu1ck5h0t`, the same handle as the challenge author. That fits the challenge: the author photographed their own laptop while waiting for a flight.
 
@@ -42,9 +42,7 @@ Outside, past the window frame and the jet bridge, there is a widebody in Air Ch
 
 The sky is pale and the terminal lights are on: it is either dawn or dusk, and at the end of June at 20:31 it has to be evening.
 
----
-
-## 3. Fixing the date
+### Fixing the date
 
 The clock says "Tuesday, June 30", without a year. June 30 falls on a Tuesday in 2026 (it did in 2020 and 2015 too). The laptop is a modern thin-bezel machine, the author is a US high-school student (their Scratch and blog profiles say so), and the challenge ran in December 2026, so the photo is from 30 June 2026. That date is a Tuesday, which will matter later.
 
@@ -52,9 +50,7 @@ The first guess at the flag was `idk{CI82}`, China Airlines 82. It was wrong: Ch
 
 ![the first guess idk{CI82} marked Incorrect](assets/09-first-guess.png)
 
----
-
-## 4. First route: Europe
+### First route: Europe
 
 The obvious reading is a European hub. At 20:31 local time in late June it is still daylight in Europe, the plane is Air China (Star Alliance), and the two European Air China airports with a gate B47 are Frankfurt Terminal 1 Concourse B and London Heathrow Terminal 2 satellite B. Both are Star Alliance airports with Air China widebody departures in the evening:
 
@@ -67,9 +63,7 @@ The schedules killed this idea. Air China's summer 2026 timetable (29 March to 2
 
 So the European reading was wrong, and so was the assumption that a daylight 20:31 photo had to be Europe.
 
----
-
-## 5. The other side of the Atlantic
+### The other side of the Atlantic
 
 Air China also flies to the United States, and one of its US destinations is Washington Dulles (IAD), a United hub and therefore Star Alliance, with a B concourse and a gate B47. The flight is CA818, Washington Dulles to Beijing Capital, and it has two properties that fit the photo exactly:
 
@@ -88,24 +82,22 @@ FlightMapper's schedule for CA818 confirms the days and the summer time: Tuesday
 
 So the flight is CA818, Washington Dulles to Beijing.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The example format `idk{JBU191}` uses the ICAO airline code (JBU for JetBlue). Air China's ICAO code is CCA, so the flag is:
 
-```
-idk{CCA818}
-```
-
 No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The clock in the photo is the whole challenge: Tuesday, June 30 20:31. The date fixes the year (2026), and the day of the week plus the time filters the timetable.
 - Gate B47 narrowed the airport, but not to Europe: Washington Dulles has a B47 too, and Air China's IAD flight uses it.
 - The aircraft still being at the stand at 20:31 with the bridge back was the clue that the departure had to be later than 20:31, which ruled out the European 20:00 and 20:25 flights.
 - The example format was a hint: `JBU191` is ICAO, so Air China becomes CCA, not CA.
 - The first guess `idk{CI82}` was wrong on the airline (China Airlines is SkyTeam, the photo is Air China, Star Alliance) and on the format.
+
+## Flag
+
+```
+idk{CCA818}
+```

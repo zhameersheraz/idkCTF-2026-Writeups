@@ -1,14 +1,10 @@
-# OTP Reuses Time - idktheCTF 2026
+# OTP Reuses Time
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}`
-
----
-
-## 1. What we got
+## Challenge
 
 > A chat relay trusted local time for one-time pad generation. The logs disagree with the clock just enough to matter.
 
@@ -20,9 +16,13 @@ Crypto, 300 points, 36 solves, author Zemi. Three handouts:
 
 ![the OTP Reuses Time challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the clocks
+Read the clocks in the log first and tried hashing the timestamp. The relay seeds Python random once at boot; the drift table gives the seed and the reused pad decrypts all five messages.
+
+## Solution
+
+### Reading the clocks
 
 The log lines give two clocks for each POST: the `Z` timestamp and `mono_ms`. Subtracting them shows a growing gap, and `ntp_drift.csv` says how much the relay's local clock is ahead:
 
@@ -54,9 +54,7 @@ seed = 1775979198000 + 137 = 1775979198137 ms  (2026-04-12T07:33:18.137Z)
 
 ![seed recovery: log - drift = true; true - mono = boot; boot + 137 ms = seed](assets/02-clock.png)
 
----
-
-## 3. The pad that never wakes twice
+### The pad that never wakes twice
 
 The relay seeds Python's `random` once at startup with that local boot time and then reuses the same keystream for every message, taking the next slice each time:
 
@@ -77,34 +75,30 @@ msg[04]|from=flagbot|body=idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
 
 ![one keystream, five messages: 291 pad bytes consumed in order and reused across POSTs](assets/03-stream.png)
 
----
-
-## 4. Why the obvious attempts missed
+### Why the obvious attempts missed
 
 - Per-message seeds are wrong: the relay does not reseed for each POST. It seeds once at boot and the same stream is consumed sequentially, which is exactly what message 2 says: "the same pad should never wake twice".
 - `random.randbytes(n)` and `bytes(random.getrandbits(8) for ...)` are not what the relay used. `randrange(256)` (and `randint(0, 255)`, `choice(range(256))`) call `getrandbits(9)` with rejection because 256 needs 9 bits, so they produce a different stream from `getrandbits(8)`.
 - Hashing the timestamp (SHA-256, MD5, SHAKE, counter modes, HMAC), common LCGs, Java/.NET/Go/PHP/glibc PRNGs, RC4, AES-CTR and ChaCha20 with time-derived keys all gave nothing, because none of them is the actual generator.
 - The pad is not reused from offset 0 for every message: that would make `c[i] XOR c[j]` plaintext XOR plaintext (printable), which the data contradicts. The reuse is sequential, so the slices have to be laid end to end.
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 291-byte plaintext ends with the flag:
-
-```
-idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
-```
 
 ![terminal: solver output, seed 1775979198137, reused randrange(256) stream, five messages and flag](assets/04-solver.png)
 
 Solver: `solve/otp-reuses-time/solve.py` (attached): parses `access.log` and `ntp_drift.csv`, interpolates the drift, computes the boot true time and adds `boot_delta_ms`, seeds `random.Random(seed)`, generates the 291-byte pad with `randrange(256)`, XORs the concatenated ciphertexts, splits by the `bytes=` lengths, prints the five messages and checks the flag. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - Two clocks in one log line plus a drift table are enough to recover the exact local boot time: `log - drift - mono` is constant, and the constant plus `boot_delta_ms` is the seed.
 - "One-time pad generation" in a Python relay can be `random.Random(seed)` with `randrange(256)`; the difference between `randrange(256)` and `randbytes()` is easy to miss and breaks every seed search that uses the wrong extraction.
 - Reusing a pad sequentially across messages is just a stream cipher with a fixed key. The messages are only safe if the seed is unknown; here the seed is a millisecond timestamp near the logged boot time.
 - The plaintext frames themselves hint at the design: "the same pad should never wake twice" and "clock drift is evidence, not noise".
+
+## Flag
+
+```
+idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
+```

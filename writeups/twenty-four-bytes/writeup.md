@@ -1,14 +1,10 @@
-# twenty-four bytes - idktheCTF 2026
+# twenty-four bytes
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, sympy
 
-**Flag:** `idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Cookie Jar now signs every receipt with ECDSA on secp256k1. The intern swears the nonces are safe: "24 fresh bytes from os.urandom. 192 bits. Nobody's cracking that." Their laptop just leaked. Most of it is crumbs. Find the cookie.
 
@@ -20,9 +16,13 @@ Crypto, 300 points, 139 solves.
 
 ![the twenty-four bytes challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading chall.py
+Read the challenge code and the leaked nonce bits, then set up the HNP lattice. A smaller lattice was not enough; 11 x 11 covers all nine signatures.
+
+## Solution
+
+### Reading chall.py
 
 The curve is standard secp256k1, with the usual prime `p`, order `n` and generator `G`. Signing is textbook ECDSA:
 
@@ -44,9 +44,7 @@ The bug is in the first line of `sign`. The nonce is 24 bytes, so `0 <= k < 2^19
 
 The source also contains a `FLAG` constant and a base64 `STAFF_NOTE`, but both are decoys (next section).
 
----
-
-## 3. The leaked laptop crumbs
+### The leaked laptop crumbs
 
 The leaked files are mostly distractions. Before building the lattice I checked the two flag-shaped strings and the revoked key:
 
@@ -60,9 +58,7 @@ The leaked files are mostly distractions. Before building the lattice I checked 
 
 `intern_notes.md` is more useful. It confirms the nonce is 24 bytes from `os.urandom`, mentions RFC 6979 as "optional", and points at a slow signing time for receipt #1004. `signing_timings.csv` has #1004 at 4696 us while the others sit around 1.1-1.9 ms, and `oven_log.txt` prints RNG reseed seeds. Those look like side channels at first, but the timing outlier does not change the nonce bound, and the RNG seeds are not used by `sign` in `chall.py`. `recipe_vault.bin` is AES-256-GCM with a forgotten cookie password. All of these are crumbs; the 24-byte nonce is the real opening.
 
----
-
-## 4. The lattice
+### The lattice
 
 For signature `i`, let `z_i = SHA256(msg_i) mod n`. The ECDSA equation is
 
@@ -108,22 +104,20 @@ d = 0x339e34d106bfab49bbd130ce040834e662aa4b7927f8b84e5b542aaa16be5742
 
 As a check, `d*G` equals the public key `Q`, and all nine signature equations verify. Rebuilding the SHA-256 / SHAKE-256 keystream and XORing it with `ct` gives the flag.
 
----
-
-## 5. Flag
-
-```
-idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}
-```
+### Solver and verification
 
 Solver: `solve/twenty-four-bytes/solve.py` (attached): parses `output.txt`, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies `d*G == Q` and the nine signatures, then decrypts `ct` with SHA-256 and SHAKE-256. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - A 192-bit nonce in a 256-bit group is 64 bits short, not 192 bits of security. Nine signatures leak 576 bits about the 256-bit private key.
 - The Hidden Number Problem lattice does not need the nonces to be reused. A known bound on each nonce is enough once the total leakage exceeds the key size.
 - The Kannan embedding introduces a trivial short vector `(0, ..., 0, nB, 0)` that LLL may return first. The target vector is identified by its last coordinate `nB`, and by checking `d*G == Q`.
 - A revoked old key, a base64 "staff note" and a `FLAG` constant in the source are all decoys. Checking them against the public key and the ciphertext length saves a wrong submission.
 - Nonce generation should use the full group order, or deterministic RFC 6979, not 24 random bytes.
+
+## Flag
+
+```
+idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}
+```

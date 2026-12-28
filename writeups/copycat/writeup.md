@@ -1,14 +1,10 @@
-# Copycat - idktheCTF 2026
+# Copycat
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Wayback Machine, web search
 
-**Flag:** `idk{baltimore}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Satoshi Nakamoto is a recluse. Last spring he climbed Mt. Fuji, made a deal with something he shouldn't have, and went silent. These were his last three public posts, word for word: "The highest point in Japan is breathtaking!" "Please leave me. Let me live my final days." "Factum est. Nunc me in pace relinquite."
 >
@@ -24,9 +20,13 @@ OSINT, 100 points, 48 solves, author ForeverFlames. No handout: the challenge is
 
 The flag is a city, lower case, no spaces. The description also tells us that the answer is not Osaka: one of the three accounts says he lives there, and that claim is false.
 
----
+## What I tried
 
-## 2. Blockhearth
+Read the forum thread and compared the three accounts. Post times and reused lines show which one is the copycat; the landmarks point to Baltimore.
+
+## Solution
+
+### Blockhearth
 
 The link opens Blockhearth, "Bitcoin talk, kept warm since 2012". It is a small forum with three boards (General Discussion, Nodes, Wallets & Mining, Off-topic), 9 members and 79 posts in the archive. Registration is closed and the footer says "one donated VPS, no ads, no tracking".
 
@@ -48,9 +48,7 @@ Three Newbie accounts answer in a row, all registered between 30 October and 2 N
 
 The description's sentence already fits one of them: S.Nakamuda is the account whose profile says Osaka, JP. The other six members are old regulars (hearthkeeper, oldcoin_dave, kettle_miner, halvingpilled, utxo_ghost and block_17) with thousands or hundreds of posts and join dates between 2012 and 2022.
 
----
-
-## 3. Satoshi's last three posts
+### Satoshi's last three posts
 
 The description quotes three posts "word for word". Searching the first sentence finds an X account, @SatoshiNakamuda (display name Satoshi, joined September 2024, 2 followers, 0 following): "The highest point in Japan is breathtaking!", posted 21 September 2024 01:01 UTC.
 
@@ -62,9 +60,7 @@ The other post from the same account that the search index returns is from 29 Ma
 
 The second quoted post, "Please leave me. Let me live my final days.", did not turn up in the public search index; the two X posts and the dialog quote are what we have. The parent post of the reply is an image of ASCII characters from an account called @soulfullybinded (display name "pleasereleasemysoul"), whose bio mentions "a tape that shouldn't exist"; that is a separate trail and not needed here. The X handle is worth noting though: it uses the same "Nakamuda" spelling as the forum accounts.
 
----
-
-## 4. Who is who
+### Who is who
 
 The forum is 79 posts long, so the quickest way is to read the three claimants across all seven threads. Three roles come out.
 
@@ -116,9 +112,7 @@ It also copies Satoshi's voice. "Factum est. I said it before and I say it again
 
 So S.Nakamuda is the fan, the copycat of the title, and the one the description says lives in Osaka but doesn't. nakamuda is the real Satoshi, and satoshi_nakamuda is Ozrevael.
 
----
-
-## 5. Catching the copycat
+### Catching the copycat
 
 ### 5.1 The clock
 
@@ -156,21 +150,13 @@ The National Park Service runs a flag change at Fort McHenry every day; in the m
 
 A US Eastern clock, a star-shaped fort with a big morning flag and Maryland crab cakes put S.Nakamuda in Baltimore.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The flag format is idk{city}, lower case, no spaces. The city is Baltimore:
 
-```
-idk{baltimore}
-```
-
 Solver: `solve/copycat/solve.py` (attached): it reads the saved forum pages in `solve/copycat/forum/`, decodes the base64 posts, prints the removed post from the pre-edit Wayback snapshot, checks S.Nakamuda's time-of-day words against Tokyo and US Eastern time (Tokyo 0/5, US Eastern 5/5), checks nakamuda's Roman-calendar post against Tokyo time, and prints the two landmarks. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The posts are base64 in `data-b` attributes and the dates are `<time datetime>` with exact UTC. The visible "2 weeks ago" is rewritten by JavaScript; the exact time is in the HTML all along.
 - A removed post is not a deleted post. The Wayback Machine capture from 23 December 02:18 UTC was 23 minutes older than the edit (02:41 UTC) and still had the text signed "Ozrevael".
@@ -179,3 +165,9 @@ Solver: `solve/copycat/solve.py` (attached): it reads the saved forum pages in `
 - The two landmarks are real and both in Baltimore: Fort McHenry (star fort, 30x42 ft garrison flag, morning flag change) and Maryland crab cakes ("Baltimore crab cakes").
 - Goryokaku in Hakodate is also a star-shaped fort, and utxo_ghost's guess shows how convincing that is; the "big flag" is what rules it out.
 - The second X post quoted in the dialog ("Please leave me. Let me live my final days.") was not in the public search index; the two cards that did turn up were enough to confirm the account.
+
+## Flag
+
+```
+idk{baltimore}
+```

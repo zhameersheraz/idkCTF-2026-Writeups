@@ -1,14 +1,10 @@
-# Bad Ledger - idktheCTF 2026
+# Bad Ledger
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Programming |
+**Category:** Programming
+**Author or team:** zham (0xZen)
+**Tools:** C++, Compiler Explorer, tio.run
 
-**Result:** accepted source submission (programming challenge, no flag string)
-
----
-
-## 1. What we got
+## Challenge
 
 > Veyron Industrial Systems has recovered a damaged accounting export. Some records are malformed, some have invalid checksums, and some transaction IDs appear more than once.
 >
@@ -48,9 +44,13 @@ Programming, 100 points, 71 solves, author Zemi. There is no handout file: the c
 
 ![the Bad Ledger challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. The rules that decide acceptance
+Read the record rules and tried validating line by line. Regexes plus the mod-997 checksum decide acceptance; the accepted C++ source is the flag.
+
+## Solution
+
+### The rules that decide acceptance
 
 The statement is complete, so the main work is implementing every rule literally and not letting Python's permissive conversions accept malformed records.
 
@@ -83,9 +83,7 @@ So a malformed line with ID `X` followed by a valid line with ID `X` still credi
 
 **Output.** Keep every account that had at least one accepted transaction, even if its balance returns to zero. Sort account names in ascending lexicographical order and print `ACCOUNT BALANCE`. If no record was accepted, print nothing.
 
----
-
-## 3. The accepted code, section by section
+### The accepted code, section by section
 
 The accepted Python program is `solve/bad-ledger/solve.py`, 35 lines. The figure below shows the core (lines 6-31) with each block highlighted and explained in the matching numbered box:
 
@@ -109,9 +107,7 @@ A few details that make the code match the statement:
 
 The running time is linear in the total input size: one regex match and one pass over at most 128 bytes per record, plus the final sort of at most N accounts. Memory is O(N) for the accepted ID set and the balance dictionary.
 
----
-
-## 4. Running and testing it in an online compiler
+### Running and testing it in an online compiler
 
 The accepted Python source was run in Try It Online (tio.run, Python 3), with the sample input as stdin. The sample has three valid records: Alice receives 125 and 75, Bob loses 50; the output is `alice 200` and `bob -50`:
 
@@ -147,15 +143,11 @@ The thirteen records, with the outcome of each one, are:
 - Record 13 fails the checksum (the correct check for `CHK:dave:5` is 799).
 - Output is `alice 130`, `carol 0`, `dave 0`, in lexicographic order.
 
----
-
-## 5. Result
+### Solver and verification
 
 The source was submitted through the challenge form and accepted. Solver: `solve/bad-ledger/solve.py`. Working notes and the test inputs are in `work/bad-ledger/`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - A single anchored regex is the cleanest way to enforce canonical decimal fields: `int()` alone would happily accept `+5`, ` 5`, `05`, `-0` or underscores, none of which are canonical here.
 - The checksum is over the original ASCII bytes of `ID:ACCOUNT:AMOUNT`, so it is safest to keep the input as `bytes` and use `sum()` on the concatenation.
@@ -163,3 +155,7 @@ The source was submitted through the challenge form and accepted. Solver: `solve
 - Accounts must be kept once they have an accepted transaction, even if the final balance is zero; using `defaultdict(int)` and printing all keys handles that naturally.
 - The constraints are small enough that a direct O(total input) pass with a set and a dictionary is sufficient; the only sort is on the output account names.
 - Programming challenges do not need a Kali terminal: an online compiler run with stdin/stdout and a highlighted code walkthrough show the code, the input and the output in one picture.
+
+## Flag
+
+No flag string for this challenge. The source submitted through the challenge form was accepted; the solver is in `solve/bad-ledger/`.

@@ -1,14 +1,10 @@
-# Pottuh - idktheCTF 2026
+# Pottuh
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Web search, Google Maps
 
-**Flag:** `idk{lily_park}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Harry Potter: oi, Ronald! Went to the park today to feel closer to my mothuh. Bet you can't find it!
 
@@ -16,9 +12,13 @@ OSINT, 100 points, 189 solves, author Anna. Two photos: `1.jpg` (a gazebo in a s
 
 ![the Pottuh challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the photos
+Read both photos: a gazebo and a flagpole plaque naming Gatto's Tires. I searched the tire shop, then followed a garden club post about a donated flagpole to Lily Park and compared the gazebo.
+
+## Solution
+
+### Reading the photos
 
 `1.jpg` shows a small roadside park: a wooden gazebo with a brown metal pyramid roof and red, white and blue bunting, a white concrete pedestal, a big green ceramic vase, crotons and other plants, a grey bench facing the street, and a light blue house across the road. `2.jpg` is a flagpole base set in a bed of variegated groundcover with red flowers and brick edging, with a concrete bench with a mosaic top nearby. Neither photo shows a park sign.
 
@@ -37,9 +37,7 @@ The flagpole base carries a small bronze plaque. Zoomed in, it reads:
 
 That is the only written clue in the handout, so it is the place to start.
 
----
-
-## 3. Chasing Gatto's Tires
+### Chasing Gatto's Tires
 
 Gatto's Tires & Auto Service is a tyre and auto repair business in Brevard County, Florida: its site says it serves Melbourne, Cocoa, Palm Bay and Merritt Island, and a trade magazine piece calls it Melbourne-based with six locations. So the park should be somewhere in Brevard County.
 
@@ -47,9 +45,7 @@ Finding which park was harder than expected. Gatto's own website sits behind Clo
 
 The title was a hint I had not used yet. "Pottuh" is "Potter" in a British accent, and the description is Harry Potter talking to Ronald. "Went to the park today to feel closer to my mothuh" then points at Harry's mother, Lily. A park named Lily would fit both the title and the line, but OpenStreetMap only had Lake Lily Park in Maitland, which is in Orange County, not Brevard.
 
----
-
-## 4. The garden club connection
+### The garden club connection
 
 Searching for Gatto's Tires together with "flagpole" and "garden club" finally turned up a Facebook post by District VI of Florida Federation of Garden Clubs (the same text appears on a National Garden Clubs video):
 
@@ -63,9 +59,7 @@ The club's own site confirms the details. The beautification page says Lily Park
 
 ![Garden Club by the Sea page describing Lily Park](assets/06-gcbs-lilypark.png)
 
----
-
-## 5. Matching the photos to Lily Park
+### Matching the photos to Lily Park
 
 The club's site has a photo of the Lily Park gazebo (labelled "Photo Gazebo Before") and it is the same gazebo as in `1.jpg`: brown metal pyramid roof, wooden posts, the same red, white and blue bunting, and the flagpole behind it.
 
@@ -77,24 +71,22 @@ The park sign is the green "LILY PARK" sign with the "Garden Club by the Sea" bo
 
 So the park is Lily Park, 407 South Riverside Drive (corner of 8th Avenue), Indialantic, Florida.
 
----
-
-## 6. Flag
+### Solver and verification
 
 The title "Pottuh" (Potter) and "feel closer to my mothuh" point at Lily, Harry Potter's mother, which matches the park's name. The flag is the park name in lower case with an underscore:
 
-```
-idk{lily_park}
-```
-
 No solver for this one: the answer is the name of the park, found from the plaque and the garden club pages. Working notes are in `notes.md`.
 
----
-
-## 7. Notes / what I learned
+## Why it worked
 
 - The plaque is the pivot: "GATTO'S TIRES AND AUTO SERVICE, April 2021" puts the park in Brevard County, Florida.
 - Gatto's is a local business with several shops, so the flagpole alone does not name the park; the garden club post is what connects the donation to Lily Park.
 - The title and the "mothuh" line are a second, independent hint: Potter -> Lily (Harry's mother) -> Lily Park. It agreed with the plaque path.
 - Small pocket parks are often missing from OpenStreetMap (Lily Park is not mapped as a park there), so a web search for the donor plus "flagpole" was more useful than a map query.
 - The photos match: the gazebo, the bunting and the Blue Star marker bed at Lily Park.
+
+## Flag
+
+```
+idk{lily_park}
+```

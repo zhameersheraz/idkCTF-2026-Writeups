@@ -1,14 +1,10 @@
-# unlucky sevens - idktheCTF 2026
+# unlucky sevens
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | Crypto |
+**Category:** Crypto
+**Author or team:** zham (0xZen)
+**Tools:** Python 3
 
-**Flag:** `idk{h4mm1ng_7s_ar3_lucky_6s}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Some sevens were never meant to be trusted. Good thing luck corrects itself. But bad luck always leaves a trail.
 
@@ -23,9 +19,13 @@ Crypto, 400 points, 160 solves, author zemi. One handout, `message.txt`, 448 byt
 
 ![the unlucky sevens challenge dialog](assets/01-challenge.png)
 
----
+## What I tried
 
-## 2. Reading the sevens
+Read the seven-digit words first. Each is a Hamming(7,4) codeword with one flipped bit; after correction the XOR layer gives the flag.
+
+## Solution
+
+### Reading the sevens
 
 The digits are a binary alphabet: `6 -> 0`, `7 -> 1`. The first line becomes seven 7-bit words:
 
@@ -38,9 +38,7 @@ Read as ASCII those words are control characters and low-weight values, so they 
 
 ![message.txt: 56 seven-bit words, 392 bits, the shape fits Hamming(7,4)](assets/02-words.png)
 
----
-
-## 3. Hamming(7,4) decode
+### Hamming(7,4) decode
 
 Use the standard layout: positions 1..7 from the most significant bit, parity at positions 1, 2 and 4, data at positions 3, 5, 6 and 7.
 
@@ -78,9 +76,7 @@ The first attempts assumed these nibbles were the flag. They are not printable t
 
 It confirms every word has exactly one flipped bit: 15 errors at position 1, 7 at position 2, 3 at position 3, 9 at position 4, 8 at position 5, 10 at position 6 and 4 at position 7.
 
----
-
-## 4. The XOR layer
+### The XOR layer
 
 The 28 decoded bytes are XOR ciphertext. With a repeating key, the known start of the flag gives the key directly:
 
@@ -94,26 +90,24 @@ key = mis7trails!  (11 bytes)
 
 ![the solve chain: message.txt -> Hamming(7,4) -> 28-byte ciphertext -> XOR mis7trails! -> flag](assets/05-chain.png)
 
----
-
-## 5. Flag
+### Solver and verification
 
 The decoded 28 bytes are the flag:
-
-```
-idk{h4mm1ng_7s_ar3_lucky_6s}
-```
 
 ![terminal: solver output, 56/56 single-bit errors corrected, ciphertext, key and flag](assets/04-solver.png)
 
 Solver: `solve/unlucky-sevens/solve.py` (attached): reads `message.txt`, maps `6 -> 0` and `7 -> 1`, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key `mis7trails!` and checks the flag. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - The digits `6` and `7` are a binary alphabet in disguise. The riddle ("some sevens were never meant to be trusted", "luck corrects itself", "leaves a trail") points at an error-correcting code, and the flag hint `h4mm1ng_7s_ar3_lucky_6s` names Hamming(7,4).
 - 392 bits = 56 x 7 = 56 Hamming(7,4) codewords, and 56 x 4 = 224 bits = 28 bytes matches the flag length.
 - Hamming(7,4) is a perfect code: every 7-bit word is within distance 1 of exactly one codeword, so a nonzero syndrome locates the flipped bit without guessing.
 - The decoded data bits were not the flag: they were 28 bytes of XOR ciphertext. Assuming the decoded nibbles were plaintext led to dead ends across all 30 Hamming codes and bit/nibble orders.
 - A repeating-key XOR with a known prefix is easy to recover: `ct[0:4] ^ "idk{"` gives `mis7` and `ct[4:11] ^ "h4mm1ng"` gives `trails!`, which is the whole 11-byte key. The syndrome trail was not needed for the key, though the description's "trail" hint probably intends it.
+
+## Flag
+
+```
+idk{h4mm1ng_7s_ar3_lucky_6s}
+```

@@ -1,14 +1,10 @@
-# Debitum - idktheCTF 2026
+# Debitum
 
-| Player | Team | Category |
-|---|---|---|
-| zham | 0xZen | OSINT |
+**Category:** OSINT
+**Author or team:** zham (0xZen)
+**Tools:** Python 3, mempool.space
 
-**Flag:** `idk{d3bt_s3ttl3d_0p_r3turn_9f4c}`
-
----
-
-## 1. What we got
+## Challenge
 
 > Three accounts on a small Bitcoin forum say they are him. Only one of them is.
 >
@@ -30,9 +26,13 @@ The three accounts are the ones from the forum thread "Is Satoshi back?": `satos
 
 ![the members page with the three new accounts](assets/04-members.png)
 
----
+## What I tried
 
-## 2. The payment thread
+Read the payment thread and tried mainnet first. The real Satoshi says he only uses the test network now, so I scanned testnet4 blocks for the OP_RETURN.
+
+## Solution
+
+### The payment thread
 
 The forum is the same Blockhearth archive as in the other two challenges (3 boards, 7 threads, 79 posts; the posts are base64 in `data-b` spans and the exact UTC time is in `<time datetime>`).
 
@@ -52,9 +52,7 @@ The three claims are all different:
 
 The real one is `nakamuda`, the account that lives near Fujiyoshida and writes the careful Latin. His sentence is the "when": "ante diem IX Kalendas Ianuarias" is the ninth day before the Kalends of January, counting inclusively, so 24 December; "mane" is the morning. The post is timestamped 2026-12-23 22:12:47 UTC, which is 24 December 07:12 in Tokyo, so the payment was that morning in Japan: 24 December 2026, 00:00 to 12:00 JST, which is 2026-12-23 15:00 UTC to 2026-12-24 03:00 UTC.
 
----
-
-## 3. Which chain
+### Which chain
 
 utxo_ghost checked mainnet around then and found nothing, and another thread says why. In "Testnet4 faucets are all dry?" nakamuda writes: "Mine finally came through. It took two days. I only use the test network now. Real coins are what got me into this."
 
@@ -62,9 +60,7 @@ utxo_ghost checked mainnet around then and found nothing, and another thread say
 
 So the transaction is on Bitcoin testnet4, not mainnet. I still scanned mainnet for the window (blocks 981315 to 981390, 76 blocks, about 121 MB of raw blocks from blockstream.info): the only OP_RETURN containing "idk" was a cross-chain bridge note, `cj9:to:USDT(TRON):TPecWBCavnkUVM4TY3amurmPppzeDxidkM`, where "idk" is just part of a TRON address. Nothing there.
 
----
-
-## 4. Finding the transaction
+### Finding the transaction
 
 Testnet4 is small, about 200 blocks a day. The first block after 2026-12-23 15:00 UTC is 167917, and the first block after 2026-12-24 03:00 UTC is 168023, so the Tokyo morning is 167917 to 168022. I downloaded the raw blocks 167910 to 168030 from the mempool.space testnet4 API, parsed each block locally and decoded every OP_RETURN scriptPubKey. One output matches.
 
@@ -82,21 +78,13 @@ One input, `tb1qelmt7nn4z6uyujz3cvwlf06kuu24flq5aeyf09`, 0.00331928 tBTC; two ou
 
 The flag is the 32-byte OP_RETURN push: `69646b7b643362745f733374746c33645f30705f72337475726e5f396634637d` decodes to `idk{d3bt_s3ttl3d_0p_r3turn_9f4c}`.
 
----
-
-## 5. Flag
+### Solver and verification
 
 The flag is written in the transaction output:
 
-```
-idk{d3bt_s3ttl3d_0p_r3turn_9f4c}
-```
-
 Solver: `solve/debitum/solve.py` (attached): it reads the saved forum pages in `solve/debitum/forum/`, prints nakamuda's claim and his "I only use the test network now" line, works out the 24 December morning window, scans the cached testnet4 raw blocks in `solve/debitum/blocks_testnet4/` (167910 to 168030) for an OP_RETURN containing `idk{`, computes the txid from the raw transaction, and cross-checks the result against `solve/debitum/tx.json`. Working notes are in `notes.md`.
 
----
-
-## 6. Notes / what I learned
+## Why it worked
 
 - "He told you when" is the Roman date: ante diem IX Kalendas Ianuarias, mane = 24 December, morning. The post's own timestamp (07:12 JST) pins "morning" to Tokyo time.
 - "On chain" does not mean mainnet. The real Satoshi said "I only use the test network now" in the faucet thread, and utxo_ghost's mainnet check came up empty.
@@ -104,3 +92,9 @@ Solver: `solve/debitum/solve.py` (attached): it reads the saved forum pages in `
 - Raw block parsing is cheaper than transaction lookups: the 121 testnet4 blocks are under 1 MB in total.
 - The OP_RETURN is a plain 32-byte push (`6a 20 ...`), and the flag is exactly 32 bytes.
 - A segwit txid must hash version + vin + vout + locktime only. My first parser included the witness and produced the wrong txid; the block's txid list caught it.
+
+## Flag
+
+```
+idk{d3bt_s3ttl3d_0p_r3turn_9f4c}
+```
