@@ -32,7 +32,7 @@ The key is the rotor order (left to right), the reflector, three ring settings, 
 
 ---
 
-## 3. The path that worked: recovering the rotors with index of coincidence
+## 3. The path that worked: index of coincidence
 
 The plugboard is the annoying part, so ignore it at first. Without the plugboard the machine is just the three rotors and reflector, and the search space is small enough for a personal computer: **60 rotor orders** (three of I-V) x **2 reflectors** x **26^3 starting positions** = **2,109,120 configurations**.
 

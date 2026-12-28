@@ -58,7 +58,7 @@ I also checked the order of `g`: `g^((p - 1) / q) != 1 mod p` for every one of t
 
 ---
 
-## 4. The path that worked: Pohlig-Hellman and the 52-bit discrete log
+## 4. The path that worked: Pohlig-Hellman
 
 Because `p - 1` is squarefree, the discrete log `a = log_g(A)` splits into one discrete log modulo each prime `q | p - 1`:
 
