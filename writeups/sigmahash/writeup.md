@@ -63,7 +63,8 @@ The Funcs sprite has 7 custom blocks. Their blocks give this algorithm:
 
 **rotate left x factor** (factor a power of two, `2^k`): `(x mod 2^(32-k)) * 2^k + floor(x / 2^(32-k))`.
 
-**initialize and absorb** sets the two 32-bit state words from the two constants and absorbs each input byte:/n
+**initialize and absorb** sets the two 32-bit state words from the two constants and absorbs each input byte:
+
 ```
 h1 = 608135816
 h2 = 2654435769
@@ -81,7 +82,8 @@ for k in range(count):
     h2 = (rotl32(h2 ^ h1, 13) * 3266489909 + 0x9E3779B9) mod 2^32
 ```
 
-**finish hex** folds the two state words into the 48-bit result and prints it as twelve hex digits:/n
+**finish hex** folds the two state words into the 48-bit result and prints it as twelve hex digits:
+
 ```
 v = ((h1 ^ rotl32(h2, 17)) << 16) | (h2 & 0xffff)
 print 12 hex digits of v (most significant first)

@@ -100,7 +100,7 @@
 <li><code>XOR</code> with key type <code>Hex</code> and the key <code>000102030405...3f</code> (the byte sequence 0 to 63), scheme <code>Standard</code>, Null preserving unchecked.</li>
 </ol>
 <p>The Output pane shows the flag straight away. No script needed, and it is a quick way to check the solver's answer.</p>
-<figure class="shot"><img alt="CyberChef: From Hex then XOR with the key 00..3f gives the flag" decoding="async" height="861" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization0/04-cyberchef.webp" srcset="/assets/optimization0/04-cyberchef-720.webp 720w, /assets/optimization0/04-cyberchef.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="CyberChef: From Hex then XOR with the key 00..3f gives the flag" decoding="async" height="788" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization0/04-cyberchef.webp" srcset="/assets/optimization0/04-cyberchef-720.webp 720w, /assets/optimization0/04-cyberchef.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
 <p>I wrote <code>solve/optimization0/solve.py</code> to repeat the solve (attached): it hex-decodes the output and XORs each byte with its index, then re-encodes to verify. My working notes are in <code>notes.md</code>.</p>

@@ -50,7 +50,9 @@ The most useful observation is the colour one: the sky in the file is blue (`#3E
 
 ### Solver and verification
 
-The flag spells the hint out in leetspeak:/n/n```
+The flag spells the hint out in leetspeak:
+
+```
 idk{Th3_sK7_15_N0t_8Lu3}
 ```
 

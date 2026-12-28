@@ -137,7 +137,9 @@ Applying the stream and the position permutation to `rules.dat` / `rules.bak` / 
 
 ### Solver and verification
 
-The carved program, the seal and the stream come out as follows:/n/n![terminal: carving, seal, stream and flag](assets/02-solve.png)
+The carved program, the seal and the stream come out as follows:
+
+![terminal: carving, seal, stream and flag](assets/02-solve.png)
 
 The flag is 164 characters: the prefix `f0r3ns1cs_r3v_c1naaa_r00k1t`, 34 question marks, 50 dots, `lol_easy`, 40 question marks.
 

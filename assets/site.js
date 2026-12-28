@@ -178,10 +178,22 @@
       })
       .filter(Boolean);
     var activeId = "";
+    var setActive = function (id) {
+      if (id && id !== activeId) {
+        activeId = id;
+        tocLinks.forEach(function (a) {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+        });
+      }
+    };
     var spy = function () {
       var current = heads[0] ? heads[0].id : "";
       for (var i = 0; i < heads.length; i++) {
         if (heads[i].getBoundingClientRect().top <= 140) current = heads[i].id;
+      }
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 8 && heads.length) {
+        current = heads[heads.length - 1].id;
       }
       if (current && current !== activeId) {
         activeId = current;
@@ -265,6 +277,12 @@
       window.setTimeout(function () {
         spoiler.classList.remove("is-flash");
       }, 900);
+      document.querySelectorAll(".toc a[href='#flag'], .toc-mobile a[href='#flag']").forEach(function (a) {
+        document.querySelectorAll(".toc a, .toc-mobile a").forEach(function (b) {
+          b.classList.remove("is-active");
+        });
+        a.classList.add("is-active");
+      });
     };
     if (window.location.hash === "#flag") openSpoiler();
     window.addEventListener("hashchange", function () {

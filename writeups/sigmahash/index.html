@@ -98,7 +98,7 @@ https://projects.scratch.mit.edu/1169326692?token=&lt;project_token&gt;
 <p><strong>xor x y</strong> (32 rounds): XOR <code>x</code> and <code>y</code> bit by bit, shifting both right and accumulating <code>1, 2, 4, ...</code>.</p>
 <p><strong>multiply32 x y</strong>: 16-bit schoolbook multiplication, <code>(xl*yl + ((xl*yh + xh*yl) mod 2^16) * 2^16) mod 2^32</code>.</p>
 <p><strong>rotate left x factor</strong> (factor a power of two, <code>2^k</code>): <code>(x mod 2^(32-k)) * 2^k + floor(x / 2^(32-k))</code>.</p>
-<p><strong>initialize and absorb</strong> sets the two 32-bit state words from the two constants and absorbs each input byte:/n</p>
+<p><strong>initialize and absorb</strong> sets the two 32-bit state words from the two constants and absorbs each input byte:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">h1 = 608135816
 h2 = 2654435769
 for b in bytes:
@@ -111,7 +111,7 @@ h1 = h1 ^ len(bytes)
     h1 = ((h1 ^ h2) * 2246822507 + k)                mod 2^32
     h2 = (rotl32(h2 ^ h1, 13) * 3266489909 + 0x9E3779B9) mod 2^32
 </code></pre></div>
-<p><strong>finish hex</strong> folds the two state words into the 48-bit result and prints it as twelve hex digits:/n</p>
+<p><strong>finish hex</strong> folds the two state words into the 48-bit result and prints it as twelve hex digits:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">v = ((h1 ^ rotl32(h2, 17)) &lt;&lt; 16) | (h2 &amp; 0xffff)
 print 12 hex digits of v (most significant first)
 </code></pre></div>

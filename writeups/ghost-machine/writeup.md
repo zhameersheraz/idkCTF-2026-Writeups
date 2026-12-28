@@ -66,7 +66,9 @@ The VM state and the mutation table are small enough to model statically once th
 
 ### Solver and verification
 
-The accepted input is:/n/n```
+The accepted input is:
+
+```
 idk{e5c10859fcdd5a058a5bc9280b6461ac}
 ```
 
