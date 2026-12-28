@@ -104,7 +104,7 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 <meta name="twitter:image" content="{esc(og_image)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 {extra}<script src="/assets/site.js" defer></script>
 </head>
 <body class="{body_class}">
@@ -602,7 +602,7 @@ def build_writeup(idx, ch):
     og = f"{SITE}/assets/og/{slug}.jpg"
     spoiler = f'<div class="wu-flag">{flag_spoiler(flag)}</div>' if flag else ""
 
-    out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css">\n')
+    out = head(title, desc, canonical, og, "page-writeup", "article", '<link rel="stylesheet" href="/assets/code.css?v=3">\n')
     out += topbar("")
     out += banner(
         f'{esc(cat["name"])} · {ch["points"]} pts · {ch["solves"]} solves · {fmt_short(ch["solved_at"])}',
