@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SigmaHash · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A Scratch hash whose four part hashes form an AES-192 key. Rev, 500 pts, 109 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/sigmahash/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="SigmaHash · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A Scratch hash whose four part hashes form an AES-192 key. Rev, 500 pts, 109 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/sigmahash/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/sigmahash.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SigmaHash · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A Scratch hash whose four part hashes form an AES-192 key. Rev, 500 pts, 109 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/sigmahash.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-rev">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-rev">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-rev">Rev</span>
+        <span class="wu-pts">500 pts</span>
+        <span class="wu-solves">109 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 1:51 AM</span>
+      </div>
+      <h1>SigmaHash</h1>
+      <p class="wu-hook">A Scratch hash whose four part hashes form an AES-192 key.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{d4mn_5cr4tch_R3_1s_he11_o7!}</code>
+    <button class="copy-btn" type="button" data-copy="idk{d4mn_5cr4tch_R3_1s_he11_o7!}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-getting-the-project">2. Getting the project</a></li><li class="toc-h2"><a href="#3-the-sprites">3. The sprites</a></li><li class="toc-h2"><a href="#4-the-hash-reconstructed-from-the-blocks">4. The hash, reconstructed from the blocks</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-getting-the-project">2. Getting the project</a></li><li class="toc-h2"><a href="#3-the-sprites">3. The sprites</a></li><li class="toc-h2"><a href="#4-the-hash-reconstructed-from-the-blocks">4. The hash, reconstructed from the blocks</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Sigma sigma hash, sigma hash, sigma hash Every girl wants to crack the hash Sigma sigma hash, sigma hash, sigma hash It's the kind of hash you need a year to crack</p>
+<p>https://scratch.mit.edu/projects/1169326692/</p>
+</blockquote>
+<p>Rev, 500 points, 109 solves, author Qu1ck5h0t. The handout is a Scratch project, so the "binary" is <code>project.json</code> (234,596 bytes, 9 targets, 600+ blocks).</p>
+<figure class="shot"><img alt="the SigmaHash challenge dialog" decoding="async" height="654" loading="lazy" src="/assets/sigmahash/01-challenge.webp" width="728"/></figure>
+
+<h2 id="2-getting-the-project">2. Getting the project</h2>
+<p>The Scratch page blocks plain downloads, but the public API returns a <code>project_token</code> for the project:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">https://api.scratch.mit.edu/projects/1169326692
+https://projects.scratch.mit.edu/1169326692?token=&lt;project_token&gt;
+</code></pre></div>
+<p>The second call returns <code>project.json</code>. The costumes are SVGs on <code>assets.scratch.mit.edu</code>. The project page itself shows the thumbnail with the sprite names <code>New Hash</code>, <code>Information</code> and <code>Get Flag</code>.</p>
+<figure class="shot"><img alt="the SigmaHash project page on scratch.mit.edu" decoding="async" height="834" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sigmahash/02-project.webp" srcset="/assets/sigmahash/02-project-720.webp 720w, /assets/sigmahash/02-project.webp 1600w" width="1600"/></figure>
+<p>Two of the costumes carry the challenge text (rendered below from the project's SVGs):</p>
+<ul>
+<li><strong>Information</strong>: "The password is in 4 parts and is assembled in the following format: part1_part2_part3_part4. Enter the right password to get the flag."</li>
+<li><strong>Flag</strong>: "Your AES encrypted flag is: <code>967A749C3A81A180D27C9A238543263AC3A670FC264BBB702C30724D324B7524</code>. The four parts are hashed key bits. Put them together and you can decrypt your flag."</li>
+</ul>
+<figure class="shot"><img alt="the Information and Flag costumes rendered from their SVGs" decoding="async" height="520" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sigmahash/04-costumes.webp" srcset="/assets/sigmahash/04-costumes-720.webp 720w, /assets/sigmahash/04-costumes.webp 1574w" width="1574"/></figure>
+<p>The <code>cancel</code> sprite also has a block comment with a decoy: <code>idk{1f_y0u_5ubm1t_th1s_u_BANNED}</code>.</p>
+
+<h2 id="3-the-sprites">3. The sprites</h2>
+<p>The editor view (below) shows the sprites <code>Sprite2</code>, <code>GetFlag</code>, <code>NewHash</code>, <code>Information</code>, <code>OK</code>, <code>cancel</code>, <code>1</code> and <code>Funcs</code>, and the <code>Sprite2</code> scripts that only switch costumes on the <code>process</code>, <code>results</code>, <code>openflag</code> and <code>window</code> broadcasts.</p>
+<figure class="shot"><img alt="the SigmaHash project inside the Scratch editor" decoding="async" height="752" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sigmahash/03-editor.webp" srcset="/assets/sigmahash/03-editor-720.webp 720w, /assets/sigmahash/03-editor.webp 1600w" width="1600"/></figure>
+<ul>
+<li><strong>GetFlag</strong> reads typed keys (<code>a-z</code>, <code>0-9</code>, <code>_</code>, <code>{</code>, <code>}</code>, up to 16 characters, <code>-</code> deletes) into the <code>input</code> list.</li>
+<li><strong>NewHash</strong> defines <code>sigmahash</code>: for each of the 16 characters it calls <code>todec</code>, which appends the decimal ASCII code of the character to a string; it then broadcasts <code>hash</code>.</li>
+<li><strong>Funcs</strong> receives <code>hash</code>: it sets the hash input to the decimal string, calls <code>decode decimal ASCII</code> (the decimal string is split back into bytes, 2 digits normally, 3 digits when the next digit is <code>1</code>), <code>initialize and absorb</code>, <code>mix 25</code>, <code>finish hex</code>, and broadcasts <code>results</code>.</li>
+<li><strong>Sprite2</strong> only switches between the <code>Hash</code>, <code>Hash2</code>, <code>Hash3</code>, <code>info</code> and <code>info2</code> costumes; <strong>1</strong> displays the 16 output characters as clones.</li>
+</ul>
+
+<h2 id="4-the-hash-reconstructed-from-the-blocks">4. The hash, reconstructed from the blocks</h2>
+<p>The Funcs sprite has 7 custom blocks. Their blocks give this algorithm:</p>
+<p><strong>xor x y</strong> (32 rounds): XOR <code>x</code> and <code>y</code> bit by bit, shifting both right and accumulating <code>1, 2, 4, ...</code>.</p>
+<p><strong>multiply32 x y</strong>: 16-bit schoolbook multiplication, <code>(xl*yl + ((xl*yh + xh*yl) mod 2^16) * 2^16) mod 2^32</code>.</p>
+<p><strong>rotate left x factor</strong> (factor a power of two, <code>2^k</code>): <code>(x mod 2^(32-k)) * 2^k + floor(x / 2^(32-k))</code>.</p>
+<p><strong>initialize and absorb</strong> sets the two 32-bit state words from the two constants and absorbs each input byte:/n</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">h1 = 608135816          # 0x243F6A88
+h2 = 2654435769         # 0x9E3779B9
+for b in bytes:
+    h1 = (h1 ^ b) * 2246822507        mod 2^32
+    h2 = rotl32(h2 ^ h1, 11) * 3266489909  mod 2^32
+h1 = h1 ^ len(bytes)
+</code></pre></div>
+<p><strong>mix round count</strong> (25 rounds):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">for k in range(count):
+    h1 = ((h1 ^ h2) * 2246822507 + k)                mod 2^32
+    h2 = (rotl32(h2 ^ h1, 13) * 3266489909 + 0x9E3779B9) mod 2^32
+</code></pre></div>
+<p><strong>finish hex</strong> folds the two state words into the 48-bit result and prints it as twelve hex digits:/n</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">v = ((h1 ^ rotl32(h2, 17)) &lt;&lt; 16) | (h2 &amp; 0xffff)      # 48 bits
+print 12 hex digits of v (most significant first)
+</code></pre></div>
+<p>So <code>sigmahash</code> returns <strong>12 hex characters = 48 bits</strong>. Four parts hashed this way give 4 x 48 = 192 bits = 24 bytes, which is an AES-192 key. That matches the note: "the four parts are hashed key bits, put them together and you can decrypt your flag".</p>
+<p>The Scratch project's saved state still holds the last input the author tested, <code>fndziut3</code> (bytes <code>[102, 110, 100, 122, 105, 117, 116, 51]</code>, decimal string <code>10211010012210511711651</code>). The terminal capture below lists the seven custom blocks in <code>Funcs</code>, the saved lists and the solver output.</p>
+<figure class="shot"><img alt="terminal: Funcs custom blocks, saved project state and solver output" decoding="async" height="955" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sigmahash/05-blocks.webp" srcset="/assets/sigmahash/05-blocks-720.webp 720w, /assets/sigmahash/05-blocks.webp 1582w" width="1582"/></figure>
+
+<h2 id="5-flag">5. Flag</h2>
+<p>The encrypted flag is two AES blocks (32 bytes). With the 24-byte key assembled from the four 12-hex-character hashes of the four password parts, AES decryption gives the flag plaintext:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{d4mn_5cr4tch_R3_1s_he11_o7!}</code>
+<button class="copy-btn" data-copy="idk{d4mn_5cr4tch_R3_1s_he11_o7!}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/sigmahash/solve.py</code> (attached): implements the reconstructed <code>sigmahash</code> (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input <code>fndziut3</code> and the flag plaintext. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>A Scratch project is a readable JSON file plus SVG/PNG/WAV assets; <code>api.scratch.mit.edu</code> hands out the <code>project_token</code> needed to fetch <code>project.json</code> directly.</li>
+<li>The hash is not meant to be inverted. The weakness is in how the key is built: each of the four password parts is hashed on its own to only 48 bits, and the four results are concatenated into the 24-byte AES key.</li>
+<li><code>finish hex</code> keeps only 12 hex digits (48 bits), so the "unbreakable hash" is a 48-bit hash per part.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/sigmahash/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/sigmahash/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/sigmahash/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/ghost-machine/"><span class="next-dir">Older solve</span><span class="next-title">Ghost Machine</span><span class="next-meta">Rev · 500 pts</span></a><a class="next-card is-next" data-cat="rev" href="/writeups/optimization0/"><span class="next-dir">Newer solve</span><span class="next-title">optimization0</span><span class="next-meta">Rev · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

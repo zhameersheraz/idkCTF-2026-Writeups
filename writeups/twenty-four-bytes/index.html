@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>twenty-four bytes · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Nine ECDSA signatures, 64 leaked nonce bits, one 11 x 11 HNP lattice. Crypto, 300 pts, 139 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/twenty-four-bytes/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="twenty-four bytes · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Nine ECDSA signatures, 64 leaked nonce bits, one 11 x 11 HNP lattice. Crypto, 300 pts, 139 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/twenty-four-bytes/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/twenty-four-bytes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="twenty-four bytes · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Nine ECDSA signatures, 64 leaked nonce bits, one 11 x 11 HNP lattice. Crypto, 300 pts, 139 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/twenty-four-bytes.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">139 solves</span>
+        <span class="wu-date">Dec 26, 2026 · 5:21 PM</span>
+      </div>
+      <h1>twenty-four bytes</h1>
+      <p class="wu-hook">Nine ECDSA signatures, 64 leaked nonce bits, one 11 x 11 HNP lattice.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}</code>
+    <button class="copy-btn" type="button" data-copy="idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-challpy">2. Reading chall.py</a></li><li class="toc-h2"><a href="#3-the-leaked-laptop-crumbs">3. The leaked laptop crumbs</a></li><li class="toc-h2"><a href="#4-the-lattice">4. The lattice</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-challpy">2. Reading chall.py</a></li><li class="toc-h2"><a href="#3-the-leaked-laptop-crumbs">3. The leaked laptop crumbs</a></li><li class="toc-h2"><a href="#4-the-lattice">4. The lattice</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Cookie Jar now signs every receipt with ECDSA on secp256k1. The intern swears the nonces are safe: "24 fresh bytes from os.urandom. 192 bits. Nobody's cracking that." Their laptop just leaked. Most of it is crumbs. Find the cookie.</p>
+</blockquote>
+<p>The handout has <code>chall.py</code>, <code>output.txt</code>, <code>intern_notes.md</code>, <code>old_signing_key.json</code>, <code>signing_timings.csv</code>, <code>oven_log.txt</code> and <code>recipe_vault.bin</code>.</p>
+<p><code>output.txt</code> gives the public key <code>Q = dG</code>, nine receipt signatures <code>(msg, r, s)</code>, a base64 note and <code>ct</code> (35 bytes of hex).</p>
+<p>Crypto, 300 points, 139 solves.</p>
+<figure class="shot"><img alt="the twenty-four bytes challenge dialog" decoding="async" height="406" loading="lazy" src="/assets/twenty-four-bytes/01-challenge.webp" width="628"/></figure>
+
+<h2 id="2-reading-challpy">2. Reading chall.py</h2>
+<p>The curve is standard secp256k1, with the usual prime <code>p</code>, order <code>n</code> and generator <code>G</code>. Signing is textbook ECDSA:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-python"><span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">urandom</span><span class="p">(</span><span class="mi">24</span><span class="p">),</span> <span class="s2">"big"</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">point_mul</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">%</span> <span class="n">n</span>
+<span class="n">s</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
+</code></pre></div>
+<p>The encryption is a simple stream cipher keyed by the private key:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-python"><span class="n">key</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="s2">"big"</span><span class="p">))</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">shake_256</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="n">ct</span> <span class="o">=</span> <span class="n">data</span> <span class="n">XOR</span> <span class="n">stream</span>
+</code></pre></div>
+<p>The bug is in the first line of <code>sign</code>. The nonce is 24 bytes, so <code>0 &lt;= k &lt; 2^192</code>, but the group order <code>n</code> is 256 bits. Every nonce has 64 leading zero bits. That is not "192 bits of security": each signature leaks 64 bits of the private key through the ECDSA equation. With nine signatures there are <code>9 * 64 = 576</code> leaked bits about a 256-bit key, which is more than enough for a lattice attack.</p>
+<p>The source also contains a <code>FLAG</code> constant and a base64 <code>STAFF_NOTE</code>, but both are decoys (next section).</p>
+
+<h2 id="3-the-leaked-laptop-crumbs">3. The leaked laptop crumbs</h2>
+<p>The leaked files are mostly distractions. Before building the lattice I checked the two flag-shaped strings and the revoked key:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+<th>Why it is not the answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STAFF_NOTE</code> in <code>chall.py</code></td>
+<td>base64 of <code>idk{3cdsa_1s_unbr34k4bl3_t0d4y}</code></td>
+<td>flag-shaped decoy, not tied to <code>ct</code></td>
+</tr>
+<tr>
+<td><code>FLAG</code> in <code>chall.py</code></td>
+<td><code>idk{n0nc3_r3us3_1s_th3_4nsw3r}</code></td>
+<td>30 bytes, while <code>ct</code> is 35 bytes</td>
+</tr>
+<tr>
+<td><code>old_signing_key.json</code></td>
+<td>revoked old private key <code>d</code> and public key <code>Q</code></td>
+<td>its <code>Q</code> does not match the <code>Q</code> in <code>output.txt</code>, and decrypting <code>ct</code> with it gives garbage</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img alt="terminal: checking the decoys" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/twenty-four-bytes/02-decoys.webp" srcset="/assets/twenty-four-bytes/02-decoys-720.webp 720w, /assets/twenty-four-bytes/02-decoys.webp 1008w" width="1008"/></figure>
+<p><code>intern_notes.md</code> is more useful. It confirms the nonce is 24 bytes from <code>os.urandom</code>, mentions RFC 6979 as "optional", and points at a slow signing time for receipt #1004. <code>signing_timings.csv</code> has #1004 at 4696 us while the others sit around 1.1-1.9 ms, and <code>oven_log.txt</code> prints RNG reseed seeds. Those look like side channels at first, but the timing outlier does not change the nonce bound, and the RNG seeds are not used by <code>sign</code> in <code>chall.py</code>. <code>recipe_vault.bin</code> is AES-256-GCM with a forgotten cookie password. All of these are crumbs; the 24-byte nonce is the real opening.</p>
+
+<h2 id="4-the-lattice">4. The lattice</h2>
+<p>For signature <code>i</code>, let <code>z_i = SHA256(msg_i) mod n</code>. The ECDSA equation is</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">s_i * k_i = z_i + r_i * d  (mod n)
+</code></pre></div>
+<p>Define <code>t_i = r_i * s_i^-1 mod n</code> and <code>u_i = z_i * s_i^-1 mod n</code>. Then</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">k_i = t_i * d + u_i - n * l_i,    0 &lt;= k_i &lt; B = 2^192
+</code></pre></div>
+<p>for some integer <code>l_i</code>. This is a Hidden Number Problem: <code>d</code> is full-size, but the residues <code>t_i * d + u_i mod n</code> are all tiny.</p>
+<p>I built an 11 x 11 lattice (<code>m = 9</code> signatures, plus one row for <code>d</code> and one Kannan embedding row):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">[ n^2   0    ... 0    0    0   ]
+[ 0     n^2  ... 0    0    0   ]
+[ ...                         ]
+[ n*t_1 n*t_2 ... n*t_m B   0   ]
+[ n*u_1 n*u_2 ... n*u_m 0   n*B ]
+</code></pre></div>
+<p>Taking <code>-l_i</code> times the <code>i</code>-th <code>n^2</code> row, plus the <code>d</code> row, plus the embedding row gives</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">(n*k_1, ..., n*k_m, B*d, n*B)
+</code></pre></div>
+<p>which is short: every coordinate is at most about <code>n*B = 2^448</code>. The determinant is <code>n^19 * B^2</code>, so the Gaussian heuristic is about <code>2^477.1</code>, while the target vector has norm about <code>sqrt(11) * n * B = 2^449.7</code>. The target is roughly <code>2^27.4</code> below the heuristic, which is a comfortable gap for LLL.</p>
+<p>One small surprise: LLL returned the trivial vector <code>(0, ..., 0, nB, 0)</code> first, coming from <code>n</code> times the <code>d</code> row minus <code>t_i</code> times the <code>n^2</code> rows. That is an artifact of the embedding, not the answer. The next row had last coordinate <code>nB</code> and was the real target.</p>
+<figure class="shot"><img alt="terminal: LLL recovers d and decrypts the flag" decoding="async" height="330" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/twenty-four-bytes/03-solve.webp" srcset="/assets/twenty-four-bytes/03-solve-720.webp 720w, /assets/twenty-four-bytes/03-solve.webp 1038w" width="1038"/></figure>
+<p>Dividing the first nine coordinates by <code>n</code> gives the nonces, all 190 to 192 bits and all below <code>2^192</code>. Dividing the <code>d</code> coordinate by <code>B</code> gives</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">d = 0x339e34d106bfab49bbd130ce040834e662aa4b7927f8b84e5b542aaa16be5742
+</code></pre></div>
+<p>As a check, <code>d*G</code> equals the public key <code>Q</code>, and all nine signature equations verify. Rebuilding the SHA-256 / SHAKE-256 keystream and XORing it with <code>ct</code> gives the flag.</p>
+
+<h2 id="5-flag">5. Flag</h2>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}</code>
+<button class="copy-btn" data-copy="idk{tw3nty_f0ur_byt3s_w4snt_3n0ugh}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/twenty-four-bytes/solve.py</code> (attached): parses <code>output.txt</code>, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies <code>d*G == Q</code> and the nine signatures, then decrypts <code>ct</code> with SHA-256 and SHAKE-256. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>A 192-bit nonce in a 256-bit group is 64 bits short, not 192 bits of security. Nine signatures leak 576 bits about the 256-bit private key.</li>
+<li>The Hidden Number Problem lattice does not need the nonces to be reused. A known bound on each nonce is enough once the total leakage exceeds the key size.</li>
+<li>The Kannan embedding introduces a trivial short vector <code>(0, ..., 0, nB, 0)</code> that LLL may return first. The target vector is identified by its last coordinate <code>nB</code>, and by checking <code>d*G == Q</code>.</li>
+<li>A revoked old key, a base64 "staff note" and a <code>FLAG</code> constant in the source are all decoys. Checking them against the public key and the ciphertext length saves a wrong submission.</li>
+<li>Nonce generation should use the full group order, or deterministic RFC 6979, not 24 random bytes.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/twenty-four-bytes/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/twenty-four-bytes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 7 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/twenty-four-bytes/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/twenty-four-bytes/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/layered-feathers/"><span class="next-dir">Older solve</span><span class="next-title">Layered Feathers</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/square-and-fair/"><span class="next-dir">Newer solve</span><span class="next-title">Square_and_Fair</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

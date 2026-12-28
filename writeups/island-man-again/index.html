@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come on.. not Island Man again! · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A 95-page PDF, an XOR key on page 94 and an appended OpenPGP blob. Forensics, 300 pts, 135 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/island-man-again/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Come on.. not Island Man again! · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A 95-page PDF, an XOR key on page 94 and an appended OpenPGP blob. Forensics, 300 pts, 135 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/island-man-again/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/island-man-again.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Come on.. not Island Man again! · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A 95-page PDF, an XOR key on page 94 and an appended OpenPGP blob. Forensics, 300 pts, 135 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/island-man-again.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-forensics">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-forensics">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-forensics">Forensics</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">135 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 6:35 AM</span>
+      </div>
+      <h1>Come on.. not Island Man again!</h1>
+      <p class="wu-hook">A 95-page PDF, an XOR key on page 94 and an appended OpenPGP blob.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}</code>
+    <button class="copy-btn" type="button" data-copy="idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-inside-the-pdf">2. Inside the PDF</a></li><li class="toc-h2"><a href="#3-the-trailer-comment">3. The trailer comment</a></li><li class="toc-h2"><a href="#4-the-appended-openpgp-blob">4. The appended OpenPGP blob</a></li><li class="toc-h2"><a href="#5-rot13-rot5">5. ROT13 + ROT5</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-inside-the-pdf">2. Inside the PDF</a></li><li class="toc-h2"><a href="#3-the-trailer-comment">3. The trailer comment</a></li><li class="toc-h2"><a href="#4-the-appended-openpgp-blob">4. The appended OpenPGP blob</a></li><li class="toc-h2"><a href="#5-rot13-rot5">5. ROT13 + ROT5</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Investigate the Epstein contacts PDF for hidden data he may have stored inside.</p>
+</blockquote>
+<p>Misc/forensics, 300 points, 135 solves, author zemi. The handout is <code>contracts.pdf</code>, 13,920,338 bytes and 95 pages. The metadata says PDF 1.7, creator Draw, producer LibreOffice 25.2.7.2 (X86_64), created 2026-02-01.</p>
+<figure class="shot"><img alt="the Come on.. not Island Man again! challenge dialog" decoding="async" height="591" loading="lazy" src="/assets/island-man-again/01-challenge.webp" width="665"/></figure>
+
+<h2 id="2-inside-the-pdf">2. Inside the PDF</h2>
+<p>The 95 pages are scanned page images with an OCR text layer on top: 92 images are 1584x1224 JPEGs and the last three handwritten pages are 1039x1344 JPEGs. The file has 98 image XObjects, 4,839 structure elements and 5,285 objects. There are no embedded files, no annotations (<code>/Annots</code> is empty), no JavaScript, no links, and no XMP fields beyond the LibreOffice metadata.</p>
+<p>I extracted all 98 image streams and checked their JPEG segments: every one is a plain progressive JPEG (SOF2) with only APP0, DQT, DHT and SOS markers, no EXIF or COM segments and no bytes after the EOI marker. The OCR text layer matches the names visible on the redacted pages, so the text layer does not leak the redacted names.</p>
+<p>The first anomaly is page 94. Unlike the other pages it has five content streams and an extra Helvetica font, and its text layer contains a line that is not part of the scan:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">XOR_KEY GHISLAINE
+</code></pre></div>
+<p>The page has a white box drawn over one of the redaction bars, with that text in black. That is the key for the next layer.</p>
+<figure class="shot"><img alt="page 94: the white box over a redaction bar reads XOR_KEY GHISLAINE" decoding="async" height="506" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/02-page94-clue.webp" srcset="/assets/island-man-again/02-page94-clue-720.webp 720w, /assets/island-man-again/02-page94-clue.webp 900w" width="900"/></figure>
+<p>The same text is in the page text layer and in the extra content stream (stream 5285, drawn with the added Helvetica font). The page also differs from the other 94 pages in having five content streams instead of one.</p>
+<figure class="shot"><img alt="terminal: PDF inspection, page 94 has five content streams and the text layer ends with XOR_KEY GHISLAINE" decoding="async" height="280" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/03-inspect.webp" srcset="/assets/island-man-again/03-inspect-720.webp 720w, /assets/island-man-again/03-inspect.webp 1478w" width="1478"/></figure>
+
+<h2 id="3-the-trailer-comment">3. The trailer comment</h2>
+<p>At the end of the file, after the trailer and <code>startxref</code>, there is a PDF comment right before <code>%%EOF</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">% /Hidden (343c262121222c2229263a2d3c23337d7c)
+%%EOF
+</code></pre></div>
+<p>The comment holds 17 bytes of hex. XORing them with the page 94 key <code>GHISLAINE</code> as a repeating key gives the passphrase:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">343c262121222c2229263a2d3c23337d7c  XOR  GHISLAINE  -&gt;  stormcellardoor42
+</code></pre></div>
+<figure class="shot"><img alt="terminal: the trailer comment /Hidden (hex) and its XOR with GHISLAINE giving stormcellardoor42" decoding="async" height="280" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/04-trailer.webp" srcset="/assets/island-man-again/04-trailer-720.webp 720w, /assets/island-man-again/04-trailer.webp 1066w" width="1066"/></figure>
+<p>XORing the bytes after <code>%%EOF</code> directly with <code>GHISLAINE</code> or with <code>stormcellardoor42</code> gives random-looking bytes, so the appended data is not a plain XOR ciphertext.</p>
+
+<h2 id="4-the-appended-openpgp-blob">4. The appended OpenPGP blob</h2>
+<p>Immediately after <code>%%EOF</code> there is a newline (<code>0x0a</code>) followed by 133 more bytes:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">0a 8c 0d 04 09 03 0a 5f 3a 16 6d b6 ba 82 98 ff d2 74 01 48 4a ...
+</code></pre></div>
+<p>Starting at the <code>0x8c</code> byte, this is an OpenPGP message. <code>0x8c</code> is an old-format packet header with tag 3 (Symmetric-Key Encrypted Session Key Packet) and a 13-byte body (<code>04 09 03 0a ...</code>: version 4, AES-256, iterated and salted S2K), followed at <code>0xd2</code> by a new-format tag 18 packet (Symmetric-Key Encrypted Integrity Protected Data). <code>gpg</code> identifies it as AES256.CFB encrypted data with one passphrase.</p>
+<p>The passphrase from the trailer comment decrypts it:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">$ gpg --batch --pinentry-mode loopback --passphrase stormcellardoor42 --decrypt hidden.gpg
+vqx{96a2_a5_j9l_gu8_o6t_0gr6a_p5zz6g8q}
+</code></pre></div>
+<p>The blob has to start at <code>0x8c</code>, not at the newline after <code>%%EOF</code>; starting at the newline gives <code>gpg: no valid OpenPGP data found</code>.</p>
+<figure class="shot"><img alt="terminal: the 133-byte OpenPGP blob after %%EOF, gpg reports AES256.CFB and prints vqx{...}" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/05-gpg.webp" srcset="/assets/island-man-again/05-gpg-720.webp 720w, /assets/island-man-again/05-gpg.webp 1248w" width="1248"/></figure>
+
+<h2 id="5-rot13-rot5">5. ROT13 + ROT5</h2>
+<p>The plaintext is still encoded: <code>vqx{...}</code> becomes <code>idk{...}</code> under ROT13 on letters, and the digits are shifted by ROT5 (9 to 4, 6 to 1, 2 to 7, 5 to 0, 8 to 3, 0 to 5). The result is the flag.</p>
+<figure class="shot"><img alt="terminal: ROT13 on letters and ROT5 on digits turn vqx{...} into idk{...}" decoding="async" height="180" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/06-rot.webp" srcset="/assets/island-man-again/06-rot-720.webp 720w, /assets/island-man-again/06-rot.webp 1034w" width="1034"/></figure>
+<figure class="shot"><img alt="the solve chain: trailer comment, passphrase, OpenPGP blob, ROT13/ROT5, flag" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/07-chain.webp" srcset="/assets/island-man-again/07-chain-720.webp 720w, /assets/island-man-again/07-chain.webp 1140w" width="1140"/></figure>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The decoded 64-character string is the flag:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}</code>
+<button class="copy-btn" data-copy="idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<figure class="shot"><img alt="terminal: solver output, from the XOR passphrase to the decrypted blob and the flag" decoding="async" height="330" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/08-solver.webp" srcset="/assets/island-man-again/08-solver-720.webp 720w, /assets/island-man-again/08-solver.webp 1090w" width="1090"/></figure>
+<p class="file-note">Solver: <code>solve/island-man-again/solve.py</code> (attached): reads <code>contracts.pdf</code>, pulls the XOR key from the page text (<code>XOR_KEY GHISLAINE</code>), XORs the <code>/Hidden</code> trailer comment to recover <code>stormcellardoor42</code>, slices the OpenPGP blob after <code>%%EOF</code> starting at <code>0x8c</code>, decrypts it with <code>gpg</code> in a temporary home using the passphrase, applies ROT13 to letters and ROT5 to digits and checks the flag. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>A PDF trailer can carry a plain-text comment before <code>%%EOF</code>, and readers ignore bytes appended after <code>%%EOF</code>; both are easy places to hide data without breaking the document.</li>
+<li>The page 94 clue is real text in an added content stream, so it also shows up in the OCR text layer even though it is drawn in a white box over a redaction bar.</li>
+<li>A 17-byte hex comment XORed with a 9-byte key is enough to hide a passphrase; the key was visible on the page and the comment was in the trailer.</li>
+<li>The appended blob looked like random bytes until the first byte after the newline was read as an OpenPGP old-format packet header (<code>0x8c</code>, tag 3). <code>gpg</code> then handled the AES-256 session key and the integrity-protected data packet.</li>
+<li>ROT13 on letters plus ROT5 on digits (ROT18) keeps the <code>{...}</code> shape and turns <code>vqx{...}</code> into <code>idk{...}</code>.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/island-man-again/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/island-man-again" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/island-man-again/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/island-man-again/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="web" href="/writeups/stale-cookies/"><span class="next-dir">Older solve</span><span class="next-title">Stale Cookies</span><span class="next-meta">Web · 100 pts</span></a><a class="next-card is-next" data-cat="web" href="/writeups/relic-duel-1/"><span class="next-dir">Newer solve</span><span class="next-title">Relic Duel 1</span><span class="next-meta">Web · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

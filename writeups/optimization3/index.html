@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>optimization3 · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A permutation polynomial mod 2^64, inverted with a 2^20 table and Newton lifting. Rev, 300 pts, 161 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/optimization3/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="optimization3 · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A permutation polynomial mod 2^64, inverted with a 2^20 table and Newton lifting. Rev, 300 pts, 161 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/optimization3/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimization3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="optimization3 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A permutation polynomial mod 2^64, inverted with a 2^20 table and Newton lifting. Rev, 300 pts, 161 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/optimization3.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-rev">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-rev">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-rev">Rev</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">161 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 3:37 AM</span>
+      </div>
+      <h1>optimization3</h1>
+      <p class="wu-hook">A permutation polynomial mod 2^64, inverted with a 2^20 table and Newton lifting.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}</code>
+    <button class="copy-btn" type="button" data-copy="idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-binary">2. The binary</a></li><li class="toc-h2"><a href="#3-first-decode-and-a-wrong-count">3. First decode and a wrong count</a></li><li class="toc-h2"><a href="#4-checking-against-the-binary">4. Checking against the binary</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-binary">2. The binary</a></li><li class="toc-h2"><a href="#3-first-decode-and-a-wrong-count">3. First decode and a wrong count</a></li><li class="toc-h2"><a href="#4-checking-against-the-binary">4. Checking against the binary</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Everyone knows Rivest because of RSA. A little known paper from 2001 helped me write this challenge.</p>
+</blockquote>
+<p>Rev, 300 points, 161 solves, created by pork_roast/Highest-Climber. Two files: <code>optimization3</code>, a 14,488-byte x86-64 PIE ELF, stripped, and <code>output.txt</code>, 128 hex characters (64 bytes).</p>
+<figure class="shot"><img alt="the optimization3 challenge dialog" decoding="async" height="366" loading="lazy" src="/assets/optimization3/01-challenge.webp" width="630"/></figure>
+<p>The paper is Ron Rivest's "Permutation Polynomials Modulo 2^w" (Finite Fields and Their Applications, 2001). It characterizes when a polynomial with integer coefficients is a permutation of Z/2^w: a1 is odd, the sum of the even-degree coefficients is even, and the sum of the odd-degree coefficients (degree 3 and up) is even.</p>
+
+<h2 id="2-the-binary">2. The binary</h2>
+<p>There is no <code>.symtab</code>: only <code>.dynsym</code> (<code>printf</code>, <code>fgets</code>, <code>sprintf</code>, <code>stdin</code>) and the strings <code>Enter flag:</code>, <code>%s</code>, <code>%02x</code>. <code>_start</code> passes <code>main</code> at 0x1169 to <code>__libc_start_main</code>, and <code>main</code> is the same wrapper as before: <code>fgets(buf, 0x41, stdin)</code>, <code>scramble(buf, out)</code> at 0x13d0, <code>printf("%s", out)</code>. Following the call graph gives:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x1169</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>0x1220</td>
+<td><code>mix(state[64])</code>, the same in-place mix as optimization2</td>
+</tr>
+<tr>
+<td>0x12b0</td>
+<td><code>f(x)</code>, a degree-8 polynomial</td>
+</tr>
+<tr>
+<td>0x1320, 0x1340</td>
+<td>two partial variants of the word function, not called by main</td>
+</tr>
+<tr>
+<td>0x1370</td>
+<td><code>g(x)</code>, the complete word function</td>
+</tr>
+<tr>
+<td>0x13d0</td>
+<td><code>scramble</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>f(x)</code> is computed as <code>x^4 * (0x51b + 0xcbf01 x + 0x135754 x^2 + 0x12d57ba x^3 + 0xdcf20 x^4) + 0x13 + 0x138d x + 511 x^2 + 0x20b5 x^3</code>, that is</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">f(x) = 0xdcf20 x^8 + 0x12d57ba x^7 + 0x135754 x^6 + 0xcbf01 x^5 + 0x51b x^4
+       + 0x20b5 x^3 + 0x1ff x^2 + 0x138d x + 0x13
+</code></pre></div>
+<p>Rivest's criterion fits: a1 = 0x138d is odd, the even-degree coefficients sum to 0x1ff + 0x51b + 0x135754 + 0xdcf20 = 0x212d8e (even), and the odd-degree coefficients from degree 3 up sum to 0x20b5 + 0xcbf01 + 0x12d57ba = 0x13a3770 (even). So <code>f</code> is a permutation polynomial mod 2^64, and that is the paper the description points at.</p>
+<p><code>g</code> at 0x1370, also inlined into <code>scramble</code>, is</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">g(x) = (((x^6 &amp; 0xa9c0) + (x^2 | 0xa8f4b) + f(x)) ^ 0x1bf0) + ((x^13 &lt;&lt; 3) ^ 0x5b00)
+</code></pre></div>
+<figure class="shot"><img alt="disassembly of f and g" decoding="async" height="1380" loading="lazy" src="/assets/optimization3/03-fg.webp" width="834"/></figure>
+<p><code>scramble</code> loops over the state as eight 8-byte words, b = 0 to 7: <code>mix(state)</code>, load the word, compute the count <code>n_b = ((4b OR b) * 0x4eec6) ^ 0x95caa</code>, replace the word with <code>g</code> applied <code>n_b</code> times, store it. The final 64-byte state is printed as 128 hex characters.</p>
+<figure class="shot"><img alt="disassembly of scramble" decoding="async" height="2155" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization3/04-scramble.webp" srcset="/assets/optimization3/04-scramble-720.webp 720w, /assets/optimization3/04-scramble.webp 890w" width="890"/></figure>
+<p><code>g</code> is not a polynomial because of the AND, OR and XOR terms, but it is a compatible bijection mod 2^64: <code>g(x) = x mod 2</code> and <code>g(x + 2^k) = g(x) + 2^k mod 2^(k+1)</code>. That was checked on random inputs and later against the binary itself.</p>
+
+<h2 id="3-first-decode-and-a-wrong-count">3. First decode and a wrong count</h2>
+<p>The inverse has the same shape as in the previous challenge: for b = 7 down to 0, apply <code>g^-n_b</code> to the word and then <code>mix^-1</code>.</p>
+<p><code>g^-1</code> can be computed bit by bit with 64 evaluations of <code>g</code>, but the counts are in the millions: 613546, 1176948, 3673878, 4235568, 7076818, 7260820, 10135454 and 9549136, about 43.7 million <code>g^-1</code> calls in total. A 64-step lifting loop per call is far too slow in Python.</p>
+<p>The shortcut is to split <code>g</code> into a polynomial plus a low-bit correction: <code>g(x) = P(x) + C(x mod 2^20)</code> with <code>P(x) = 8x^13 + f(x) + x^2</code> and <code>P'(x)</code> odd for every x, because all the bitwise terms only touch bits below 20. A 2^20-entry table gives <code>x mod 2^20</code> and <code>C(x mod 2^20)</code>, and two Newton steps on <code>P</code> (20 to 40 to 64 bits, using the Taylor expansion up to degree 3) finish the inverse. That brings one <code>g^-1</code> down to about 7 microseconds.</p>
+<p>The first full run produced 64 bytes of noise. The bug was the count formula: I had read <code>4b OR b</code> as <code>5b</code>, but the OR equals <code>5b</code> only for b = 0, 1, 2, 3, 4 and 6. For b = 5, <code>4*5 OR 5 = 21</code>, not 25, and for b = 7, <code>4*7 OR 7 = 31</code>, not 35.</p>
+
+<h2 id="4-checking-against-the-binary">4. Checking against the binary</h2>
+<p>To settle the count question, the <code>scramble</code> function was emulated straight from the ELF with unicorn (<code>work/optimization3/scr/emu.py</code> and the <code>emu*.py</code> scripts). The emulated <code>f</code>, <code>g</code> and <code>mix</code> match the Python versions, and reading <code>ebx</code> at the g-loop entry gives the counts <code>((4b OR b) * 0x4eec6) ^ 0x95caa</code>, confirming 7260820 for word 5 and 9549136 for word 7. With the count constants patched to 1 and 3, the emulated <code>scramble</code> also matches the model exactly.</p>
+<p>With the corrected counts the solver recovers the flag in about six and a half minutes (388 seconds, almost all of it in the 43.7 million <code>g^-1</code> calls). As a final check, the unmodified <code>scramble</code> in the emulator maps the recovered flag to <code>output.txt</code> byte for byte.</p>
+<figure class="shot"><img alt="running the solver" decoding="async" height="405" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization3/02-solver.webp" srcset="/assets/optimization3/02-solver-720.webp 720w, /assets/optimization3/02-solver.webp 1478w" width="1478"/></figure>
+<figure class="shot"><img alt="emulated scramble of the flag equals output.txt" decoding="async" height="186" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization3/05-verify.webp" srcset="/assets/optimization3/05-verify-720.webp 720w, /assets/optimization3/05-verify.webp 1600w" width="1600"/></figure>
+
+<h2 id="5-flag">5. Flag</h2>
+<p>The decoded 64 bytes are the flag:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}</code>
+<button class="copy-btn" data-copy="idk{7h1S_1s_s0_fa57_Bu7_cAn_w3_G0_f4St3r?_fc9387294f3b76861cf44}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/optimization3/solve.py</code> (attached): builds the 2^20 tables, inverts <code>g</code> with the polynomial split and Newton lifting, and walks the eight words backwards with <code>mix^-1</code>. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>Rivest's 2001 criterion is easy to apply: the coefficients of <code>f</code> make it a permutation polynomial mod 2^w, which is what the description was pointing at.</li>
+<li><code>g</code> is a compatible bijection rather than a polynomial, but the bitwise terms only touch low bits, so <code>g(x) = P(x) + C(x mod 2^20)</code> with <code>P'(x)</code> odd everywhere, and Newton lifting works on <code>P</code>.</li>
+<li>43.7 million inverses is the "so much time" of the challenge: with the polynomial split each <code>g^-1</code> costs about 7 microseconds, and the full decode still takes about 6.5 minutes in CPython.</li>
+<li>The count bug (<code>4b OR b</code> read as <code>5b</code>) only hit two of the eight words. Emulating the actual binary was the quickest way to see the real counts and to verify the flag end to end.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/optimization3/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/optimization3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization3/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/optimization3/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/optimization2/"><span class="next-dir">Older solve</span><span class="next-title">optimization2</span><span class="next-meta">Rev · 200 pts</span></a><a class="next-card is-next" data-cat="rev" href="/writeups/optimizationfast/"><span class="next-dir">Newer solve</span><span class="next-title">optimizationfast</span><span class="next-meta">Rev · 500 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

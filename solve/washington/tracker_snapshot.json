@@ -1,0 +1,408 @@
+{
+ "serial": "L39718421J",
+ "source": "https://thecashtracker.com/bill/L39718421J",
+ "fetched_at_utc": "2026-12-26T13:50:59Z",
+ "note": "rows created on 2026-12-26 were added by site visitors after the challenge opened; the four rows created 2026-06-16 are the original record",
+ "sightings": [
+  {
+   "sighted_at": "2020-03-03T09:38:55Z",
+   "created_at": "2026-06-16T15:24:53Z",
+   "zipcode": "84096",
+   "city": "Herriman",
+   "state": "UT",
+   "distance_miles": 0,
+   "travel_days": 0,
+   "user": "utahmike78"
+  },
+  {
+   "sighted_at": "2021-06-06T04:07:38Z",
+   "created_at": "2026-06-16T15:24:53Z",
+   "zipcode": "84095",
+   "city": "South Jordan",
+   "state": "UT",
+   "distance_miles": 1.5931018699722,
+   "travel_days": 459.76994212963,
+   "user": "guest"
+  },
+  {
+   "sighted_at": "2021-06-06T04:08:25Z",
+   "created_at": "2026-06-16T15:24:53Z",
+   "zipcode": "96762",
+   "city": "Laie",
+   "state": "HI",
+   "distance_miles": 2973.0468569661,
+   "travel_days": 0.00054398148148148,
+   "user": "guest"
+  },
+  {
+   "sighted_at": "2021-06-06T04:08:54Z",
+   "created_at": "2026-06-16T15:24:53Z",
+   "zipcode": "84095",
+   "city": "South Jordan",
+   "state": "UT",
+   "distance_miles": 2973.0382743318,
+   "travel_days": 0.00033564814814815,
+   "user": "guest"
+  },
+  {
+   "sighted_at": "2026-12-26T01:08:30Z",
+   "created_at": "2026-12-26T01:08:30Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 1975.9649726479,
+   "travel_days": 2028.8747222222,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:10:16Z",
+   "created_at": "2026-12-26T01:10:16Z",
+   "zipcode": "20001",
+   "city": "Washington",
+   "state": "DC",
+   "distance_miles": 204.40349200106,
+   "travel_days": 0.0012268518518519,
+   "user": "tracker_53cfd7f8d863cac1"
+  },
+  {
+   "sighted_at": "2026-12-26T01:15:49Z",
+   "created_at": "2026-12-26T01:15:49Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 204.40349200106,
+   "travel_days": 0.0038541666666667,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:32:45Z",
+   "created_at": "2026-12-26T01:32:45Z",
+   "zipcode": "71016",
+   "city": "Castor",
+   "state": "LA",
+   "distance_miles": 1208.760945273,
+   "travel_days": 0.011759259259259,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:36:34Z",
+   "created_at": "2026-12-26T01:36:34Z",
+   "zipcode": "98115",
+   "city": "Seattle",
+   "state": "WA",
+   "distance_miles": 1860.8651978085,
+   "travel_days": 0.002650462962963,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:37:00Z",
+   "created_at": "2026-12-26T01:37:00Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 2398.9333189651,
+   "travel_days": 0.00030092592592593,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:39:47Z",
+   "created_at": "2026-12-26T01:39:47Z",
+   "zipcode": "94108",
+   "city": "San Francisco",
+   "state": "CA",
+   "distance_miles": 2564.6611867684,
+   "travel_days": 0.0019328703703704,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:45:10Z",
+   "created_at": "2026-12-26T01:45:10Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 2564.6611867684,
+   "travel_days": 0.0037384259259259,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:46:22Z",
+   "created_at": "2026-12-26T01:46:22Z",
+   "zipcode": "90004",
+   "city": "Los Angeles",
+   "state": "CA",
+   "distance_miles": 2448.3058756009,
+   "travel_days": 0.00083333333333333,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T01:53:18Z",
+   "created_at": "2026-12-26T01:53:18Z",
+   "zipcode": "94102",
+   "city": "San Francisco",
+   "state": "CA",
+   "distance_miles": 344.17017087829,
+   "travel_days": 0.0048148148148148,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:01:00Z",
+   "created_at": "2026-12-26T02:01:00Z",
+   "zipcode": "09892",
+   "city": "FPO AE",
+   "state": "",
+   "distance_miles": 7420.8042348585,
+   "travel_days": 0.0053472222222222,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:03:15Z",
+   "created_at": "2026-12-26T02:03:15Z",
+   "zipcode": "12345",
+   "city": "Schenectady",
+   "state": "NY",
+   "distance_miles": 5630.3508110023,
+   "travel_days": 0.0015625,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:14:24Z",
+   "created_at": "2026-12-26T02:14:24Z",
+   "zipcode": "12110",
+   "city": "Latham",
+   "state": "NY",
+   "distance_miles": 10.113363091072,
+   "travel_days": 0.0077430555555556,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:22:21Z",
+   "created_at": "2026-12-26T02:22:21Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 138.55937323195,
+   "travel_days": 0.0055208333333333,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:27:02Z",
+   "created_at": "2026-12-26T02:27:02Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 0,
+   "travel_days": 0.0032523148148148,
+   "user": "tracker_91ef05c04d54e04e"
+  },
+  {
+   "sighted_at": "2026-12-26T02:27:59Z",
+   "created_at": "2026-12-26T02:27:59Z",
+   "zipcode": "94102",
+   "city": "San Francisco",
+   "state": "CA",
+   "distance_miles": 2565.3882324386,
+   "travel_days": 0.00065972222222222,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:29:03Z",
+   "created_at": "2026-12-26T02:29:03Z",
+   "zipcode": "12345",
+   "city": "Schenectady",
+   "state": "NY",
+   "distance_miles": 2542.7533079043,
+   "travel_days": 0.00074074074074074,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:35:37Z",
+   "created_at": "2026-12-26T02:35:37Z",
+   "zipcode": "96336",
+   "city": "APO AA",
+   "state": "",
+   "distance_miles": 6613.2769597775,
+   "travel_days": 0.0045601851851852,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:38:36Z",
+   "created_at": "2026-12-26T02:38:36Z",
+   "zipcode": "96511",
+   "city": "FPO AA",
+   "state": "",
+   "distance_miles": 415.725048811,
+   "travel_days": 0.0020717592592593,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:41:36Z",
+   "created_at": "2026-12-26T02:41:36Z",
+   "zipcode": "16003",
+   "city": "Butler",
+   "state": "PA",
+   "distance_miles": 6852.712206645,
+   "travel_days": 0.0020833333333333,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:42:29Z",
+   "created_at": "2026-12-26T02:42:29Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 308.53446728985,
+   "travel_days": 0.00061342592592593,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:42:51Z",
+   "created_at": "2026-12-26T02:42:51Z",
+   "zipcode": "18235",
+   "city": "Lehighton",
+   "state": "PA",
+   "distance_miles": 89.143506640004,
+   "travel_days": 0.00025462962962963,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:43:37Z",
+   "created_at": "2026-12-26T02:43:37Z",
+   "zipcode": "96520",
+   "city": "APO AA",
+   "state": "",
+   "distance_miles": 10039.97054758,
+   "travel_days": 0.00053240740740741,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T02:48:18Z",
+   "created_at": "2026-12-26T02:48:18Z",
+   "zipcode": "16003",
+   "city": "Butler",
+   "state": "PA",
+   "distance_miles": 10007.012594279,
+   "travel_days": 0.0032523148148148,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T03:11:39Z",
+   "created_at": "2026-12-26T03:11:39Z",
+   "zipcode": "32828",
+   "city": "Orlando",
+   "state": "FL",
+   "distance_miles": 853.55697685176,
+   "travel_days": 0.016215277777778,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T03:55:24Z",
+   "created_at": "2026-12-26T03:55:24Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 935.50242272372,
+   "travel_days": 0.030381944444444,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T03:57:27Z",
+   "created_at": "2026-12-26T03:57:27Z",
+   "zipcode": "20001",
+   "city": "Washington",
+   "state": "DC",
+   "distance_miles": 204.40349200106,
+   "travel_days": 0.0014236111111111,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T04:01:14Z",
+   "created_at": "2026-12-26T04:01:14Z",
+   "zipcode": "10001",
+   "city": "New York",
+   "state": "NY",
+   "distance_miles": 204.40349200106,
+   "travel_days": 0.0026273148148148,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T04:27:09Z",
+   "created_at": "2026-12-26T04:27:09Z",
+   "zipcode": "38230",
+   "city": "Greenfield",
+   "state": "TN",
+   "distance_miles": 857.65798138872,
+   "travel_days": 0.017997685185185,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T04:35:00Z",
+   "created_at": "2026-12-26T04:35:00Z",
+   "zipcode": "18235",
+   "city": "Lehighton",
+   "state": "PA",
+   "distance_miles": 775.19025087762,
+   "travel_days": 0.0054513888888889,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T05:07:10Z",
+   "created_at": "2026-12-26T05:07:10Z",
+   "zipcode": "15554",
+   "city": "New Paris",
+   "state": "PA",
+   "distance_miles": 161.0402544108,
+   "travel_days": 0.022337962962963,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T06:01:56Z",
+   "created_at": "2026-12-26T06:01:56Z",
+   "zipcode": "38004",
+   "city": "Atoka",
+   "state": "TN",
+   "distance_miles": 689.26742123777,
+   "travel_days": 0.038032407407407,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T10:13:13Z",
+   "created_at": "2026-12-26T10:13:13Z",
+   "zipcode": "12345",
+   "city": "Schenectady",
+   "state": "NY",
+   "distance_miles": 987.6114077309,
+   "travel_days": 0.17450231481481,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T11:21:19Z",
+   "created_at": "2026-12-26T11:21:19Z",
+   "zipcode": "90001",
+   "city": "Los Angeles",
+   "state": "CA",
+   "distance_miles": 2446.0926578945,
+   "travel_days": 0.047291666666667,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T13:09:53Z",
+   "created_at": "2026-12-26T13:09:53Z",
+   "zipcode": "20001",
+   "city": "Washington",
+   "state": "DC",
+   "distance_miles": 2297.260273906,
+   "travel_days": 0.075393518518519,
+   "user": null
+  },
+  {
+   "sighted_at": "2026-12-26T13:45:50Z",
+   "created_at": "2026-12-26T13:45:50Z",
+   "zipcode": "12345",
+   "city": "Schenectady",
+   "state": "NY",
+   "distance_miles": 313.8796434765,
+   "travel_days": 0.024965277777778,
+   "user": null
+  }
+ ]
+}

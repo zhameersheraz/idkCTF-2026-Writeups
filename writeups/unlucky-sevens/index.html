@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unlucky sevens · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="56 seven-bit Hamming(7,4) codewords, each with one flipped bit. Crypto, 400 pts, 160 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/unlucky-sevens/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="unlucky sevens · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="56 seven-bit Hamming(7,4) codewords, each with one flipped bit. Crypto, 400 pts, 160 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/unlucky-sevens/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/unlucky-sevens.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="unlucky sevens · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="56 seven-bit Hamming(7,4) codewords, each with one flipped bit. Crypto, 400 pts, 160 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/unlucky-sevens.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">160 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 1:06 PM</span>
+      </div>
+      <h1>unlucky sevens</h1>
+      <p class="wu-hook">56 seven-bit Hamming(7,4) codewords, each with one flipped bit.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{h4mm1ng_7s_ar3_lucky_6s}</code>
+    <button class="copy-btn" type="button" data-copy="idk{h4mm1ng_7s_ar3_lucky_6s}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-sevens">2. Reading the sevens</a></li><li class="toc-h2"><a href="#3-hamming74-decode">3. Hamming(7,4) decode</a></li><li class="toc-h2"><a href="#4-the-xor-layer">4. The XOR layer</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-sevens">2. Reading the sevens</a></li><li class="toc-h2"><a href="#3-hamming74-decode">3. Hamming(7,4) decode</a></li><li class="toc-h2"><a href="#4-the-xor-layer">4. The XOR layer</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Some sevens were never meant to be trusted. Good thing luck corrects itself. But bad luck always leaves a trail.</p>
+</blockquote>
+<p>Crypto, 400 points, 160 solves, author zemi. One handout, <code>message.txt</code>, 448 bytes: 8 lines of 7 space-separated groups, each group 7 digits, and every digit is either <code>6</code> or <code>7</code>.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">7666666 6667766 6667666 6676767 7766667 7776667 7667666
+6777666 7767677 7777766 7677766 7666776 6666667 6777767
+6666766 6667766 6766777 7776767 7767767 7676667 7667666
+...
+</code></pre></div>
+<figure class="shot"><img alt="the unlucky sevens challenge dialog" decoding="async" height="519" loading="lazy" src="/assets/unlucky-sevens/01-challenge.webp" width="605"/></figure>
+
+<h2 id="2-reading-the-sevens">2. Reading the sevens</h2>
+<p>The digits are a binary alphabet: <code>6 -&gt; 0</code>, <code>7 -&gt; 1</code>. The first line becomes seven 7-bit words:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">1000000 0001100 0001000 0010101 1100001 1110001 1001000
+  64      12       8       21      97      113      72
+</code></pre></div>
+<p>Read as ASCII those words are control characters and low-weight values, so they are not text. The shape is the clue: 8 x 7 = 56 seven-bit words = 392 bits. 56 words x 4 data bits = 224 bits = 28 bytes, exactly the length of a flag. The flag itself also points at Hamming(7,4): <code>h4mm1ng_7s_ar3_lucky_6s</code>.</p>
+<figure class="shot"><img alt="message.txt: 56 seven-bit words, 392 bits, the shape fits Hamming(7,4)" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/02-words.webp" srcset="/assets/unlucky-sevens/02-words-720.webp 720w, /assets/unlucky-sevens/02-words.webp 1160w" width="1160"/></figure>
+
+<h2 id="3-hamming74-decode">3. Hamming(7,4) decode</h2>
+<p>Use the standard layout: positions 1..7 from the most significant bit, parity at positions 1, 2 and 4, data at positions 3, 5, 6 and 7.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">position  1  2  3  4  5  6  7
+          p1 p2 d1 p4 d2 d3 d4
+</code></pre></div>
+<p>The syndrome is the XOR of the positions of every 1 bit. A zero syndrome means the word is already a codeword; a value 1..7 means the bit at that position is flipped and has to be flipped back. After correcting, the data nibble is read from positions 3, 5, 6, 7 as d1 d2 d3 d4.</p>
+<p>Every one of the 56 words has a nonzero syndrome, so every word has exactly one flipped bit. The first four words:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">digits   bits    1 bits   syndrome  corrected  d1d2d3d4  nibble
+7666666  1000000  1        1       0000000    0000      0
+6667766  0001100  4,5      4^5=1   1001100    0100      4
+6667666  0001000  4        4       0000000    0000      0
+6676767  0010101  3,5,7    3^5^7=1 1010101    1101      d
+</code></pre></div>
+<figure class="shot"><img alt="Hamming(7,4): parity at 1,2,4, data at 3,5,6,7, first four words decoded" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/03-hamming.webp" srcset="/assets/unlucky-sevens/03-hamming-720.webp 720w, /assets/unlucky-sevens/03-hamming.webp 1160w" width="1160"/></figure>
+<p>The 56 nibbles pack MSB-first into 28 bytes:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">04 0d 18 4c 1c 46 0c 04 5d 1d 46 32 5e 00 68 15
+00 52 36 00 06 42 06 10 2c 01 07 0f
+</code></pre></div>
+<p>The first attempts assumed these nibbles were the flag. They are not printable text (many low nibbles and <code>00</code> bytes), so there is one more layer. The "trail" in the description is the syndrome sequence, the 56 error positions:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">11414755613277516255566112176166411652611112435424642434
+</code></pre></div>
+<p>It confirms every word has exactly one flipped bit: 15 errors at position 1, 7 at position 2, 3 at position 3, 9 at position 4, 8 at position 5, 10 at position 6 and 4 at position 7.</p>
+
+<h2 id="4-the-xor-layer">4. The XOR layer</h2>
+<p>The 28 decoded bytes are XOR ciphertext. With a repeating key, the known start of the flag gives the key directly:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">ct[0:4]  = 04 0d 18 4c          XOR  idk{     -&gt; mis7
+ct[4:11] = 1c 46 0c 04 5d 1d 46 XOR  h4mm1ng  -&gt; trails!
+key = mis7trails!  (11 bytes)
+</code></pre></div>
+<p><code>mis7trails!</code> repeated over 28 bytes is <code>mis7trails!mis7trails!mis7tr</code>. XORing it with the ciphertext gives the flag.</p>
+<figure class="shot"><img alt="the solve chain: message.txt -&gt; Hamming(7,4) -&gt; 28-byte ciphertext -&gt; XOR mis7trails! -&gt; flag" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/05-chain.webp" srcset="/assets/unlucky-sevens/05-chain-720.webp 720w, /assets/unlucky-sevens/05-chain.webp 1160w" width="1160"/></figure>
+
+<h2 id="5-flag">5. Flag</h2>
+<p>The decoded 28 bytes are the flag:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{h4mm1ng_7s_ar3_lucky_6s}</code>
+<button class="copy-btn" data-copy="idk{h4mm1ng_7s_ar3_lucky_6s}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<figure class="shot"><img alt="terminal: solver output, 56/56 single-bit errors corrected, ciphertext, key and flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/04-solver.webp" srcset="/assets/unlucky-sevens/04-solver-720.webp 720w, /assets/unlucky-sevens/04-solver.webp 984w" width="984"/></figure>
+<p class="file-note">Solver: <code>solve/unlucky-sevens/solve.py</code> (attached): reads <code>message.txt</code>, maps <code>6 -&gt; 0</code> and <code>7 -&gt; 1</code>, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key <code>mis7trails!</code> and checks the flag. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>The digits <code>6</code> and <code>7</code> are a binary alphabet in disguise. The riddle ("some sevens were never meant to be trusted", "luck corrects itself", "leaves a trail") points at an error-correcting code, and the flag hint <code>h4mm1ng_7s_ar3_lucky_6s</code> names Hamming(7,4).</li>
+<li>392 bits = 56 x 7 = 56 Hamming(7,4) codewords, and 56 x 4 = 224 bits = 28 bytes matches the flag length.</li>
+<li>Hamming(7,4) is a perfect code: every 7-bit word is within distance 1 of exactly one codeword, so a nonzero syndrome locates the flipped bit without guessing.</li>
+<li>The decoded data bits were not the flag: they were 28 bytes of XOR ciphertext. Assuming the decoded nibbles were plaintext led to dead ends across all 30 Hamming codes and bit/nibble orders.</li>
+<li>A repeating-key XOR with a known prefix is easy to recover: <code>ct[0:4] ^ "idk{"</code> gives <code>mis7</code> and <code>ct[4:11] ^ "h4mm1ng"</code> gives <code>trails!</code>, which is the whole 11-byte key. The syndrome trail was not needed for the key, though the description's "trail" hint probably intends it.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/unlucky-sevens/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/unlucky-sevens" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/unlucky-sevens/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/unlucky-sevens/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="rev" href="/writeups/resonance/"><span class="next-dir">Older solve</span><span class="next-title">Resonance</span><span class="next-meta">Rev · 400 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/ternary-ring/"><span class="next-dir">Newer solve</span><span class="next-title">ternary-ring</span><span class="next-meta">Crypto · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

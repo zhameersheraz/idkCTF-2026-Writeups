@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Common ground · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A persistent versioned key-value store with merge, diff and pick. Programming, 800 pts, 105 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/no-common-ground/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="No Common ground · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A persistent versioned key-value store with merge, diff and pick. Programming, 800 pts, 105 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/no-common-ground/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/no-common-ground.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="No Common ground · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A persistent versioned key-value store with merge, diff and pick. Programming, 800 pts, 105 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/no-common-ground.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-programming">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-programming">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-programming">Programming</span>
+        <span class="wu-pts">800 pts</span>
+        <span class="wu-solves">105 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 10:30 PM</span>
+      </div>
+      <h1>No Common ground</h1>
+      <p class="wu-hook">A persistent versioned key-value store with merge, diff and pick.</p>
+      
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-how-a-version-is-stored">2. How a version is stored</a></li><li class="toc-h2"><a href="#3-versions-merge-base-three-way-merge-and-pick">3. Versions, merge base, three-way merge and PICK</a></li><li class="toc-h2"><a href="#4-the-accepted-code-section-by-section">4. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-types-pools-hashes-node-constructors-lines-1-69">Part 1: types, pools, hashes, node constructors (lines 1-69)</a></li><li class="toc-h3"><a href="#part-2-setk-delk-findleaf-lines-70-123">Part 2: setk, delk, findleaf (lines 70-123)</a></li><li class="toc-h3"><a href="#part-3-qsum-qcnt-diffc-lines-124-173">Part 3: qsum, qcnt, diffc (lines 124-173)</a></li><li class="toc-h3"><a href="#part-4-m3-the-three-way-merge-on-subtrees-lines-174-230">Part 4: m3, the three-way merge on subtrees (lines 174-230)</a></li><li class="toc-h3"><a href="#part-5-binary-searches-command-ids-branch-table-lines-231-278">Part 5: binary searches, command ids, branch table (lines 231-278)</a></li><li class="toc-h3"><a href="#part-6-main-parse-commands-compress-keys-allocate-arrays-lines-279-341">Part 6: main, parse commands, compress keys, allocate arrays (lines 279-341)</a></li><li class="toc-h3"><a href="#part-7-command-loop-set-to-diff-lines-342-426">Part 7: command loop, SET to DIFF (lines 342-426)</a></li><li class="toc-h3"><a href="#part-8-merge-merge-base-and-rollback-and-pick-lines-427-485">Part 8: MERGE (merge base and rollback) and PICK (lines 427-485)</a></li><li class="toc-h2"><a href="#5-running-it-in-an-online-compiler">5. Running it in an online compiler</a></li><li class="toc-h2"><a href="#6-testing">6. Testing</a></li><li class="toc-h2"><a href="#7-result">7. Result</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-how-a-version-is-stored">2. How a version is stored</a></li><li class="toc-h2"><a href="#3-versions-merge-base-three-way-merge-and-pick">3. Versions, merge base, three-way merge and PICK</a></li><li class="toc-h2"><a href="#4-the-accepted-code-section-by-section">4. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-types-pools-hashes-node-constructors-lines-1-69">Part 1: types, pools, hashes, node constructors (lines 1-69)</a></li><li class="toc-h3"><a href="#part-2-setk-delk-findleaf-lines-70-123">Part 2: setk, delk, findleaf (lines 70-123)</a></li><li class="toc-h3"><a href="#part-3-qsum-qcnt-diffc-lines-124-173">Part 3: qsum, qcnt, diffc (lines 124-173)</a></li><li class="toc-h3"><a href="#part-4-m3-the-three-way-merge-on-subtrees-lines-174-230">Part 4: m3, the three-way merge on subtrees (lines 174-230)</a></li><li class="toc-h3"><a href="#part-5-binary-searches-command-ids-branch-table-lines-231-278">Part 5: binary searches, command ids, branch table (lines 231-278)</a></li><li class="toc-h3"><a href="#part-6-main-parse-commands-compress-keys-allocate-arrays-lines-279-341">Part 6: main, parse commands, compress keys, allocate arrays (lines 279-341)</a></li><li class="toc-h3"><a href="#part-7-command-loop-set-to-diff-lines-342-426">Part 7: command loop, SET to DIFF (lines 342-426)</a></li><li class="toc-h3"><a href="#part-8-merge-merge-base-and-rollback-and-pick-lines-427-485">Part 8: MERGE (merge base and rollback) and PICK (lines 427-485)</a></li><li class="toc-h2"><a href="#5-running-it-in-an-online-compiler">5. Running it in an online compiler</a></li><li class="toc-h2"><a href="#6-testing">6. Testing</a></li><li class="toc-h2"><a href="#7-result">7. Result</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p><strong>1. Initial State</strong></p>
+<p>The database begins with:</p>
+<ul>
+<li>One branch named <code>main</code>.</li>
+<li>One immutable version numbered 0.</li>
+<li>An empty key-value mapping.</li>
+<li><code>main</code> pointing to version 0.</li>
+<li><code>main</code> selected as the current branch.</li>
+</ul>
+<p>Keys and values are signed integers.</p>
+<p>Keys are unique within a version. A stored value of 0 is not equivalent to an absent key.</p>
+<p>Every successful SET, DEL, MERGE, or PICK creates a new immutable version, even if the resulting mapping is identical to its parent.</p>
+<p>New version IDs are assigned sequentially, starting at 1. Failed merges and failed picks do not consume version IDs.</p>
+<p>All previous versions remain accessible.</p>
+<p><strong>2. Input</strong></p>
+<p>The first line contains an integer q, the number of commands.</p>
+<p>The next q lines each contain one command.</p>
+<p><strong>Mutation commands</strong></p>
+<p><code>SET key value</code></p>
+<p>Store value under key in the current branch. Create a new version with the previous HEAD as its sole parent.</p>
+<p>Print the new version ID.</p>
+<p><code>DEL key</code></p>
+<p>Remove key if it exists. Create a new version even if the key was absent.</p>
+<p>Print the new version ID.</p>
+<p><strong>Branch commands</strong></p>
+<p><code>FORK name</code></p>
+<p>Create a new branch named name, pointing to the current HEAD. The current branch does not change.</p>
+<p>Print OK.</p>
+<p><code>SWITCH name</code></p>
+<p>Select an existing branch as the current branch.</p>
+<p>Print OK.</p>
+<p><code>HEAD</code></p>
+<p>Print the version ID pointed to by the current branch.</p>
+<p><strong>Query commands</strong></p>
+<p><code>GET key</code></p>
+<p>Print the stored value or NULL if the key is absent.</p>
+<p><code>SUM l r</code></p>
+<p>Print the sum of values whose keys fall in the inclusive interval [l, r]. The sum of an empty range is 0.</p>
+<p><code>KTH k</code></p>
+<p>Find the k-th smallest stored key in the current version, using 1-based indexing.</p>
+<p>Print key value, or NULL if fewer than k keys exist.</p>
+<p><code>RANK key</code></p>
+<p>Print the number of stored keys strictly smaller than key.</p>
+<p><strong>Historical queries</strong></p>
+<p>Historical queries operate on an immutable version rather than the current branch.</p>
+<ul>
+<li><code>HGET version key</code></li>
+<li><code>HSUM version l r</code></li>
+<li><code>HKTH version k</code></li>
+<li><code>HRANK version key</code></li>
+</ul>
+<p>They have the same output rules as their non-historical counterparts.</p>
+<p>Historical queries do not create versions or modify branches.</p>
+<p><strong>Difference queries</strong></p>
+<p><code>DIFF name</code></p>
+<p>Compare the current branch's state against the state pointed to by branch name.</p>
+<p>Print the number of keys whose stored values differ.</p>
+<p>An absent key and a key storing zero are different.</p>
+<p><strong>3. Three-Way Merging</strong></p>
+<p><code>MERGE name</code></p>
+<p>Merge the current branch with branch name.</p>
+<p>Every version has one or two parent links:</p>
+<ul>
+<li>SET, DEL, and PICK versions have one parent.</li>
+<li>Successful MERGE versions have two parents: the current branch's previous HEAD first, and the source branch's HEAD second.</li>
+<li>Version 0 has no parents.</li>
+</ul>
+<p>A version is considered an ancestor of itself.</p>
+<p>Find all common ancestors of the current HEAD and the source branch's HEAD.</p>
+<p>The merge base is the common ancestor with the greatest numerical version ID.</p>
+<p>Let:</p>
+<ul>
+<li>B = mapping stored by the merge-base version.</li>
+<li>O = current branch's mapping.</li>
+<li>T = source branch's mapping.</li>
+</ul>
+<p>For every key appearing in at least one of these mappings, compare its values. Treat an absent key as a separate special value.</p>
+<p>Apply the following rules in order:</p>
+<ol>
+<li>If O == T, keep that value.</li>
+<li>Otherwise, if O == B, take T.</li>
+<li>Otherwise, if T == B, keep O.</li>
+<li>Otherwise, mark the key as conflicting.</li>
+</ol>
+<p>If at least one conflict exists, print:</p>
+<p><code>CONFLICT count smallest_key</code></p>
+<p>Where count is the number of conflicting keys and smallest_key is the numerically smallest conflicting key.</p>
+<p>A failed merge must not change any branch, mapping, or version ID.</p>
+<p>If there are no conflicts, create a new version with the merged mapping and two parent links. Update only the current branch's HEAD.</p>
+<p>Print:</p>
+<p><code>MERGED version_id</code></p>
+<p>A successful merge creates a new version even if the merged mapping is unchanged.</p>
+<p><strong>4. Cherry-Picking</strong></p>
+<p><code>PICK version</code></p>
+<p>The selected version must have been created by SET or DEL.</p>
+<p>Let:</p>
+<ul>
+<li>B = mapping of the selected version's parent.</li>
+<li>T = mapping of the selected version.</li>
+<li>O = mapping of the current branch.</li>
+</ul>
+<p>Apply the same three-way rules defined for merging, using B, O, and T.</p>
+<p>Since the selected commit is a single SET or DEL, it can change at most one key.</p>
+<p>If a conflict occurs, print:</p>
+<p><code>CONFLICT 1 key</code></p>
+<p>Do not change the current branch.</p>
+<p>Otherwise, create a new version with the resulting mapping and the current HEAD as its sole parent.</p>
+<p>Print:</p>
+<p><code>PICKED version_id</code></p>
+<p>A successful pick always creates a version, even if no values change.</p>
+<p><strong>5. Output</strong></p>
+<p>Print exactly one line for each input command, using the rules above.</p>
+<p>No debugging information, prompts, or additional text may be written to stdout.</p>
+<p><strong>6. Constraints</strong></p>
+<ul>
+<li>1 &lt;= q &lt;= 100000</li>
+<li>-1000000000 &lt;= key &lt;= 1000000000</li>
+<li>-1000000000 &lt;= value &lt;= 1000000000</li>
+<li>At most 50,000 distinct keys.</li>
+<li>At most 1,000 branches.</li>
+<li>At most 2,000 combined MERGE and DIFF commands.</li>
+<li>Branch names match <code>[a-zA-Z][a-zA-Z0-9_]{0,15}</code>.</li>
+<li>Branch names are case-sensitive.</li>
+<li>All branch creation names are unused.</li>
+<li>All branch references exist.</li>
+<li>All historical version IDs exist when referenced.</li>
+<li>PICK references only versions created by SET or DEL.</li>
+<li>Every SUM or HSUM satisfies l &lt;= r.</li>
+<li>Every KTH or HKTH has k &gt;= 1.</li>
+</ul>
+<p>All sum calculations fit in a signed 64-bit integer.</p>
+<p><strong>8. Your Objective</strong></p>
+<p>Implement all commands and reproduce the exact output for every valid input.</p>
+<p>A correct solution must preserve old versions without destroying historical state, handle arbitrary branching histories, resolve conflicts correctly, and process large workloads efficiently.</p>
+<p>History is immutable. Your mistakes aren't.</p>
+</blockquote>
+<p>The sample from the statement:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">12
+HEAD
+SET 5 10
+FORK dev
+SET 5 20
+SWITCH dev
+SET 7 3
+MERGE main
+SUM 1 10
+KTH 2
+HGET 1 5
+DIFF main
+HEAD
+</code></pre></div>
+<p>The sample output given in the statement is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">0
+1
+OK
+2
+OK
+3
+MERGED 4
+23
+7 3
+10
+1
+4
+</code></pre></div>
+<p>Programming, 800 points, 105 solves, author Zemi. Dialog only (five screenshots), a browser source editor and a Submit button; the accepted program is the answer.</p>
+<figure class="shot"><img alt="No Common ground dialog, part 1: initial state, input, mutation and branch commands" decoding="async" height="924" loading="lazy" src="/assets/no-common-ground/01-challenge.webp" width="767"/></figure>
+<figure class="shot"><img alt="No Common ground dialog, part 2: query commands, historical queries, difference queries, start of three-way merging" decoding="async" height="935" loading="lazy" src="/assets/no-common-ground/02-dialog-format.webp" width="765"/></figure>
+<figure class="shot"><img alt="No Common ground dialog, part 3: merge rules, conflict output, cherry-picking" decoding="async" height="935" loading="lazy" src="/assets/no-common-ground/03-dialog-merge.webp" width="792"/></figure>
+<figure class="shot"><img alt="No Common ground dialog, part 4: output rules, constraints, sample input and output" decoding="async" height="929" loading="lazy" src="/assets/no-common-ground/04-dialog-constraints.webp" width="767"/></figure>
+<figure class="shot"><img alt="No Common ground dialog, part 5: objective and the browser source editor" decoding="async" height="397" loading="lazy" src="/assets/no-common-ground/05-dialog-editor.webp" width="745"/></figure>
+<p>The sample by hand: version 0 is empty and <code>main -&gt; 0</code>. <code>SET 5 10</code> makes version 1 <code>{5:10}</code>. <code>FORK dev</code> points <code>dev</code> at 1. <code>SET 5 20</code> on <code>main</code> makes version 2 <code>{5:20}</code>. <code>SWITCH dev</code> selects <code>dev</code> (still at 1); <code>SET 7 3</code> makes version 3 <code>{5:10, 7:3}</code>. <code>MERGE main</code> from <code>dev</code>: heads 3 and 2 have common ancestors <code>{1, 0}</code>, so the base is 1 with <code>B = {5:10}</code>, <code>O = {5:10, 7:3}</code>, <code>T = {5:20}</code>. Key 5: <code>O == B</code>, take <code>T = 20</code>. Key 7: <code>T == B</code> (both absent), keep <code>O = 3</code>. No conflict, so version 4 with parents <code>(3, 2)</code> is created and <code>dev</code> moves to 4. Then <code>SUM 1 10 = 23</code>, <code>KTH 2 = 7 3</code>, <code>HGET 1 5 = 10</code>, <code>DIFF main = 1</code> (only key 7 differs), <code>HEAD = 4</code>.</p>
+
+<h2 id="2-how-a-version-is-stored">2. How a version is stored</h2>
+<p>The program reads all commands first, collects every key that appears in <code>SET</code> or <code>DEL</code>, and sorts the distinct keys once (<code>keys[0..K-1]</code>, with a sentinel <code>4000000000</code> appended so <code>K &gt;= 1</code>). A leaf of the tree covers 16 consecutive keys: block index <code>idx &gt;&gt; 4</code>, slot <code>idx &amp; 15</code>, and <code>N = ceil(K/16)</code> leaves.</p>
+<p>Each version is the root of a persistent segment tree over the block indices. A leaf node stores <code>l</code> = block id, <code>r = 0</code>, <code>pad</code> = 16-bit presence mask, <code>c</code> = number of present keys, <code>s</code> = sum of present values, <code>h</code> = leaf hash; the 16 values live in <code>bp[block].v[0..15]</code>. An internal node stores its two children, <code>c = cL + cR</code>, <code>s = sL + sR</code> and <code>h = nodeh(hL, hR)</code>. Node 0 is the empty subtree. A <code>SET</code> or <code>DEL</code> copies one 16-slot block and the root-to-leaf path, and shares every other subtree with the previous version.</p>
+<p>Hashes make whole subtrees comparable: <code>leafh(idx, val)</code> hashes one stored pair (forced odd), a leaf hash is the sum of its present pairs' <code>leafh</code>, and internal hashes combine child hashes with <code>nodeh</code>. Equal hashes are treated as equal subtrees by <code>DIFF</code> and by the three-way merge, so untouched parts of two versions are never descended into. Nodes and blocks are bump-allocated (<code>ncnt</code>, <code>bcnt</code>, both pools double on demand), which makes rollback of a failed <code>MERGE</code> or <code>PICK</code> a matter of restoring two counters.</p>
+<figure class="shot"><img alt="No Common ground: compressed keys, 16-slot blocks, path copying, node fields and rollback" decoding="async" height="840" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/06-tree.webp" srcset="/assets/no-common-ground/06-tree-720.webp 720w, /assets/no-common-ground/06-tree.webp 1160w" width="1160"/></figure>
+
+<h2 id="3-versions-merge-base-three-way-merge-and-pick">3. Versions, merge base, three-way merge and PICK</h2>
+<p>Versions form a DAG: <code>SET</code>, <code>DEL</code> and <code>PICK</code> versions have one parent (<code>p1</code>), <code>MERGE</code> versions have two (<code>p1</code> = the current branch's previous head, <code>p2</code> = the source branch's head), and version 0 has none. For <code>MERGE name</code>, the merge base is the common ancestor of the two heads with the greatest version id. Because ids grow with every created version, marking all ancestors of both heads with bit 1 and bit 2 and scanning ids from <code>max(head)</code> downwards finds that base at the first id carrying both bits.</p>
+<p>With <code>B</code> = base mapping, <code>O</code> = current head mapping and <code>T</code> = source head mapping, each key in <code>B u O u T</code> follows rules 1 to 4 in order (<code>O == T</code> keep, <code>O == B</code> take <code>T</code>, <code>T == B</code> keep <code>O</code>, otherwise conflict), where "absent" is its own value and a stored 0 is not absent. <code>PICK v</code> is the same three-way merge with <code>B = parent(v)</code>, <code>T = v</code>, <code>O = current head</code>; since <code>v</code> changes at most one key, a pick can report at most one conflict. Conflicts are counted over the whole mapping and the smallest key is remembered; the pools are then rolled back, so a failed merge or pick leaves no trace and consumes no version id. A successful merge or pick creates a new version even when the mapping is unchanged.</p>
+<p>The code performs the merge directly on the persistent trees (<code>m3(b, o, t)</code>): if <code>O</code> and <code>T</code> subtrees have equal hashes the result is <code>O</code>; if <code>O</code> equals <code>B</code> the result is <code>T</code>; if <code>T</code> equals <code>B</code> the result is <code>O</code>. Only when none of these shortcuts applies does it descend, and at a leaf it evaluates the 16 slots one by one, counting conflicts and rebuilding the leaf only when the result differs from <code>O</code>.</p>
+<figure class="shot"><img alt="No Common ground: sample version DAG, merge base, three-way rules, m3 shortcuts and the sample merge" decoding="async" height="800" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/07-merge.webp" srcset="/assets/no-common-ground/07-merge-720.webp 720w, /assets/no-common-ground/07-merge.webp 1160w" width="1160"/></figure>
+
+<h2 id="4-the-accepted-code-section-by-section">4. The accepted code, section by section</h2>
+<p>The accepted C++ program is <code>solve/no-common-ground/solve.cpp</code>. The submitted text was reformatted (the long one-line statements were wrapped, indentation kept); the logic is unchanged, 425 lines became 485. Eight figures show the whole file with each block highlighted and explained in the matching numbered box.</p>
+<h3 id="part-1-types-pools-hashes-node-constructors-lines-1-69">Part 1: types, pools, hashes, node constructors (lines 1-69)</h3>
+<figure class="shot"><img alt="annotated code, part 1: Node and Blk, bump pools, mix/leafh/nodeh, newnode/newleafnode, popc" decoding="async" height="1399" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/08-code-1.webp" srcset="/assets/no-common-ground/08-code-1-720.webp 720w, /assets/no-common-ground/08-code-1.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Types, <code>Node</code>, <code>Blk</code>, pools.</strong> <code>Node</code> is <code>l, r, c, pad, s, h</code>; for a leaf <code>l</code> is the block id and <code>pad</code> the 16-bit mask. <code>Blk</code> holds the 16 values of a leaf. <code>nd</code>/<code>bp</code> are bump-allocated arrays (<code>ncnt</code>, <code>bcnt</code>), <code>keys</code> is the compressed key array and <code>NB</code> its block count.</li>
+<li><strong>2. <code>ensure()</code> and <code>newblk()</code>.</strong> Pools double from <code>2^19</code> nodes and <code>2^17</code> blocks; node 0 and block 0 are reserved (empty subtree, dummy block).</li>
+<li><strong>3. <code>mix</code>, <code>leafh</code>, <code>nodeh</code>.</strong> <code>mix</code> is the SplitMix64 finalizer. <code>leafh(idx, val)</code> hashes one stored pair and is forced odd; <code>nodeh(a, b)</code> combines two child hashes and is forced nonzero.</li>
+<li><strong>4. <code>newnode</code> and <code>newleafnode</code>.</strong> Internal node: <code>c</code>, <code>s</code> are the children's sums, <code>h = nodeh(h_l, h_r)</code>. Leaf: <code>l</code> = block id, <code>r = 0</code>, <code>pad = mask</code>, plus <code>c</code>, <code>s</code>, <code>h</code>.</li>
+<li><strong>5. <code>popc</code>.</strong> Population count of a 16-bit mask with the <code>x &amp;= x - 1</code> loop.</li>
+</ul>
+<h3 id="part-2-setk-delk-findleaf-lines-70-123">Part 2: setk, delk, findleaf (lines 70-123)</h3>
+<figure class="shot"><img alt="annotated code, part 2: persistent set, delete and leaf lookup" decoding="async" height="1114" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/09-code-2.webp" srcset="/assets/no-common-ground/09-code-2-720.webp 720w, /assets/no-common-ground/09-code-2.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. <code>setk</code>.</strong> At a leaf, copy the 16 values into a fresh block; if the slot was present subtract its old <code>leafh</code> and value from <code>h</code> and <code>s</code>; write the new value, set the mask bit, add the new <code>leafh</code> and value, return a new leaf. On the way down recurse into the child holding block <code>idx &gt;&gt; 4</code> and build a new node; the other child is shared.</li>
+<li><strong>2. <code>delk</code>.</strong> Clear the slot bit; if the mask is empty return 0 (the subtree becomes empty), otherwise copy the block, subtract the old <code>leafh</code> and value, return a new leaf. Internally, if both children are empty return 0, otherwise a new node.</li>
+<li><strong>3. <code>findleaf</code>.</strong> Walk down by block index; at the leaf return it only if slot <code>idx &amp; 15</code> is present, else 0.</li>
+</ul>
+<h3 id="part-3-qsum-qcnt-diffc-lines-124-173">Part 3: qsum, qcnt, diffc (lines 124-173)</h3>
+<figure class="shot"><img alt="annotated code, part 3: range sum, range count and difference count between two versions" decoding="async" height="1038" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/10-code-3.webp" srcset="/assets/no-common-ground/10-code-3-720.webp 720w, /assets/no-common-ground/10-code-3.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. <code>qsum</code>.</strong> A node covers compressed indices <code>[lo*16, hi*16+15]</code>. Null or disjoint returns 0; full cover returns <code>nd[t].s</code>; at a leaf the slots in range are checked against <code>pad</code>; otherwise recurse into both children.</li>
+<li><strong>2. <code>qcnt</code>.</strong> Same range logic returning <code>nd[t].c</code> on full cover and counting set mask bits at a leaf.</li>
+<li><strong>3. <code>diffc</code>.</strong> Equal hashes mean equal subtrees, so return 0 at once; a null side returns the other side's count. At a leaf, slots whose presence differs are counted with <code>popc(ma ^ mb)</code>, and slots present in both with different values add one each. Internally recurse left and right with prefetch.</li>
+</ul>
+<h3 id="part-4-m3-the-three-way-merge-on-subtrees-lines-174-230">Part 4: m3, the three-way merge on subtrees (lines 174-230)</h3>
+<figure class="shot"><img alt="annotated code, part 4: hash shortcuts, the per-slot rules at a leaf and internal recursion" decoding="async" height="1171" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/11-code-4.webp" srcset="/assets/no-common-ground/11-code-4-720.webp 720w, /assets/no-common-ground/11-code-4.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Globals and hash shortcuts.</strong> <code>nconf</code> counts conflicts and <code>firstkey</code> keeps the smallest conflicting key. If <code>O</code> and <code>T</code> subtrees hash equally, keep <code>O</code>; if <code>O</code> equals <code>B</code>, take <code>T</code>; if <code>T</code> equals <code>B</code>, keep <code>O</code>. Every key in such a subtree follows the same rule, so the whole subtree is skipped.</li>
+<li><strong>2. Leaf: rules on 16 slots.</strong> For each slot compare presence and value of <code>B</code>, <code>O</code>, <code>T</code>: <code>eot</code> (<code>O == T</code>) keeps <code>O</code>; <code>eob</code> (<code>O == B</code>) takes <code>T</code>; <code>etb</code> (<code>T == B</code>) keeps <code>O</code>; otherwise count a conflict, record <code>keys[lo*16+k]</code> if it is the first, and mark <code>bconf</code>. <code>same</code> tracks whether the result equals <code>O</code>. Return <code>o</code> if there was a conflict or the result is unchanged, return 0 if the result is empty, else build a new block and leaf with recomputed <code>s</code> and <code>h</code>.</li>
+<li><strong>3. Internal: recurse and share.</strong> Recurse on the left and right children (prefetching all six nodes). If both results equal <code>O</code>'s children return <code>o</code>; if both are empty return 0; otherwise create one new node.</li>
+</ul>
+<h3 id="part-5-binary-searches-command-ids-branch-table-lines-231-278">Part 5: binary searches, command ids, branch table (lines 231-278)</h3>
+<figure class="shot"><img alt="annotated code, part 5: lower_b, upper_b, cmpll, Cmd, FNV-1a branch hash table" decoding="async" height="1000" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/12-code-5.webp" srcset="/assets/no-common-ground/12-code-5-720.webp 720w, /assets/no-common-ground/12-code-5.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. <code>lower_b</code>, <code>upper_b</code>, <code>cmpll</code>.</strong> <code>lower_b</code> is the first index with <code>keys[i] &gt;= key</code>; <code>upper_b</code> the first with <code>keys[i] &gt; key</code>; <code>cmpll</code> sorts keys.</li>
+<li><strong>2. Command ids and <code>Cmd</code>.</strong> One enum value per command; <code>Cmd</code> stores the id, three integer arguments and a 24-byte branch name.</li>
+<li><strong>3. Branch table.</strong> Open addressing with 4096 slots (<code>bslot</code>, index + 1) into <code>bname</code>/<code>bhead</code> (1100 entries). <code>bhash</code> is 32-bit FNV-1a; <code>bfind</code> probes until it matches or hits an empty slot; <code>badd</code> appends a branch with its head version.</li>
+</ul>
+<h3 id="part-6-main-parse-commands-compress-keys-allocate-arrays-lines-279-341">Part 6: main, parse commands, compress keys, allocate arrays (lines 279-341)</h3>
+<figure class="shot"><img alt="annotated code, part 6: parse all commands, collect and sort keys, allocate version arrays" decoding="async" height="1285" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/13-code-6.webp" srcset="/assets/no-common-ground/13-code-6-720.webp 720w, /assets/no-common-ground/13-code-6.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Locals; read q; allocate <code>cmd</code> and <code>kb</code>.</strong> <code>cmd</code> holds all parsed commands, <code>kb</code> collects every <code>SET</code>/<code>DEL</code> key for compression.</li>
+<li><strong>2. Parse the q commands.</strong> Read the command word and its arguments into <code>Cmd</code>; <code>SET</code> and <code>DEL</code> also append their key to <code>kb</code>.</li>
+<li><strong>3. Compress keys.</strong> Append the sentinel <code>4000000000</code> (above the key limit, so <code>K &gt;= 1</code> even with no edits), sort, keep distinct keys in <code>keys[0..K-1]</code>, and set <code>N = ceil(K/16)</code>.</li>
+<li><strong>4. Allocate version arrays and initialise.</strong> <code>root</code>, <code>p1</code>, <code>p2</code>, <code>kind</code>, <code>fl</code>, <code>tl</code> have <code>q+2</code> entries. Node 0 is the empty subtree with parents -1; <code>nv = 1</code> is the next version id; branch <code>main</code> points to version 0.</li>
+</ul>
+<h3 id="part-7-command-loop-set-to-diff-lines-342-426">Part 7: command loop, SET to DIFF (lines 342-426)</h3>
+<figure class="shot"><img alt="annotated code, part 7: SET, DEL, FORK, SWITCH, HEAD, GET/HGET, SUM/HSUM, KTH/HKTH, RANK/HRANK, DIFF" decoding="async" height="1703" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/14-code-7.webp" srcset="/assets/no-common-ground/14-code-7-720.webp 720w, /assets/no-common-ground/14-code-7.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Loop; SET.</strong> <code>hv</code> is the current branch head. <code>SET</code>: <code>idx = lower_b(key)</code>, <code>root[nv] = setk(root[hv], ...)</code>, parent <code>p1 = hv</code>, kind 1, the branch moves to <code>nv</code>, print <code>nv</code> and increment.</li>
+<li><strong>2. DEL; FORK; SWITCH; HEAD.</strong> <code>DEL</code> checks <code>findleaf</code> first; if the key is absent the old root is reused, but a new version is still created and printed. <code>FORK</code> adds a branch at <code>hv</code>, <code>SWITCH</code> selects one, <code>HEAD</code> prints <code>hv</code>.</li>
+<li><strong>3. GET and HGET.</strong> <code>rt</code> is <code>root[hv]</code> or <code>root[version]</code>; the key must exist in <code>keys[]</code> and its slot must be present (<code>findleaf</code>); print the value from the block or <code>NULL</code>.</li>
+<li><strong>4. SUM and HSUM.</strong> Compressed range <code>[lower_b(l), upper_b(r) - 1]</code>; an empty range prints 0, otherwise <code>qsum</code>.</li>
+<li><strong>5. KTH and HKTH.</strong> If <code>k &gt; nd[rt].c</code> print <code>NULL</code>. Descend: if the left child count is at least <code>k</code> go left, otherwise subtract it and go right; at the leaf scan the set mask bits, and the <code>k</code>-th one prints <code>keys[lo*16+sl]</code> and its value.</li>
+<li><strong>6. RANK, HRANK and DIFF.</strong> <code>RANK</code> counts stored indices in <code>[0, lower_b(key)-1]</code> with <code>qcnt</code> (0 when the index is 0). <code>DIFF</code> prints <code>diffc</code> of the current head and the named branch's head.</li>
+</ul>
+<h3 id="part-8-merge-merge-base-and-rollback-and-pick-lines-427-485">Part 8: MERGE (merge base and rollback) and PICK (lines 427-485)</h3>
+<figure class="shot"><img alt="annotated code, part 8: ancestor flags for the merge base, m3 with rollback, PICK" decoding="async" height="1209" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/15-code-8.webp" srcset="/assets/no-common-ground/15-code-8-720.webp 720w, /assets/no-common-ground/15-code-8.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. MERGE: find the merge base.</strong> <code>sv</code> is the source branch head. If <code>sv == hv</code>, the base is <code>hv</code>. Otherwise mark <code>hv</code> with bit 1 and <code>sv</code> with bit 2, push both on <code>tl</code>, and scan ids from <code>max(hv, sv)</code> down to 0: skip unmarked ids, stop at the first id carrying both bits (the greatest common ancestor), else OR its flag into <code>p1</code> and <code>p2</code>. Finally clear the flags.</li>
+<li><strong>2. MERGE: three-way merge with rollback.</strong> Save <code>ncnt</code> and <code>bcnt</code>, run <code>m3(root[base], root[hv], root[sv])</code>. On conflicts restore both pool pointers (no node, block, branch or version survives) and print <code>CONFLICT count smallest_key</code>. Otherwise store <code>root[nv] = res</code>, parents <code>(hv, sv)</code>, move the current branch and print <code>MERGED nv</code>.</li>
+<li><strong>3. PICK.</strong> <code>v</code> is the picked version; <code>B = root[p1[v]]</code>, <code>O = root[hv]</code>, <code>T = root[v]</code>. Same <code>m3</code> and same rollback; on success the new version has only the current head as parent and prints <code>PICKED nv</code>.</li>
+<li><strong>4. End.</strong> End of the switch, the command loop and <code>main</code>.</li>
+</ul>
+
+<h2 id="5-running-it-in-an-online-compiler">5. Running it in an online compiler</h2>
+<p>The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample input; the output matches the statement exactly (<code>0</code>, <code>1</code>, <code>OK</code>, <code>2</code>, <code>OK</code>, <code>3</code>, <code>MERGED 4</code>, <code>23</code>, <code>7 3</code>, <code>10</code>, <code>1</code>, <code>4</code>):</p>
+<figure class="shot"><img alt="Try It Online: the accepted C++ source, the sample stdin and the sample stdout" decoding="async" height="1190" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/no-common-ground/16-online-compiler.webp" srcset="/assets/no-common-ground/16-online-compiler-720.webp 720w, /assets/no-common-ground/16-online-compiler.webp 1440w" width="1440"/></figure>
+
+<h2 id="6-testing">6. Testing</h2>
+<p>The test script <code>solve/no-common-ground/run_tests.py</code> (which runs <code>work/no-common-ground/scr/test_solve.py</code>) compiles and runs the source through the Compiler Explorer (godbolt.org) API with <code>g++ 13.2 -O2</code> and compares it with an independent Python reference that stores every version as a plain <code>dict</code> (copied on write), computes merge bases by walking parent links and intersects the ancestor sets, and applies the three-way rules literally with a unique <code>ABSENT</code> sentinel.</p>
+<ul>
+<li>the sample;</li>
+<li>19 edge cases: stored 0 versus absent, <code>DEL</code> of an absent key still creating a version, zero versus absent in <code>DIFF</code>, fast-forward merge, merging a branch with itself, a single conflict that consumes no version id, multiple conflicts reporting the smallest key, the merge rules for delete/change/keep, delete-versus-change conflict, picking a <code>SET</code> and a <code>DEL</code>, a conflicting pick, a no-op pick that still creates a version, historical queries on version 0 and old versions, <code>KTH</code>/<code>RANK</code>/<code>SUM</code> on empty or extreme inputs, case-sensitive branch names, a diamond history where the merge base is the greatest common ancestor, extreme keys and values, 40 keys spanning several blocks, 1000 branches (the maximum) and 2000 combined <code>MERGE</code>/<code>DIFF</code> commands (the maximum);</li>
+<li>60 random command sequences (<code>q &lt;= 45</code>, at most 9 keys) and 20 random sequences (<code>q &lt;= 400</code>, at most 80 keys, 8 branches, merges and picks mixed in) against the reference;</li>
+<li>a medium case <code>q = 1500</code>, 400 keys, all 1500 output lines compared (225 ms);</li>
+<li>a large performance case <code>q = 100000</code> with 49,980 distinct keys (1800 random commands covering every command type, then 98,200 <code>SET</code>s over 49,000 keys): 461 ms, first 6397 output lines compared with the reference and the expected sequential version ids (Compiler Explorer truncates stdout at about 30 KB);</li>
+<li>a large conflict case <code>q = 100000</code>: two branches change the same 1000 keys differently, so the merge at output line 3003 prints <code>CONFLICT 1000 -1000000000</code>, followed by 96,996 more <code>SET</code>s; 302 ms, 6772 output lines compared, including the conflict line.</li>
+</ul>
+<p>The full test output from the last run is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">No Common ground - tests (Compiler Explorer API, g++ 13.2 -O2)
+solver : solve/no-common-ground/solve.cpp
+sample : expected the 12 statement lines -&gt; OK
+edge   : set 0, get, del absent, del present                  OK
+edge   : zero value vs absent in DIFF                         OK
+edge   : merge fast-forward                                   OK
+edge   : merge branch with itself                             OK
+edge   : conflict single, failed merge consumes no id         OK
+edge   : conflict multiple, smallest key                      OK
+edge   : merge rules: delete vs change vs keep                OK
+edge   : conflict delete vs change                            OK
+edge   : pick set and pick del                                OK
+edge   : pick conflict and no-op pick                         OK
+edge   : pick already applied still creates a version         OK
+edge   : historical queries on version 0 and old versions     OK
+edge   : kth null, rank extremes, empty sum                   OK
+edge   : branch names are case sensitive                      OK
+edge   : diamond merge base is the greatest common ancestor   OK
+edge   : extreme keys and values                              OK
+edge   : many keys across blocks                              OK
+edge   : 1000 branches (the maximum)                          OK
+edge   : 2000 MERGE and DIFF commands (the maximum)           OK
+stress : 60 random command sequences (q &lt;= 45, &lt;= 9 keys) vs reference: all OK
+stress : 20 random sequences (q &lt;= 400, &lt;= 80 keys, branches/merges/picks): all OK
+medium : q=1500, 400 keys, 1500 output lines vs reference: OK (2.0 s round trip, exec 225 ms)
+largeP : q=100000, 49980 distinct keys, exec 461 ms, 6397 output lines checked (stdout truncated by the site): OK (3.2 s round trip)
+largeC : q=100000, 1000-key conflict, exec 302 ms, 6772 output lines checked (stdout truncated by the site): OK (2.9 s round trip)
+total time 46 s; RESULT: sample, 19 edge cases, 60 small + 20 medium random, q=1500 full, q=100000 performance and q=100000 conflict tests all passed
+</code></pre></div>
+
+<h2 id="7-result">7. Result</h2>
+<p>The source was submitted through the challenge form and accepted (105 solves). Solver: <code>solve/no-common-ground/solve.cpp</code>. Test scripts, capture scripts and figure sources are in <code>work/no-common-ground/</code>.</p>
+
+<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
+<li>Persistent segment trees over compressed keys give every version its own root while sharing untouched subtrees, so <code>SET</code> and <code>DEL</code> cost <code>O(log N)</code> new nodes plus one 16-slot block, and historical queries are just a lookup starting from another root.</li>
+<li>Packing 16 keys per leaf keeps the node count low (about 12 levels for 50,000 keys) and makes a leaf a small fixed-size mask plus a value array; hashing leaves by summing per-key hashes makes updating <code>h</code> in <code>O(1)</code>.</li>
+<li>Hashing subtrees turns <code>DIFF</code> and the three-way merge into "skip equal subtrees" walks: equal hashes mean the whole subtree follows one rule (<code>O == T</code>, <code>O == B</code> or <code>T == B</code>), so only differing regions are visited.</li>
+<li>The merge base is a greatest-id common ancestor; because ids are assigned in creation order, a single descending scan over flags propagated to the two parents finds it without building ancestor sets.</li>
+<li>Bump allocation plus saving <code>ncnt</code>/<code>bcnt</code> before a merge gives an exact rollback for failed merges and picks; no partially built nodes or blocks can leak into later versions.</li>
+<li>"Absent" must be a distinct value from 0 everywhere (merge rules, <code>DIFF</code>, <code>GET</code>), and a no-op <code>SET</code>/<code>DEL</code>/<code>MERGE</code>/<code>PICK</code> still consumes a version id, while a failed one consumes none; testing those two rules separately caught nothing here but they are the easiest places for a persistent structure to go wrong.</li>
+<li>Writing an independent reference that copies dictionaries is slow but simple, and it is the right oracle for a structure this intricate: 19 hand-written cases plus 80 random sequences agreed on every output line.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/no-common-ground" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 files</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/no-common-ground/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/no-common-ground/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="programming" href="/writeups/nighttime-shift/"><span class="next-dir">Older solve</span><span class="next-title">Nighttime Shift</span><span class="next-meta">Programming · 500 pts</span></a><a class="next-card is-next" data-cat="forensics" href="/writeups/qidong-yuanshen/"><span class="next-dir">Newer solve</span><span class="next-title">Qidong Yuanshen</span><span class="next-meta">Forensics · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

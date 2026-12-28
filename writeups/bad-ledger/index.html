@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad Ledger · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Regex, a checksum and transaction IDs: a ledger validator that gets accepted. Programming, 100 pts, 71 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/bad-ledger/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Bad Ledger · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Regex, a checksum and transaction IDs: a ledger validator that gets accepted. Programming, 100 pts, 71 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/bad-ledger/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/bad-ledger.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bad Ledger · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Regex, a checksum and transaction IDs: a ledger validator that gets accepted. Programming, 100 pts, 71 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/bad-ledger.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-programming">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-programming">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-programming">Programming</span>
+        <span class="wu-pts">100 pts</span>
+        <span class="wu-solves">71 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 1:52 PM</span>
+      </div>
+      <h1>Bad Ledger</h1>
+      <p class="wu-hook">Regex, a checksum and transaction IDs: a ledger validator that gets accepted.</p>
+      
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-rules-that-decide-acceptance">2. The rules that decide acceptance</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h2"><a href="#4-running-and-testing-it-in-an-online-compiler">4. Running and testing it in an online compiler</a></li><li class="toc-h2"><a href="#5-result">5. Result</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-rules-that-decide-acceptance">2. The rules that decide acceptance</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h2"><a href="#4-running-and-testing-it-in-an-online-compiler">4. Running and testing it in an online compiler</a></li><li class="toc-h2"><a href="#5-result">5. Result</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Veyron Industrial Systems has recovered a damaged accounting export. Some records are malformed, some have invalid checksums, and some transaction IDs appear more than once.</p>
+<p>Reconstruct the account balances using only accepted records.</p>
+<p><strong>Input</strong></p>
+<p>The first line contains an integer N, the number of records. The next N lines each contain one record with four fields, ID, ACCOUNT, AMOUNT and CHECK, separated by vertical bars.</p>
+<p>A record is valid only when all of the following rules hold:</p>
+<ul>
+<li>ID matches <code>[A-Z0-9]{1,12}</code>.</li>
+<li>ACCOUNT matches <code>[a-z][a-z0-9_]{0,15}</code>.</li>
+<li>AMOUNT is a canonical signed decimal integer. A leading <code>+</code> is forbidden, and leading zeroes are forbidden except for <code>0</code>.</li>
+<li>AMOUNT is between -1000000 and 1000000, inclusive.</li>
+<li>CHECK is a canonical non-negative decimal integer.</li>
+<li>CHECK equals the sum of ASCII byte values in <code>ID:ACCOUNT:AMOUNT</code>, modulo 997.</li>
+</ul>
+<p>Malformed records are ignored. An ID becomes used only when its record is accepted. Ignore any later valid record using the same accepted ID.</p>
+<p><strong>Output</strong></p>
+<p>For every account with at least one accepted transaction, print:</p>
+<p><code>ACCOUNT BALANCE</code></p>
+<p>Print accounts in ascending lexicographical order. Balances are integer cents. Print accounts even if their final balance is zero.</p>
+<p>If no records are accepted, print nothing.</p>
+<p><strong>Constraints</strong></p>
+<ul>
+<li>1 &lt;= N &lt;= 100000</li>
+<li>Each record line is at most 128 bytes.</li>
+</ul>
+</blockquote>
+<p>Programming, 100 points, 71 solves, author Zemi. There is no handout file: the challenge is a browser form with a source editor and a Submit button. The submission is judged against the test data, so there is no flag string to paste back; the accepted Python program is the answer.</p>
+<figure class="shot"><img alt="the Bad Ledger challenge dialog" decoding="async" height="923" loading="lazy" src="/assets/bad-ledger/01-challenge.webp" width="792"/></figure>
+
+<h2 id="2-the-rules-that-decide-acceptance">2. The rules that decide acceptance</h2>
+<p>The statement is complete, so the main work is implementing every rule literally and not letting Python's permissive conversions accept malformed records.</p>
+<p><strong>Field formats.</strong> All four fields are matched against one anchored byte regex:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">([A-Z0-9]{1,12})\|([a-z][a-z0-9_]{0,15})\|(0|-?[1-9][0-9]*)\|(0|[1-9][0-9]*)
+</code></pre></div>
+<ul>
+<li><code>ID</code>: one to twelve characters from <code>A-Z0-9</code>.</li>
+<li><code>ACCOUNT</code>: a lowercase letter followed by zero to fifteen characters from <code>a-z0-9_</code>.</li>
+<li><code>AMOUNT</code>: either <code>0</code>, or an optional <code>-</code> followed by a non-zero digit and more digits. This forbids <code>+5</code>, <code>-0</code>, <code>05</code>, <code>00</code>, and empty values.</li>
+<li><code>CHECK</code>: either <code>0</code> or a non-zero digit followed by digits. This forbids leading zeros on the check.</li>
+</ul>
+<p>Using <code>fullmatch</code> on the line with the trailing <code>\r</code> stripped is important: a line with trailing junk, an extra vertical bar, or a <code>\n</code>-style artifact must not be accepted just because a prefix matches.</p>
+<p><strong>Range.</strong> After the regex, parse the amount and require <code>-1000000 &lt;= value &lt;= 1000000</code>.</p>
+<p><strong>Checksum.</strong> The check is the sum of the ASCII byte values of the exact string <code>ID:ACCOUNT:AMOUNT</code>, modulo 997. It must be computed over the original field bytes, not over the parsed integer, so that <code>0</code> is one byte and <code>125</code> is three bytes.</p>
+<p><strong>ID de-duplication.</strong> An ID is consumed only when a record is accepted. The order of checks therefore matters:</p>
+<ol>
+<li>malformed record: ignore, ID stays unused;</li>
+<li>out-of-range amount: ignore, ID stays unused;</li>
+<li>bad checksum: ignore, ID stays unused;</li>
+<li>ID already accepted earlier: ignore the whole record;</li>
+<li>otherwise accept the record, mark the ID as used and add the amount to the account balance.</li>
+</ol>
+<p>So a malformed line with ID <code>X</code> followed by a valid line with ID <code>X</code> still credits the valid line, while a second valid line with an already accepted ID is dropped.</p>
+<p><strong>Output.</strong> Keep every account that had at least one accepted transaction, even if its balance returns to zero. Sort account names in ascending lexicographical order and print <code>ACCOUNT BALANCE</code>. If no record was accepted, print nothing.</p>
+
+<h2 id="3-the-accepted-code-section-by-section">3. The accepted code, section by section</h2>
+<p>The accepted Python program is <code>solve/bad-ledger/solve.py</code>, 35 lines. The figure below shows the core (lines 6-31) with each block highlighted and explained in the matching numbered box:</p>
+<figure class="shot"><img alt="annotated code: the bytes regex, reading lines, regex check, range check, checksum, duplicate ID, output" decoding="async" height="686" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/bad-ledger/02-code.webp" srcset="/assets/bad-ledger/02-code-720.webp 720w, /assets/bad-ledger/02-code.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. One anchored bytes regex.</strong> <code>ID</code>, <code>ACCOUNT</code>, <code>AMOUNT</code> and <code>CHECK</code> are matched in one <code>fullmatch</code>; the amount pattern allows <code>0</code> or an optional minus followed by a non-zero digit and digits (so no <code>+</code>, no leading zeros and no <code>-0</code>), and the check pattern allows <code>0</code> or a non-zero digit followed by digits (so no leading zeros on the check).</li>
+<li><strong>2. Read lines, <code>seen</code> set, <code>balances</code> dict.</strong> The input is read as bytes and split on newlines; <code>n</code> is the first line; <code>seen</code> holds accepted IDs and <code>balances</code> maps each account to its running sum.</li>
+<li><strong>3. Regex first.</strong> <code>fullmatch</code> on the line with a trailing <code>\r</code> stripped; a failed match is skipped and does not consume the ID.</li>
+<li><strong>4. Range check.</strong> Parse <code>AMOUNT</code> and require <code>-1000000 &lt;= value &lt;= 1000000</code>, before the checksum and before the ID set.</li>
+<li><strong>5. Checksum over the original bytes.</strong> <code>sum(ID:ACCOUNT:AMOUNT) % 997</code> must equal <code>CHECK</code>, using the field bytes rather than the parsed integer.</li>
+<li><strong>6. Duplicate ID, then accept.</strong> If the ID was already accepted, ignore the record; otherwise mark the ID as used and add the value to the account balance.</li>
+<li><strong>7. Output.</strong> <code>sorted(balances)</code> prints <code>ACCOUNT BALANCE</code> for every account with at least one accepted record, including accounts whose balance is zero.</li>
+</ul>
+<p>A few details that make the code match the statement:</p>
+<ul>
+<li><code>line.rstrip(b'\r')</code> only strips a CR from CRLF input; <code>fullmatch</code> still rejects any other trailing byte.</li>
+<li>The amount range check runs before the checksum and before the ID set, so out-of-range and bad-checksum records do not consume their IDs.</li>
+<li><code>seen.add(tx)</code> happens only after all validation and the duplicate check.</li>
+<li><code>balances[account]</code> is created on the first accepted transaction, so accounts with a net zero balance remain in the dictionary and are printed.</li>
+<li><code>sorted(balances)</code> sorts the byte keys lexicographically, which for lowercase ASCII names is the required order.</li>
+</ul>
+<p>The running time is linear in the total input size: one regex match and one pass over at most 128 bytes per record, plus the final sort of at most N accounts. Memory is O(N) for the accepted ID set and the balance dictionary.</p>
+
+<h2 id="4-running-and-testing-it-in-an-online-compiler">4. Running and testing it in an online compiler</h2>
+<p>The accepted Python source was run in Try It Online (tio.run, Python 3), with the sample input as stdin. The sample has three valid records: Alice receives 125 and 75, Bob loses 50; the output is <code>alice 200</code> and <code>bob -50</code>:</p>
+<figure class="shot"><img alt="Try It Online: the accepted source, the sample input and the output alice 200, bob -50" decoding="async" height="1056" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/bad-ledger/03-online-compiler-sample.webp" srcset="/assets/bad-ledger/03-online-compiler-sample-720.webp 720w, /assets/bad-ledger/03-online-compiler-sample.webp 1440w" width="1440"/></figure>
+<p>To check the rules that the sample does not cover, a second input with thirteen records was run the same way: a duplicate accepted ID, a lowercase ID, an uppercase account, a leading <code>+</code>, an out-of-range amount, a leading zero, a bad checksum, two valid zero-sum transactions for the same account, a zero amount, and a valid record reusing an ID that only appeared on a malformed line. The output is <code>alice 130</code>, <code>carol 0</code>, <code>dave 0</code>:</p>
+<figure class="shot"><img alt="Try It Online: the thirteen edge-case records and the output alice 130, carol 0, dave 0" decoding="async" height="1118" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/bad-ledger/04-online-compiler-edge.webp" srcset="/assets/bad-ledger/04-online-compiler-edge-720.webp 720w, /assets/bad-ledger/04-online-compiler-edge.webp 1440w" width="1440"/></figure>
+<p>The thirteen records, with the outcome of each one, are:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text"> 1  TX1|alice|125|2         accepted: alice +125
+ 2  TX1|bob|999|815         ignored: duplicate accepted ID TX1
+ 3  tx1|bob|50|809          malformed: lowercase ID
+ 4  BAD|Alice|10|890        malformed: uppercase account
+ 5  BAD|alice|+5|921        malformed: leading +
+ 6  BAD|alice|5|878         accepted: BAD was not consumed by record 5
+ 7  BIG|alice|1000001|177   rejected: out of range
+ 8  ZERO|carol|10|65        accepted: carol +10
+ 9  ZERO|carol|-10|110      ignored: duplicate accepted ID ZERO
+10  NEG|carol|-10|8         accepted: carol 0
+11  OK|dave|0|734           accepted: dave 0
+12  LEAD|dave|01|907        malformed: leading zero
+13  CHK|dave|5|800          rejected: bad checksum (true check 799)
+</code></pre></div>
+<ul>
+<li>Records 2 and 9 are valid duplicates of an accepted ID, so they are ignored completely.</li>
+<li>Records 3, 4, 5 and 12 are malformed (lowercase ID, uppercase account, leading <code>+</code>, leading zero), and record 7 is out of range.</li>
+<li>Record 5 is malformed, so it does not consume <code>BAD</code>; record 6 is accepted with the same ID.</li>
+<li>Record 11 shows that the single digit <code>0</code> is a canonical amount.</li>
+<li>Records 9 and 10 leave Carol at zero, and record 11 leaves Dave at zero; <code>carol 0</code> and <code>dave 0</code> are still printed.</li>
+<li>Record 13 fails the checksum (the correct check for <code>CHK:dave:5</code> is 799).</li>
+<li>Output is <code>alice 130</code>, <code>carol 0</code>, <code>dave 0</code>, in lexicographic order.</li>
+</ul>
+
+<h2 id="5-result">5. Result</h2>
+<p>The source was submitted through the challenge form and accepted. Solver: <code>solve/bad-ledger/solve.py</code>. Working notes and the test inputs are in <code>work/bad-ledger/</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>A single anchored regex is the cleanest way to enforce canonical decimal fields: <code>int()</code> alone would happily accept <code>+5</code>, <code>5</code>, <code>05</code>, <code>-0</code> or underscores, none of which are canonical here.</li>
+<li>The checksum is over the original ASCII bytes of <code>ID:ACCOUNT:AMOUNT</code>, so it is safest to keep the input as <code>bytes</code> and use <code>sum()</code> on the concatenation.</li>
+<li>The de-duplication rule is ordered: a record only consumes its ID when it is accepted. Checking <code>seen</code> before validation, or adding the ID before the checksum, would wrongly reject a later valid record with the same ID.</li>
+<li>Accounts must be kept once they have an accepted transaction, even if the final balance is zero; using <code>defaultdict(int)</code> and printing all keys handles that naturally.</li>
+<li>The constraints are small enough that a direct O(total input) pass with a set and a dictionary is sufficient; the only sort is on the output account names.</li>
+<li>Programming challenges do not need a Kali terminal: an online compiler run with stdin/stdout and a highlighted code walkthrough show the code, the input and the output in one picture.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/bad-ledger/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/bad-ledger/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/bad-ledger/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="forensics" href="/writeups/jpeg-quantization-seance/"><span class="next-dir">Older solve</span><span class="next-title">JPEG Quantization Seance</span><span class="next-meta">Forensics · 300 pts</span></a><a class="next-card is-next" data-cat="hash-puzzles" href="/writeups/hash-puzzles-1/"><span class="next-dir">Newer solve</span><span class="next-title">Hash Puzzles 1</span><span class="next-meta">Hash Puzzles · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

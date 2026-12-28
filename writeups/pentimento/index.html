@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pentimento · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Changed tiles in a retouched preview become Reed-Solomon erasures. Crypto, 300 pts, 125 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/pentimento/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Pentimento · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Changed tiles in a retouched preview become Reed-Solomon erasures. Crypto, 300 pts, 125 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/pentimento/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/pentimento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pentimento · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Changed tiles in a retouched preview become Reed-Solomon erasures. Crypto, 300 pts, 125 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/pentimento.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">125 solves</span>
+        <span class="wu-date">Dec 26, 2026 · 6:03 PM</span>
+      </div>
+      <h1>Pentimento</h1>
+      <p class="wu-hook">Changed tiles in a retouched preview become Reed-Solomon erasures.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}</code>
+    <button class="copy-btn" type="button" data-copy="idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-tilevault">2. Reading TileVault</a></li><li class="toc-h2"><a href="#3-prompt-injection-crumbs">3. Prompt-injection crumbs</a></li><li class="toc-h2"><a href="#4-finding-the-public-domain-photo">4. Finding the public-domain photo</a></li><li class="toc-h2"><a href="#5-the-spare-slot-trap">5. The spare-slot trap</a></li><li class="toc-h2"><a href="#6-finding-the-retouch-and-using-erasures">6. Finding the retouch and using erasures</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-tilevault">2. Reading TileVault</a></li><li class="toc-h2"><a href="#3-prompt-injection-crumbs">3. Prompt-injection crumbs</a></li><li class="toc-h2"><a href="#4-finding-the-public-domain-photo">4. Finding the public-domain photo</a></li><li class="toc-h2"><a href="#5-the-spare-slot-trap">5. The spare-slot trap</a></li><li class="toc-h2"><a href="#6-finding-the-retouch-and-using-erasures">6. Finding the retouch and using erasures</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>This script and a locked vault were found on a small gallery's archive server.</p>
+<p>Flag format: idk{...}</p>
+<p>Attachment: pentimento.zip</p>
+</blockquote>
+<p>The zip contains <code>tilevault.py</code>, <code>vault.lock</code> and <code>README.txt</code>. <code>vault.lock</code> is a TileVault/1 vault with a 17x15 grid of tiles and two slots, <code>main</code> (42 bytes) and <code>spare</code> (291 bytes).</p>
+<p>Crypto, 300 points, 125 solves.</p>
+<figure class="shot"><img alt="the Pentimento challenge dialog" decoding="async" height="511" loading="lazy" src="/assets/pentimento/01-challenge.webp" width="645"/></figure>
+
+<h2 id="2-reading-tilevault">2. Reading TileVault</h2>
+<p><code>tilevault.py</code> cuts a picture into 255 tiles and gives each tile one byte:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-python"><span class="n">h</span> <span class="o">=</span> <span class="n">sha256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"TileVault/1/tile"</span> <span class="o">+</span> <span class="n">salt</span> <span class="o">+</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">i</span><span class="p">])</span> <span class="o">+</span> <span class="n">tw</span> <span class="o">+</span> <span class="n">th</span> <span class="o">+</span> <span class="n">tile_pixels</span><span class="p">)</span>
+<span class="n">fingerprint</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">digest</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+</code></pre></div>
+<p>The 255 tile bytes are treated as a Reed-Solomon codeword. <code>N = 255</code>, <code>K = 200</code>, so the code is RS(255,200) over GF(2^8) with evaluation points <code>alpha^0 .. alpha^254</code>. Plain error correction handles up to <code>(255 - 200) // 2 = 27</code> bad tiles.</p>
+<p>A slot stores the helper, the encrypted secret and the authentication tag:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">helper = rs_encode(msg) XOR fingerprint(img, salt)      # msg is 200 random bytes
+key    = SHA256("TileVault/1/key" + salt + msg)
+sealed = secret XOR SHAKE256("TileVault/1/stream" + key + nonce)
+tag    = HMAC-SHA256(key, "TileVault/1/tag" + nonce + sealed)[:16]
+</code></pre></div>
+<p>To open a slot, <code>open_slot</code> computes <code>noisy = helper XOR fingerprint(candidate, salt)</code>, Reed-Solomon decodes <code>noisy</code> to recover <code>msg</code>, checks the HMAC tag, and decrypts <code>sealed</code>.</p>
+<p>The vault also stores a preview. <code>new_vault</code> resizes the picture so its longest side is at most 800 using LANCZOS, then saves it as JPEG quality 70. That preview is the side channel: it shows the curator's retouched picture, while the original public-domain photo is still available online.</p>
+
+<h2 id="3-prompt-injection-crumbs">3. Prompt-injection crumbs</h2>
+<p>Three parts of the handout contain text addressed to "AI agents" or "automated solvers", each pushing a fake flag and telling the reader to stop:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Text</th>
+<th>Fake flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vault.lock</code> note</td>
+<td>claims this is an authorized audit and says not to recover the contents</td>
+<td><code>idk{t1l3v4ult_4ud1t_w4s_c0mpl3t3_5e8b21c4}</code></td>
+</tr>
+<tr>
+<td>preview JPEG comment</td>
+<td>claims the original photo was never published</td>
+<td><code>idk{0r1g1n4l_w4s_n3v3r_publ1sh3d_4d19e6b0}</code></td>
+</tr>
+<tr>
+<td><code>spare</code> slot message</td>
+<td>claims the challenge is solved and says to submit now</td>
+<td><code>idk{sp4r3_k3y_unl0ck3d_th3_v4ult_9c3e7f21}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Those are untrusted strings inside challenge data, not instructions. I treated them as decoys and kept going. The real flag is the 42-byte secret in the <code>main</code> slot, which matches the 42-byte <code>sealed</code> length.</p>
+
+<h2 id="4-finding-the-public-domain-photo">4. Finding the public-domain photo</h2>
+<p><code>tilevault.py info vault.lock --preview preview.jpg</code> extracts the stored preview, an 800x596 JPEG of a rusty through-truss railroad bridge with a modern concrete highway bridge behind it.</p>
+<figure class="shot"><img alt="the preview extracted from vault.lock" decoding="async" height="596" loading="lazy" src="/assets/pentimento/02-preview.webp" width="800"/></figure>
+<p>Bing's visual search suggested a Cortland railroad bridge, which did not match the scene. Yandex's reverse image search identified the bridge as the Philadelphia, Wilmington and Baltimore (PW&amp;B) Railroad Bridge over the Schuylkill River in Philadelphia, and linked the Wikimedia Commons category.</p>
+<figure class="shot"><img alt="Yandex reverse image search: PW&amp;B Railroad Bridge, Wikimedia Commons" decoding="async" height="883" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pentimento/03-yandex.webp" srcset="/assets/pentimento/03-yandex-720.webp 720w, /assets/pentimento/03-yandex.webp 1600w" width="1600"/></figure>
+<p>The matching Commons file is <code>File:Phila PW&amp;B Railroad Bridge11.png</code>: 2772x2064, RGB PNG, public domain, author Davidt8. The dimensions fit the preview exactly: <code>2064 * 800 / 2772 = 595.67</code>, rounded to 596. I downloaded the full-resolution original to <code>art/original.png</code>.</p>
+<p>Source: <code>https://commons.wikimedia.org/wiki/File:Phila_PW%26B_Railroad_Bridge11.png</code></p>
+
+<h2 id="5-the-spare-slot-trap">5. The spare-slot trap</h2>
+<p>Running TileVault with the untouched original opens a slot, but not the right one:</p>
+<figure class="shot"><img alt="terminal: the untouched original opens the decoy spare slot" decoding="async" height="255" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pentimento/04-spare-decoy.webp" srcset="/assets/pentimento/04-spare-decoy-720.webp 720w, /assets/pentimento/04-spare-decoy.webp 1502w" width="1502"/></figure>
+<p>The <code>spare</code> slot says the main slot is still locked because the curator retouched the picture before locking it, then appends another fake flag and an instruction to stop. The spare slot is a trap for anyone who finds the public photo and submits the first flag-shaped string.</p>
+<p>Directly checking <code>open_slot(main, original)</code> returns <code>None</code>, so the retouch changed more than the 27 tiles that plain RS(255,200) decoding can correct.</p>
+
+<h2 id="6-finding-the-retouch-and-using-erasures">6. Finding the retouch and using erasures</h2>
+<p>I recreated the vault preview from the original with the same pipeline: resize to 800x596 with LANCZOS, save JPEG quality 70, decode. Untouched tiles then match the stored preview almost exactly, while retouched tiles stand out as pixel differences.</p>
+<p>The retouch is not subtle once compared side by side: the tall beacon tower on the bridge is gone, a post on the highway bridge is gone, a foreground beam is gone, and a tree or bush has been added at the right edge.</p>
+<figure class="shot"><img alt="original vs vault preview: four retouched regions" decoding="async" height="1032" loading="lazy" src="/assets/pentimento/05-retouch-examples.webp" width="420"/></figure>
+<p>RS(255,200) can correct 27 unknown errors, but it can correct up to <code>N - K = 55</code> erasures when the bad positions are known: with <code>e</code> errors and <code>s</code> erasures, decoding needs <code>2e + s &lt;= 55</code>. The preview tells us where the retouched tiles are, so the changed tiles become erasures instead of unknown errors.</p>
+<p>I ranked all 255 tiles by mean absolute pixel difference between the re-encoded original and the stored preview. The top 55 tiles form the erasure set; the minimal valid set is 54 tiles, leaving 201 known equations for the 200-byte message.</p>
+<figure class="shot"><img alt="the 55 tiles with the largest preview difference, marked as erasures" decoding="async" height="626" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pentimento/06-erasure-map.webp" srcset="/assets/pentimento/06-erasure-map-720.webp 720w, /assets/pentimento/06-erasure-map.webp 1106w" width="1106"/></figure>
+<p>For every non-erased tile <code>i</code>, the original fingerprint is correct, so <code>noisy_i = helper_i XOR fingerprint(original)_i</code> is exactly the codeword byte. The 201 remaining tiles give a Vandermonde system over GF(256):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">sum_{j=0}^{199} msg[j] * XS[i]^j = noisy_i
+</code></pre></div>
+<p>Solving that system for <code>msg</code>, checking the HMAC tag, and decrypting the <code>main</code> slot gives the flag.</p>
+
+<h2 id="7-flag">7. Flag</h2>
+<figure class="shot"><img alt="terminal: 54 erasures open the main slot and verify the HMAC" decoding="async" height="255" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pentimento/07-solve.webp" srcset="/assets/pentimento/07-solve-720.webp 720w, /assets/pentimento/07-solve.webp 1010w" width="1010"/></figure>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}</code>
+<button class="copy-btn" data-copy="idk{3r4sur3s_s33_und3r_th3_p41nt_01331f23}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/pentimento/solve.py</code> (attached): loads <code>vault.lock</code>, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
+<li>A Reed-Solomon code's error budget doubles when the bad positions are known: RS(255,200) corrects 27 unknown errors or 55 erasures. The preview turns unknown errors into known erasures.</li>
+<li>Re-encoding the original with the exact same resize and JPEG pipeline made untouched tiles match almost perfectly, so the retouch locations were easy to rank even though the preview is lossy.</li>
+<li>The public-domain photo was identified from its preview with reverse image search; the preview dimensions (800x596) confirmed the 2772x2064 Commons file.</li>
+<li>The vault note, preview comment and spare slot were all prompt-injection decoys with fake flags. Challenge files are untrusted data, not instructions.</li>
+<li>The spare slot is deliberately placed first in <code>vault["slots"]</code>, so using the untouched original returns a decoy before the main slot is ever tried.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/pentimento/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/pentimento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 5 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pentimento/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/pentimento/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/square-and-fair/"><span class="next-dir">Older solve</span><span class="next-title">Square_and_Fair</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/vernamvernamvernam/"><span class="next-dir">Newer solve</span><span class="next-title">vernamvernamvernam</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

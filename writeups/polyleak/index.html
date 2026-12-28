@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyleak · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Three polynomial leaks and a resultant of degree 24. Crypto, 200 pts, 62 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/polyleak/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Polyleak · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Three polynomial leaks and a resultant of degree 24. Crypto, 200 pts, 62 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/polyleak/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/polyleak.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polyleak · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Three polynomial leaks and a resultant of degree 24. Crypto, 200 pts, 62 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/polyleak.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">62 solves</span>
+        <span class="wu-date">Dec 28, 2026 · 6:49 AM</span>
+      </div>
+      <h1>Polyleak</h1>
+      <p class="wu-hook">Three polynomial leaks and a resultant of degree 24.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}</code>
+    <button class="copy-btn" type="button" data-copy="idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-summary-and-the-path-that-worked">2. Summary and the path that worked</a></li><li class="toc-h2"><a href="#3-the-three-leaks">3. The three leaks</a></li><li class="toc-h2"><a href="#4-eliminating-z-and-building-the-resultant">4. Eliminating z and building the resultant</a></li><li class="toc-h2"><a href="#5-solving-the-resultant-online-with-sagemathcell">5. Solving the resultant online with SageMathCell</a></li><li class="toc-h2"><a href="#6-the-three-roots-the-rsa-check-and-the-byte-layout">6. The three roots, the RSA check and the byte layout</a></li><li class="toc-h2"><a href="#7-reading-the-flag-with-cyberchef">7. Reading the flag with CyberChef</a></li><li class="toc-h2"><a href="#8-flag">8. Flag</a></li><li class="toc-h2"><a href="#9-ruled-out">9. Ruled out</a></li><li class="toc-h2"><a href="#10-notes-what-i-learned">10. Notes / what I learned</a></li><li class="toc-h2"><a href="#11-files-and-evidence">11. Files and evidence</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-summary-and-the-path-that-worked">2. Summary and the path that worked</a></li><li class="toc-h2"><a href="#3-the-three-leaks">3. The three leaks</a></li><li class="toc-h2"><a href="#4-eliminating-z-and-building-the-resultant">4. Eliminating z and building the resultant</a></li><li class="toc-h2"><a href="#5-solving-the-resultant-online-with-sagemathcell">5. Solving the resultant online with SageMathCell</a></li><li class="toc-h2"><a href="#6-the-three-roots-the-rsa-check-and-the-byte-layout">6. The three roots, the RSA check and the byte layout</a></li><li class="toc-h2"><a href="#7-reading-the-flag-with-cyberchef">7. Reading the flag with CyberChef</a></li><li class="toc-h2"><a href="#8-flag">8. Flag</a></li><li class="toc-h2"><a href="#9-ruled-out">9. Ruled out</a></li><li class="toc-h2"><a href="#10-notes-what-i-learned">10. Notes / what I learned</a></li><li class="toc-h2"><a href="#11-files-and-evidence">11. Files and evidence</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Håstad needs several ciphertexts, and Bleichenbacher needs a million queries. Everywhere I search, three leaks are not enough. Can you prove that they are?</p>
+</blockquote>
+<p>Crypto, 200 points, 62 solves, author pork_roast/Highest-Climber. Two handouts, <code>generate.py</code> and <code>output.txt</code>.</p>
+<figure class="shot"><img alt="the Polyleak challenge dialog" decoding="async" height="784" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/01-challenge.webp" srcset="/assets/polyleak/01-challenge-720.webp 720w, /assets/polyleak/01-challenge.webp 864w" width="864"/></figure>
+<p><code>output.txt</code> gives a 2048-bit RSA modulus <code>N</code>, a ciphertext <code>ct = x^65537 mod N</code>, nine 64-bit coefficients <code>a</code> to <code>i</code>, three leak values, and a 1025-bit prime <code>modulus</code>. <code>generate.py</code> shows exactly what was computed:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">leak1 = (a*x^4 + b*y^4 + c*x^3*y) % p
+leak2 = (d*x^3 + e*y^3 + f*x^2*z) % p
+leak3 = (g*z^2 + h*x*y + i*y^2) % p
+ciphertext = pow(x, 65537, N)
+</code></pre></div>
+<p>The unknown <code>x</code> is the flag padded to 128 bytes with random bytes, while <code>y</code> and <code>z</code> are random 1024-bit values. The leak modulus <code>p</code> is a separate 1025-bit prime, unrelated to <code>N</code> (<code>gcd(p, N) = 1</code>). The equations live in <code>GF(p)</code>, not modulo <code>N</code>. FactorDB returns status <code>C</code> for <code>N</code>, so the RSA modulus itself is not the opening.</p>
+
+<h2 id="2-summary-and-the-path-that-worked">2. Summary and the path that worked</h2>
+<p>Three equations in three unknowns should have finitely many solutions, and they do. <code>leak2</code> is linear in <code>z</code>, so <code>z</code> can be written in terms of <code>x</code> and <code>y</code> and substituted into <code>leak3</code>. That leaves two polynomial equations in <code>x</code> and <code>y</code>. Their resultant with respect to <code>y</code> is a univariate polynomial <code>R(x)</code> of degree 24. <code>R</code> has only three roots in <code>GF(p)</code>, and exactly one of them satisfies <code>x^65537 = ct (mod N)</code>. That root is the 128-byte block containing the flag followed by random padding.</p>
+<p>The two named attacks are jokes here. Håstad's broadcast attack needs several ciphertexts of the same message under a small exponent; this challenge has one ciphertext and <code>e = 65537</code>. Bleichenbacher's attack needs a padding oracle; there is none. The three leaks are enough because the system has finitely many solutions, and RSA selects the right one.</p>
+
+<h2 id="3-the-three-leaks">3. The three leaks</h2>
+<p>The handout uses <code>random(bits) = (1 &lt;&lt; (bits - 1)) | secrets.randbits(bits - 1)</code>, so <code>y</code> and <code>z</code> are full 1024-bit values, not small unknowns. <code>x</code> is <code>int.from_bytes(flag + token_bytes(128 - len(flag)), "big")</code>, so it is exactly 128 bytes with the flag at the start.</p>
+<p>The coefficients <code>a</code> to <code>i</code> are 64 bits each. None of them is zero, and the leading coefficients <code>b</code> in <code>leak1</code>, <code>e</code> in <code>leak2</code> and <code>g</code> in <code>leak3</code> are all invertible modulo <code>p</code>. That matters for the elimination and for the degree count.</p>
+<p>The first useful observation is that the three leaks are not independent RSA equations. Only <code>leak1</code> involves <code>x</code> without <code>z</code>, and <code>leak2</code> is linear in <code>z</code>, so <code>z</code> can be eliminated without guessing anything. The whole problem then becomes a system in <code>x</code> and <code>y</code> only.</p>
+
+<h2 id="4-eliminating-z-and-building-the-resultant">4. Eliminating z and building the resultant</h2>
+<figure class="shot"><img alt="eliminate z, then take the resultant in y: the resultant has degree 24" decoding="async" height="1030" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/02-elimination.webp" srcset="/assets/polyleak/02-elimination-720.webp 720w, /assets/polyleak/02-elimination.webp 1160w" width="1160"/></figure>
+<p><code>leak2</code> is linear in <code>z</code>, so solve it directly over <code>GF(p)</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">z = (leak2 - d*x^3 - e*y^3) * (f*x^2)^-1   (mod p)
+</code></pre></div>
+<p>Substituting that into <code>leak3</code> and multiplying through by <code>(f*x^2)^2</code> clears the denominator:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">E1(x,y) = a*x^4 + b*y^4 + c*x^3*y - leak1
+E2(x,y) = g*(leak2 - d*x^3 - e*y^3)^2
+          + (h*x*y + i*y^2 - leak3)*(f*x^2)^2
+</code></pre></div>
+<p><code>E1</code> has degree 4 in <code>y</code>. <code>E2</code> has degree 6 in <code>y</code>, from the square of the cubic <code>y</code> term. Both are polynomials in <code>y</code> over <code>GF(p)[x]</code>. Their resultant with respect to <code>y</code>,</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">R(x) = Res_y(E1, E2)
+</code></pre></div>
+<p>is a univariate polynomial in <code>x</code>. Its degree is at most <code>4 * 6 = 24</code>, and in this instance it is exactly 24.</p>
+<p>I evaluated the resultant at 60 small values <code>x = 0, 1, ..., 59</code> by forming the 10 x 10 Sylvester matrix and taking its determinant modulo <code>p</code>. Twenty-five points determine a polynomial of degree at most 24, so I interpolated <code>R</code> from the first 25 points and checked the other 35. All 35 matched, which confirms the degree and the interpolation.</p>
+
+<h2 id="5-solving-the-resultant-online-with-sagemathcell">5. Solving the resultant online with SageMathCell</h2>
+<p>The core algebra needs a CAS. SageMathCell is a public Sage notebook that can run the elimination, the resultant and the finite-field root finding without installing Sage locally. The core of the cell is below; the long constants are pasted from <code>output.txt</code>.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">R.&lt;x&gt; = PolynomialRing(GF(p))
+S.&lt;y&gt; = PolynomialRing(R)
+X = S(x)
+E1 = a*X^4 + b*y^4 + c*X^3*y - L1
+T  = L2 - d*X^3 - e*y^3
+E2 = g*T^2 + (h*X*y + i*y^2 - L3)*(f*X^2)^2
+res = E1.resultant(E2)
+print(res.degree(), len(res.roots(multiplicities=False)))
+</code></pre></div>
+<p>One Sage detail was worth catching. Calling <code>E1.resultant(E2, y)</code> in the multivariate ring <code>GF(p)[x, y]</code> raised <code>NotImplementedError: Resultants of multivariate polynomials over prime fields with characteristic &gt; 2^29 is not implemented</code>. Building <code>E1</code> and <code>E2</code> in <code>GF(p)[x][y]</code> instead makes <code>E1.resultant(E2)</code> a univariate resultant over <code>GF(p)[x]</code>, and that works.</p>
+<figure class="shot"><img alt="SageMathCell: degree 24, three roots in GF(p), and the single RSA-matching root" decoding="async" height="826" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/03-sagecell.webp" srcset="/assets/polyleak/03-sagecell-720.webp 720w, /assets/polyleak/03-sagecell.webp 1600w" width="1600"/></figure>
+<p>The cell printed degree 24, 3 roots in <code>GF(p)</code>, the RSA root starting <code>0x69646b7b37683353...</code>, <code>128 = flag 64 + padding 64</code>, and the flag. The screenshot is the actual SageMathCell output with the editor scrolled to the end of the cell.</p>
+
+<h2 id="6-the-three-roots-the-rsa-check-and-the-byte-layout">6. The three roots, the RSA check and the byte layout</h2>
+<p>The degree is 24, but that is only an upper bound on the number of roots. Over <code>GF(p)</code>, <code>R</code> has exactly three roots:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">root 0   0x1fe7d04112ab33e7...   1021 bits   x^65537 mod N != ct
+root 1   0x69646b7b37683353...   1023 bits   x^65537 mod N == ct
+root 2   0xb986e036e0fad1ac...   1024 bits   x^65537 mod N != ct
+</code></pre></div>
+<p>The middle root starts with the ASCII bytes <code>idk{</code>, which is already a good sign. The other two roots fail the RSA check, so there is no ambiguity about which block is <code>x</code>. The remaining 21 degrees of <code>R</code> sit in higher-degree factors that have no roots in <code>GF(p)</code>.</p>
+<figure class="shot"><img alt="three roots, one RSA match, and the 128-byte layout: 64 flag bytes plus 64 padding bytes" decoding="async" height="660" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/04-roots-bytes.webp" srcset="/assets/polyleak/04-roots-bytes-720.webp 720w, /assets/polyleak/04-roots-bytes.webp 1160w" width="1160"/></figure>
+<p>The winning root is 128 bytes. The flag ends at the first <code>}</code>, at byte 64, so the remaining 64 bytes are the <code>secrets.token_bytes(128 - len(flag))</code> padding from <code>generate.py</code>. The padding starts <code>8fa8cc12d5f8e7f6e126a62885e4e31f...</code> and is not part of the flag.</p>
+<p>For a full check, I lifted the winning <code>x</code> back to <code>y</code> and <code>z</code>: solve <code>E1(x, y) = 0</code> for <code>y</code> (degree 4), then recover <code>z</code> from <code>leak2</code>. One pair <code>(y, z)</code> exists, and with it all three leak equations evaluate to the published values. That verifies the solution inside the original system, not just the RSA equation.</p>
+
+<h2 id="7-reading-the-flag-with-cyberchef">7. Reading the flag with CyberChef</h2>
+<p>The resultant and roots are too large for CyberChef, but the last step is a simple decode. The matching root is 128 bytes, or 256 hex characters. Loading those hex characters into CyberChef's <code>From Hex</code> operation shows the flag at the start of the output and the 64 random padding bytes immediately after it.</p>
+<figure class="shot"><img alt="CyberChef From Hex: the flag is bytes 0 to 63, then 64 bytes of random padding" decoding="async" height="610" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/05-cyberchef.webp" srcset="/assets/polyleak/05-cyberchef-720.webp 720w, /assets/polyleak/05-cyberchef.webp 1600w" width="1600"/></figure>
+<p>The output starts with <code>idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}</code> and then turns into non-printable garbage. That is expected: the bytes after the closing brace are random, not another message. The CyberChef input counter shows 256 hex characters and the output is 128 bytes.</p>
+
+<h2 id="8-flag">8. Flag</h2>
+<p>The flag printed by the solver is the following 64-byte string:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}</code>
+<button class="copy-btn" data-copy="idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>The flag reads "these three leaks are enough", followed by the random-looking suffix. It is 64 bytes, matching the first half of the 128-byte block.</p>
+<figure class="shot"><img alt="terminal: local solver output, resultant degree 24, three roots, one RSA match, all three leaks verified, flag" decoding="async" height="480" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/polyleak/06-solver.webp" srcset="/assets/polyleak/06-solver-720.webp 720w, /assets/polyleak/06-solver.webp 1202w" width="1202"/></figure>
+<p class="file-note">Solver: <code>solve/polyleak/solve.py</code> (attached): it parses <code>output.txt</code>, evaluates the Sylvester resultant at 60 points, interpolates degree 24 from 25 of them, checks the remaining 35, finds the roots in <code>GF(p)</code> with <code>gcd(R, x^p - x)</code> and Cantor-Zassenhaus, tests each root against <code>x^65537 mod N</code>, lifts the winner to <code>(y, z)</code>, verifies all three leaks, decodes the 128 bytes and checks the flag against the expected value. Working notes are in <code>notes.md</code>.</p>
+
+<h2 id="9-ruled-out">9. Ruled out</h2>
+<ul>
+<li>Håstad's broadcast attack does not apply: there is one RSA ciphertext, not several, and <code>e = 65537</code> is not small.</li>
+<li>Bleichenbacher's attack does not apply: the challenge exposes no decryption oracle, so there are no padding queries to make.</li>
+<li>Factoring <code>N</code> is not the route: <code>N</code> is a 2048-bit semiprime, and FactorDB returns status <code>C</code> (composite), listing only <code>N</code> itself.</li>
+<li>Solving <code>leak2</code> or <code>leak3</code> alone does not determine <code>x</code>: <code>leak2</code> contains both <code>y^3</code> and <code>x^2*z</code>, and <code>leak3</code> is quadratic in <code>z</code>.</li>
+<li>Assuming a degree-24 polynomial has 24 roots is wrong: <code>R</code> has only three roots in <code>GF(p)</code>; the rest of its degree is in higher-degree factors.</li>
+<li>SymPy's generic <code>factor_list</code> over <code>GF(p)</code> hit <code>OverflowError</code> because its random splitting code calls <code>random.uniform(0, p)</code> with a 1025-bit <code>p</code>. SageMathCell's univariate <code>roots()</code> worked, and the local script uses a small gcd plus Cantor-Zassenhaus root finder instead.</li>
+</ul>
+
+<div class="notes-block"><h2 id="10-notes-what-i-learned">10. Notes / what I learned</h2><ul>
+<li>A system of three polynomial equations in three unknowns can be fully determined even when every individual equation is underdetermined. Eliminating one variable is often enough to turn it into a resultant problem.</li>
+<li><code>leak2</code> being linear in <code>z</code> is the whole opening. Without that, eliminating <code>z</code> would produce a much larger expression, and the resultant degree would be worse.</li>
+<li>The resultant degree is <code>deg_y(E1) * deg_y(E2) = 4 * 6 = 24</code>, but the number of roots in <code>GF(p)</code> is usually much smaller. Always check the actual root count rather than assuming the degree.</li>
+<li>Evaluating a resultant at many small points and interpolating is a simple way to recover it without symbolic multivariate algebra. The extra evaluation points are a free consistency check.</li>
+<li>SageMathCell is useful when a local Sage install is not available, but ring choice matters: a multivariate resultant over a huge prime field can be unimplemented, while the univariate resultant over <code>GF(p)[x]</code> works.</li>
+<li>The RSA ciphertext is the final selector, not the main attack. It does not help factor <code>N</code>; it only picks the one root of <code>R</code> that is the padded flag block.</li>
+</ul></div>
+
+
+<h2 id="11-files-and-evidence">11. Files and evidence</h2>
+<p>The six figures in <code>assets/</code> are the annotated challenge dialog, the elimination/resultant diagram, the SageMathCell capture, the roots-and-bytes diagram, the CyberChef <code>From Hex</code> capture, and the local solver terminal. Originals are in <code>assets/raw/</code>. The solver is <code>solve/polyleak/solve.py</code>; the SageMathCell script is <code>work/polyleak/scr/sage_polyleak.sage</code>; the figure builder is <code>work/polyleak/scr/make_figs.py</code>; the terminal transcript is <code>work/polyleak/out/run.log</code>.</p>
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/polyleak/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/polyleak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/polyleak/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/polyleak/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/smooth-paint/"><span class="next-dir">Older solve</span><span class="next-title">Smooth_Paint</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/copycat/"><span class="next-dir">Newer solve</span><span class="next-title">Copycat</span><span class="next-meta">OSINT · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

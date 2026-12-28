@@ -1,0 +1,11 @@
+Alice and Bob decided elliptic curves were overplayed and quaternions were
+"basically commutative anyway". So they rebuilt Diffie-Hellman on the
+octonions mod p: eight dimensions, non-commutative, and not even
+associative. Their reasoning was simple: if nobody can agree on what
+(xy)z means, nobody is taking a discrete log in here.
+
+The handshake is done, and their encrypted message is sitting in
+output.txt. Prove them wrong.
+
+Files: chall.py, output.txt
+Flag format: idk{...}

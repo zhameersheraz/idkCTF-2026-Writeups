@@ -1,0 +1,1 @@
+Resonance experimental recordings. See LAB_NOTES.txt for capture conditions. The WAVs are the challenge artifacts.

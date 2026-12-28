@@ -1,0 +1,7 @@
+2026-04-12T07:33:17.111Z relay[4112]: worker online pid=4112 boot_probe=steady
+2026-04-12T07:33:17.400Z relay[4112]: perf counter sync boot_delta_ms=+137 source=tsc
+2026-04-12T07:33:19.877Z relay[4112]: POST /api/chat/0 status=202 mono_ms=1842 bytes=54
+2026-04-12T07:33:20.459Z relay[4112]: POST /api/chat/1 status=202 mono_ms=2417 bytes=54
+2026-04-12T07:33:21.069Z relay[4112]: POST /api/chat/2 status=202 mono_ms=3019 bytes=58
+2026-04-12T07:33:21.990Z relay[4112]: POST /api/chat/3 status=202 mono_ms=3928 bytes=60
+2026-04-12T07:33:22.773Z relay[4112]: POST /api/chat/4 status=202 mono_ms=4701 bytes=65

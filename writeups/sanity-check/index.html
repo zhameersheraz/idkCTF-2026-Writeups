@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanity Check · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A lock screen date and gate B47 pin Air China CA818. OSINT, 200 pts, 170 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/sanity-check/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Sanity Check · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A lock screen date and gate B47 pin Air China CA818. OSINT, 200 pts, 170 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/sanity-check/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/sanity-check.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sanity Check · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A lock screen date and gate B47 pin Air China CA818. OSINT, 200 pts, 170 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/sanity-check.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-osint">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-osint">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-osint">OSINT</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">170 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 1:00 AM</span>
+      </div>
+      <h1>Sanity Check</h1>
+      <p class="wu-hook">A lock screen date and gate B47 pin Air China CA818.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{CCA818}</code>
+    <button class="copy-btn" type="button" data-copy="idk{CCA818}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photo">2. Reading the photo</a></li><li class="toc-h2"><a href="#3-fixing-the-date">3. Fixing the date</a></li><li class="toc-h2"><a href="#4-first-route-europe">4. First route: Europe</a></li><li class="toc-h2"><a href="#5-the-other-side-of-the-atlantic">5. The other side of the Atlantic</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photo">2. Reading the photo</a></li><li class="toc-h2"><a href="#3-fixing-the-date">3. Fixing the date</a></li><li class="toc-h2"><a href="#4-first-route-europe">4. First route: Europe</a></li><li class="toc-h2"><a href="#5-the-other-side-of-the-atlantic">5. The other side of the Atlantic</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>What's my flight number?</p>
+<p>Answer format: idk{flightnumber} e.g. idk{JBU191}</p>
+</blockquote>
+<p>OSINT, 200 points, 170 solves, author Qu1ck5h0t. One handout: <code>aeroplanee.jpg</code>, a 4608x3456 phone photo with no EXIF and no GPS data.</p>
+<figure class="shot"><img alt="the Sanity Check challenge dialog" decoding="async" height="446" loading="lazy" src="/assets/sanity-check/01-challenge.webp" width="700"/></figure>
+<p>The question is short: the author is at an airport and wants us to work out the flight number from the photo. The example format <code>idk{JBU191}</code> uses the three-letter ICAO airline code (JBU is JetBlue), not the two-letter IATA code, which matters at the end.</p>
+
+<h2 id="2-reading-the-photo">2. Reading the photo</h2>
+<p>The photo is taken from inside an airport terminal, looking out through a large window at the apron. In the foreground, a black hard-shell suitcase and a laptop sitting on top of it. The laptop is on its lock screen: the top bar shows the hostname <code>kali</code> at the left and the date and time in the middle, and the login dialog is for the user <code>Qu1ck5h0t</code>, the same handle as the challenge author. That fits the challenge: the author photographed their own laptop while waiting for a flight.</p>
+<figure class="shot"><img alt="the handout photo aeroplanee.jpg" decoding="async" height="1200" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/02-photo.webp" srcset="/assets/sanity-check/02-photo-720.webp 720w, /assets/sanity-check/02-photo.webp 1600w" width="1600"/></figure>
+<p>The lock screen gives the time: <code>Tuesday, June 30 20:31</code>.</p>
+<figure class="shot"><img alt="the laptop top bar: Tuesday, June 30 20:31" decoding="async" height="240" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/03-clock.webp" srcset="/assets/sanity-check/03-clock-720.webp 720w, /assets/sanity-check/03-clock.webp 1558w" width="1558"/></figure>
+<figure class="shot"><img alt="the lock screen login dialog for user Qu1ck5h0t" decoding="async" height="600" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/06-login.webp" srcset="/assets/sanity-check/06-login-720.webp 720w, /assets/sanity-check/06-login.webp 1326w" width="1326"/></figure>
+<p>Outside, past the window frame and the jet bridge, there is a widebody in Air China livery: the Star Alliance logo near the front, Chinese titles along the fuselage, the blue stripe through the windows, and the red phoenix on the white tail. Above the jet bridge is a gate sign reading <code>B47</code>.</p>
+<figure class="shot"><img alt="the Star Alliance logo and titles on the Air China fuselage" decoding="async" height="766" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/05-plane.webp" srcset="/assets/sanity-check/05-plane-720.webp 720w, /assets/sanity-check/05-plane.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="the gate sign B47 above the jet bridge" decoding="async" height="800" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/04-gate-b47.webp" srcset="/assets/sanity-check/04-gate-b47-720.webp 720w, /assets/sanity-check/04-gate-b47.webp 1426w" width="1426"/></figure>
+<p>The sky is pale and the terminal lights are on: it is either dawn or dusk, and at the end of June at 20:31 it has to be evening.</p>
+
+<h2 id="3-fixing-the-date">3. Fixing the date</h2>
+<p>The clock says "Tuesday, June 30", without a year. June 30 falls on a Tuesday in 2026 (it did in 2020 and 2015 too). The laptop is a modern thin-bezel machine, the author is a US high-school student (their Scratch and blog profiles say so), and the challenge ran in December 2026, so the photo is from 30 June 2026. That date is a Tuesday, which will matter later.</p>
+<p>The first guess at the flag was <code>idk{CI82}</code>, China Airlines 82. It was wrong: China Airlines is a SkyTeam member, while the aircraft outside wears the Star Alliance logo and Air China colours, and the guess also ignored the date, the gate and the time. The platform rejected it.</p>
+<figure class="shot"><img alt="the first guess idk{CI82} marked Incorrect" decoding="async" height="220" loading="lazy" src="/assets/sanity-check/09-first-guess.webp" width="620"/></figure>
+
+<h2 id="4-first-route-europe">4. First route: Europe</h2>
+<p>The obvious reading is a European hub. At 20:31 local time in late June it is still daylight in Europe, the plane is Air China (Star Alliance), and the two European Air China airports with a gate B47 are Frankfurt Terminal 1 Concourse B and London Heathrow Terminal 2 satellite B. Both are Star Alliance airports with Air China widebody departures in the evening:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Airport</th>
+<th>Gate B47</th>
+<th>Air China evening departure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frankfurt (FRA)</td>
+<td>T1 Concourse B</td>
+<td>CA932 FRA to PEK</td>
+</tr>
+<tr>
+<td>London Heathrow (LHR)</td>
+<td>T2 satellite B</td>
+<td>CA938 LHR to PEK</td>
+</tr>
+</tbody>
+</table></div>
+<p>The schedules killed this idea. Air China's summer 2026 timetable (29 March to 24 October) has CA932 leaving Frankfurt at 20:00 local and CA938 leaving Heathrow at 20:25 local. The photo is at 20:31, with the aircraft still parked at the stand and the jet bridge not connected, so the aircraft cannot be a flight that was already due out half an hour earlier. An archived FlightAware page for CCA938 from April 2026 agreed: scheduled gate departure 20:25 local, and the recent gates were B32, B33 and B35, not B47. Frankfurt's recent CA932 gates in the flight trackers were B46, B48 and similar, and the timing was no better.</p>
+<p>So the European reading was wrong, and so was the assumption that a daylight 20:31 photo had to be Europe.</p>
+
+<h2 id="5-the-other-side-of-the-atlantic">5. The other side of the Atlantic</h2>
+<p>Air China also flies to the United States, and one of its US destinations is Washington Dulles (IAD), a United hub and therefore Star Alliance, with a B concourse and a gate B47. The flight is CA818, Washington Dulles to Beijing Capital, and it has two properties that fit the photo exactly:</p>
+<ul>
+<li>It operates on Tuesdays and Fridays. 30 June 2026 was a Tuesday.</li>
+<li>It leaves IAD late in the evening. The summer 2026 schedule (effective 10 March 2026) has it leaving at 23:00 EDT and landing at PEK at 03:55 two days later, a 16h55m flight on a Boeing 747 (the 747-8 in the current timetables).</li>
+</ul>
+<p>At 20:31 EDT the aircraft would already be at the gate, with boarding still to come and the jet bridge not yet connected, exactly what the photo shows. The light also fits: at Dulles the sun sets around 20:40 in late June, so the sky at 20:31 is dusk, pale with the terminal lights coming on.</p>
+<p>Flightradar24's page for CA818 lists the departure gate at Washington Dulles as B47 (the 25 December 2026 flight), and the aircraft as a Boeing 747-8.</p>
+<figure class="shot"><img alt="Flightradar24 page for CA818, gate B47 at Washington Dulles, 747-8" decoding="async" height="1075" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/07-fr24-ca818.webp" srcset="/assets/sanity-check/07-fr24-ca818-720.webp 720w, /assets/sanity-check/07-fr24-ca818.webp 1600w" width="1600"/></figure>
+<p>FlightMapper's schedule for CA818 confirms the days and the summer time: Tuesday and Friday, 23:00 from Washington Dulles to Beijing Capital at 03:55, effective from 10 March 2026.</p>
+<figure class="shot"><img alt="FlightMapper schedule for CA818: Tue/Fri, 23:00 from IAD" decoding="async" height="1058" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sanity-check/08-flightmapper-ca818.webp" srcset="/assets/sanity-check/08-flightmapper-ca818-720.webp 720w, /assets/sanity-check/08-flightmapper-ca818.webp 1600w" width="1600"/></figure>
+<p>So the flight is CA818, Washington Dulles to Beijing.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The example format <code>idk{JBU191}</code> uses the ICAO airline code (JBU for JetBlue). Air China's ICAO code is CCA, so the flag is:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{CCA818}</code>
+<button class="copy-btn" data-copy="idk{CCA818}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The clock in the photo is the whole challenge: Tuesday, June 30 20:31. The date fixes the year (2026), and the day of the week plus the time filters the timetable.</li>
+<li>Gate B47 narrowed the airport, but not to Europe: Washington Dulles has a B47 too, and Air China's IAD flight uses it.</li>
+<li>The aircraft still being at the stand at 20:31 with the bridge back was the clue that the departure had to be later than 20:31, which ruled out the European 20:00 and 20:25 flights.</li>
+<li>The example format was a hint: <code>JBU191</code> is ICAO, so Air China becomes CCA, not CA.</li>
+<li>The first guess <code>idk{CI82}</code> was wrong on the airline (China Airlines is SkyTeam, the photo is Air China, Star Alliance) and on the format.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/sanity-check/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/sanity-check/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/adfgx-v2/"><span class="next-dir">Older solve</span><span class="next-title">ADFGX_V2</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="forensics" href="/writeups/huh-huh/"><span class="next-dir">Newer solve</span><span class="next-title">Huh? Huh!</span><span class="next-meta">Forensics · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

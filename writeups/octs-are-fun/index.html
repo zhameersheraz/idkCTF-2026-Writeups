@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octs are fun! · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Octonion Diffie-Hellman falls to F_p2 and Pohlig-Hellman. Crypto, 200 pts, 190 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/octs-are-fun/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Octs are fun! · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Octonion Diffie-Hellman falls to F_p2 and Pohlig-Hellman. Crypto, 200 pts, 190 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/octs-are-fun/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/octs-are-fun.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Octs are fun! · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Octonion Diffie-Hellman falls to F_p2 and Pohlig-Hellman. Crypto, 200 pts, 190 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/octs-are-fun.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">190 solves</span>
+        <span class="wu-date">Dec 26, 2026 · 4:35 PM</span>
+      </div>
+      <h1>Octs are fun!</h1>
+      <p class="wu-hook">Octonion Diffie-Hellman falls to F_p2 and Pohlig-Hellman.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{0ct_s0_F4nny_1t_w@s_e4sy_e4sy_r1ght}</code>
+    <button class="copy-btn" type="button" data-copy="idk{0ct_s0_F4nny_1t_w@s_e4sy_e4sy_r1ght}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-challpy">2. Reading chall.py</a></li><li class="toc-h2"><a href="#3-first-idea-the-norm-didnt-work">3. First idea: the norm (didn&#x27;t work)</a></li><li class="toc-h2"><a href="#4-the-subalgebra-generated-by-g">4. The subalgebra generated by g</a></li><li class="toc-h2"><a href="#5-factoring-p-1-factordb">5. Factoring p + 1 (FactorDB)</a></li><li class="toc-h2"><a href="#6-solving-and-decrypting">6. Solving and decrypting</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-challpy">2. Reading chall.py</a></li><li class="toc-h2"><a href="#3-first-idea-the-norm-didnt-work">3. First idea: the norm (didn&#x27;t work)</a></li><li class="toc-h2"><a href="#4-the-subalgebra-generated-by-g">4. The subalgebra generated by g</a></li><li class="toc-h2"><a href="#5-factoring-p-1-factordb">5. Factoring p + 1 (FactorDB)</a></li><li class="toc-h2"><a href="#6-solving-and-decrypting">6. Solving and decrypting</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<p>Alice and Bob rebuilt Diffie-Hellman on the octonions mod p: eight dimensions, non-commutative and not even associative. The handout <code>octonion-dh.zip</code> has <code>chall.py</code> and <code>output.txt</code>: a 263-bit prime <code>p</code>, an octonion <code>g</code>, the public values <code>A = g^a</code> and <code>B = g^b</code>, and the ciphertext <code>ct</code>.</p>
+<p>Crypto, 200 points, 190 solves.</p>
+<figure class="shot"><img alt="the Octs are fun! challenge dialog" decoding="async" height="276" loading="lazy" src="/assets/octs-are-fun/01-challenge.webp" width="600"/></figure>
+
+<h2 id="2-reading-challpy">2. Reading chall.py</h2>
+<p><code>o_mul</code> is the Cayley-Dickson octonion product (two quaternions per element). <code>o_pow</code> is ordinary square-and-multiply. The handshake is <code>A = g^a</code>, <code>B = g^b</code>, <code>shared = B^a = A^b</code>, and the flag is XORed with <code>shake_256(sha256(",".join(map(str, shared))))</code>.</p>
+<p>The problem is the octonion discrete log: recover <code>a</code> from <code>A = g^a</code>.</p>
+
+<h2 id="3-first-idea-the-norm-didnt-work">3. First idea: the norm (didn't work)</h2>
+<p>The norm <code>sum(x_i^2)</code> is multiplicative, <code>norm(x*y) = norm(x) * norm(y)</code>, so <code>norm(g^a) = norm(g)^a</code>. That would turn the octonion log into a discrete log in <code>F_p^*</code>.</p>
+<p>I computed <code>norm(g) mod p</code> and got 1. <code>norm(A)</code> and <code>norm(B)</code> are 1 as well, so <code>g</code> is a unit octonion and the norm gives no information at all.</p>
+
+<h2 id="4-the-subalgebra-generated-by-g">4. The subalgebra generated by g</h2>
+<p>The octonions are non-associative, but Artin's theorem says any subalgebra generated by one element is associative. In fact, checking the numbers: <code>g^2 = t*g - 1</code> with <code>t = 2*g[0] mod p</code> holds exactly. So every power of <code>g</code> is of the form <code>alpha + beta*g</code>, in the quadratic algebra <code>F_p[g] = F_p[x]/(x^2 - t x + 1)</code>.</p>
+<p>The discriminant <code>t^2 - 4</code> is a quadratic non-residue mod p, so <code>F_p[g]</code> is the field <code>F_{p^2}</code>. Both <code>A</code> and <code>B</code> lie in it (checked: each is <code>alpha + beta*g</code>), and the discrete log now lives in <code>F_{p^2}^*</code>, of order <code>p^2 - 1</code>.</p>
+<p>The order of <code>g</code> divides <code>p^2 - 1</code>; computing it gives <code>ord(g) = p + 1</code>.</p>
+
+<h2 id="5-factoring-p-1-factordb">5. Factoring p + 1 (FactorDB)</h2>
+<p><code>p + 1</code> is 263 bits, so I pasted it into FactorDB (factordb.com). It came back fully factored (status FF) into 15 small primes:</p>
+<p><code>2 * 108947 * 118171 * 119699 * 216641 * 276323 * 372871 * 644257 * 667549 * 670379 * 688531 * 765659 * 862219 * 883577 * 1018091</code></p>
+<p>The largest factor is about a million, so Pohlig-Hellman with baby-step giant-step on each prime factor is enough.</p>
+
+<h2 id="6-solving-and-decrypting">6. Solving and decrypting</h2>
+<p>In <code>F_p[g]</code> (pairs <code>(a, b)</code> = <code>a + b*g</code>, multiplication using <code>g^2 = t*g - 1</code>), Pohlig-Hellman over the 15 primes recovers both exponents:</p>
+<ul>
+<li><code>a = 300967275947947992303958910921290089237185582310133283633295496038541289605181</code></li>
+<li><code>b = 5842861352968824338503415520676374168882690026413698153261729101299617381640722</code></li>
+</ul>
+<p>Then <code>shared = B^a</code> (and <code>A^b</code> gives the same octonion, which is the consistency check), the keystream is rebuilt with sha256 + shake_256, and XORing it with <code>ct</code> gives the flag.</p>
+<figure class="shot"><img alt="terminal: Pohlig-Hellman on the octonion subgroup, then decrypt" decoding="async" height="255" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/octs-are-fun/02-decode.webp" srcset="/assets/octs-are-fun/02-decode-720.webp 720w, /assets/octs-are-fun/02-decode.webp 1032w" width="1032"/></figure>
+
+<h2 id="7-flag">7. Flag</h2>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{0ct_s0_F4nny_1t_w@s_e4sy_e4sy_r1ght}</code>
+<button class="copy-btn" data-copy="idk{0ct_s0_F4nny_1t_w@s_e4sy_e4sy_r1ght}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/octs-are-fun/solve.py</code> (attached): parses <code>output.txt</code>, maps <code>A</code> and <code>B</code> into <code>F_p[g]</code>, runs Pohlig-Hellman with BSGS over the factors of <code>p + 1</code>, rebuilds the shared secret and decrypts the flag. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
+<li>Non-associativity does not save a Diffie-Hellman built from powers of one element: the powers still live in an associative quadratic subalgebra.</li>
+<li>The norm is the first thing to check in any composition algebra, but when <code>norm(g) = 1</code> it collapses.</li>
+<li><code>p + 1</code> was B-smooth; FactorDB makes that check instant.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/octs-are-fun/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/octs-are-fun" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 3 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/octs-are-fun/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/octs-are-fun/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/multiple-ciphers/"><span class="next-dir">Older solve</span><span class="next-title">Multiple_Ciphers</span><span class="next-meta">Crypto · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/layered-feathers/"><span class="next-dir">Newer solve</span><span class="next-title">Layered Feathers</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

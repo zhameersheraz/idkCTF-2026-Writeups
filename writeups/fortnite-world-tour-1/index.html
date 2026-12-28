@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fortnite world tour 1 · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="The cut-off LUCK sign is a bowling alley, not Lucky Landing. OSINT, 100 pts, 167 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/fortnite-world-tour-1/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="fortnite world tour 1 · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="The cut-off LUCK sign is a bowling alley, not Lucky Landing. OSINT, 100 pts, 167 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/fortnite-world-tour-1/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/fortnite-world-tour-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="fortnite world tour 1 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="The cut-off LUCK sign is a bowling alley, not Lucky Landing. OSINT, 100 pts, 167 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/fortnite-world-tour-1.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-osint">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-osint">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-osint">OSINT</span>
+        <span class="wu-pts">100 pts</span>
+        <span class="wu-solves">167 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 6:09 PM</span>
+      </div>
+      <h1>fortnite world tour 1</h1>
+      <p class="wu-hook">The cut-off LUCK sign is a bowling alley, not Lucky Landing.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{Paradise_Palms_Florida}</code>
+    <button class="copy-btn" type="button" data-copy="idk{Paradise_Palms_Florida}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photo">2. Reading the photo</a></li><li class="toc-h2"><a href="#3-the-wrong-turn-lucky-landing">3. The wrong turn: Lucky Landing</a></li><li class="toc-h2"><a href="#4-lucky-strike">4. LUCKY STRIKE</a></li><li class="toc-h2"><a href="#5-the-place-named-after-a-fortnite-location">5. The place named after a Fortnite location</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-photo">2. Reading the photo</a></li><li class="toc-h2"><a href="#3-the-wrong-turn-lucky-landing">3. The wrong turn: Lucky Landing</a></li><li class="toc-h2"><a href="#4-lucky-strike">4. LUCKY STRIKE</a></li><li class="toc-h2"><a href="#5-the-place-named-after-a-fortnite-location">5. The place named after a Fortnite location</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>i really like fortnite and im trying to find really cool places around the world. i heard theres a place named after a fortnite location near here! can you tell me where i am? Flag format: idk{fortnite_location_state}</p>
+</blockquote>
+<p>OSINT, 100 points, 167 solves, author Velta. One handout: <code>chall.png</code>, a photo taken from a car at the exit of a parking lot.</p>
+<figure class="shot"><img alt="the fortnite world tour 1 challenge dialog" decoding="async" height="491" loading="lazy" src="/assets/fortnite-world-tour-1/01-challenge.webp" width="457"/></figure>
+
+<h2 id="2-reading-the-photo">2. Reading the photo</h2>
+<p>The photo is a 1206x657 PNG with no EXIF or GPS. The camera is in a car leaving a parking lot onto a road. In the right foreground, a STOP sign sits above a RIGHT TURN ONLY symbol sign on the same post, in the grass strip. At the right edge, cut off by the frame, is a black-framed red cabinet sign with white bold condensed letters: <code>LUCK</code>. The rest of the sign is off-frame.</p>
+<p>Across the road there is a low trimmed hedge, a lawn with large live oaks, a parking lot with cars, and a building with a red sign and a white pylon sign in the distance. A white pickup with a blue horizontal stripe is on the road. The trees, lawn and sign styles look like Florida.</p>
+<figure class="shot"><img alt="the handout photo" decoding="async" height="657" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/02-photo.webp" srcset="/assets/fortnite-world-tour-1/02-photo-720.webp 720w, /assets/fortnite-world-tour-1/02-photo.webp 1206w" width="1206"/></figure>
+<figure class="shot"><img alt="zoom on the STOP sign, RIGHT TURN ONLY sign and the red LUCK... sign" decoding="async" height="895" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/03-sign-zoom.webp" srcset="/assets/fortnite-world-tour-1/03-sign-zoom-720.webp 720w, /assets/fortnite-world-tour-1/03-sign-zoom.webp 909w" width="909"/></figure>
+
+<h2 id="3-the-wrong-turn-lucky-landing">3. The wrong turn: Lucky Landing</h2>
+<p>The visible letters <code>LUCK</code> look like the start of <code>LUCKY LANDING</code>, which is a Fortnite Named Location (added in Chapter 1 Season 3). If the challenge is about a place named after a Fortnite location near the photo, then the photo should be near a real-world Lucky Landing.</p>
+<p>I went looking for one. Google Maps, OpenStreetMap, GNIS and web searches turned up a short list: a closed gambling house and general store at 5675 Timuquana Rd in Jacksonville, Florida; the Lucky Landing boat launch and RV park on Lucky Landing Rd in Atkins, Arkansas; a lake neighbourhood and seaplane base in Glenburn, Maine; a casino in Pierre, South Dakota; the Lucky's Landing slots lounges in Illinois; and an MX park in Millsap, Texas.</p>
+<p>None of them matched. The Jacksonville site is a red metal building on a five-lane road, not a small road with a lawn and live oaks across from a plaza exit. The Arkansas and Maine places are rural lake roads. There is no other real "Lucky Landing" in Florida on the map. The sign had to say something else.</p>
+
+<h2 id="4-lucky-strike">4. LUCKY STRIKE</h2>
+<p>The red cabinet with white condensed capitals is the sign style of Lucky Strike, the bowling chain. Lucky Strike has around 190 locations, so the chain alone does not name the place, but the sign tells us what to look for. The Lucky Strike in Boca Raton is at 21046 Commercial Trail, Boca Raton, FL 33486, in the Fountains at Boca Center plaza (26.364342, -80.125305).</p>
+<figure class="shot"><img alt="Lucky Strike Boca Raton location page with the address" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/04-lucky-strike-page.webp" srcset="/assets/fortnite-world-tour-1/04-lucky-strike-page-720.webp 720w, /assets/fortnite-world-tour-1/04-lucky-strike-page.webp 1020w" width="1020"/></figure>
+<p>The plaza exit is on Commercial Trail. Google Street View at that exit (26.36485, -80.12510) shows the same red LUCKY STRIKE cabinet sign on its black base, in the grass strip in front of the hedge, with the back of the STOP sign post right beside it.</p>
+<figure class="shot"><img alt="Street View at the plaza exit: LUCKY STRIKE sign and the STOP sign post" decoding="async" height="800" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/05-gsv-exit.webp" srcset="/assets/fortnite-world-tour-1/05-gsv-exit-720.webp 720w, /assets/fortnite-world-tour-1/05-gsv-exit.webp 1280w" width="1280"/></figure>
+<figure class="shot"><img alt="zoom on the Street View sign: LUCKY STRIKE on the red cabinet and the back of the STOP sign" decoding="async" height="630" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/06-gsv-sign-zoom.webp" srcset="/assets/fortnite-world-tour-1/06-gsv-sign-zoom-720.webp 720w, /assets/fortnite-world-tour-1/06-gsv-sign-zoom.webp 930w" width="930"/></figure>
+<p>Looking out from the same exit, across Commercial Trail, there is the low hedge, the lawn with the live oaks, the parking lot with cars, the white office building (RBC Wealth Management), and the red sign and white pylon in the distance to the left. That is the view in the handout photo, with the white pickup on Commercial Trail.</p>
+<figure class="shot"><img alt="Street View from the exit looking across Commercial Trail" decoding="async" height="800" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/07-gsv-across.webp" srcset="/assets/fortnite-world-tour-1/07-gsv-across-720.webp 720w, /assets/fortnite-world-tour-1/07-gsv-across.webp 1280w" width="1280"/></figure>
+
+<h2 id="5-the-place-named-after-a-fortnite-location">5. The place named after a Fortnite location</h2>
+<p>The challenge says the place named after a Fortnite location is near the photo, not that the photo is the place. About 1.2 km south of the Lucky Strike, just north of West Palmetto Park Road and west of South Military Trail, is a residential neighbourhood called Paradise Palms (26.353411, -80.126155). Google Maps gives 1.0 mile (1.6 km) and 4 minutes by road from the bowling alley.</p>
+<figure class="shot"><img alt="Google Maps directions from Lucky Strike Boca Raton to Paradise Palms" decoding="async" height="900" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/08-map-directions.webp" srcset="/assets/fortnite-world-tour-1/08-map-directions-720.webp 720w, /assets/fortnite-world-tour-1/08-map-directions.webp 1280w" width="1280"/></figure>
+<p>Paradise Palms is a real neighbourhood in Boca Raton, ZIP code 33486. Its own site calls it "a quiet residential neighborhood with a hometown feel in the heart of Boca Raton", surrounded on two sides by Cypress Knee Slough Preserve. The history section says the developer Dr. Ira Lee "Doc" Eshleman laid it out in the early 1960s for members of Bible town (now Boca Raton Community Church), and that four of its streets are named after his children, Sharon, Bonnie, Dennis and Paul.</p>
+<figure class="shot"><img alt="the Paradise Palms neighbourhood site" decoding="async" height="900" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/09-paradise-palms.webp" srcset="/assets/fortnite-world-tour-1/09-paradise-palms-720.webp 720w, /assets/fortnite-world-tour-1/09-paradise-palms.webp 1280w" width="1280"/></figure>
+<figure class="shot"><img alt="the Paradise Palms history section" decoding="async" height="900" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/10-paradise-palms-history.webp" srcset="/assets/fortnite-world-tour-1/10-paradise-palms-history-720.webp 720w, /assets/fortnite-world-tour-1/10-paradise-palms-history.webp 1280w" width="1280"/></figure>
+<p>Paradise Palms is also a Fortnite Named Location: a big desert resort with modern mansions, introduced in Chapter 1 Season 5 and later brought back in Fortnite OG and Reload.</p>
+<figure class="shot"><img alt="the Fortnite Wiki page for Paradise Palms" decoding="async" height="900" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fortnite-world-tour-1/11-fortnite-wiki.webp" srcset="/assets/fortnite-world-tour-1/11-fortnite-wiki-720.webp 720w, /assets/fortnite-world-tour-1/11-fortnite-wiki.webp 1280w" width="1280"/></figure>
+<p>So the Fortnite location is Paradise Palms, and the state is Florida.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The flag format is <code>idk{fortnite_location_state}</code>. With the location name and state in capitals and underscores, the flag is:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{Paradise_Palms_Florida}</code>
+<button class="copy-btn" data-copy="idk{Paradise_Palms_Florida}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">No solver for this one: the answer is the name of the neighbourhood and its state, found from the sign, Street View and the map. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The cut-off sign is the whole puzzle. <code>LUCK</code> reads like Lucky Landing, a Fortnite location, and that sent me through every real Lucky Landing I could find in the United States. The rest of the sign was off-frame, and the red cabinet with white condensed capitals was Lucky Strike, not Lucky Landing.</li>
+<li>A chain sign does not locate a place on its own. Lucky Strike has about 190 locations; the photo's exit (STOP sign, hedge, live oaks, parking lot, red sign in the distance) is what ties it to 21046 Commercial Trail in Boca Raton.</li>
+<li>"Near here" is doing real work in the description. The photo is the plaza exit on Commercial Trail, not Paradise Palms itself. The neighbourhood is 1.2 km south, a 1.0 mile drive.</li>
+<li>Google Maps viewport searches were geo-biased to the Philippines from this connection; putting the city name in the query or opening the place page directly gave the right results.</li>
+<li>Both Lucky Landing and Paradise Palms are Fortnite Named Locations. The sign says Lucky Strike, so the Fortnite name to use is the one on the nearby neighbourhood.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/fortnite-world-tour-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 file</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/fortnite-world-tour-1/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/fortnite-world-tour-1/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="hash-puzzles" href="/writeups/hash-puzzles-12/"><span class="next-dir">Older solve</span><span class="next-title">Hash Puzzles 12</span><span class="next-meta">Hash Puzzles · 1000 pts</span></a><a class="next-card is-next" data-cat="programming" href="/writeups/dead-reckoning/"><span class="next-dir">Newer solve</span><span class="next-title">Dead Reckoning</span><span class="next-meta">Programming · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

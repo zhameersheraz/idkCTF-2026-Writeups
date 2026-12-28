@@ -1,0 +1,10 @@
+original.png is the untouched public-domain photo used for the TileVault challenge.
+
+Source: Wikimedia Commons, "File:Phila PW&B Railroad Bridge11.png"
+URL: https://commons.wikimedia.org/wiki/File:Phila_PW%26B_Railroad_Bridge11.png
+Direct: https://upload.wikimedia.org/wikipedia/commons/8/8d/Phila_PW%26B_Railroad_Bridge11.png
+Author: Davidt8
+License: Public domain (own work, released by the author)
+Dimensions: 2772 x 2064, RGB PNG
+
+The vault preview is a resized JPEG (800 x 596) of the curator's retouched copy.

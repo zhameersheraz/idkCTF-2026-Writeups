@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First_Cryptanalysis · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="26! keys, broken with frequency analysis and a CyberChef Substitute. Crypto, 100 pts, 136 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/first-cryptanalysis/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="First_Cryptanalysis · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="26! keys, broken with frequency analysis and a CyberChef Substitute. Crypto, 100 pts, 136 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/first-cryptanalysis/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/first-cryptanalysis.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First_Cryptanalysis · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="26! keys, broken with frequency analysis and a CyberChef Substitute. Crypto, 100 pts, 136 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/first-cryptanalysis.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">100 pts</span>
+        <span class="wu-solves">136 solves</span>
+        <span class="wu-date">Dec 26, 2026 · 4:15 PM</span>
+      </div>
+      <h1>First_Cryptanalysis</h1>
+      <p class="wu-hook">26! keys, broken with frequency analysis and a CyberChef Substitute.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{r34d_A_M4nu5Cr1p7_0n_D3c1PH3r1n6_Cryp706R4pH1c_Me5S4g3s!_39}</code>
+    <button class="copy-btn" type="button" data-copy="idk{r34d_A_M4nu5Cr1p7_0n_D3c1PH3r1n6_Cryp706R4pH1c_Me5S4g3s!_39}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-number">2. Reading the number</a></li><li class="toc-h2"><a href="#3-the-first-attempts-none-of-them-gave-the-flag">3. The first attempts (none of them gave the flag)</a></li><li class="toc-h2"><a href="#4-frequency-analysis">4. Frequency analysis</a></li><li class="toc-h2"><a href="#5-applying-the-mapping-in-cyberchef">5. Applying the mapping in CyberChef</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-number">2. Reading the number</a></li><li class="toc-h2"><a href="#3-the-first-attempts-none-of-them-gave-the-flag">3. The first attempts (none of them gave the flag)</a></li><li class="toc-h2"><a href="#4-frequency-analysis">4. Frequency analysis</a></li><li class="toc-h2"><a href="#5-applying-the-mapping-in-cyberchef">5. Applying the mapping in CyberChef</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Atbash has 1 possibility and Caesar has 26. This one has 403291461126605635584000000. Surely it's unbreakable, right?</p>
+</blockquote>
+<p>One handout, <code>ciphertext.txt</code>: two paragraphs of text with the spaces kept:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">Ec-Hksok, es Elen fepdyfepkjkes eso rdkcamardyl, km aipys lygeloyo em pdy iepdyl ai jlxrpesecxmkm. ...
+</code></pre></div>
+<p>Crypto, 100 points, 136 solves.</p>
+<figure class="shot"><img alt="the First_Cryptanalysis challenge dialog" decoding="async" height="196" loading="lazy" src="/assets/first-cryptanalysis/01-challenge.webp" width="630"/></figure>
+
+<h2 id="2-reading-the-number">2. Reading the number</h2>
+<p><code>403291461126605635584000000</code> is <code>26!</code>, the number of ways to arrange the alphabet: a simple monoalphabetic substitution cipher. The plaintext itself is about Al-Kindi, who wrote the first book on cryptanalysis and described frequency analysis. So the way in is frequency analysis, not a key search.</p>
+
+<h2 id="3-the-first-attempts-none-of-them-gave-the-flag">3. The first attempts (none of them gave the flag)</h2>
+<ul>
+<li>Caesar: <code>koh{</code> would have to become <code>idk{</code>, but k to i is -2, o to d is -11 and h to k is +3. There is no single shift, so not Caesar.</li>
+<li>Atbash: <code>koh</code> becomes <code>pls</code>, not <code>idk</code>. Not Atbash either.</li>
+<li>Shifted or keyed alphabet: the most common cipher letter is <code>y</code> (54 times), not <code>e</code>, so the mapping is a full permutation, not an alphabet in order.</li>
+<li>Reading the flag line by hand only got the first few letters: <code>koh{l34o_...}</code> becomes <code>idk{r34d_...}</code> (k=i, o=d, h=k, l=r, 3=3, 4=4, o=d). That confirmed the cipher but not the rest of the flag.</li>
+</ul>
+
+<h2 id="4-frequency-analysis">4. Frequency analysis</h2>
+<p>Counting the 496 letters of the ciphertext gives:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>cipher</th>
+<th>y</th>
+<th>e</th>
+<th>k</th>
+<th>p</th>
+<th>m</th>
+<th>l</th>
+<th>s</th>
+<th>d</th>
+<th>a</th>
+<th>o</th>
+<th>j</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>count</td>
+<td>54</td>
+<td>46</td>
+<td>41</td>
+<td>36</td>
+<td>36</td>
+<td>34</td>
+<td>32</td>
+<td>28</td>
+<td>27</td>
+<td>23</td>
+<td>23</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>English most common letters are e, t, a, o, i, n, so the guesses start at the top: <code>y</code> = e. The 3-letter word <code>pdy</code> appears often and ends in <code>y</code>, so <code>pdy</code> = the gives p=t, d=h, y=e. <code>koh</code> = idk gives k=i, o=d, h=k. <code>es</code> = an gives e=a, s=n.</p>
+<p>Longer words then confirm the guesses and fill in the rest: <code>Elen</code> = Arab (l=r, n=b), <code>fepdyfepkjkes</code> = mathematician (f=m, j=c), <code>eso</code> = and, <code>rdkcamardyl</code> = philosopher (a=o, r=p, m=s), <code>jlxrpesecxmkm</code> = cryptanalysis (x=y), <code>oyuycaryo</code> = developed (u=v), <code>hsavs</code> = known (v=w), <code>ilybqysjx</code> = frequency (b=q, q=u), <code>fymmegym</code> = messages.</p>
+<p>The recovered cipher-to-plain alphabet:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">cipher: abcdefghijklmnopqrstuvwxyz
+plain:  oqlhamgkfcirsbdtupnjvwxyez
+</code></pre></div>
+
+<h2 id="5-applying-the-mapping-in-cyberchef">5. Applying the mapping in CyberChef</h2>
+<p>With the alphabet recovered, the whole text decodes at once. In CyberChef: <code>Substitute</code> (Operations panel, search "substitute"), Plaintext <code>abcdefghijklmnopqrstuvwxyz</code>, Ciphertext <code>oqlhamgkfcirsbdtupnjvwxyez</code>, Ignore case ticked. The output is the Al-Kindi paragraph and the flag line:</p>
+<p><code>Of course you want the flag, so here it is: idk{r34d_A_M4nu5Cr1p7_0n_D3c1PH3r1n6_Cryp706R4pH1c_Me5S4g3s!_39}</code></p>
+<figure class="shot"><img alt="CyberChef Substitute with the recovered alphabet" decoding="async" height="937" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/first-cryptanalysis/02-cyberchef.webp" srcset="/assets/first-cryptanalysis/02-cyberchef-720.webp 720w, /assets/first-cryptanalysis/02-cyberchef.webp 1600w" width="1600"/></figure>
+<p>One small stumble on the way: my first CyberChef run had three letters of the alphabet in the wrong order (<code>fir</code> instead of <code>fci</code>), which produced readable-looking garbage ("Al-Krjdr"). Fixing i-&gt;f, j-&gt;c, k-&gt;i gave the real text.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{r34d_A_M4nu5Cr1p7_0n_D3c1PH3r1n6_Cryp706R4pH1c_Me5S4g3s!_39}</code>
+<button class="copy-btn" data-copy="idk{r34d_A_M4nu5Cr1p7_0n_D3c1PH3r1n6_Cryp706R4pH1c_Me5S4g3s!_39}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/first-cryptanalysis/solve.py</code> (attached): applies the recovered alphabet to <code>ciphertext.txt</code> and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="terminal: solve.py prints the decoded Al-Kindi paragraph and the flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/first-cryptanalysis/03-solver.webp" srcset="/assets/first-cryptanalysis/03-solver-720.webp 720w, /assets/first-cryptanalysis/03-solver.webp 1466w" width="1466"/></figure>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li><code>26!</code> in the description is the key space of a monoalphabetic substitution; the plaintext (Al-Kindi, frequency analysis) is a hint at the attack.</li>
+<li>The known prefix <code>koh{</code> to <code>idk{</code> is a free crib, and <code>pdy</code> = the is the other one that opens the rest.</li>
+<li>Guessing one word at a time and checking it against every occurrence is what makes the substitution fall apart; the long words (mathematician, philosopher, cryptanalysis) confirm the mapping.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/first-cryptanalysis/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/first-cryptanalysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/first-cryptanalysis/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/first-cryptanalysis/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/laurel-wreath/"><span class="next-dir">Older solve</span><span class="next-title">Laurel_Wreath</span><span class="next-meta">Crypto · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/multiple-ciphers/"><span class="next-dir">Newer solve</span><span class="next-title">Multiple_Ciphers</span><span class="next-meta">Crypto · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

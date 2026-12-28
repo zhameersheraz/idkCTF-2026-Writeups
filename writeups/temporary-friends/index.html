@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary Friends · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Dynamic connectivity offline: segment tree over time plus rollback DSU. Programming, 400 pts, 101 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/temporary-friends/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Temporary Friends · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Dynamic connectivity offline: segment tree over time plus rollback DSU. Programming, 400 pts, 101 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/temporary-friends/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/temporary-friends.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Temporary Friends · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Dynamic connectivity offline: segment tree over time plus rollback DSU. Programming, 400 pts, 101 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/temporary-friends.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-programming">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-programming">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-programming">Programming</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">101 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 9:30 PM</span>
+      </div>
+      <h1>Temporary Friends</h1>
+      <p class="wu-hook">Dynamic connectivity offline: segment tree over time plus rollback DSU.</p>
+      
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-offline-dynamic-connectivity">2. Offline dynamic connectivity</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-arrays-edge-id-hash-map-segment-tree-insert-lines-7-53">Part 1: arrays, edge-ID hash map, segment-tree insert (lines 7-53)</a></li><li class="toc-h3"><a href="#part-2-rollback-dsu-and-the-dfs-over-time-lines-55-91">Part 2: rollback DSU and the DFS over time (lines 55-91)</a></li><li class="toc-h3"><a href="#part-3-parsing-building-the-tree-in-two-passes-running-the-dfs-lines-93-145">Part 3: parsing, building the tree in two passes, running the DFS (lines 93-145)</a></li><li class="toc-h2"><a href="#4-running-it-in-an-online-compiler">4. Running it in an online compiler</a></li><li class="toc-h2"><a href="#5-testing">5. Testing</a></li><li class="toc-h2"><a href="#6-result">6. Result</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-offline-dynamic-connectivity">2. Offline dynamic connectivity</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-arrays-edge-id-hash-map-segment-tree-insert-lines-7-53">Part 1: arrays, edge-ID hash map, segment-tree insert (lines 7-53)</a></li><li class="toc-h3"><a href="#part-2-rollback-dsu-and-the-dfs-over-time-lines-55-91">Part 2: rollback DSU and the DFS over time (lines 55-91)</a></li><li class="toc-h3"><a href="#part-3-parsing-building-the-tree-in-two-passes-running-the-dfs-lines-93-145">Part 3: parsing, building the tree in two passes, running the DFS (lines 93-145)</a></li><li class="toc-h2"><a href="#4-running-it-in-an-online-compiler">4. Running it in an online compiler</a></li><li class="toc-h2"><a href="#5-testing">5. Testing</a></li><li class="toc-h2"><a href="#6-result">6. Result</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>A social network changes over time. Friendships can be added and removed, and you must answer connectivity queries about the network at the exact moment each query appears.</p>
+<p>The graph is undirected. Parallel edges and self-loops are allowed.</p>
+<p><strong>Input</strong></p>
+<p>The first line contains n q, the number of vertices and operations. Vertices are numbered from 1 through n.</p>
+<p>Each of the next q lines is one of:</p>
+<ul>
+<li><code>+ id u v</code>: Add an undirected edge with identifier id between u and v.</li>
+<li><code>- id</code>: Remove the currently active edge with identifier id.</li>
+<li><code>? u v</code>: Print YES if u and v are connected, otherwise NO.</li>
+<li><code>S u</code>: Print the size of the connected component containing u.</li>
+<li><code>C</code>: Print the current number of connected components.</li>
+</ul>
+<p>An edge ID is unique throughout one test case. Every removal refers to an active edge. Every addition uses an ID that has not appeared before.</p>
+<p><strong>Output</strong></p>
+<p>Print one line for every query operation (?, S, or C), in the same order.</p>
+<p><strong>Constraints</strong></p>
+<ul>
+<li>1 &lt;= n &lt;= 200000</li>
+<li>1 &lt;= q &lt;= 200000</li>
+<li>All vertices are valid.</li>
+</ul>
+</blockquote>
+<p>The sample from the statement:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">5 7
+C
++ e1 1 2
+? 1 2
++ e2 2 3
+S 1
+- e1
+C
+</code></pre></div>
+<p>The sample output given in the statement is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">5
+YES
+3
+4
+</code></pre></div>
+<p>Programming, 400 points, 101 solves, author Zemi. Dialog only (two overlapping screenshots), a browser source editor and a Submit button; the accepted program is the answer.</p>
+<figure class="shot"><img alt="the Temporary Friends dialog, part 1: statement, input and operations" decoding="async" height="925" loading="lazy" src="/assets/temporary-friends/01-challenge.webp" width="742"/></figure>
+<figure class="shot"><img alt="the Temporary Friends dialog, part 2: operations, output, constraints, sample input and output" decoding="async" height="884" loading="lazy" src="/assets/temporary-friends/02-dialog-format.webp" width="730"/></figure>
+
+<h2 id="2-offline-dynamic-connectivity">2. Offline dynamic connectivity</h2>
+<p>A DSU can add edges but not remove them. Here every operation is known in advance, so the whole timeline can be processed offline:</p>
+<ol>
+<li>Every edge <code>id</code> is active on one contiguous interval of operation indices: from its <code>+</code> at time <code>est</code> to its <code>-</code> at time <code>eend</code> (the last active slot is <code>eend = remove_time - 1</code>), or to <code>q - 1</code> if it is never removed.</li>
+<li>Build a segment tree over the time axis <code>[0, q-1]</code>. Insert each edge into the <code>O(log q)</code> nodes whose ranges cover its active interval.</li>
+<li>Run a DFS over the segment tree with a rollback DSU: when entering a node, union all edges stored at that node; at a leaf <code>t</code>, the DSU contains exactly the edges active at time <code>t</code>, so answer the query there; when leaving the node, undo the unions made at that node.</li>
+</ol>
+<p>The rollback DSU has no path compression (that would change many parents at once and be hard to undo). Union by size attaches the smaller root <code>b</code> under the larger root <code>a</code>, records <code>b</code> on a stack, and decrements the component count. Rollback pops the stack in reverse order: <code>par[b] = b</code>, <code>sz[a] -= sz[b]</code>, <code>comps++</code>. Because the stack is LIFO, when a merge is undone every later merge (including merges that moved <code>a</code> under another root) has already been undone, so <code>par[b]</code> is again the <code>a</code> it was attached to.</p>
+<p>Each edge is stored in <code>O(log q)</code> nodes, and each stored edge costs one find pair when its node is entered, so the total work is <code>O((q + e) log q)</code> with <code>e &lt;= q</code>, and memory is <code>O(q log q)</code>.</p>
+<figure class="shot"><img alt="Temporary Friends: edge lifetimes over time, the segment tree over the sample, and the rollback DFS" decoding="async" height="730" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/03-offline.webp" srcset="/assets/temporary-friends/03-offline-720.webp 720w, /assets/temporary-friends/03-offline.webp 1160w" width="1160"/></figure>
+<p>The sample timeline: <code>e1</code> is active at times 1..4 and <code>e2</code> at times 3..6. The tree on <code>[0,6]</code> stores <code>e1</code> at <code>[2,3]</code> and <code>[4,5]</code>, and <code>e2</code> at <code>[4,6]</code> and <code>[3,3]</code>; along the root-to-leaf path for time 4 the DSU sees <code>e1</code> and <code>e2</code>, while at time 0 it sees no edge.</p>
+
+<h2 id="3-the-accepted-code-section-by-section">3. The accepted code, section by section</h2>
+<p>The accepted C++ program is <code>solve/temporary-friends/solve.cpp</code>, 145 lines. Three figures show the whole file with each block highlighted and explained in the matching numbered box.</p>
+<h3 id="part-1-arrays-edge-id-hash-map-segment-tree-insert-lines-7-53">Part 1: arrays, edge-ID hash map, segment-tree insert (lines 7-53)</h3>
+<figure class="shot"><img alt="annotated code, part 1: input arrays, FNV-1a hash map put/get, and ins() for the segment tree" decoding="async" height="981" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/04-code-1.webp" srcset="/assets/temporary-friends/04-code-1-720.webp 720w, /assets/temporary-friends/04-code-1.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Arrays and the edge-ID hash table.</strong> <code>op[i]</code> is the command letter at time <code>i</code>, <code>qa</code>/<code>qb</code> hold query arguments, <code>eu</code>/<code>ev</code> the edge endpoints and <code>est</code>/<code>eend</code> the first and last active time. <code>keys</code>/<code>vals</code> is an open-addressing table (<code>HS = 2^19</code>) mapping an edge ID string to its edge index.</li>
+<li><strong>2. <code>hsh()</code>.</strong> 32-bit FNV-1a: start at <code>2166136261</code>, for every byte do <code>h ^= byte</code> and <code>h *= 16777619</code>.</li>
+<li><strong>3. <code>put(id, e)</code>.</strong> Linear probing to the first empty slot, copy the ID string with <code>malloc</code> + <code>memcpy</code>, store the edge index.</li>
+<li><strong>4. <code>get(id)</code>.</strong> Probe until the key matches (return the edge index) or an empty slot is reached (return -1).</li>
+<li><strong>5. <code>ins()</code>.</strong> Adds edge <code>e</code> to the segment-tree nodes covering <code>[a, b]</code> inside <code>[l, r]</code>. On a fully covered node, <code>mode == 0</code> only counts entries (<code>start[node + 1]++</code>), while <code>mode == 1</code> writes <code>e</code> into <code>ent[fillp[node]++]</code>. The two passes let one flat array hold every node's slice.</li>
+</ul>
+<h3 id="part-2-rollback-dsu-and-the-dfs-over-time-lines-55-91">Part 2: rollback DSU and the DFS over time (lines 55-91)</h3>
+<figure class="shot"><img alt="annotated code, part 2: rollback DSU find, dfs apply, leaf answers, recursion, and rollback" decoding="async" height="791" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/05-code-2.webp" srcset="/assets/temporary-friends/05-code-2-720.webp 720w, /assets/temporary-friends/05-code-2.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Rollback DSU arrays and <code>find</code>.</strong> <code>par</code>, <code>sz</code>, the undo stack <code>stk</code> with pointer <code>sp</code>, and <code>comps</code>. <code>find</code> walks to the root without path compression so every union can be undone.</li>
+<li><strong>2. <code>dfs</code>: apply this node's edges.</strong> For each edge in <code>[start[node], start[node+1])</code>, find both endpoints; if different, union by size (smaller root <code>b</code> under <code>a</code>), <code>comps--</code>, and push <code>b</code> on the stack.</li>
+<li><strong>3. Leaf: answer the query.</strong> <code>?</code> prints YES or NO from the two roots, <code>S</code> prints <code>sz[find(u)]</code>, <code>C</code> prints <code>comps</code>; mutation positions print nothing.</li>
+<li><strong>4. Recurse.</strong> Left child <code>[l, m]</code>, right child <code>[m+1, r]</code>.</li>
+<li><strong>5. Rollback.</strong> Pop every merge recorded at this node: <code>par[b] = b</code>, <code>sz[a] -= sz[b]</code>, <code>comps++</code>, restoring the exact DSU state from before the node.</li>
+</ul>
+<h3 id="part-3-parsing-building-the-tree-in-two-passes-running-the-dfs-lines-93-145">Part 3: parsing, building the tree in two passes, running the DFS (lines 93-145)</h3>
+<figure class="shot"><img alt="annotated code, part 3: parse operations, count and fill the segment tree, initialise the DSU and run dfs" decoding="async" height="1095" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/06-code-3.webp" srcset="/assets/temporary-friends/06-code-3-720.webp 720w, /assets/temporary-friends/06-code-3.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Allocate arrays; read n and q.</strong> One <code>calloc</code> per array of <code>q + 1</code> entries.</li>
+<li><strong>2. Parse the q operations.</strong> <code>+ id u v</code> creates edge <code>ne</code> with <code>est = i</code>, <code>eend = -1</code>, and <code>put(id, ne)</code>; <code>- id</code> looks the ID up and closes the interval at <code>eend = i - 1</code>; <code>?</code> and <code>S</code> store their arguments; <code>C</code> needs none.</li>
+<li><strong>3. First pass: count entries per node.</strong> <code>nodes = 4q + 4</code>; every edge with interval <code>[est, eend]</code> (or <code>[est, q-1]</code> when never removed) calls <code>ins</code> in mode 0. A prefix sum turns the counts into <code>start[]</code> offsets; <code>ent</code> is allocated and <code>fillp[]</code> is set to each node's slice start.</li>
+<li><strong>4. Second pass: fill <code>ent[]</code>.</strong> The same <code>ins</code> in mode 1 writes each edge index into its nodes' slices.</li>
+<li><strong>5. Initialise the DSU and run <code>dfs</code>.</strong> <code>par[i] = i</code>, <code>sz[i] = 1</code>, <code>comps = n</code>, then <code>dfs(1, 0, q-1)</code> answers every query in time order.</li>
+</ul>
+
+<h2 id="4-running-it-in-an-online-compiler">4. Running it in an online compiler</h2>
+<p>The accepted source was run in Try It Online (tio.run, C++ gcc) with the sample input; the output is <code>5</code>, <code>YES</code>, <code>3</code>, <code>4</code>, exactly the sample output:</p>
+<figure class="shot"><img alt="Try It Online: the accepted C++ source, the sample stdin and the sample stdout" decoding="async" height="1056" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/07-online-compiler.webp" srcset="/assets/temporary-friends/07-online-compiler-720.webp 720w, /assets/temporary-friends/07-online-compiler.webp 1440w" width="1440"/></figure>
+<p>The sample by hand: <code>C</code> starts at 5 components; <code>+ e1 1 2</code> joins 1 and 2 so <code>? 1 2</code> is YES; <code>+ e2 2 3</code> makes <code>{1,2,3}</code> so <code>S 1</code> is 3; <code>- e1</code> leaves only <code>2-3</code>, so the components are <code>{1}</code>, <code>{2,3}</code>, <code>{4}</code>, <code>{5}</code> and <code>C</code> prints 4.</p>
+
+<h2 id="5-testing">5. Testing</h2>
+<p>The test script <code>solve/temporary-friends/run_tests.py</code> (which runs <code>work/temporary-friends/scr/test_solve.py</code>) compiles and runs the accepted source through the Compiler Explorer (godbolt.org) API with <code>g++ 13.2 -O2</code> and compares the output with a naive Python simulation that rebuilds a DSU from the active edges on every query:</p>
+<ul>
+<li>the sample;</li>
+<li>eight edge cases: self-loop only, parallel edges where removing one keeps the vertices connected, removing a bridge splits the component, add/remove/add with a new ID, <code>n = 1</code>, a 24-character edge ID, a component that grows then shrinks, disconnected vertices with <code>C</code> before and after;</li>
+<li>60 random traces (<code>n &lt;= 8</code>, <code>q &lt;= 40</code>);</li>
+<li>a medium case <code>n = 300</code>, <code>q = 3000</code>, fully compared with the naive simulation;</li>
+<li>a large case <code>n = 200000</code>, <code>q = 172283</code> (random adds, removes and queries): 243 ms of execution time, 2407 query lines, and the final <code>C</code> equals the component count of the remaining active edges computed independently in Python.</li>
+</ul>
+<p>The full test output from the last run is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">Temporary Friends - tests (Compiler Explorer API, g++ 13.2 -O2)
+solver : solve/temporary-friends/solve.cpp
+sample : expected 5,YES,3,4 -&gt; OK
+edge   : self loop only                                 OK
+edge   : parallel edges: removing one keeps them connected OK
+edge   : removing a bridge splits the component         OK
+edge   : add, remove, add again with a new id           OK
+edge   : n = 1                                          OK
+edge   : 24-character edge id                           OK
+edge   : component grows then shrinks                   OK
+edge   : disconnected vertices, C before and after      OK
+stress : 60 random traces (n &lt;= 8, q &lt;= 40) vs naive DSU rebuild: all OK
+medium : n=300, q=3000 vs naive DSU rebuild: OK (735 output lines, 3.3 s round trip)
+large  : n=200000, q=172283, 2407 query lines, 9.0 s round trip, exec 243 ms, final C=191240 vs 191240: OK
+total time 41 s; RESULT: sample, 8 edge cases, 60 random + 1 medium + 1 large test all passed
+</code></pre></div>
+
+<h2 id="6-result">6. Result</h2>
+<p>The source was submitted through the challenge form and accepted. Solver: <code>solve/temporary-friends/solve.cpp</code>. Test scripts, capture scripts and figure sources are in <code>work/temporary-friends/</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>Dynamic connectivity is hard online, but offline it becomes easy: every edge is active on one interval <code>[est, eend]</code>, and a segment tree over time plus a rollback DSU answers every query in <code>O((q + e) log q)</code>.</li>
+<li>The rollback DSU must skip path compression; union by size plus a stack of attached roots is enough, and LIFO order makes the undo exact.</li>
+<li>Building the per-node edge lists in a flat array needs two passes (count, prefix sums, fill), which avoids <code>vector</code> overhead and keeps memory at <code>O(q log q)</code> ints.</li>
+<li>Closing an interval at <code>i - 1</code> (not <code>i</code>) is what makes the edge inactive at the removal slot itself; edges never removed stay active through <code>q - 1</code>.</li>
+<li>Edge IDs are strings, so an open-addressing FNV-1a table (<code>HS = 2^19</code>) maps them to edge indices in expected <code>O(1)</code>.</li>
+<li>Self-loops and parallel edges need no special handling: a self-loop's find pair is equal (no union), and parallel edges are separate indices that union or do nothing.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/temporary-friends" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 files</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/temporary-friends/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/temporary-friends/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="programming" href="/writeups/garbage-day/"><span class="next-dir">Older solve</span><span class="next-title">Garbage Day</span><span class="next-meta">Programming · 300 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/ocean-source-intelligence/"><span class="next-dir">Newer solve</span><span class="next-title">Ocean Source Intelligence</span><span class="next-meta">OSINT · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

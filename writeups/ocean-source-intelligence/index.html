@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Source Intelligence · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="The grayscale photo is Dean&#x27;s Blue Hole on Long Island. OSINT, 300 pts, 187 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/ocean-source-intelligence/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Ocean Source Intelligence · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="The grayscale photo is Dean&#x27;s Blue Hole on Long Island. OSINT, 300 pts, 187 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/ocean-source-intelligence/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/ocean-source-intelligence.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ocean Source Intelligence · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="The grayscale photo is Dean&#x27;s Blue Hole on Long Island. OSINT, 300 pts, 187 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/ocean-source-intelligence.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-osint">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-osint">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-osint">OSINT</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">187 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 9:47 PM</span>
+      </div>
+      <h1>Ocean Source Intelligence</h1>
+      <p class="wu-hook">The grayscale photo is Dean&#x27;s Blue Hole on Long Island.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{Deans_Blue_Hole}</code>
+    <button class="copy-btn" type="button" data-copy="idk{Deans_Blue_Hole}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-handout">2. Reading the handout</a></li><li class="toc-h2"><a href="#3-the-wrong-turns">3. The wrong turns</a></li><li class="toc-h2"><a href="#4-the-right-pivot-reverse-image-search-by-url">4. The right pivot: reverse image search by URL</a></li><li class="toc-h2"><a href="#5-confirming-on-google-maps-and-wikipedia">5. Confirming on Google Maps and Wikipedia</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-handout">2. Reading the handout</a></li><li class="toc-h2"><a href="#3-the-wrong-turns">3. The wrong turns</a></li><li class="toc-h2"><a href="#4-the-right-pivot-reverse-image-search-by-url">4. The right pivot: reverse image search by URL</a></li><li class="toc-h2"><a href="#5-confirming-on-google-maps-and-wikipedia">5. Confirming on Google Maps and Wikipedia</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>While touring the Caribbean, I couldn't resist taking a picture of the beautiful waters! Could you identify the natural tourist attraction I was visiting?</p>
+<p>flag format idk{attraction_name}</p>
+</blockquote>
+<p>OSINT, 300 points, 187 solves, author blzzxrd. The handout is <code>chall.png</code>, a 1468x567 PNG with no EXIF, no PNG text chunks and no useful alpha channel.</p>
+<figure class="shot"><img alt="the Ocean Source Intelligence challenge dialog" decoding="async" height="456" loading="lazy" src="/assets/ocean-source-intelligence/01-challenge.webp" width="450"/></figure>
+<p>The image is grayscale: the red, green and blue channels are identical for every pixel, and alpha is constant at 255. There are 223 distinct gray levels, so it is a grayscale conversion of a colour photo.</p>
+
+<h2 id="2-reading-the-handout">2. Reading the handout</h2>
+<figure class="shot"><img alt="the handout image" decoding="async" height="567" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/02-handout.webp" srcset="/assets/ocean-source-intelligence/02-handout-720.webp 720w, /assets/ocean-source-intelligence/02-handout.webp 1468w" width="1468"/></figure>
+<p>At first glance the scene looks like a wide tidal channel or lagoon under a heavy overcast sky. A dark, scrub-covered rocky rim runs along the left. A broad pale sand or cove floor sweeps across the right foreground. A small white centre-console boat sits in the dark water near the left rim. The water in the middle is much darker than the pale shallows on the right, and a low, flat headland runs along the horizon.</p>
+<p>The monochrome filter removed the colour cue that would have made this obvious. In colour the dark water is the deep blue hole, the pale area on the right is the shallow turquoise cove and beach, and the dark rim on the left is the limestone edge of the sinkhole. The "white boat" is a small dive boat sitting at the rim of the hole. The description's "touring the Caribbean" was accurate: this is Long Island in The Bahamas.</p>
+
+<h2 id="3-the-wrong-turns">3. The wrong turns</h2>
+<p>The grayscale image is a strong lookalike for other tidal channels and sandbars. Several plausible candidates were checked and rejected by the platform:</p>
+<ul>
+<li>Curaçao: Boka Ascension and Playa Charomba, which have the same arid limestone, scrub, murky water and overcast weather. The iStock photo of Park Ascencion with Playa Charomba bay was the first visual match.</li>
+<li>Exuma, The Bahamas: Shroud Cay and the Washing Machine, The Cut / Lazy River Beach, and Moriah Harbour Cay National Park. These have the same white sandbars, rocky ironshore, casuarina trees and white skiffs.</li>
+</ul>
+<p>Those names were all wrong. The lesson is that the grayscale conversion made a blue hole look like a tidal channel, and visual similarity alone was not enough.</p>
+
+<h2 id="4-the-right-pivot-reverse-image-search-by-url">4. The right pivot: reverse image search by URL</h2>
+<p>The key step was a reverse image search on a short public URL for the handout. Yandex by URL returned Dean's Blue Hole on Long Island, The Bahamas. The same search is what the OSINT kit's URL-based workflow is for.</p>
+<p>One tool gotcha mattered here: a long signed image URL (about 1060 characters) made the fetch step fail silently, so every reverse-search call returned nothing. A short public image URL (about 90 characters, for example the CTFd file URL) worked. Shorten the image URL before reverse-searching.</p>
+
+<h2 id="5-confirming-on-google-maps-and-wikipedia">5. Confirming on Google Maps and Wikipedia</h2>
+<p>Google Maps lists the place as <strong>Dean's Blue Hole</strong>, rated 4.7 from 338 reviews and categorised as a <strong>Tourist attraction</strong>. Its description reads: "Plunging 202 m., the world's second-deepest saltwater blue hole is a popular spot for free-diving." The address is 4X4R+GGH, Clarence Town, Bahamas.</p>
+<figure class="shot"><img alt="Google Maps listing for Dean's Blue Hole" decoding="async" height="1000" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp" srcset="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole-720.webp 720w, /assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp 1400w" width="1400"/></figure>
+<p>The Google Maps photo gallery has a photo that matches the handout almost exactly: the dark limestone rim on the left, the white dive boat floating in the dark blue hole, the pale shallow cove and beach sweeping right, the low headland on the horizon, and an overcast sky.</p>
+<figure class="shot"><img alt="Google Maps photo of Dean's Blue Hole with the white dive boat" decoding="async" height="480" loading="lazy" src="/assets/ocean-source-intelligence/17-google-maps-deans-blue-hole-photo.webp" width="640"/></figure>
+<p>Putting the handout above that colour photo shows the same geometry.</p>
+<figure class="shot"><img alt="challenge image above, Google Maps Dean's Blue Hole photo below" decoding="async" height="873" loading="lazy" src="/assets/ocean-source-intelligence/18-compare-deans-blue-hole-gmaps.webp" width="760"/></figure>
+<p>The Wikipedia image of Dean's Blue Hole shows the same cove from the cliff edge: limestone wall on the left, pale beach curving around the right, low headland across the water.</p>
+<figure class="shot"><img alt="Wikipedia image of Dean's Blue Hole" decoding="async" height="633" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole.webp" srcset="/assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole-720.webp 720w, /assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="challenge image above, Wikipedia Dean's Blue Hole image below" decoding="async" height="603" loading="lazy" src="/assets/ocean-source-intelligence/20-compare-deans-blue-hole-wikipedia.webp" width="760"/></figure>
+<p>The reference pages agree on the location and depth:</p>
+<ul>
+<li>Wikipedia, Dean's Blue Hole, coordinates 23°06′23″N 75°00′31″W, Clarence Town, Long Island: https://en.wikipedia.org/wiki/Dean's_Blue_Hole</li>
+<li>Mapcarta, "blue hole in a bay west of Clarence Town", 202 m: https://mapcarta.com/N821908154</li>
+<li>Atlas Obscura, "663 feet (202 m) in a bay west of Clarence Town": https://www.atlasobscura.com/places/deans-blue-hole</li>
+<li>Official dive site and "How to Find": https://www.deansbluehole.com/about-us</li>
+<li>Scuba dive guide, closest inlet Clarence Town Bay: https://scubadiveit.com/explore-dives/deans-blue-hole</li>
+<li>FindTourGuide, typed Natural Scenery: https://www.findtourguide.com/destinations/bahamas/long-island-7247/dean's-blue-hole-7283</li>
+<li>Google Maps: https://www.google.com/maps/@23.10639,-75.00861,15z</li>
+</ul>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>Google Maps and the attraction listings call it "Dean's Blue Hole". The flag format <code>idk{attraction_name}</code> means the apostrophe is dropped and the spaces become underscores, keeping the capitals:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{Deans_Blue_Hole}</code>
+<button class="copy-btn" data-copy="idk{Deans_Blue_Hole}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>Not <code>idk{Dean's Blue Hole}</code> and not <code>idk{Deans Blue Hole}</code>. The exact string is <code>idk{Deans_Blue_Hole}</code>.</p>
+<p class="file-note">No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The grayscale filter removed the turquoise water that makes a blue hole recognisable. In black and white, a blue hole in a shallow cove can look exactly like a tidal channel with a sandbar.</li>
+<li>Reverse image search by URL worked once the URL was short. A 1060-character signed URL made the fetch step fail silently; a short public URL fixed it.</li>
+<li>The Google Maps listing name is the flag source. "Dean's Blue Hole" becomes <code>Deans_Blue_Hole</code>: apostrophe dropped, spaces to underscores, capitals kept.</li>
+<li>The Google Maps photo of the white dive boat in the blue hole was the decisive visual match. The cliff rim, boat, pale cove beach and low headland line up with the handout.</li>
+<li>Several plausible lookalikes in Curaçao and Exuma were wrong. A rejected flag rules out the whole candidate, and the next step should be a new search method, not another spelling of the same theory.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/ocean-source-intelligence" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 file</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/ocean-source-intelligence/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/ocean-source-intelligence/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="programming" href="/writeups/temporary-friends/"><span class="next-dir">Older solve</span><span class="next-title">Temporary Friends</span><span class="next-meta">Programming · 400 pts</span></a><a class="next-card is-next" data-cat="programming" href="/writeups/nighttime-shift/"><span class="next-dir">Newer solve</span><span class="next-title">Nighttime Shift</span><span class="next-meta">Programming · 500 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

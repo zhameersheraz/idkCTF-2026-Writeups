@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String Surgery · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="An implicit FHQ treap with lazy reverse for 200,000 operations. Programming, 300 pts, 116 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/string-surgery/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="String Surgery · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="An implicit FHQ treap with lazy reverse for 200,000 operations. Programming, 300 pts, 116 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/string-surgery/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/string-surgery.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="String Surgery · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="An implicit FHQ treap with lazy reverse for 200,000 operations. Programming, 300 pts, 116 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/string-surgery.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-programming">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-programming">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-programming">Programming</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">116 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 8:38 PM</span>
+      </div>
+      <h1>String Surgery</h1>
+      <p class="wu-hook">An implicit FHQ treap with lazy reverse for 200,000 operations.</p>
+      
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-why-an-implicit-treap">2. Why an implicit treap</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-node-arrays-lazy-reverse-split-and-merge-lines-1-88">Part 1: node arrays, lazy reverse, split and merge (lines 1-88)</a></li><li class="toc-h3"><a href="#part-2-building-the-treap-and-the-five-operations-lines-90-144">Part 2: building the treap and the five operations (lines 90-144)</a></li><li class="toc-h2"><a href="#4-running-it-in-an-online-compiler">4. Running it in an online compiler</a></li><li class="toc-h2"><a href="#5-testing">5. Testing</a></li><li class="toc-h2"><a href="#6-result">6. Result</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-why-an-implicit-treap">2. Why an implicit treap</a></li><li class="toc-h2"><a href="#3-the-accepted-code-section-by-section">3. The accepted code, section by section</a></li><li class="toc-h3"><a href="#part-1-node-arrays-lazy-reverse-split-and-merge-lines-1-88">Part 1: node arrays, lazy reverse, split and merge (lines 1-88)</a></li><li class="toc-h3"><a href="#part-2-building-the-treap-and-the-five-operations-lines-90-144">Part 2: building the treap and the five operations (lines 90-144)</a></li><li class="toc-h2"><a href="#4-running-it-in-an-online-compiler">4. Running it in an online compiler</a></li><li class="toc-h2"><a href="#5-testing">5. Testing</a></li><li class="toc-h2"><a href="#6-result">6. Result</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>You are given a mutable sequence of integers. Process a stream of range operations and answer the requested queries.</p>
+<p>All positions are 1-indexed, and range endpoints are inclusive.</p>
+<p><strong>Input</strong></p>
+<p>The first line contains n q.</p>
+<p>The second line contains n integers, the initial sequence.</p>
+<p>The next q lines contain one operation each:</p>
+<ul>
+<li>R l r: Reverse the subarray from l through r.</li>
+<li>C l r k: Rotate the subarray from l through r to the right by k positions. k may be larger than the subarray length.</li>
+<li>M l r p: Remove the subarray from l through r, then insert it before position p in the shortened sequence. After removal, valid p is from 1 through the shortened sequence length plus one.</li>
+<li>S l r: Print the sum of the subarray from l through r.</li>
+<li>G i: Print the value at position i.</li>
+</ul>
+<p><strong>Output</strong></p>
+<p>Print one line for each S or G operation, in order. Mutation operations (R, C, M) produce no output.</p>
+<p><strong>Constraints</strong></p>
+<p>1 &lt;= n &lt;= 200000, 1 &lt;= q &lt;= 200000, -1000000000 &lt;= a[i] &lt;= 1000000000, 0 &lt;= k &lt;= 1000000000000000000. All operation indices are valid.</p>
+</blockquote>
+<p>The sample from the statement:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">5 6
+1 2 3 4 5
+S 1 5
+R 2 4
+G 2
+C 1 5 2
+S 2 4
+G 1
+</code></pre></div>
+<p>The sample output given in the statement is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">15
+4
+10
+2
+</code></pre></div>
+<p>Programming, 300 points, 116 solves, author Zemi. Like the other programming challenges there is no handout: the dialog is a statement plus a browser source editor and a Submit button, judged against hidden tests, so the accepted program is the answer.</p>
+<figure class="shot"><img alt="the String Surgery dialog, part 1: statement, input format and the five operations" decoding="async" height="920" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/01-challenge.webp" srcset="/assets/string-surgery/01-challenge-720.webp 720w, /assets/string-surgery/01-challenge.webp 973w" width="973"/></figure>
+<figure class="shot"><img alt="the String Surgery dialog, part 2: constraints, sample input and output, source editor" decoding="async" height="940" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/02-dialog-format.webp" srcset="/assets/string-surgery/02-dialog-format-720.webp 720w, /assets/string-surgery/02-dialog-format.webp 1000w" width="1000"/></figure>
+
+<h2 id="2-why-an-implicit-treap">2. Why an implicit treap</h2>
+<p>With <code>n</code> and <code>q</code> up to 200000, moving or reversing slices of a plain array costs <code>O(n)</code> per operation, so the worst case is <code>O(nq) = 4 * 10^10</code> element moves. The sequence needs a balanced binary tree where the position of an element is its in-order rank.</p>
+<p>An implicit treap (the FHQ treap used here) stores one sequence element per node and nothing else as a key: the in-order traversal of the tree is the sequence itself. Each node carries:</p>
+<ul>
+<li><code>Lc</code>, <code>Rc</code>: left and right child (0 = null);</li>
+<li><code>sz</code>: subtree size, so the number of elements before a node is the size of its left subtree;</li>
+<li><code>sm</code>: subtree sum, for the <code>S</code> queries;</li>
+<li><code>pr</code>: a random priority; the heap property (parent priority &gt; child priority) keeps the expected height <code>O(log n)</code>;</li>
+<li><code>rv</code>: a lazy reverse flag.</li>
+</ul>
+<p>Only two structural operations are needed:</p>
+<ul>
+<li><code>split(t, k)</code> cuts the treap <code>t</code> into the first <code>k</code> in-order elements <code>a</code> and the rest <code>b</code>, in <code>O(log n)</code> expected time;</li>
+<li><code>merge(a, b)</code> glues two treaps back together when every element of <code>a</code> precedes every element of <code>b</code>, again in <code>O(log n)</code>.</li>
+</ul>
+<p>Reversing a range is lazy: <code>app(t)</code> swaps the two children of <code>t</code> and toggles <code>rv[t]</code> in <code>O(1)</code>; <code>push(t)</code> propagates the pending flag to the children just before the code descends into them. Every one of the five operations becomes a short sequence of splits, merges and (for <code>R</code>) one <code>app</code>:</p>
+<figure class="shot"><img alt="implicit treap: in-order sequence, split and merge, lazy reverse, and how the five operations map to them" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/03-treap.webp" srcset="/assets/string-surgery/03-treap-720.webp 720w, /assets/string-surgery/03-treap.webp 1160w" width="1160"/></figure>
+
+<h2 id="3-the-accepted-code-section-by-section">3. The accepted code, section by section</h2>
+<p>The accepted C++ program is <code>solve/string-surgery/solve.cpp</code>, 144 lines. The two figures below show the whole file with each block highlighted in a different colour and explained in the matching numbered box.</p>
+<h3 id="part-1-node-arrays-lazy-reverse-split-and-merge-lines-1-88">Part 1: node arrays, lazy reverse, split and merge (lines 1-88)</h3>
+<figure class="shot"><img alt="annotated code, part 1: the node arrays, xorshift32, upd/app/push, split, merge and fast input" decoding="async" height="1760" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/04-code-1.webp" srcset="/assets/string-surgery/04-code-1-720.webp 720w, /assets/string-surgery/04-code-1.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Header and capacity.</strong> <code>N = 200005</code> gives room for <code>n &lt;= 200000</code> nodes plus index 0, which is the null pointer of the treap.</li>
+<li><strong>2. Node arrays and RNG state.</strong> All per-node data lives in flat global arrays indexed by node id: children, size, reverse flag, priority, value and sum. <code>rng</code> is the state of a xorshift32 generator seeded with a fixed constant, so the priorities are reproducible.</li>
+<li><strong>3. <code>nxt()</code>.</strong> Three shifts and xors (<code>&lt;&lt; 13</code>, <code>&gt;&gt; 17</code>, <code>&lt;&lt; 5</code>) produce the next pseudo-random 32-bit priority for a new node.</li>
+<li><strong>4. <code>upd(t)</code>.</strong> Pulls the aggregates from the two children: <code>sz = sz[left] + sz[right] + 1</code>, <code>sm = sm[left] + sm[right] + val</code>.</li>
+<li><strong>5. <code>app(t)</code>.</strong> Applies a lazy reverse to a whole subtree in O(1): swap <code>Lc[t]</code> and <code>Rc[t]</code>, toggle <code>rv[t]</code>. Nothing below is visited.</li>
+<li><strong>6. <code>push(t)</code>.</strong> If <code>rv[t]</code> is set, apply the same flip to both children with <code>app</code> and clear the flag. Called before any descent so the children are always in the right order.</li>
+<li><strong>7. <code>split(t, k)</code>.</strong> Splits into the first <code>k</code> elements (<code>a</code>) and the rest (<code>b</code>). After <code>push(t)</code> it compares <code>k</code> with the size of the left subtree: if the left side already has <code>k</code> or more nodes, <code>t</code> belongs to <code>b</code> and the split continues into the left child; otherwise <code>t</code> belongs to <code>a</code> and the split continues into the right child with <code>k - sz[left] - 1</code>. <code>upd(t)</code> repairs size and sum on the way back.</li>
+<li><strong>8. <code>merge(a, b)</code>.</strong> Every element of <code>a</code> precedes every element of <code>b</code>. The root is the node with the larger priority: push it, merge its inner child with the other treap, <code>upd</code> and return. Equal priorities go to <code>b</code>, which is harmless.</li>
+<li><strong>9. <code>gc()</code> and <code>rd()</code>.</strong> Fast input: <code>getchar_unlocked()</code> plus a hand-written integer parser that skips non-digits, handles the minus sign and accumulates <code>x = x * 10 + digit</code>. It returns <code>long long</code> because <code>k</code> can be as large as <code>10^18</code>.</li>
+</ul>
+<h3 id="part-2-building-the-treap-and-the-five-operations-lines-90-144">Part 2: building the treap and the five operations (lines 90-144)</h3>
+<figure class="shot"><img alt="annotated code, part 2: building the initial treap, opcode dispatch, and R, C, M, S, G" decoding="async" height="1133" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/05-code-2.webp" srcset="/assets/string-surgery/05-code-2-720.webp 720w, /assets/string-surgery/05-code-2.webp 1200w" width="1200"/></figure>
+<ul>
+<li><strong>1. Building the initial treap.</strong> After reading <code>n</code> and <code>q</code>, node <code>i</code> gets the value <code>a[i]</code>, a random priority, <code>sz = 1</code> and <code>sm = val[i]</code>. <code>root = merge(root, i)</code> appends node <code>i</code> at the right end, so after the loop the in-order traversal is exactly the input sequence.</li>
+<li><strong>2. Query loop.</strong> For each of the <code>q</code> lines the code skips to the command letter and declares <code>a, b, d, e</code>, the four pieces every split produces.</li>
+<li><strong>3. <code>R l r</code>.</strong> Split off <code>[1..l-1]</code> and then <code>[l..r]</code>; <code>app(b)</code> marks the range reversed; two merges put <code>a</code>, <code>b</code>, <code>d</code> back together.</li>
+<li><strong>4. <code>C l r k</code>.</strong> <code>kk = k % len</code> (k can be 10^18, and rotating by <code>len</code> is a no-op). After isolating the range, split it at <code>len - kk</code> into <code>A</code> (first part) and <code>B</code> (last <code>kk</code> elements); <code>b = merge(B, A)</code> swaps the two blocks, which is a right rotation by <code>kk</code>.</li>
+<li><strong>5. <code>M l r p</code>.</strong> Cut <code>[l..r]</code> out into <code>b</code> and merge the rest (<code>a + d</code>). Split the shortened rest at <code>p - 1</code> into <code>a</code> and <code>e</code>, then <code>root = merge(merge(a, b), e)</code> inserts the piece right before position <code>p</code>.</li>
+<li><strong>6. <code>S l r</code>.</strong> Split out <code>[l..r]</code> and print <code>sm[b]</code>, the subtree sum maintained by <code>upd</code>; merge everything back. The sequence is not changed.</li>
+<li><strong>7. <code>G i</code>.</strong> Split out the single element at position <code>i</code> and print <code>val[b]</code>, then merge back.</li>
+</ul>
+<p>Two details that are easy to miss in the code:</p>
+<ul>
+<li><code>split(b, len, &amp;b, &amp;d)</code> passes <code>b</code> as the input treap and <code>&amp;b</code> as an output pointer. This is safe because the parameter <code>t</code> is passed by value and copied before <code>*a</code> or <code>*b</code> is written.</li>
+<li><code>printf("%lld\n", ...)</code> is required for the 64-bit sums: a range of 200000 values near <code>10^9</code> sums to about <code>2 * 10^14</code>, far past 32-bit.</li>
+</ul>
+
+<h2 id="4-running-it-in-an-online-compiler">4. Running it in an online compiler</h2>
+<p>There is no local C++ compiler on this machine, so the accepted source was compiled and executed in Try It Online (tio.run, C++ gcc) with the sample input as stdin. The output is <code>15</code>, <code>4</code>, <code>10</code>, <code>2</code>, exactly the sample output:</p>
+<figure class="shot"><img alt="Try It Online: the accepted C++ source, the sample stdin and the sample stdout 15 4 10 2" decoding="async" height="1056" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/06-online-compiler.webp" srcset="/assets/string-surgery/06-online-compiler-720.webp 720w, /assets/string-surgery/06-online-compiler.webp 1440w" width="1440"/></figure>
+<p>The sample by hand: the sequence starts as <code>[1,2,3,4,5]</code>. <code>S 1 5</code> prints 15. <code>R 2 4</code> gives <code>[1,4,3,2,5]</code>, so <code>G 2</code> prints 4. <code>C 1 5 2</code> rotates right by two: <code>[2,5,1,4,3]</code>, so <code>S 2 4</code> prints <code>5 + 1 + 4 = 10</code> and <code>G 1</code> prints 2.</p>
+
+<h2 id="5-testing">5. Testing</h2>
+<p>The test script <code>solve/string-surgery/run_tests.py</code> (which runs <code>work/string-surgery/scr/test_solve.py</code>) compiles and runs the accepted source through the Compiler Explorer (godbolt.org) API with <code>g++ 13.2 -O2</code>, and compares the output with a naive Python list simulation:</p>
+<ul>
+<li>the sample;</li>
+<li>ten edge cases: single element (<code>R</code>, <code>G</code>, <code>C</code> by <code>10^18</code>), rotate by 0, by <code>len</code> and by 1, move to front, to the end and onto itself, moving a single element, reverse then rotate, negative values with large sums;</li>
+<li>60 random cases (<code>n &lt;= 10</code>, <code>q &lt;= 25</code>, <code>k</code> up to <code>10^18</code>);</li>
+<li>a medium case <code>n = q = 3000</code> fully compared with the naive simulation (1119 output lines);</li>
+<li>a large case <code>n = q = 200000</code> (stdin 6.8 MB): compile and run took 7.2 s round trip with 768 ms of execution time, and the final <code>S 1 n</code> equals the sum of the initial array, since mutations never change the multiset.</li>
+</ul>
+<p>The full test output from the last run is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">String Surgery - tests (Compiler Explorer API, g++ 13.2 -O2)
+sample : expected 15,4,10,2, got 15,4,10,2  OK
+edge   : single element, R and G                    OK
+edge   : single element, C by 10^18                 OK
+edge   : rotate by 0 and by len                     OK
+edge   : rotate right by 1 == move last to front    OK
+edge   : move range to front                        OK
+edge   : move range to the end                      OK
+edge   : move range onto itself                     OK
+edge   : move single element                        OK
+edge   : reverse then rotate                        OK
+edge   : negative values and big sums               OK
+stress : 60 random cases (n &lt;= 10, q &lt;= 25, k up to 1e18) vs naive Python simulation: all OK
+medium : n=3000, q=3000 vs naive simulation: OK (1119 output lines, compile+run 2.5 s)
+large  : n=200000, q=200001 (501 output lines), stdin 6.8 MB, 7.2 s round trip, exec 768 ms
+invariant: final S 1 n = 508959733606, sum of the initial array = 508959733606  OK
+total time 37 s; RESULT: sample, 10 edge cases, 60 random + 1 medium + 1 large test all passed
+</code></pre></div>
+
+<h2 id="6-result">6. Result</h2>
+<p>The source was submitted through the challenge form and accepted. Solver: <code>solve/string-surgery/solve.cpp</code>. Test scripts, capture scripts and figures source are in <code>work/string-surgery/</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>An implicit treap stores a sequence in its in-order traversal: there is no explicit key, the position of a node is the size of its left subtree. <code>split</code> and <code>merge</code> are the only structural operations, and every one of <code>R</code>, <code>C</code>, <code>M</code>, <code>S</code>, <code>G</code> is two to four of them.</li>
+<li>Lazy reverse is what keeps <code>R</code> at <code>O(log n)</code>: <code>app</code> swaps two children and flips a bit, <code>push</code> forwards the flip only when the code actually walks into a child.</li>
+<li><code>C</code> is just a split and a swap: split the range at <code>len - kk</code> and merge the two pieces in the opposite order. Taking <code>k % len</code> first is essential because <code>k</code> goes up to <code>10^18</code>.</li>
+<li><code>M</code> reads naturally as "cut, merge the rest, split the rest at <code>p - 1</code>, insert": the position <code>p</code> is defined on the shortened sequence, which is exactly <code>merge(a, d)</code>.</li>
+<li>Use <code>long long</code> for values and sums (<code>2 * 10^14</code> possible), and <code>%lld</code> in <code>printf</code>; node indices and sizes fit in <code>int</code>.</li>
+<li>Recursion depth is expected <code>O(log n)</code> because priorities are random; a xorshift32 generator is enough to produce them without any library.</li>
+<li>Programming challenges do not need a Kali terminal: the accepted code, an online compiler run with stdin/stdout, and highlighted code walkthroughs explain the solution much more directly.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/string-surgery" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 files</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/string-surgery/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/string-surgery/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="programming" href="/writeups/dead-reckoning/"><span class="next-dir">Older solve</span><span class="next-title">Dead Reckoning</span><span class="next-meta">Programming · 200 pts</span></a><a class="next-card is-next" data-cat="programming" href="/writeups/garbage-day/"><span class="next-dir">Newer solve</span><span class="next-title">Garbage Day</span><span class="next-meta">Programming · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

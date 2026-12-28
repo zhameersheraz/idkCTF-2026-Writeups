@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash Puzzles 4 · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Nine leaves and one Merkle root; one of 9! orderings fits. Hash Puzzles, 400 pts, 101 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-4/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Hash Puzzles 4 · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Nine leaves and one Merkle root; one of 9! orderings fits. Hash Puzzles, 400 pts, 101 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-4/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hash Puzzles 4 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Nine leaves and one Merkle root; one of 9! orderings fits. Hash Puzzles, 400 pts, 101 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-4.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-hash-puzzles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-hash-puzzles">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-hash-puzzles">Hash Puzzles</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">101 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 4:39 PM</span>
+      </div>
+      <h1>Hash Puzzles 4</h1>
+      <p class="wu-hook">Nine leaves and one Merkle root; one of 9! orderings fits.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>7,2,8,0,5,1,6,3,4</code>
+    <button class="copy-btn" type="button" data-copy="7,2,8,0,5,1,6,3,4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-rules">2. Reading the rules</a></li><li class="toc-h2"><a href="#3-the-recovered-tree">3. The recovered tree</a></li><li class="toc-h2"><a href="#4-the-search">4. The search</a></li><li class="toc-h2"><a href="#5-verification">5. Verification</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-rules">2. Reading the rules</a></li><li class="toc-h2"><a href="#3-the-recovered-tree">3. The recovered tree</a></li><li class="toc-h2"><a href="#4-the-search">4. The search</a></li><li class="toc-h2"><a href="#5-verification">5. Verification</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Nine leaves. One root. The order matters.</p>
+<p>You're given nine pieces of data and the SHA-256 Merkle root produced from a secret ordering of those pieces. Reconstruct the original ordering.</p>
+</blockquote>
+<p>The nine leaves, with their indices:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">0: ember    1: cobalt   2: delta    3: quartz   4: orbit
+5: willow   6: raven    7: atlas    8: pixel
+</code></pre></div>
+<p>The hashing rules from the dialog:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">leaf hash     = SHA256(0x00 || leaf_text_ascii)
+internal node = SHA256(0x01 || left_hash || right_hash)
+odd level     = duplicate the final node at that level
+stop when exactly one hash remains
+</code></pre></div>
+<p>The double bar is byte concatenation, internal hashes are raw 32-byte digests (not hex strings), and the target Merkle root is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">5c89132ff29b84f2fe5dee6ee6a5c37398b8795e77ed89d0319833640c5c8526
+</code></pre></div>
+<p>Hash puzzles, 400 points, 101 solves, author Zemi. Dialog only, one 352x912 screenshot.</p>
+<figure class="shot"><img alt="the Hash Puzzles 4 challenge dialog" decoding="async" height="1851" loading="lazy" src="/assets/hash-puzzles-4/01-challenge.webp" width="658"/></figure>
+<p>One glyph needs care: the screenshot font draws zero with a slash, so the <code>0</code> in <code>...77ed89d0319833640c5c8526</code> looks like an <code>8</code> at low resolution. Reading the target at 8x and 12x, and checking against the recovered ordering, confirms it is <code>0</code> (the computed root for the submitted order ends <code>...77ed89d0319833640c5c8526</code>).</p>
+
+<h2 id="2-reading-the-rules">2. Reading the rules</h2>
+<ul>
+<li>leaves are hashed as SHA256 of the byte 0x00 followed by the leaf's ASCII bytes; internal nodes as SHA256 of the byte 0x01 followed by the left and right 32-byte hashes;</li>
+<li>when a level has an odd number of nodes, the final node is duplicated at that level, so nine leaves build a 9 -&gt; 5 -&gt; 3 -&gt; 2 -&gt; 1 tree (11 internal hashes);</li>
+<li>the submission is the nine leaf indices in the secret order, comma separated, each index exactly once.</li>
+</ul>
+<p>The example <code>0,1,2,3,4,5,6,7,8</code> is not the solution.</p>
+
+<h2 id="3-the-recovered-tree">3. The recovered tree</h2>
+<p>The accepted ordering is <code>7,2,8,0,5,1,6,3,4</code>, which is atlas, delta, pixel, ember, willow, cobalt, raven, quartz, orbit. The tree it builds, with the first 8 hex characters of every node:</p>
+<figure class="shot"><img alt="the recovered Merkle tree: 9 leaves, 5, 3, 2 nodes and the root matching the target" decoding="async" height="700" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-4/02-merkle.webp" srcset="/assets/hash-puzzles-4/02-merkle-720.webp 720w, /assets/hash-puzzles-4/02-merkle.webp 1160w" width="1160"/></figure>
+<p>The three duplicated nodes are visible: <code>orbit</code> is duplicated at the leaf level (node <code>547c0843</code>), then <code>547c0843</code> is duplicated (node <code>86f08474</code>), then <code>86f08474</code> is duplicated (node <code>bf8463b4</code>), after which the two level-3 nodes hash to the target root.</p>
+
+<h2 id="4-the-search">4. The search</h2>
+<p>There are only <code>9! = 362,880</code> orderings. The builder walks all of them, computes the 11 hashes of each tree (leaf hashes are precomputed once) and keeps every ordering whose root equals the target. That is 3,991,680 SHA-256 calls, 21.9 seconds in plain Python, and exactly one ordering matches:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">search  : 362,880 orderings x 11 hashes = 3,991,680 SHA-256 calls in 21.9 s
+matches : 1 ordering(s) give the target root
+names   : atlas, delta, pixel, ember, willow, cobalt, raven, quartz, orbit
+flag    : 7,2,8,0,5,1,6,3,4
+</code></pre></div>
+<figure class="shot"><img alt="terminal: all 9! orderings are tried and exactly one gives the target root" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-4/03-solver.webp" srcset="/assets/hash-puzzles-4/03-solver-720.webp 720w, /assets/hash-puzzles-4/03-solver.webp 1362w" width="1362"/></figure>
+
+<h2 id="5-verification">5. Verification</h2>
+<p>The verifier parses the nine indices, checks that they are a permutation of 0..8, rebuilds the tree with the odd-level duplication rule and compares the root with the target:</p>
+<figure class="shot"><img alt="terminal: the verifier rebuilds the tree for the submitted order and matches the target root" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-4/04-verify.webp" srcset="/assets/hash-puzzles-4/04-verify-720.webp 720w, /assets/hash-puzzles-4/04-verify.webp 1418w" width="1418"/></figure>
+<p>A second implementation, <code>work/hash-puzzles-4/scr/independent_check.py</code>, prints every tree level (including which levels duplicate their last node) and confirms the same root:</p>
+<figure class="shot"><img alt="terminal: the independent check prints all five tree levels and matches the target root" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-4/05-independent-check.webp" srcset="/assets/hash-puzzles-4/05-independent-check-720.webp 720w, /assets/hash-puzzles-4/05-independent-check.webp 1186w" width="1186"/></figure>
+<p>CyberChef can check the tree arithmetic directly too: the first input line is <code>00</code> followed by the ASCII of atlas, which hashes to the leaf value <code>61a29a2b...</code>; the second line is <code>01</code> followed by the two level-3 node hashes, which hashes to the target root <code>5c89132f...</code>. Fork, From Hex and SHA2 (Size 256) reproduce both without any Python. Trying all 362,880 trees is out of reach for the tool; this confirms the last two hash steps of the recovered order.</p>
+<figure class="shot"><img alt="CyberChef: Fork, From Hex and SHA2-256 on the 0x00-prefixed leaf input and the 0x01-prefixed root input give the leaf hash and the target root" decoding="async" height="761" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-4/06-cyberchef.webp" srcset="/assets/hash-puzzles-4/06-cyberchef-720.webp 720w, /assets/hash-puzzles-4/06-cyberchef.webp 1600w" width="1600"/></figure>
+<p>Solver: <code>solve/hash-puzzles-4/solve.py</code> (attached, flag in <code>solve/hash-puzzles-4/flag.txt</code>): default tries all 9! orderings and prints the unique match; <code>--verify</code> and <code>--verify-file</code> check an ordering against the target root. Working notes are in <code>notes.md</code>.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The complete submission line to paste into the challenge dialog is:</p>
+<p>It satisfies every rule: nine leaf indices, each of 0..8 exactly once, and the Merkle tree built with the leaf rule (0x00 prefix), the internal rule (0x01 prefix) and the odd-level duplication rule produces the target root <code>5c89132ff29b84f2fe5dee6ee6a5c37398b8795e77ed89d0319833640c5c8526</code>. It is the only one of the 362,880 orderings that does.</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>7,2,8,0,5,1,6,3,4</code>
+<button class="copy-btn" data-copy="7,2,8,0,5,1,6,3,4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>9! is only 362,880, so brute force over the orderings is cheaper than writing a clever tree search: 3,991,680 hashes, about 22 seconds.</li>
+<li>The odd-level rule is what makes 9 leaves work: 9 -&gt; 5 (last leaf duplicated), 5 -&gt; 3 (last node duplicated), 3 -&gt; 2 (last node duplicated), 2 -&gt; 1.</li>
+<li>Leaf and internal hashes use different domain bytes (0x00 and 0x01), and internal nodes are raw 32-byte digests, not hex text.</li>
+<li>The slashed zero in the screenshot font can be mistaken for an 8. The computed root for the recovered order is <code>...77ed89d0319833640c5c8526</code>, and it is the only ordering of the 362,880 whose root equals the dialog target.</li>
+<li>The answer is the comma-separated index order, not an <code>idk{...}</code> flag.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hash-puzzles-4/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/hash-puzzles-4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-4/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-4/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="hash-puzzles" href="/writeups/hash-puzzles-3/"><span class="next-dir">Older solve</span><span class="next-title">Hash Puzzles 3</span><span class="next-meta">Hash Puzzles · 400 pts</span></a><a class="next-card is-next" data-cat="hash-puzzles" href="/writeups/hash-puzzles-10/"><span class="next-dir">Newer solve</span><span class="next-title">Hash Puzzles 10</span><span class="next-meta">Hash Puzzles · 800 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

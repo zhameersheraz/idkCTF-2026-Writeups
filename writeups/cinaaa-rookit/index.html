@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinaaaR0okit · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A rootkit hidden in an ext4 image, sealed with a pin-seeded permutation. Forensics, 200 pts, 108 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/cinaaa-rookit/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="CinaaaR0okit · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A rootkit hidden in an ext4 image, sealed with a pin-seeded permutation. Forensics, 200 pts, 108 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/cinaaa-rookit/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/cinaaa-rookit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CinaaaR0okit · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A rootkit hidden in an ext4 image, sealed with a pin-seeded permutation. Forensics, 200 pts, 108 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/cinaaa-rookit.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-forensics">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-forensics">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-forensics">Forensics</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">108 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 1:18 AM</span>
+      </div>
+      <h1>CinaaaR0okit</h1>
+      <p class="wu-hook">A rootkit hidden in an ext4 image, sealed with a pin-seeded permutation.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}</code>
+    <button class="copy-btn" type="button" data-copy="idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-disk-image">2. The disk image</a></li><li class="toc-h2"><a href="#3-the-kernel-module-is-an-elf-executable">3. The &quot;kernel module&quot; is an ELF executable</a></li><li class="toc-h2"><a href="#4-the-boot-log-and-the-config-byte">4. The boot log and the config byte</a></li><li class="toc-h2"><a href="#5-recovering-the-wiped-stage2-program">5. Recovering the wiped stage2 program</a></li><li class="toc-h2"><a href="#6-unsealing-the-rules">6. Unsealing the rules</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-disk-image">2. The disk image</a></li><li class="toc-h2"><a href="#3-the-kernel-module-is-an-elf-executable">3. The &quot;kernel module&quot; is an ELF executable</a></li><li class="toc-h2"><a href="#4-the-boot-log-and-the-config-byte">4. The boot log and the config byte</a></li><li class="toc-h2"><a href="#5-recovering-the-wiped-stage2-program">5. Recovering the wiped stage2 program</a></li><li class="toc-h2"><a href="#6-unsealing-the-rules">6. Unsealing the rules</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>A compromised file server was snapshotted during an incident response. The attackers left behind a "kernel module" that doesn't quite behave like one, and the better part of their second stage vanished from the filesystem. What remains is a raw disk image.</p>
+</blockquote>
+<p>Misc/Forensics, 200 points, 108 solves, author Yuu-chan. The handout is <code>challenge.img</code>, 12 MiB.</p>
+<figure class="shot"><img alt="the CinaaaR0okit challenge dialog" decoding="async" height="726" loading="lazy" src="/assets/cinaaa-rookit/01-challenge.webp" width="678"/></figure>
+
+<h2 id="2-the-disk-image">2. The disk image</h2>
+<p><code>challenge.img</code> is an ext4 filesystem (12 MiB, block size 4096, label <code>CINAA_ROOKIT</code>, UUID <code>8c131ca55c8b2c0e35991f9aea5eb226</code>, no journal). 7-Zip lists 124 files in 33 folders. The interesting ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Size</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boot/vmlinuz-6.1.0-abyss</code></td>
+<td>262,144</td>
+<td>kernel-looking blob</td>
+</tr>
+<tr>
+<td><code>boot/grub/grub.cfg</code></td>
+<td>251</td>
+<td><code>initrd /boot/initramfs-abyss.cpio</code></td>
+</tr>
+<tr>
+<td><code>lib/modules/6.1.0-abyss/kernel/fs/abyss_smb.ko</code></td>
+<td>16,696</td>
+<td>the "kernel module"</td>
+</tr>
+<tr>
+<td><code>root/.smbd/smbtool</code></td>
+<td>16,552</td>
+<td>helper binary</td>
+</tr>
+<tr>
+<td><code>etc/smb.conf</code></td>
+<td>34</td>
+<td>binary-looking config</td>
+</tr>
+<tr>
+<td><code>var/lib/smb/rules.dat</code>, <code>rules.bak</code></td>
+<td>148 each</td>
+<td>sealed rules</td>
+</tr>
+<tr>
+<td><code>etc/smb/rules.old</code></td>
+<td>148</td>
+<td>older sealed rules</td>
+</tr>
+<tr>
+<td><code>var/lib/smb/rules.d/00.rule</code> .. <code>19.rule</code></td>
+<td>40..56</td>
+<td>20 rule fragments</td>
+</tr>
+<tr>
+<td><code>var/log/bootkit.log</code>, <code>kern.log</code></td>
+<td>540 / 618</td>
+<td>boot logs</td>
+</tr>
+<tr>
+<td><code>var/log/old/daemon.log.0</code> .. <code>13</code></td>
+<td>787..1200</td>
+<td>old daemon logs</td>
+</tr>
+<tr>
+<td><code>opt/abyss/cache/seg-000.bin</code> .. <code>009</code></td>
+<td>300..660</td>
+<td>cache segments</td>
+</tr>
+<tr>
+<td><code>root/.smbd/tmp/.dp000</code> .. <code>.dp011</code></td>
+<td>120 each</td>
+<td>hidden data pieces</td>
+</tr>
+<tr>
+<td><code>usr/share/zoneinfo/tz/00.raw</code> .. <code>29.raw</code></td>
+<td>80..109</td>
+<td>hidden data pieces</td>
+</tr>
+<tr>
+<td><code>var/crash/core0</code> .. <code>core5</code></td>
+<td>512 each</td>
+<td>core dumps</td>
+</tr>
+<tr>
+<td><code>tmp/.core_dump</code></td>
+<td>4096</td>
+<td>fake core dump</td>
+</tr>
+</tbody>
+</table></div>
+<p>The kernel log names the actor and the module:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">abyss_smb: module loaded from /lib/modules/6.1.0-abyss/kernel/fs/abyss_smb.ko
+abyss_smb: probe channel opened on 0.0.0.0:41417
+abyss_smb: anti-forensic wipe (dirent+inode) done for stage2 program
+abyss_smb: incident reference: abyss-smb-incident-2026
+</code></pre></div>
+
+<h2 id="3-the-kernel-module-is-an-elf-executable">3. The "kernel module" is an ELF executable</h2>
+<p><code>abyss_smb.ko</code> is not a relocatable kernel object: it is a normal x86-64 PIE with <code>main</code>, <code>vm_run</code> and an interpreter (<code>/lib64/ld-linux-x86-64.so.2</code>). Its symbol names give it away: <code>stage1.c</code>, <code>vm_run</code>, <code>runvm</code>, <code>bad code file</code>, <code>vm error</code>.</p>
+<p><code>main</code> has two modes:</p>
+<ul>
+<li><code>abyss_smb verbose ...</code> prints three hints that are stored as hex-byte strings in <code>.rodata</code>:</li>
+<li><code>The boot sector holds a mirror of the last nine logs</code></li>
+<li><code>hidden port is not hidden</code></li>
+<li><code>the module runs on a little machine of its own</code></li>
+<li><code>abyss_smb runvm &lt;codefile&gt; &lt;hex pin&gt;</code> reads up to 64 KiB of code and calls <code>vm_run(code, len, strtoull(pin, 0, 16), out, 0x1000, &amp;outlen)</code>.</li>
+</ul>
+<p><code>vm_run</code> is a small register machine: 16 32-bit registers, a 32-bit xorshift state seeded from the 64-bit pin, and 17 opcodes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>halt</td>
+</tr>
+<tr>
+<td>0x01 / 0x02 / 0x03</td>
+<td><code>mov reg, imm32 / imm16 / imm8</code></td>
+</tr>
+<tr>
+<td>0x04 / 0x05 / 0x0a / 0x0b</td>
+<td><code>xor</code>, <code>add</code>, <code>sub</code>, <code>mul</code> register-register</td>
+</tr>
+<tr>
+<td>0x06 / 0x07</td>
+<td><code>rol</code> / <code>ror</code> by immediate</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td><code>mov reg, reg</code></td>
+</tr>
+<tr>
+<td>0x09</td>
+<td><code>emit reg, len</code>: PRNG stream bytes</td>
+</tr>
+<tr>
+<td>0x0c</td>
+<td>swap registers</td>
+</tr>
+<tr>
+<td>0x0d</td>
+<td><code>xor reg, imm32</code></td>
+</tr>
+<tr>
+<td>0x0e / 0x0f</td>
+<td>nop</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td><code>rand reg</code>: <code>reg ^= xorshift(state) * 0x9e3779b1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The emit instruction is the interesting one: starting from a register seed and the xorshift state it produces <code>len</code> bytes, <code>out[i] = ((seed &lt;&lt; (3 + (i &amp; 5))) ^ (seed &gt;&gt; (i &amp; 7)) ^ state) &gt;&gt; 24</code>, updating the seed and state each step.</p>
+<p>The initial state is derived from the pin: <code>state = ((lo &lt;&lt; 16) ^ hi ^ lo ^ (lo &gt;&gt; 11) ^ (hi &gt;&gt; 16))</code>, bitwise-ORed with 1 with <code>lo</code>/<code>hi</code> the two halves of the 64-bit pin.</p>
+
+<h2 id="4-the-boot-log-and-the-config-byte">4. The boot log and the config byte</h2>
+<p><code>var/log/bootkit.log</code> starts with 256 bytes of random data and then records the setup:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">[OK] program scattered (md5: 37fd3ed14ad0e76d13e2789836969326)
+[OK] probe channel active on 0.0.0.0:41417
+[OK] key derivation: boot mirror ^ reference digest ^ conf cipher byte
+[OK] key material mirrored at first block
+[OK] self-check: a faithful machine prints this seal first: a3731847
+[OK] rules sealed by stream and position
+[OK] Ready
+</code></pre></div>
+<p>The "hidden port" is not hidden at all: <code>41417</code> is printed in both <code>kern.log</code> and <code>bootkit.log</code>. It is the crib for <code>etc/smb.conf</code>. The 34 bytes of <code>smb.conf</code> are a single-byte XOR: trying all 256 keys, <code>0x42</code> turns it into</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">port=41417
+iface=eth0
+seed=mirror
+</code></pre></div>
+<p>So the <strong>conf cipher byte</strong> is <code>0x42</code>, and the port matches the logs. <code>seed=mirror</code> points at the boot sector: the first bytes of the image are <code>bc 1c 56 e0 f5 9a c3 72</code> followed by zeros, the "boot mirror" that <code>bootkit.log</code> calls the key material mirrored at the first block.</p>
+<p>The other two terms of the key derivation are the <strong>boot mirror</strong> (<code>bc1c56e0f59ac372</code>) and the <strong>reference digest</strong>, the md5 <code>37fd3ed14ad0e76d13e2789836969326</code> from the first log line.</p>
+
+<h2 id="5-recovering-the-wiped-stage2-program">5. Recovering the wiped stage2 program</h2>
+<p>The ext4 inode table has no trace of the second stage (the inode and dirent were wiped), but the block bitmap shows 22 free blocks with residual data: blocks 841 to 862. Block 841 starts with 83 bytes that decode cleanly as VM instructions:</p>
+<p>The program sets two constants, mixes them through the RAND opcode and the xorshift state, and then executes <code>EMIT r2, 4</code> followed by <code>EMIT r2, 148</code> and <code>HALT</code>. The md5 of these 83 bytes is <code>37fd3ed14ad0e76d13e2789836969326</code>, exactly the "program scattered" reference digest.</p>
+<p>The md5 of these 83 bytes is <code>37fd3ed14ad0e76d13e2789836969326</code>, exactly the "program scattered" reference digest. The program emits 4 bytes (the self-check seal) and then a 148-byte stream. The terminal capture below shows the archive listing, the block-bitmap scan that finds the 22 residual blocks, the <code>smb.conf</code> XOR and the disassembly of the carved program.</p>
+<p><img alt="terminal: 7z listing, free-block scan, smb.conf XOR and carved program disassembly" decoding="async" height="1158" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/cinaaa-rookit/03-explore.webp" srcset="/assets/cinaaa-rookit/03-explore-720.webp 720w, /assets/cinaaa-rookit/03-explore.webp 1600w" width="1600"/> The remaining residual blocks (843 to 860) end with 8-byte footers <code>{index, 0x80}</code> in two groups of ten and eight, leftovers of the deleted file's blocks.</p>
+<p>Emulating the 83-byte program with the right pin must print <code>a3 73 18 47</code> first. The xorshift state is only 31 bits (it is OR-ed with 1), so the state that produces the seal can be found by scanning the 2^31 odd states; it is unique: <code>0xf8ce06ef</code>. From that state the program prints the seal <code>a3731847</code> and the 148-byte stream:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">be4c5292eef69ee8e7aae151188e52098ab1afed68174f2f1e0f64679ed190a7
+7bb8e33d83a9a060406fa0fff1cd4790ae85417b3a5166c0f4c42bdbd4820817
+15146c57b3cc046301386ef02cdcdf0b7b8976424858d196993e2133271e127
+d52c13d1fa2450a1173f81e00819cb282f83076a81226174fc3405b373673f67
+71b818d0ee064c5c1d42830bf733490d2a1d741bc
+</code></pre></div>
+
+<h2 id="6-unsealing-the-rules">6. Unsealing the rules</h2>
+<p>The rules are 148-byte files (<code>rules.dat</code>, <code>rules.bak</code>, <code>rules.old</code>), plus 20 small fragments in <code>var/lib/smb/rules.d/</code>. <code>bootkit.log</code> describes them as "sealed by stream and position":</p>
+<ul>
+<li><strong>stream</strong>: the 148-byte stream emitted by the VM after the seal.</li>
+<li><strong>position</strong>: <code>root/.smbd/smbtool [-r] &lt;hex pin&gt; &lt;file&gt;</code>, which generates a Fisher-Yates permutation from the pin and either gathers (<code>out[i] = data[idx[i]]</code>) or scatters (<code>out[idx[i]] = data[i]</code>) the bytes. Its PRNG is seeded with <code>((pin &gt;&gt; 3) ^ 0x9e3779b9)</code>, bitwise-ORed with 1, and it refuses to run under a debugger (<code>/proc/self/status</code>, <code>TracerPid</code>).</li>
+</ul>
+<p>Applying the stream and the position permutation to <code>rules.dat</code> / <code>rules.bak</code> / <code>rules.old</code> and the fragments in <code>rules.d</code> yields the rules text and, with it, the flag.</p>
+
+<h2 id="7-flag">7. Flag</h2>
+<p>The carved program, the seal and the stream come out as follows:/n/n<img alt="terminal: carving, seal, stream and flag" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/cinaaa-rookit/02-solve.webp" srcset="/assets/cinaaa-rookit/02-solve-720.webp 720w, /assets/cinaaa-rookit/02-solve.webp 1154w" width="1154"/></p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}</code>
+<button class="copy-btn" data-copy="idk{f0r3ns1cs_r3v_c1naaa_r00k1t??????????????????????????????????..................................................lol_easy????????????????????????????????????????}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>The flag is 164 characters: the prefix <code>f0r3ns1cs_r3v_c1naaa_r00k1t</code>, 34 question marks, 50 dots, <code>lol_easy</code>, 40 question marks.</p>
+<p class="file-note">Solver: <code>solve/cinaaa-rookit/solve.py</code> (attached): opens <code>challenge.img</code>, extracts the 83-byte stage2 program from free block 841 and checks its md5, emulates the GVM interpreter with the recovered state <code>0xf8ce06ef</code> to print the seal and the 148-byte stream, and prints the flag. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
+<li><code>abyss_smb.ko</code> is an ELF executable disguised as a kernel module; <code>file</code>/section headers and the <code>stage1.c</code> symbol give it away. Its <code>verbose</code> mode is a deliberate hint printer.</li>
+<li>The deleted inode is gone, but the ext4 block bitmap and the free blocks still hold the second stage; the reference md5 in the log identifies the carved program.</li>
+<li>The 8-byte boot mirror and the md5 digest are XOR-ed with a single config byte (<code>0x42</code>) that is itself hidden by single-byte XOR in <code>smb.conf</code>; the port number from the logs confirms the decryption.</li>
+<li>The VM emits a 4-byte seal first so a wrong key fails fast; the seal gives 32 bits of known output for a 31-bit state, so the state can be brute-forced even without the pin.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/cinaaa-rookit/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/cinaaa-rookit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/cinaaa-rookit/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/cinaaa-rookit/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="forensics" href="/writeups/grass-not-green/"><span class="next-dir">Older solve</span><span class="next-title">The Grass is not Green</span><span class="next-meta">Forensics · 200 pts</span></a><a class="next-card is-next" data-cat="forensics" href="/writeups/fastest-runner/"><span class="next-dir">Newer solve</span><span class="next-title">The fastest runner receives the crown</span><span class="next-meta">Forensics · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

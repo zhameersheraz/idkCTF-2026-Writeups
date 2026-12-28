@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debitum · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A Roman date and a Bitcoin testnet4 OP_RETURN. OSINT, 200 pts, 55 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/debitum/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Debitum · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A Roman date and a Bitcoin testnet4 OP_RETURN. OSINT, 200 pts, 55 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/debitum/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/debitum.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debitum · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A Roman date and a Bitcoin testnet4 OP_RETURN. OSINT, 200 pts, 55 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/debitum.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-osint">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-osint">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-osint">OSINT</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">55 solves</span>
+        <span class="wu-date">Dec 28, 2026 · 1:26 PM</span>
+      </div>
+      <h1>Debitum</h1>
+      <p class="wu-hook">A Roman date and a Bitcoin testnet4 OP_RETURN.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{d3bt_s3ttl3d_0p_r3turn_9f4c}</code>
+    <button class="copy-btn" type="button" data-copy="idk{d3bt_s3ttl3d_0p_r3turn_9f4c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-payment-thread">2. The payment thread</a></li><li class="toc-h2"><a href="#3-which-chain">3. Which chain</a></li><li class="toc-h2"><a href="#4-finding-the-transaction">4. Finding the transaction</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-the-payment-thread">2. The payment thread</a></li><li class="toc-h2"><a href="#3-which-chain">3. Which chain</a></li><li class="toc-h2"><a href="#4-finding-the-transaction">4. Finding the transaction</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Three accounts on a small Bitcoin forum say they are him. Only one of them is.</p>
+<p>The real one says his debt is paid, on chain. He didn't post a transaction ID. He told you when.</p>
+<p>Your task: find his transaction. The flag is written inside it.</p>
+<p>https://blockhearth-forum.idktheflag-satoshi-returns.workers.dev</p>
+<p>Flag format: idk{...}</p>
+</blockquote>
+<p>OSINT, 200 points, 55 solves, author ForeverFlames. No handout: the same Blockhearth forum link as Copycat and It Doesn't Sleep.</p>
+<figure class="shot"><img alt="the Debitum challenge dialog" decoding="async" height="947" loading="lazy" src="/assets/debitum/01-challenge.webp" width="800"/></figure>
+<p>The three accounts are the ones from the forum thread "Is Satoshi back?": <code>satoshi_nakamuda</code> (Japan, signature "Pacta sunt servanda."), <code>nakamuda</code> (no location) and <code>S.Nakamuda</code> (Osaka, JP).</p>
+<figure class="shot"><img alt="the thread Is Satoshi back? with the three accounts" decoding="async" height="894" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/03-thread-back.webp" srcset="/assets/debitum/03-thread-back-720.webp 720w, /assets/debitum/03-thread-back.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="the members page with the three new accounts" decoding="async" height="746" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/04-members.webp" srcset="/assets/debitum/04-members-720.webp 720w, /assets/debitum/04-members.webp 1600w" width="1600"/></figure>
+
+<h2 id="2-the-payment-thread">2. The payment thread</h2>
+<p>The forum is the same Blockhearth archive as in the other two challenges (3 boards, 7 threads, 79 posts; the posts are base64 in <code>data-b</code> spans and the exact UTC time is in <code>&lt;time datetime&gt;</code>).</p>
+<figure class="shot"><img alt="the Blockhearth forum home page" decoding="async" height="706" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/02-forum-home.webp" srcset="/assets/debitum/02-forum-home-720.webp 720w, /assets/debitum/02-forum-home.webp 1600w" width="1600"/></figure>
+<p>The thread <code>"I paid". Then prove it.</code> in General Discussion is where the debt is argued about. utxo_ghost opens it on 22 December 2026 with the line that sets the rules: "all three of you keep saying the debt is paid. when? if it's on chain, the time is on chain too".</p>
+<figure class="shot"><img alt="the I paid thread" decoding="async" height="1306" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/05-thread-proof.webp" srcset="/assets/debitum/05-thread-proof-720.webp 720w, /assets/debitum/05-thread-proof.webp 1600w" width="1600"/></figure>
+<p>The three claims are all different:</p>
+<ul>
+<li><code>S.Nakamuda</code> (22 Dec, 14:44 UTC): "I paid it this morning, after breakfast. Debitum meum solvi."</li>
+<li><code>satoshi_nakamuda</code> (22 Dec, 17:05 UTC): "It is not paid. Die Natali, mane. Non diutius exspectabo." ("It is not paid. On Christmas Day, in the morning. I will not wait any longer.")</li>
+<li><code>nakamuda</code> (23 Dec, 22:12 UTC): "Debitum solutum est, ante diem IX Kalendas Ianuarias, mane."</li>
+<li><code>satoshi_nakamuda</code> (23 Dec, 22:19 UTC): "Vidi." ("I saw.")</li>
+<li>utxo_ghost (23 Dec, 22:32 UTC): "no txid from any of you. i checked mainnet around then too, nothing there. that settles nothing"</li>
+</ul>
+<p>The real one is <code>nakamuda</code>, the account that lives near Fujiyoshida and writes the careful Latin. His sentence is the "when": "ante diem IX Kalendas Ianuarias" is the ninth day before the Kalends of January, counting inclusively, so 24 December; "mane" is the morning. The post is timestamped 2026-12-23 22:12:47 UTC, which is 24 December 07:12 in Tokyo, so the payment was that morning in Japan: 24 December 2026, 00:00 to 12:00 JST, which is 2026-12-23 15:00 UTC to 2026-12-24 03:00 UTC.</p>
+
+<h2 id="3-which-chain">3. Which chain</h2>
+<p>utxo_ghost checked mainnet around then and found nothing, and another thread says why. In "Testnet4 faucets are all dry?" nakamuda writes: "Mine finally came through. It took two days. I only use the test network now. Real coins are what got me into this."</p>
+<figure class="shot"><img alt="thread Testnet4 faucets are all dry?" decoding="async" height="1546" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/06-thread-faucets.webp" srcset="/assets/debitum/06-thread-faucets-720.webp 720w, /assets/debitum/06-thread-faucets.webp 1600w" width="1600"/></figure>
+<p>So the transaction is on Bitcoin testnet4, not mainnet. I still scanned mainnet for the window (blocks 981315 to 981390, 76 blocks, about 121 MB of raw blocks from blockstream.info): the only OP_RETURN containing "idk" was a cross-chain bridge note, <code>cj9:to:USDT(TRON):TPecWBCavnkUVM4TY3amurmPppzeDxidkM</code>, where "idk" is just part of a TRON address. Nothing there.</p>
+
+<h2 id="4-finding-the-transaction">4. Finding the transaction</h2>
+<p>Testnet4 is small, about 200 blocks a day. The first block after 2026-12-23 15:00 UTC is 167917, and the first block after 2026-12-24 03:00 UTC is 168023, so the Tokyo morning is 167917 to 168022. I downloaded the raw blocks 167910 to 168030 from the mempool.space testnet4 API, parsed each block locally and decoded every OP_RETURN scriptPubKey. One output matches.</p>
+<figure class="shot"><img alt="the solver output" decoding="async" height="681" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/07-solver.webp" srcset="/assets/debitum/07-solver-720.webp 720w, /assets/debitum/07-solver.webp 1600w" width="1600"/></figure>
+<ul>
+<li>Block 167994, timestamp 2026-12-23 23:03:20 UTC = 2026-12-24 08:03:20 JST</li>
+<li>txid <code>b53bed7a3ebc7740272762fc26f06e7996cf3ead24e6a588cbe57e0ec84aec8e</code></li>
+<li>vout 0: OP_RETURN, 0 tBTC, data <code>idk{d3bt_s3ttl3d_0p_r3turn_9f4c}</code></li>
+</ul>
+<p>The transaction on mempool.space (testnet4):</p>
+<figure class="shot"><img alt="mempool.space testnet4 transaction page" decoding="async" height="1498" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/debitum/08-mempool-tx.webp" srcset="/assets/debitum/08-mempool-tx-720.webp 720w, /assets/debitum/08-mempool-tx.webp 1600w" width="1600"/></figure>
+<p>One input, <code>tb1qelmt7nn4z6uyujz3cvwlf06kuu24flq5aeyf09</code>, 0.00331928 tBTC; two outputs, the OP_RETURN and the change back to the same address, 0.00328103 tBTC; fee 3,825 sats, size 235 bytes, 152.5 vB, weight 610 WU, version 2. The page prints the timestamp in UTC+8 (2026-12-24 07:03:20); in UTC it is 23:03:20 on 23 December, and in Tokyo 08:03:20 on 24 December, the morning nakamuda named.</p>
+<p>The flag is the 32-byte OP_RETURN push: <code>69646b7b643362745f733374746c33645f30705f72337475726e5f396634637d</code> decodes to <code>idk{d3bt_s3ttl3d_0p_r3turn_9f4c}</code>.</p>
+
+<h2 id="5-flag">5. Flag</h2>
+<p>The flag is written in the transaction output:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{d3bt_s3ttl3d_0p_r3turn_9f4c}</code>
+<button class="copy-btn" data-copy="idk{d3bt_s3ttl3d_0p_r3turn_9f4c}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/debitum/solve.py</code> (attached): it reads the saved forum pages in <code>solve/debitum/forum/</code>, prints nakamuda's claim and his "I only use the test network now" line, works out the 24 December morning window, scans the cached testnet4 raw blocks in <code>solve/debitum/blocks_testnet4/</code> (167910 to 168030) for an OP_RETURN containing <code>idk{</code>, computes the txid from the raw transaction, and cross-checks the result against <code>solve/debitum/tx.json</code>. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>"He told you when" is the Roman date: ante diem IX Kalendas Ianuarias, mane = 24 December, morning. The post's own timestamp (07:12 JST) pins "morning" to Tokyo time.</li>
+<li>"On chain" does not mean mainnet. The real Satoshi said "I only use the test network now" in the faucet thread, and utxo_ghost's mainnet check came up empty.</li>
+<li>A mainnet false positive: "idk" inside a TRON address in a bridge OP_RETURN. Searching for <code>idk{</code> instead of <code>idk</code> avoids it.</li>
+<li>Raw block parsing is cheaper than transaction lookups: the 121 testnet4 blocks are under 1 MB in total.</li>
+<li>The OP_RETURN is a plain 32-byte push (<code>6a 20 ...</code>), and the flag is exactly 32 bytes.</li>
+<li>A segwit txid must hash version + vin + vout + locktime only. My first parser included the witness and produced the wrong txid; the block's txid list caught it.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/debitum/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/debitum" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 4 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/debitum/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/debitum/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="osint" href="/writeups/it-doesnt-sleep/"><span class="next-dir">Older solve</span><span class="next-title">It Doesn&#x27;t Sleep</span><span class="next-meta">OSINT · 200 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/stonkfish/"><span class="next-dir">Newer solve</span><span class="next-title">Stonkfish</span><span class="next-meta">Crypto · 400 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

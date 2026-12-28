@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth_Paint · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="A 2048-bit DH modulus with a smooth p-1 and a 52-bit discrete log. Crypto, 200 pts, 65 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/smooth-paint/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Smooth_Paint · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="A 2048-bit DH modulus with a smooth p-1 and a 52-bit discrete log. Crypto, 200 pts, 65 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/smooth-paint/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/smooth-paint.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smooth_Paint · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="A 2048-bit DH modulus with a smooth p-1 and a 52-bit discrete log. Crypto, 200 pts, 65 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/smooth-paint.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">200 pts</span>
+        <span class="wu-solves">65 solves</span>
+        <span class="wu-date">Dec 28, 2026 · 6:24 AM</span>
+      </div>
+      <h1>Smooth_Paint</h1>
+      <p class="wu-hook">A 2048-bit DH modulus with a smooth p-1 and a 52-bit discrete log.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}</code>
+    <button class="copy-btn" type="button" data-copy="idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-encryptpy">2. Reading encrypt.py</a></li><li class="toc-h2"><a href="#3-factoring-p-1">3. Factoring p - 1</a></li><li class="toc-h2"><a href="#4-the-path-that-worked-pohlig-hellman-and-the-52-bit-discrete-log">4. The path that worked: Pohlig-Hellman and the 52-bit discrete log</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h2"><a href="#5-crt-the-shared-secret-and-the-key">5. CRT, the shared secret and the key</a></li><li class="toc-h2"><a href="#6-decrypting-online-in-cyberchef">6. Decrypting online in CyberChef</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-encryptpy">2. Reading encrypt.py</a></li><li class="toc-h2"><a href="#3-factoring-p-1">3. Factoring p - 1</a></li><li class="toc-h2"><a href="#4-the-path-that-worked-pohlig-hellman-and-the-52-bit-discrete-log">4. The path that worked: Pohlig-Hellman and the 52-bit discrete log</a></li><li class="toc-h3"><a href="#what-was-ruled-out">What was ruled out</a></li><li class="toc-h2"><a href="#5-crt-the-shared-secret-and-the-key">5. CRT, the shared secret and the key</a></li><li class="toc-h2"><a href="#6-decrypting-online-in-cyberchef">6. Decrypting online in CyberChef</a></li><li class="toc-h2"><a href="#7-flag">7. Flag</a></li><li class="toc-h3"><a href="#evidence">Evidence</a></li><li class="toc-h2"><a href="#8-notes-what-i-learned">8. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>I love to paint my keys a silky smooth yellow.</p>
+</blockquote>
+<p>Crypto, 200 points, 65 solves, author pork_roast/Highest-Climber. Two handouts: <code>encrypt.py</code> and <code>output.txt</code>.</p>
+<figure class="shot"><img alt="the Smooth_Paint challenge dialog" decoding="async" height="783" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/01-challenge.webp" srcset="/assets/smooth-paint/01-challenge-720.webp 720w, /assets/smooth-paint/01-challenge.webp 1020w" width="1020"/></figure>
+<p><code>encrypt.py</code> is a Diffie-Hellman handshake over the multiplicative group of a <strong>2048-bit prime field</strong>, followed by AES-256-ECB. <code>output.txt</code> has the modulus <code>p</code>, the generator <code>g</code>, the two public values <code>A</code> and <code>B</code>, and the ciphertext as 160 hex characters (<strong>80 bytes, five AES blocks</strong>). The numbers <code>p</code>, <code>g</code>, <code>A</code> and <code>B</code> are all <strong>617-digit values</strong>.</p>
+
+<h2 id="2-reading-encryptpy">2. Reading encrypt.py</h2>
+<p>The handout is short and does exactly this:</p>
+<ul>
+<li>pick <code>a</code> and <code>b</code> independently from <code>[2, p - 3]</code>;</li>
+<li>compute <code>A = g^a mod p</code> and <code>B = g^b mod p</code>;</li>
+<li>compute the shared secret <code>shared = A^b mod p</code> (which equals <code>B^a mod p</code>);</li>
+<li>derive the key as <code>key = SHA256(str(shared).encode()).digest()</code>;</li>
+<li>encrypt the flag with AES-256-ECB and PKCS#7 padding, and print <code>p, g, A, B, ciphertext</code>.</li>
+</ul>
+<p>So recovering the flag means recovering Alice's exponent <strong><code>a = log_g(A) mod p</code></strong>. Once <code>a</code> is known, <code>shared = B^a mod p</code>, the key is one SHA-256 away, and AES-ECB decryption is immediate. The description's "silky smooth" is the hint: <strong><code>p - 1</code> is smooth</strong>, so the discrete logarithm splits into small pieces.</p>
+
+<h2 id="3-factoring-p-1">3. Factoring p - 1</h2>
+<p><code>p</code> is 2048 bits. <code>p - 1</code> is even, and <code>(p - 1) / 2</code> is a 2047-bit composite. I first pasted <code>p - 1</code> into FactorDB. The page shows status <strong>CF</strong> ("Composite, factor known") and <strong>only the factor 2</strong>:</p>
+<p><strong><code>2 x 9763546084...6179680309&lt;616&gt;</code></strong>, marked partial. The entry was created on 2026-12-26, but the <strong>616-digit cofactor is unresolved</strong> there.</p>
+<figure class="shot"><img alt="FactorDB: p-1 is only 2 x C616, status CF (partial)" decoding="async" height="418" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/02-factordb.webp" srcset="/assets/smooth-paint/02-factordb-720.webp 720w, /assets/smooth-paint/02-factordb.webp 1600w" width="1600"/></figure>
+<p>Trial division up to <strong>2,000,000</strong> found only the factor 2, so the remaining cofactor has no prime factor below two million. A local <code>sympy.factorint(p - 1)</code> did not finish in three minutes (I tried it twice and stopped it both times): with no small factor to find by trial division, its Pollard rho is stuck on a large cofactor. ECM is the right tool for a 32-bit factor. Using <code>primefac.secm</code> with increasing bounds, and recursing on every divisor, split the cofactor in <strong>14.3 seconds</strong> into <strong>65 distinct primes</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">p - 1 = 2 * q_1 * ... * q_63 * Q
+Q = 3916668333707357          (52 bits)
+q_i = 63 primes of 32 bits, from 2586746677 to 4280773439
+</code></pre></div>
+<p>The product of the 65 primes equals <code>p - 1</code> exactly. As an online cross-check, SageMathCell factored <code>p - 1</code> in <strong>8 seconds</strong> and printed the same shape: <strong>65 distinct primes</strong>, <strong>63 of them 32 bits</strong>, and <strong>one 52-bit prime</strong>. The largest two are <strong><code>4280773439</code></strong> and <strong><code>3916668333707357</code></strong>, and the product check is <strong><code>True</code></strong>.</p>
+<figure class="shot"><img alt="SageCell factors p-1 in 8 seconds: 65 primes, 63 of 32 bits and one of 52 bits" decoding="async" height="564" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/03-sagecell.webp" srcset="/assets/smooth-paint/03-sagecell-720.webp 720w, /assets/smooth-paint/03-sagecell.webp 1600w" width="1600"/></figure>
+<p>I also checked the order of <code>g</code>: <code>g^((p - 1) / q) != 1 mod p</code> for every one of the 65 primes, so <strong><code>ord(g) = p - 1</code></strong>. <code>g</code> is a primitive root and Pohlig-Hellman applies to every factor.</p>
+
+<h2 id="4-the-path-that-worked-pohlig-hellman-and-the-52-bit-discrete-log">4. The path that worked: Pohlig-Hellman and the 52-bit discrete log</h2>
+<p>Because <code>p - 1</code> is squarefree, the discrete log <code>a = log_g(A)</code> splits into one discrete log modulo each prime <code>q | p - 1</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">G_q = g^((p - 1) / q) mod p,   H_q = A^((p - 1) / q) mod p
+x_q = log_{G_q}(H_q) mod q
+</code></pre></div>
+<p>Then <code>a</code> is the CRT combination of the 65 residues <code>x_q</code>.</p>
+<p>The <strong>64 small factors</strong> (the prime 2 and the 63 primes of 32 bits) are trivial for baby-step giant-step: <strong><code>m = ceil(sqrt(q)) &lt;= 65,536</code></strong>, so each log needs at most <strong>65,536 table entries</strong>. In a scratch run with gmpy2 all 64 took <strong>29.1 seconds</strong>, and every residue satisfied <code>G_q^x_q = H_q</code>. The attached solver uses plain Python integers for this part; its 64 small logs took <strong>136.7 seconds</strong>.</p>
+<p>The only expensive piece is the <strong>52-bit prime <code>Q = 3916668333707357</code></strong>. Generic baby-step giant-step needs <strong><code>M = 2^26 = 67,108,864</code> baby steps</strong>. The given solver does this in C++ with Montgomery multiplication over 32 64-bit limbs and an open-addressing table of <strong><code>2^27</code> 8-byte slots, which is 1 GiB</strong>. I had no <code>g++</code> on this Windows machine, so I compiled the same <code>bsgs.cpp</code> with Zig's clang wrapper (<code>python -m ziglang c++ -O3</code>); the C++ source is unchanged.</p>
+<p>The standalone BSGS run built the table in <strong>5 minutes 3.7 seconds</strong> and wrote a <strong>1,073,741,824-byte</strong> <code>tab.bin</code>; its giant-step run finished in <strong>3 minutes 11.98 seconds</strong>. The attached solver's own run (Figure 06) took <strong>405.4 seconds</strong> for the baby table and <strong>189.2 seconds</strong> for the giant steps, with the same result. Both runs printed:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">41811858 37062789
+</code></pre></div>
+<p>That gives <strong><code>x_Q = 41811858 * 2^26 + 37062789 = 2805946329172101</code></strong>, and <code>G_Q^x_Q = H_Q</code> verifies. The attached solver automates both steps and prints the timings; its progress capture is in Figure 06 and its final output is in Figure 07.</p>
+<p>I also tried a pure-Python Pollard rho with gmpy2, to avoid the 1 GiB table. On a 32-bit factor it needed <strong>875,150 tortoise steps</strong> and <strong>11.3 seconds</strong> (about 4.3 microseconds per walk step). Scaling that to a 52-bit order means <strong>hours in Python</strong>, so I dropped it and kept the C++ BSGS.</p>
+<h3 id="what-was-ruled-out">What was ruled out</h3>
+<ul>
+<li><strong>FactorDB for the full factorization</strong>: it only has <code>2 x C616</code> (status CF, partial).</li>
+<li><strong><code>sympy.factorint(p - 1)</code></strong>: did not finish in three minutes; its Pollard rho stalls on the 52-bit cofactor.</li>
+<li><strong>Pure-Python Pollard rho with gmpy2</strong>: 11.3 seconds for a 32-bit factor scales to hours for 52 bits.</li>
+<li><strong>Naive CRT <code>a = x_small + M_small * x_Q</code></strong>: fails <code>g^a == A</code> (see section 5).</li>
+</ul>
+
+<h2 id="5-crt-the-shared-secret-and-the-key">5. CRT, the shared secret and the key</h2>
+<p>The <strong>first CRT attempt was wrong</strong>: I combined <code>a = x_small + M_small * x_Q</code> directly, where <code>x_small</code> is the CRT residue modulo <code>M_small = (p - 1) / Q</code> and <code>x_Q</code> is the residue modulo <code>Q</code>. That gave <strong><code>pow(g, a, p) != A</code></strong>. The residues live modulo different moduli, so the combination needs the correction term:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">t = ((x_Q - x_small) * M_small^(-1)) mod Q
+a = x_small + M_small * t
+</code></pre></div>
+<p>With that correction, <strong><code>pow(g, a, p) == A</code> is <code>True</code></strong>. <code>a</code> is <strong>2048 bits</strong> and <code>0 &lt;= a &lt; p - 1</code>. The solver prints it, and the shared secret follows as <code>shared = B^a mod p</code>, a <strong>616-digit number</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">5656229539558169512266125150312468791507788582151638436492716166073943311490008415831680430410873934361491902746227341283573618424786435271998405511643865901738100735742472750589513910693133486325284785515370280924827358469657006731200462194061635873951440528909594225304612782709569421759625692754560466794439237409334974914390244332617959997113257431052329221245325000260730686339114057344506510919499561218656902487358739768660540115418893227152865962386372769159388557768710093395791036028964670225169491250932382042543576046961938053313130598979402803486495340815496894500511390856736301856045178728863886536782
+</code></pre></div>
+<p>The key is <strong>SHA-256 of the decimal string</strong> of that number, not of its raw integer bytes:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">key = 989e4e6706db412de845271a02e1fa844bd51684682a0f1bc149bdb15fac62b8
+</code></pre></div>
+<p>With the key, the <strong>80-byte ciphertext</strong> decrypts under AES-256-ECB and PKCS#7 unpadding to the <strong>64-byte flag</strong>.</p>
+
+<h2 id="6-decrypting-online-in-cyberchef">6. Decrypting online in CyberChef</h2>
+<p>The last two steps are easy to reproduce in CyberChef, which is also a useful independent check that the recovered shared secret and key are right.</p>
+<p>First, paste the 616-digit decimal shared secret into CyberChef and run <strong><code>SHA2</code> with size 256</strong>. The output is the <strong>64-hex-character key</strong>.</p>
+<figure class="shot"><img alt="CyberChef: SHA2-256 of the decimal shared secret gives the 32-byte AES key" decoding="async" height="894" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/04-cyberchef-sha2.webp" srcset="/assets/smooth-paint/04-cyberchef-sha2-720.webp 720w, /assets/smooth-paint/04-cyberchef-sha2.webp 1600w" width="1600"/></figure>
+<p>Then paste the ciphertext hex into CyberChef and run <strong><code>From Hex</code> followed by <code>AES Decrypt</code></strong> with the key above, an empty IV, mode <strong>ECB</strong>, and Raw input/output. The output is the flag.</p>
+<figure class="shot"><img alt="CyberChef: From Hex and AES Decrypt (ECB) with the SHA-256 key gives the flag" decoding="async" height="894" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/05-cyberchef-aes.webp" srcset="/assets/smooth-paint/05-cyberchef-aes-720.webp 720w, /assets/smooth-paint/05-cyberchef-aes.webp 1600w" width="1600"/></figure>
+<p>Both CyberChef outputs <strong>match the local solver exactly</strong>: the SHA2 output is <code>989e4e67...5fac62b8</code>, and the AES output is the flag below.</p>
+
+<h2 id="7-flag">7. Flag</h2>
+<p>The decrypted flag is the following <strong>64-character string</strong>:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}</code>
+<button class="copy-btn" data-copy="idk{4_Gr0Up_15_0N1y_A5_5Tr0nG_4S_1t5_14rG35t_PR1m3_5d4b7040fd61}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>It reads <strong>"a group is only as strong as its largest prime"</strong>: the 2048-bit modulus looks strong, but the largest prime factor of <code>p - 1</code> is only <strong>52 bits</strong>, so the discrete log costs about <strong><code>2^26</code> operations</strong> rather than <code>2^1024</code>.</p>
+<h3 id="evidence">Evidence</h3>
+<p>The annotated challenge dialog is <code>01-challenge.png</code>; the FactorDB and SageCell factorization checks are <code>02-factordb.png</code> and <code>03-sagecell.png</code>; the two CyberChef steps are <code>04-cyberchef-sha2.png</code> and <code>05-cyberchef-aes.png</code>; and the highlighted solver captures with yellow boxes and labels are <code>06-bsgs.png</code> and <code>07-solver.png</code>.</p>
+<p class="file-note">Solver: <strong><code>solve/smooth-paint/solve.py</code></strong> (attached): parses <code>output.txt</code>, checks the 65-prime factorization of <code>p - 1</code>, runs Pohlig-Hellman with BSGS for the 64 small factors, compiles and runs the embedded C++ BSGS for the 52-bit factor (g++ or the Zig fallback, 1 GiB table), combines the residues with CRT, verifies <code>g^a == A</code>, computes <code>shared = B^a</code>, derives the key with SHA-256 of its decimal string, and decrypts AES-256-ECB. The run takes about <strong>twelve minutes</strong> on this machine, almost all of it in the 52-bit BSGS. Working notes are in <code>notes.md</code>.</p>
+<figure class="shot"><img alt="terminal: the solver running the 64 small logs and the 52-bit BSGS, with yellow boxes and labels" decoding="async" height="305" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/06-bsgs.webp" srcset="/assets/smooth-paint/06-bsgs-720.webp 720w, /assets/smooth-paint/06-bsgs.webp 1502w" width="1502"/></figure>
+<figure class="shot"><img alt="terminal: the final CRT check, shared secret, key and decrypted flag, with yellow boxes and labels" decoding="async" height="605" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/smooth-paint/07-solver.webp" srcset="/assets/smooth-paint/07-solver-720.webp 720w, /assets/smooth-paint/07-solver.webp 1525w" width="1525"/></figure>
+
+<div class="notes-block"><h2 id="8-notes-what-i-learned">8. Notes / what I learned</h2><ul>
+<li><strong>The modulus size is not the security level.</strong> The largest prime factor of the group order is: here <code>p - 1</code> has 63 factors of 32 bits and one of 52 bits, so the whole 2048-bit discrete log falls to a <strong>52-bit one</strong>.</li>
+<li>FactorDB had <code>p - 1</code> (the entry was created on 2026-12-26) but <strong>only the factor 2</strong>. "Smooth" does not mean "already factored in public databases"; <strong>SageCell factored it online in 8 seconds</strong>, and local ECM did it in <strong>14 seconds</strong>.</li>
+<li><strong><code>sympy.factorint</code> was the wrong tool here</strong>: trial division found nothing below two million, and its Pollard rho stalls on a 52-bit cofactor. <strong>ECM finds 32-bit factors immediately</strong>.</li>
+<li><strong>Pohlig-Hellman makes 64 of the 65 logs trivial</strong> (BSGS with <code>m &lt;= 2^16</code>). The remaining <strong>52-bit log is the real work</strong>: <code>2^26</code> baby steps, a <strong>1 GiB table</strong>, and roughly <strong>ten minutes of C++ BSGS</strong> in the full solver run on this machine.</li>
+<li>A <strong>pure-Python Pollard rho</strong> avoids the table but is far too slow: 11.3 seconds for a 32-bit factor scales to <strong>hours</strong> for 52 bits.</li>
+<li><strong>CRT over squarefree moduli needs the correction term</strong> <code>((x_Q - x_small) * M_small^(-1)) mod Q</code>; adding <code>M_small * x_Q</code> directly is wrong and fails the <code>g^a == A</code> check.</li>
+<li><strong>The AES key is SHA-256 of the decimal string</strong> of the shared secret (<code>str(shared).encode()</code>), not of the integer in big-endian bytes. The handout spells this out.</li>
+<li><strong>The description's "silky smooth yellow" is the hint</strong> for the whole challenge: smooth <code>p - 1</code>, and a flag about the group being only as strong as its largest prime.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/smooth-paint/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/smooth-paint" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 2 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/smooth-paint/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/smooth-paint/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="misc" href="/writeups/feedback/"><span class="next-dir">Older solve</span><span class="next-title">FEEDBACK</span><span class="next-meta">Misc · 1234 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/polyleak/"><span class="next-dir">Newer solve</span><span class="next-title">Polyleak</span><span class="next-meta">Crypto · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

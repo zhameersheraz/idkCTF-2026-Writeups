@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonkfish · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="100 chess broadcasts leak a 128-bit PRNG seed bit by bit. Crypto, 400 pts, 71 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/stonkfish/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Stonkfish · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="100 chess broadcasts leak a 128-bit PRNG seed bit by bit. Crypto, 400 pts, 71 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/stonkfish/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/stonkfish.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stonkfish · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="100 chess broadcasts leak a 128-bit PRNG seed bit by bit. Crypto, 400 pts, 71 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/stonkfish.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">71 solves</span>
+        <span class="wu-date">Dec 28, 2026 · 2:04 PM</span>
+      </div>
+      <h1>Stonkfish</h1>
+      <p class="wu-hook">100 chess broadcasts leak a 128-bit PRNG seed bit by bit.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}</code>
+    <button class="copy-btn" type="button" data-copy="idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-summary-and-the-path-that-worked">2. Summary and the path that worked</a></li><li class="toc-h3"><a href="#easy-version">Easy version</a></li><li class="toc-h2"><a href="#3-the-sfg2-broadcast-format">3. The SFG2 broadcast format</a></li><li class="toc-h2"><a href="#4-the-engine-and-its-prng">4. The engine and its PRNG</a></li><li class="toc-h2"><a href="#5-getting-the-engines-top-two-moves">5. Getting the engine&#x27;s top two moves</a></li><li class="toc-h2"><a href="#6-recovering-the-seed">6. Recovering the seed</a></li><li class="toc-h2"><a href="#7-verifying-it-in-the-page">7. Verifying it in the page</a></li><li class="toc-h2"><a href="#8-flag">8. Flag</a></li><li class="toc-h2"><a href="#9-ruled-out">9. Ruled out</a></li><li class="toc-h2"><a href="#10-other-tool-paths-kali-and-online-tools">10. Other tool paths: Kali and online tools</a></li><li class="toc-h2"><a href="#11-notes-what-i-learned">11. Notes / what I learned</a></li><li class="toc-h2"><a href="#12-files-and-evidence">12. Files and evidence</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-summary-and-the-path-that-worked">2. Summary and the path that worked</a></li><li class="toc-h3"><a href="#easy-version">Easy version</a></li><li class="toc-h2"><a href="#3-the-sfg2-broadcast-format">3. The SFG2 broadcast format</a></li><li class="toc-h2"><a href="#4-the-engine-and-its-prng">4. The engine and its PRNG</a></li><li class="toc-h2"><a href="#5-getting-the-engines-top-two-moves">5. Getting the engine&#x27;s top two moves</a></li><li class="toc-h2"><a href="#6-recovering-the-seed">6. Recovering the seed</a></li><li class="toc-h2"><a href="#7-verifying-it-in-the-page">7. Verifying it in the page</a></li><li class="toc-h2"><a href="#8-flag">8. Flag</a></li><li class="toc-h2"><a href="#9-ruled-out">9. Ruled out</a></li><li class="toc-h2"><a href="#10-other-tool-paths-kali-and-online-tools">10. Other tool paths: Kali and online tools</a></li><li class="toc-h2"><a href="#11-notes-what-i-learned">11. Notes / what I learned</a></li><li class="toc-h2"><a href="#12-files-and-evidence">12. Files and evidence</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Tuff mango phonk sigma edit 🔥🔥💀🍇🪨</p>
+</blockquote>
+<p>Crypto, 400 points, 71 solves, author Qu1ck5h0t. One link, no separate handout: <code>https://qu1ck5h0t.xyz/stonkfish.html</code>.</p>
+<figure class="shot"><img alt="the Stonkfish challenge dialog" decoding="async" height="672" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/01-challenge.webp" srcset="/assets/stonkfish/01-challenge-720.webp 720w, /assets/stonkfish/01-challenge.webp 892w" width="892"/></figure>
+<p>The page is a fake chess broadcast called <strong>Stonkfish Broadcast</strong>. It shows a board, a live game with a Stonkfish engine playing a pun-named chess player, and a box asking for a <strong>32 hex character seed</strong>. The button under the box says <code>FLAG GET</code>, and there is a <code>DOWNLOAD STONKFISH</code> link that serves the engine source.</p>
+<figure class="shot"><img alt="the Stonkfish Broadcast page: opponent, recorded moves, and the 32 hex seed input" decoding="async" height="653" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/02-page.webp" srcset="/assets/stonkfish/02-page-720.webp 720w, /assets/stonkfish/02-page.webp 1600w" width="1600"/></figure>
+<p>The HTML is 7,933,836 bytes, but almost all of that is base64 audio and sprites. The interesting parts are small:</p>
+<ul>
+<li><code>SFG_B64</code> holds 100 compressed chess broadcasts (14,186 bytes after base64 decoding).</li>
+<li><code>STONKFISH_SRC_B64</code> decodes to a 43,376-byte C chess engine, 1,341 lines.</li>
+<li><code>FLAG_IV_B64</code> is a 12-byte GCM IV: <code>b90dfaa3a03c4c23acf96176</code>.</li>
+<li><code>FLAG_CT_B64</code> is 60 bytes: 44 bytes of ciphertext plus a 16-byte GCM tag.</li>
+</ul>
+<p>The page's own decrypt function takes the 32 hex characters as 16 raw key bytes and calls AES-128-GCM with that IV and ciphertext. If the tag checks out, the page shows the flag. So the seed is not a hash preimage: it is literally the AES-128 key.</p>
+
+<h2 id="2-summary-and-the-path-that-worked">2. Summary and the path that worked</h2>
+<p>The page is a chess broadcast plus a seed box. The 100 games record Stonkfish's moves, and the C engine chooses between its top two moves using a 128-bit GF(2) PRNG whose state is <code>seed * SHA256(opponent)[:16]</code>. Replaying the games and running the engine with <code>MultiPV=2</code> recovers 2,038 choice bits; the 496 top-2 choices give 992 linear equations in the seed, with rank 128/128. The unique seed is the AES-128-GCM key for the flag blob, and the page accepts it and displays the flag.</p>
+<p>The two things that make this work are the forced-move skip and the AND output. Forced moves do not advance the LFSR, and a choice bit of 1 means both LFSR output bits were 1, which linearises the otherwise nonlinear <code>b1 &amp; b2</code>.</p>
+<h3 id="easy-version">Easy version</h3>
+<ol>
+<li>The page gives you 100 recorded chess games and the C engine that played them. The flag is locked with AES-128-GCM, and the key is a 16-byte seed.</li>
+<li>Each game has a different opponent name. The engine mixes the seed with <code>SHA256(opponent name)[:16]</code> to get that game's starting PRNG state.</li>
+<li>On every Stonkfish turn, the engine computes its best move and its second-best move. A random bit picks one: <code>0</code> means best move, <code>1</code> means second-best move. If there is only one legal move, the engine does not call the PRNG at all.</li>
+<li>The recorded game tells us which move was actually played. We run the engine ourselves with <code>MultiPV=2</code> to see the top two, so we know the random bit for every Stonkfish turn.</li>
+<li>The random bit is <code>b1 AND b2</code>, where <code>b1</code> and <code>b2</code> are two consecutive bits from the LFSR. If the bit is <code>1</code>, then both <code>b1</code> and <code>b2</code> must be <code>1</code>, which gives two linear equations in the seed. If the bit is <code>0</code>, we just remember it and check it later.</li>
+<li>Across the 100 games there are 2,044 Stonkfish moves: 6 forced and 2,038 real choices. Of those choices, 496 picked the second-best move, giving 496 x 2 = 992 linear equations for the 128 seed bits. Solving them gives a unique seed: <code>3a12dbd4531eb1e9fd0daed230a4cc94</code>.</li>
+<li>Use that seed as the AES-128 key with the page's IV and ciphertext. It decrypts to the flag. Entering the same seed into the page's <code>FLAG GET</code> box makes the page show the same flag, so the answer is confirmed.</li>
+</ol>
+<p>A one-sentence analogy: the seed is a 128-bit lock combination, each game shows a different scrambled copy of it, and every time Stonkfish chose its second-best move, it leaked two linear clues about that combination. Enough clues solve it directly.</p>
+
+<h2 id="3-the-sfg2-broadcast-format">3. The SFG2 broadcast format</h2>
+<p>The 100 games are packed into an <code>SFG2</code> byte stream. The format is simple enough to decode by hand:</p>
+<ul>
+<li>4-byte magic <code>SFG2</code>.</li>
+<li><code>numGames</code>, a little-endian <code>u16</code> (100).</li>
+<li>Each record: <code>flags</code> (bit 0 is Stonkfish's side, bits 1-2 are the result), <code>oppLen</code>, the opponent name, <code>plyCount</code>, then <code>plyCount</code> pairs of <code>moveIndex</code> (<code>u8</code>) and <code>eval</code> (<code>i16</code>).</li>
+</ul>
+<p><code>moveIndex</code> is not a UCI move. It indexes <code>MiniChess.legalMoves()</code> after that array is sorted alphabetically, so the moves have to be replayed with the page's own <code>MiniChess</code> class to recover the actual UCI strings.</p>
+<figure class="shot"><img alt="SFG2 record layout and the broadcast totals: 100 games, 100 opponents, 2,044 Stonkfish moves" decoding="async" height="590" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/03-format.webp" srcset="/assets/stonkfish/03-format-720.webp 720w, /assets/stonkfish/03-format.webp 1160w" width="1160"/></figure>
+<p>After replaying all 100 games:</p>
+<ul>
+<li>100 games, 50 with Stonkfish as White and 50 as Black.</li>
+<li>100 distinct opponent names, one per game.</li>
+<li>4,038 plies and <strong>2,044 Stonkfish moves</strong>.</li>
+<li><strong>6 forced moves</strong> (only one legal move).</li>
+<li><strong>2,038 non-forced moves</strong>, each one a choice between two engine moves.</li>
+</ul>
+<p>The opponent names are brainrot versions of real chess players, for example <code>Moggnus Skibidi</code>, <code>Nodirbek Abdu-sussy-rov</code>, <code>Hikarizz Gyattamura</code> and <code>Garry Kaspa-mog</code>. Each name is unique, and that matters because the engine hashes the opponent name into the PRNG state.</p>
+
+<h2 id="4-the-engine-and-its-prng">4. The engine and its PRNG</h2>
+<p>The downloaded C source is a small but complete UCI chess engine: move generation, Zobrist hashing, quiescence search, negamax with alpha-beta, history/killer heuristics and a depth-6 search. The crypto-relevant part is much shorter.</p>
+<p>The engine stores a 128-bit seed as <code>u128_t { uint64_t hi, lo; }</code>. <code>parse_hex_u128</code> reads the 32 hex characters big-endian, so the hex string is the 128-bit integer in the natural order.</p>
+<p>At the start of each game, <code>reset_prng</code> does:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">h  = SHA256(opponent)[0..15]          (big-endian 128-bit)
+S0 = gf2_mul(seed, h)                 in GF(2^128)
+</code></pre></div>
+<p><code>gf2_mul</code> is a 128-step Russian-peasant multiply. A left shift out of bit 127 XORs <code>0x87</code> into the low byte, which is the reduction polynomial <code>x^128 + x^7 + x^2 + x + 1</code>.</p>
+<p>Each call to <code>prng_next_bit</code> advances the LFSR twice:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">b1 = msb(S);  S = x*S mod P
+b2 = msb(S);  S = x*S mod P
+return b1 &amp; b2
+</code></pre></div>
+<p>In <code>handle_go</code>, the engine first computes its legal moves. If there is only one, it prints <code>string forced</code> and returns <strong>before</strong> calling the PRNG. Otherwise it computes the top two moves (score descending, then UCI ascending), calls <code>prng_next_bit</code>, and returns <code>moves[0]</code> for bit 0 or <code>moves[1]</code> for bit 1.</p>
+<figure class="shot"><img alt="the PRNG: seed multiplied by the opponent hash, two LFSR steps per move, and the choice between the top two engine moves" decoding="async" height="790" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/04-prng.webp" srcset="/assets/stonkfish/04-prng-720.webp 720w, /assets/stonkfish/04-prng.webp 1160w" width="1160"/></figure>
+<p>This is the whole challenge. The broadcast records which of the two moves was played, so every non-forced Stonkfish move leaks one bit of the PRNG output. Because the output is <code>b1 &amp; b2</code>, a 1 means <strong>both</strong> LFSR output bits were 1, which gives two linear equations over GF(2) in the seed. A 0 only says at least one of the two bits was 0, which is a clause to check later.</p>
+
+<h2 id="5-getting-the-engines-top-two-moves">5. Getting the engine's top two moves</h2>
+<p>The games only store the move that was played, not the two candidates. I had to run the engine on every Stonkfish position to recover the pair.</p>
+<p>I compiled the extracted <code>stonkfish.c</code> locally with TinyCC (portable, no system compiler needed) and fed the engine one <code>position startpos moves ...</code> plus <code>go</code> per Stonkfish move, with <code>MultiPV</code> set to 2. The engine prints the two candidates as <code>multipv 1</code> and <code>multipv 2</code>, then a <code>bestmove</code> chosen by its own PRNG.</p>
+<figure class="shot"><img alt="terminal: MultiPV=2 shows the two candidates, and the batch summary over all 2,044 positions" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/05-engine.webp" srcset="/assets/stonkfish/05-engine-720.webp 720w, /assets/stonkfish/05-engine.webp 1286w" width="1286"/></figure>
+<p>The batch covered all 2,044 positions across 8 workers in 551 seconds. It found:</p>
+<ul>
+<li>6 forced positions, where no PRNG bit is consumed.</li>
+<li>2,038 non-forced positions, each with a top-1 and a top-2.</li>
+<li>1,542 moves matched top-1 (choice bit 0) and 496 matched top-2 (choice bit 1).</li>
+<li>0 mismatches: every recorded move was in the engine's top two.</li>
+</ul>
+<p>The 496 top-2 choices are the useful ones. Each gives two linear equations, so there are 992 equations for 128 seed bits.</p>
+
+<h2 id="6-recovering-the-seed">6. Recovering the seed</h2>
+<p>For a fixed game, let <code>S0 = h * seed</code> in <code>GF(2^128)</code>. The output after <code>t</code> LFSR steps is <code>msb(x^t * S0)</code>, which is a linear function of <code>seed</code> because both multiplication by <code>h</code> and the LFSR step are linear over GF(2).</p>
+<p>For each game I precomputed a table of 128-bit masks <code>M_t</code>, where bit <code>i</code> of <code>M_t</code> is <code>msb(x^t * h * x^i)</code>. Then <code>msb(x^t * S0) = parity(M_t &amp; seed)</code>. For the <code>j</code>-th non-forced move of that game:</p>
+<ul>
+<li>If the recorded choice is 1: add the two linear equations <code>M_{2j} . seed = 1</code> and <code>M_{2j+1} . seed = 1</code>.</li>
+<li>If the recorded choice is 0: store the clause <code>(M_{2j} . seed = 0) OR (M_{2j+1} . seed = 0)</code> for replay.</li>
+</ul>
+<p>Gaussian elimination over GF(2) on the 992 equations gives <strong>rank 128/128</strong>, so the seed is unique. In fact the first 16 games already reach full rank; the other 84 games are redundancy.</p>
+<p>The recovered seed, as 32 lowercase hex characters, is:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">3a12dbd4531eb1e9fd0daed230a4cc94
+</code></pre></div>
+<p>Replaying the PRNG from that seed for every game reproduces all 2,038 observed choices with 0 mismatches, including all 1,542 zero choices and the 6 forced moves that do not advance the state.</p>
+<figure class="shot"><img alt="terminal: the solver recovers the seed, replays all 2,038 choices, and decrypts the flag" decoding="async" height="330" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/06-solver.webp" srcset="/assets/stonkfish/06-solver-720.webp 720w, /assets/stonkfish/06-solver.webp 1172w" width="1172"/></figure>
+<p>The seed is also the AES-128 key. The solver decrypts the 60-byte <code>FLAG_CT_B64</code> blob with <code>FLAG_IV_B64</code> and gets:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}
+</code></pre></div>
+
+<h2 id="7-verifying-it-in-the-page">7. Verifying it in the page</h2>
+<p>The strongest check is the page's own code. I opened the local copy of <code>stonkfish.html</code> in a headless browser, entered the recovered seed into the <code>32 hex char seed</code> box, and clicked <code>FLAG GET</code>. The page's JavaScript ran its own AES-128-GCM decrypt, accepted the tag, printed <code>Key verified! Wait for it...</code>, and then showed the flag banner:</p>
+<figure class="shot"><img alt="the Stonkfish page after entering the recovered seed: the flag banner appears" decoding="async" height="504" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/07-page-flag.webp" srcset="/assets/stonkfish/07-page-flag-720.webp 720w, /assets/stonkfish/07-page-flag.webp 1600w" width="1600"/></figure>
+<p>I also decrypted the same blob independently with Node's <code>crypto.createDecipheriv('aes-128-gcm', key, iv)</code>, which returned the same 44-character flag. So the seed, the PRNG replay, the GCM tag and the page all agree.</p>
+
+<h2 id="8-flag">8. Flag</h2>
+<p>The flag is the following string:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}</code>
+<button class="copy-btn" data-copy="idk{1_h0p3_y0u_3nj0y3d_my_f1n4l_f1shy_ch4l1}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>It reads "I hope you enjoyed my final fishy challenge", which fits the challenge's <code>Stonkfish</code> name and the page's <code>A Qu1ck5h0t production</code> footer.</p>
+<p class="file-note">Solver: <code>solve/stonkfish/solve.py</code> (attached): it parses the SFG2 header from <code>stonkfish.html</code>, loads the precomputed <code>engine_moves.json</code> top-two table, builds the GF(2) linear system from the 496 top-2 choices, solves for the 128-bit seed, replays all 2,038 choices, decrypts <code>FLAG_CT_B64</code> with AES-128-GCM, and asserts the expected flag. Working notes are in <code>notes.md</code>.</p>
+
+<h2 id="9-ruled-out">9. Ruled out</h2>
+<ul>
+<li>The chess games are not a puzzle to solve move by move. The board is the carrier for the PRNG choices; the actual flag is encrypted with AES-GCM and the seed is the key.</li>
+<li>The 128-bit seed cannot be brute-forced. The linear structure of <code>gf2_mul</code> and the <code>b1 &amp; b2</code> output is what makes it recoverable from about a thousand bits.</li>
+<li>The opponent hash is not XORed with the seed. <code>reset_prng</code> uses <code>gf2_mul(seed, h)</code>, a field multiplication; treating it as <code>seed ^ h</code> gives the wrong state for every game.</li>
+<li>The <code>c = 0</code> choices are not linear equations. Only <code>c = 1</code> gives two linear equations; the zero choices are clauses and are checked during replay instead.</li>
+<li>Forced moves must be skipped. The C code returns before <code>prng_next_bit</code> when there is only one legal move, so counting those as PRNG steps would desynchronise the LFSR.</li>
+<li>The description <code>Tuff mango phonk sigma edit</code> is brainrot flavor, not a hint about the cipher. The real hint is the page's <code>32 hex char seed</code> box and the downloadable engine source.</li>
+</ul>
+
+<h2 id="10-other-tool-paths-kali-and-online-tools">10. Other tool paths: Kali and online tools</h2>
+<p>The solve is mostly plumbing, so different parts can be done with different tools. The only part that really needs the engine is the 2,044-position top-two batch; everything else can be done on Kali or with public online tools.</p>
+<p>On Kali or any Linux box, the same steps run with standard packages: <code>wget</code> the page, extract <code>SFG_B64</code>, <code>STONKFISH_SRC_B64</code>, <code>FLAG_IV_B64</code> and <code>FLAG_CT_B64</code> with a short Python or Node script, compile the engine with <code>gcc -O2 stonkfish.c -o stonkfish</code> (Kali has gcc; this Windows host had no gcc or clang, so I used portable TinyCC), run the UCI batch with <code>MultiPV=2</code>, solve the GF(2) system with Python, SageMath or z3, and decrypt with Python <code>cryptography</code>, Node <code>crypto</code>, or CyberChef.</p>
+<p>If there is no local C compiler, Compiler Explorer or Wandbox can compile <code>stonkfish.c</code>. The engine is deterministic, so the batch can be split into chunks; that is slower and more awkward than a local build, but it avoids installing anything. After the choice bits are known, SageMathCell can solve the 992 linear equations as a matrix over <code>GF(2)</code>, or z3 can take the 1-equations and 0-clauses directly. The local solver uses a small Gaussian elimination, which is faster and has no dependencies.</p>
+<p>CyberChef can do the last step cleanly. Its <code>AES Decrypt</code> operation takes the seed as the hex key, the IV, IV length 12, mode <code>GCM</code>, input <code>Hex</code>, output <code>Raw</code>, and the 16-byte GCM tag. It returns the flag directly.</p>
+<figure class="shot"><img alt="CyberChef AES Decrypt: key = seed, IV, mode GCM, 16-byte tag; output is the flag" decoding="async" height="609" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/08-cyberchef.webp" srcset="/assets/stonkfish/08-cyberchef-720.webp 720w, /assets/stonkfish/08-cyberchef.webp 1600w" width="1600"/></figure>
+<p>What online tools cannot do is the heavy part: the 2,044 depth-6 engine searches and the full replay. CyberChef and dCode have no chess engine, and running the batch through a web compiler is much slower than compiling locally. The realistic split is a script or Kali for the game/engine/linear algebra, and CyberChef or a one-line library call for the final AES-GCM decrypt.</p>
+
+<div class="notes-block"><h2 id="11-notes-what-i-learned">11. Notes / what I learned</h2><ul>
+<li>A "crypto" challenge can hide its cipher inside a game replay format. The move list is a side channel: the played move tells you which of two engine candidates was chosen, and that choice is the PRNG output.</li>
+<li><code>b1 &amp; b2</code> looks nonlinear, but a 1 output is a conjunction of two linear bits. Those 1s are enough to build a linear system; the 0s only need to be checked after solving. This is the same trick as filtering noisy linear data for the positions where the nonlinear mask is guaranteed to be 1.</li>
+<li>Multiplying the seed by a per-game opponent hash makes every game a different linear image of the same 128-bit unknown. It does not add a new unknown; it just gives more equations.</li>
+<li>Rank is the thing to watch. With 992 equations the rank is 128/128, and the first 16 games already reach full rank. The other games are a free consistency check.</li>
+<li>The exact C integer conventions matter: the seed hex is big-endian into <code>(hi, lo)</code>, the LFSR shifts left and reduces with <code>0x87</code>, and the opponent hash is the first 16 bytes of SHA-256 in big-endian order. A one-bit endianness mistake would break the replay.</li>
+<li>Compiling the engine and running it with <code>MultiPV=2</code> was the slow part (551 seconds over 8 workers with TinyCC), but it removed all guesswork about the top two moves.</li>
+</ul></div>
+
+
+<h2 id="12-files-and-evidence">12. Files and evidence</h2>
+<p>The eight figures in <code>assets/</code> are the annotated challenge dialog, the broadcast page, the SFG2 format/totals diagram, the PRNG diagram, the engine demo and batch summary, the solver terminal, the page's flag banner, and the CyberChef AES-GCM check. Originals are in <code>assets/raw/</code>. The solver is <code>solve/stonkfish/solve.py</code>; the handout copy is <code>solve/stonkfish/stonkfish.html</code>; the extracted engine source is <code>solve/stonkfish/stonkfish.c</code>; the precomputed top-two table is <code>solve/stonkfish/engine_moves.json</code>; the engine batch, CyberChef capture and figure scripts are in <code>work/stonkfish/scr/</code>.</p>
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/stonkfish/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/stonkfish" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 3 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/stonkfish/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/stonkfish/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="osint" href="/writeups/debitum/"><span class="next-dir">Older solve</span><span class="next-title">Debitum</span><span class="next-meta">OSINT · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

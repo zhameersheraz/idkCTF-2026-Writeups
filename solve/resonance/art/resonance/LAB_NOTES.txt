@@ -1,0 +1,15 @@
+RESONANCE LAB / notebook extract
+
+All captures: 48 kHz, 16-bit PCM, eight synchronized sensor channels, common clock.
+Each stable block is one machine tick; the first block follows reset. Channel order is fixed across files.
+The short carrier families recur at the same nominal pitches. Capture noise was present at the sensor.
+
+01: Twelve repeated observations after reset, no applied control.
+02: Reset, then eighteen quiet clock intervals.
+03: One control line held at level 1; filenames index the line, seven intervals.
+04: Two control lines held at levels 1 and 2; seven intervals.
+05: Full run. At tick n (starting n=0), control line i receives level
+    ((n*(i+3)+i*i+7*n//3) XOR (n shifted right one)) modulo 4.
+Controls update on the shared tick edge. Files contain captures only; there is no playback audio.
+
+The archivist labels a terminal bank by packing each lane as three bits, lane 0 least significant, then reading successive five-bit groups least-significant first through the 32-mark bench stencil. The stencil omits I and O; print labels are lowercase.

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash Puzzles 11 · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Sixteen 96-bit lanes, four Wagner levels, 17 valid tuples. Hash Puzzles, 900 pts, 93 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-11/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Hash Puzzles 11 · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Sixteen 96-bit lanes, four Wagner levels, 17 valid tuples. Hash Puzzles, 900 pts, 93 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-11/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-11.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hash Puzzles 11 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Sixteen 96-bit lanes, four Wagner levels, 17 valid tuples. Hash Puzzles, 900 pts, 93 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-11.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-hash-puzzles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-hash-puzzles">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-hash-puzzles">Hash Puzzles</span>
+        <span class="wu-pts">900 pts</span>
+        <span class="wu-solves">93 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 5:31 PM</span>
+      </div>
+      <h1>Hash Puzzles 11</h1>
+      <p class="wu-hook">Sixteen 96-bit lanes, four Wagner levels, 17 valid tuples.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c</code>
+    <button class="copy-btn" type="button" data-copy="03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-verifying-the-submitted-sixteen-tuple">2. Verifying the submitted sixteen-tuple</a></li><li class="toc-h2"><a href="#3-wagners-generalized-birthday-attack">3. Wagner&#x27;s generalized birthday attack</a></li><li class="toc-h2"><a href="#4-the-builder-run">4. The builder run</a></li><li class="toc-h2"><a href="#5-verification">5. Verification</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-verifying-the-submitted-sixteen-tuple">2. Verifying the submitted sixteen-tuple</a></li><li class="toc-h2"><a href="#3-wagners-generalized-birthday-attack">3. Wagner&#x27;s generalized birthday attack</a></li><li class="toc-h2"><a href="#4-the-builder-run">4. The builder run</a></li><li class="toc-h2"><a href="#5-verification">5. Verification</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Hash Puzzles 11: Sixteen Lanes</p>
+<p>Eight wasn't enough.</p>
+<p>Sixteen independent hash domains. Ninety-six bits. One exact target.</p>
+<p>Your objective is to construct a 16-element solution satisfying a 96-bit XOR equation. Every element must originate from a different input domain. You may select only one integer from each domain.</p>
+</blockquote>
+<p>There are 16 lanes, numbered 0 through 15:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">H(i, n) = SHA256(b"HP11|lane|" + bytes([i]) + BE32(n))[:12]
+</code></pre></div>
+<p>The lane index is one raw byte, the nonce is four unsigned big-endian bytes, and <code>[:12]</code> keeps the first twelve digest bytes as a 96-bit big-endian integer. The objective is</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">H(0,n0) XOR H(1,n1) XOR ... XOR H(15,n15) == 817e51a589d2db3b84a483da
+</code></pre></div>
+<p>Every nonce must satisfy <code>0 &lt;= n &lt; 1048576</code>, all sixteen must be distinct, the operation is bitwise XOR, and the submission is sixteen comma-separated nonces in lane order, each exactly five lowercase hex characters, no spaces.</p>
+<p>Hash puzzles, 900 points, 93 solves, author Zemi. Dialog only, two screenshots (352x902 and 335x902).</p>
+<figure class="shot"><img alt="the Hash Puzzles 11 dialog, part 1: the hash function and the objective" decoding="async" height="1831" loading="lazy" src="/assets/hash-puzzles-11/01-challenge.webp" width="658"/></figure>
+<figure class="shot"><img alt="the Hash Puzzles 11 dialog, part 2: the target, range, submission format, restrictions" decoding="async" height="1831" loading="lazy" src="/assets/hash-puzzles-11/02-dialog-rules.webp" width="658"/></figure>
+
+<h2 id="2-verifying-the-submitted-sixteen-tuple">2. Verifying the submitted sixteen-tuple</h2>
+<p>Each lane hashes to a 96-bit value; the XOR of all sixteen equals the target:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lane</th>
+<th>Nonce</th>
+<th>H(i, n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>15473</td>
+<td><code>7f0a10ca6bcac6ef4bb45286</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>867870</td>
+<td><code>91303a7ff688365ccde0d15c</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>92863</td>
+<td><code>90409ec1ffc59ccdea8519b4</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>116670</td>
+<td><code>3513ea8f7f896f45e87519b4</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>207348</td>
+<td><code>71f6575d69402a2929a7beb1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>869011</td>
+<td><code>6252762aac754fa05897beb1</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>296684</td>
+<td><code>fd60369496c7f5eec572a747</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>823107</td>
+<td><code>8ee79351c72e4867b442a747</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>1020098</td>
+<td><code>66cf4d9cad05b0c9ae9c9906</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>830193</td>
+<td><code>9370767dbd707256d36c9906</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>645339</td>
+<td><code>67466c1b667746c4b6044e63</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>506919</td>
+<td><code>eaa920c585c2645bcbf44e63</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>821594</td>
+<td><code>e896bd81fc2752cbcaffa821</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>713102</td>
+<td><code>a7566d9ff96316910a9fa821</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>510231</td>
+<td><code>3697a1ebf925fe9e1cfb37e1</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>465772</td>
+<td><code>ab338d260fa15ac4dc9b37e1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The XOR is <code>817e51a589d2db3b84a483da</code>, exactly the target. The solution has the Wagner shape: folding the target into lane 0 (XOR the two values), the pairs (0,1), (2,3), ..., (14,15) all cancel their low 20 bits (visible above as shared endings such as <code>...45286</code>, <code>...19b4</code>, <code>...beb1</code>, <code>...a747</code>).</p>
+
+<h2 id="3-wagners-generalized-birthday-attack">3. Wagner's generalized birthday attack</h2>
+<p>Sixteen lanes of <code>2^20 = 1,048,576</code> nonces each, 96-bit values. First fold the target into lane 0, replacing <code>H(0,n)</code> with <code>H(0,n) XOR target</code>; the goal becomes "XOR of all sixteen values is zero". Then merge the lanes pairwise in four rounds:</p>
+<ol>
+<li>Level 1: 8 pairs match on bits 0..19. Each pair of <code>2^20</code> lists gives <code>2^40 / 2^20 = 2^20</code> matches, so 8 lists of about <code>2^20</code>.</li>
+<li>Level 2: 4 pairs match on bits 20..39, again keeping about <code>2^20</code> candidates per list.</li>
+<li>Level 3: 2 pairs match on bits 40..59, again about <code>2^20</code> per list.</li>
+<li>Level 4: the last two lists match on bits 60..95. <code>2^20 x 2^20 / 2^36 = 16</code> matches are expected, and each survivor has XOR zero on all 96 bits.</li>
+</ol>
+<figure class="shot"><img alt="the Wagner merge ladder for sixteen lanes: 20 + 20 + 20 + 36 bits" decoding="async" height="520" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-11/03-wagner.webp" srcset="/assets/hash-puzzles-11/03-wagner-720.webp 720w, /assets/hash-puzzles-11/03-wagner.webp 1160w" width="1160"/></figure>
+
+<h2 id="4-the-builder-run">4. The builder run</h2>
+<p>The builder hashes the 16,777,216 lane values, folds the target into lane 0, and merges with sorted lists. The first version forgot the fold and matched the raw values: it found 15 candidates whose XOR was zero, none of which could pass the target check. After folding the target into lane 0 the same run produced 17 valid, distinct-nonce solutions:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">level 1 : match 20 bits -&gt; 8 lists, sizes 1050778,1048471,1048558,1048929,1048343,1047705,1048656,1047440 (248.1 s)
+level 2 : match 20 bits (shift 20) -&gt; 4 lists, sizes 1051497,1048903,1045253,1045788 (45.4 s)
+level 3 : match 20 bits (shift 40) -&gt; 2 lists, sizes 1052412,1043576 (36.6 s)
+level 4 : match 36 bits (shift 60) -&gt; 1 lists, sizes 17 (13.3 s)
+total   : 343.4 s, 17 valid distinct-nonce solution(s)
+flag    : fffef,59d02,9732a,26450,ecb51,04c29,4b127,be2da,e6360,28a32,cd9cd,24482,2e2fc,35fc0,8bf98,06954
+</code></pre></div>
+<figure class="shot"><img alt="terminal: the Wagner builder runs four levels and finds 17 valid sixteen-tuples" decoding="async" height="353" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-11/04-solver.webp" srcset="/assets/hash-puzzles-11/04-solver-720.webp 720w, /assets/hash-puzzles-11/04-solver.webp 1600w" width="1600"/></figure>
+<p>The printed flag is one valid sixteen-tuple found by our builder, different from the submitted one; the submitted flag is verified by replay below.</p>
+
+<h2 id="5-verification">5. Verification</h2>
+<p>The verifier parses the sixteen 5-hex nonces, checks range and distinctness, re-hashes each lane and compares the XOR with the target:</p>
+<figure class="shot"><img alt="terminal: the verifier replays the submitted sixteen-tuple and matches the target" decoding="async" height="730" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-11/05-verify.webp" srcset="/assets/hash-puzzles-11/05-verify-720.webp 720w, /assets/hash-puzzles-11/05-verify.webp 1504w" width="1504"/></figure>
+<p>A second implementation, <code>work/hash-puzzles-11/scr/independent_check.py</code>, recomputes the same values and checks the XOR against the target:</p>
+<figure class="shot"><img alt="terminal: the independent check recomputes all sixteen lanes and matches the target" decoding="async" height="680" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-11/06-independent-check.webp" srcset="/assets/hash-puzzles-11/06-independent-check-720.webp 720w, /assets/hash-puzzles-11/06-independent-check.webp 1456w" width="1456"/></figure>
+<p>CyberChef spot-checks the custom hash: the sixteen 15-byte inputs (HP11 prefix, lane byte, BE32 nonce) are written as hex lines and run through Fork, From Hex and SHA2 (Size 256). The sixteen digests start with the same 24 hex characters as the lane table (<code>7f0a10ca6bcac6ef4bb45286</code>, <code>91303a7ff688365ccde0d15c</code>, and so on). The XOR and the Wagner search stay in Python; the online tool confirms the lane hash values.</p>
+<figure class="shot"><img alt="CyberChef: Fork, From Hex and SHA2-256 on the sixteen lane inputs give digests whose first 24 hex chars are the lane values" decoding="async" height="1169" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-11/07-cyberchef.webp" srcset="/assets/hash-puzzles-11/07-cyberchef-720.webp 720w, /assets/hash-puzzles-11/07-cyberchef.webp 1600w" width="1600"/></figure>
+<p>Solver: <code>solve/hash-puzzles-11/solve.py</code> (attached, flag in <code>solve/hash-puzzles-11/flag.txt</code>): default runs the folded Wagner search and prints a valid sixteen-tuple; <code>--verify</code> and <code>--verify-file</code> check a submission against the dialog rules. Working notes are in <code>notes.md</code>.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The complete submission line to paste into the challenge dialog is:</p>
+<p>It satisfies every rule: sixteen comma-separated nonces, five lowercase hex characters each, all below 1,048,576 and distinct, lane order, no spaces, and the XOR of the sixteen 96-bit lane values is <code>817e51a589d2db3b84a483da</code>, exactly the target.</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c</code>
+<button class="copy-btn" data-copy="03c71,d3e1e,16abf,1c7be,329f4,d4293,486ec,c8f43,f90c2,caaf1,9d8db,7bc27,c895a,ae18e,7c917,71b6c" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The target must be folded into one lane before Wagner's attack (XOR it into lane 0). Without the fold the merge finds tuples whose XOR is zero, not tuples whose XOR is the target: the first run produced 15 such candidates and 0 valid solutions.</li>
+<li>Sixteen lanes of 96 bits fall to the generalized birthday attack: four merge levels of 20, 20, 20 and 36 bits keep lists at about <code>2^20</code> and end with about 16 expected matches.</li>
+<li>The submitted flag's hex values show the merge tree directly: with the target folded into lane 0, the eight lane pairs cancel the low 20 bits, groups of four cancel the next 20, and so on.</li>
+<li>The full build is 16.7 million lane hashes plus a few million list merges, about 6 minutes in Python.</li>
+<li>The answer is the sixteen comma-separated 5-hex nonces, not an <code>idk{...}</code> flag.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hash-puzzles-11/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/hash-puzzles-11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-11/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-11/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="hash-puzzles" href="/writeups/hash-puzzles-10/"><span class="next-dir">Older solve</span><span class="next-title">Hash Puzzles 10</span><span class="next-meta">Hash Puzzles · 800 pts</span></a><a class="next-card is-next" data-cat="hash-puzzles" href="/writeups/hash-puzzles-12/"><span class="next-dir">Newer solve</span><span class="next-title">Hash Puzzles 12</span><span class="next-meta">Hash Puzzles · 1000 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

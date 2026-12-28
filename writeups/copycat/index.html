@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copycat · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Three accounts claim to be Satoshi; the timestamps give one away. OSINT, 100 pts, 48 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/copycat/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Copycat · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Three accounts claim to be Satoshi; the timestamps give one away. OSINT, 100 pts, 48 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/copycat/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/copycat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copycat · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Three accounts claim to be Satoshi; the timestamps give one away. OSINT, 100 pts, 48 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/copycat.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-osint">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-osint">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-osint">OSINT</span>
+        <span class="wu-pts">100 pts</span>
+        <span class="wu-solves">48 solves</span>
+        <span class="wu-date">Dec 28, 2026 · 12:05 PM</span>
+      </div>
+      <h1>Copycat</h1>
+      <p class="wu-hook">Three accounts claim to be Satoshi; the timestamps give one away.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{baltimore}</code>
+    <button class="copy-btn" type="button" data-copy="idk{baltimore}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-blockhearth">2. Blockhearth</a></li><li class="toc-h2"><a href="#3-satoshis-last-three-posts">3. Satoshi&#x27;s last three posts</a></li><li class="toc-h2"><a href="#4-who-is-who">4. Who is who</a></li><li class="toc-h3"><a href="#41-satoshi_nakamuda-the-thing-from-the-mountain">4.1 satoshi_nakamuda: the thing from the mountain</a></li><li class="toc-h3"><a href="#42-nakamuda-the-real-satoshi">4.2 nakamuda: the real Satoshi</a></li><li class="toc-h3"><a href="#43-snakamuda-the-fan-with-a-good-ear">4.3 S.Nakamuda: the fan with a good ear</a></li><li class="toc-h2"><a href="#5-catching-the-copycat">5. Catching the copycat</a></li><li class="toc-h3"><a href="#51-the-clock">5.1 The clock</a></li><li class="toc-h3"><a href="#52-the-landmarks">5.2 The landmarks</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-blockhearth">2. Blockhearth</a></li><li class="toc-h2"><a href="#3-satoshis-last-three-posts">3. Satoshi&#x27;s last three posts</a></li><li class="toc-h2"><a href="#4-who-is-who">4. Who is who</a></li><li class="toc-h3"><a href="#41-satoshi_nakamuda-the-thing-from-the-mountain">4.1 satoshi_nakamuda: the thing from the mountain</a></li><li class="toc-h3"><a href="#42-nakamuda-the-real-satoshi">4.2 nakamuda: the real Satoshi</a></li><li class="toc-h3"><a href="#43-snakamuda-the-fan-with-a-good-ear">4.3 S.Nakamuda: the fan with a good ear</a></li><li class="toc-h2"><a href="#5-catching-the-copycat">5. Catching the copycat</a></li><li class="toc-h3"><a href="#51-the-clock">5.1 The clock</a></li><li class="toc-h3"><a href="#52-the-landmarks">5.2 The landmarks</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Satoshi Nakamoto is a recluse. Last spring he climbed Mt. Fuji, made a deal with something he shouldn't have, and went silent. These were his last three public posts, word for word: "The highest point in Japan is breathtaking!" "Please leave me. Let me live my final days." "Factum est. Nunc me in pace relinquite."</p>
+<p>Now three accounts on a small Bitcoin forum say they are him. One of them is just a fan with a good ear. He says he lives in Osaka. He doesn't. Your task: find the city he really lives in.</p>
+<p>https://blockhearth-forum.idktheflag-satoshi-returns.workers.dev</p>
+<p>Flag format: idk{city} (lowercase, no spaces, e.g. idk{newyork})</p>
+</blockquote>
+<p>OSINT, 100 points, 48 solves, author ForeverFlames. No handout: the challenge is the text and the forum link.</p>
+<figure class="shot"><img alt="the Copycat challenge dialog" decoding="async" height="1166" loading="lazy" src="/assets/copycat/01-challenge.webp" width="800"/></figure>
+<p>The flag is a city, lower case, no spaces. The description also tells us that the answer is not Osaka: one of the three accounts says he lives there, and that claim is false.</p>
+
+<h2 id="2-blockhearth">2. Blockhearth</h2>
+<p>The link opens Blockhearth, "Bitcoin talk, kept warm since 2012". It is a small forum with three boards (General Discussion, Nodes, Wallets &amp; Mining, Off-topic), 9 members and 79 posts in the archive. Registration is closed and the footer says "one donated VPS, no ads, no tracking".</p>
+<figure class="shot"><img alt="the Blockhearth forum home page" decoding="async" height="706" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/02-forum-home.webp" srcset="/assets/copycat/02-forum-home-720.webp 720w, /assets/copycat/02-forum-home.webp 1600w" width="1600"/></figure>
+<p>The header has a line worth keeping: "Hover a date for the exact time (UTC)". The posts are not plain text in the HTML either. Each one sits in a <code>&lt;span data-b="..."&gt;</code> and a small script decodes it with <code>atob</code> when the page loads, so a grep of the raw HTML only finds <code>[enable JavaScript to read posts]</code>. The full HTML still contains every post, and every <code>&lt;time datetime="..."&gt;</code> element carries the exact UTC timestamp.</p>
+<p>The thread that matters is in General Discussion: "Is Satoshi back?", opened by kettle_miner on 28 November 2026. "Not that one. Nakamuda. The Fuji guy who went quiet in the spring. Three people on here now say they're him. Thoughts?"</p>
+<figure class="shot"><img alt="the thread Is Satoshi back? with the three accounts" decoding="async" height="894" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/03-thread-back.webp" srcset="/assets/copycat/03-thread-back-720.webp 720w, /assets/copycat/03-thread-back.webp 1600w" width="1600"/></figure>
+<p>Three Newbie accounts answer in a row, all registered between 30 October and 2 November 2026:</p>
+<ul>
+<li><code>satoshi_nakamuda</code>: 2 November 2026, location Japan, signature "Pacta sunt servanda."</li>
+<li><code>nakamuda</code>: 1 November 2026, no location</li>
+<li><code>S.Nakamuda</code>: 30 October 2026, location Osaka, JP</li>
+</ul>
+<figure class="shot"><img alt="the members page with the three new accounts" decoding="async" height="746" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/04-members.webp" srcset="/assets/copycat/04-members-720.webp 720w, /assets/copycat/04-members.webp 1600w" width="1600"/></figure>
+<p>The description's sentence already fits one of them: S.Nakamuda is the account whose profile says Osaka, JP. The other six members are old regulars (hearthkeeper, oldcoin_dave, kettle_miner, halvingpilled, utxo_ghost and block_17) with thousands or hundreds of posts and join dates between 2012 and 2022.</p>
+
+<h2 id="3-satoshis-last-three-posts">3. Satoshi's last three posts</h2>
+<p>The description quotes three posts "word for word". Searching the first sentence finds an X account, @SatoshiNakamuda (display name Satoshi, joined September 2024, 2 followers, 0 following): "The highest point in Japan is breathtaking!", posted 21 September 2024 01:01 UTC.</p>
+<figure class="shot"><img alt="the X post The highest point in Japan is breathtaking" decoding="async" height="484" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/05-x-fuji.webp" srcset="/assets/copycat/05-x-fuji-720.webp 720w, /assets/copycat/05-x-fuji.webp 1100w" width="1100"/></figure>
+<p>The other post from the same account that the search index returns is from 29 May 2026 17:29 UTC, a reply to @soulfullybinded: "Factum est. Nunc me in pace relinquite." ("It is done. Now leave me in peace.") This is the third post quoted in the dialog.</p>
+<figure class="shot"><img alt="the X reply Factum est. Nunc me in pace relinquite." decoding="async" height="1088" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/06-x-factum.webp" srcset="/assets/copycat/06-x-factum-720.webp 720w, /assets/copycat/06-x-factum.webp 1100w" width="1100"/></figure>
+<p>The second quoted post, "Please leave me. Let me live my final days.", did not turn up in the public search index; the two X posts and the dialog quote are what we have. The parent post of the reply is an image of ASCII characters from an account called @soulfullybinded (display name "pleasereleasemysoul"), whose bio mentions "a tape that shouldn't exist"; that is a separate trail and not needed here. The X handle is worth noting though: it uses the same "Nakamuda" spelling as the forum accounts.</p>
+
+<h2 id="4-who-is-who">4. Who is who</h2>
+<p>The forum is 79 posts long, so the quickest way is to read the three claimants across all seven threads. Three roles come out.</p>
+<h3 id="41-satoshi_nakamuda-the-thing-from-the-mountain">4.1 satoshi_nakamuda: the thing from the mountain</h3>
+<p>The first reading of the thread is that satoshi_nakamuda is Satoshi: it says "I am Satoshi. I was there at the top. I remember it better than he does." But the account signs every post "Pacta sunt servanda" ("agreements are to be kept") and talks like a creditor, not like a recluse: "A deal is a deal. He knows the terms." "Only one of them made a promise to me. He knows which one." "He has not paid. I would know." "It is not paid. Die Natali, mane. Non diutius exspectabo." ("It is not paid. On Christmas Day, in the morning. I will not wait any longer.") It also writes "He cried at the top. Nobody saw it but me.", which is a strange thing for Satoshi to say about himself.</p>
+<p>On 20 December 2026 16:06 UTC it posts in "Is Satoshi back?". Three days later the post is edited at 23 December 2026 02:41 UTC and the text is gone: "[post removed by its author]".</p>
+<figure class="shot"><img alt="the removed post p1112 on the current page" decoding="async" height="442" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/07-thread-back-removed.webp" srcset="/assets/copycat/07-thread-back-removed-720.webp 720w, /assets/copycat/07-thread-back-removed.webp 1600w" width="1600"/></figure>
+<p>A removed post is not a deleted post. The Wayback Machine has a capture of the thread from 23 December 2026 02:18:07 UTC, 23 minutes before the edit, and the archived post is still there:</p>
+<blockquote>
+<p>Satoshi. You told them you only want to be left alone. You will be, once it is paid. Until then I read every thread you read. You wrote my name down at the top of the mountain. Do not make me sign it here.</p>
+<p>Ozrevael</p>
+</blockquote>
+<figure class="shot"><img alt="the Wayback Machine snapshot with the original post signed Ozrevael" decoding="async" height="1348" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/08-wayback-removed.webp" srcset="/assets/copycat/08-wayback-removed-720.webp 720w, /assets/copycat/08-wayback-removed.webp 1600w" width="1600"/></figure>
+<p>So satoshi_nakamuda is Ozrevael, "something he shouldn't have" from the description: the thing Satoshi made the deal with at the top of Mt. Fuji, whose name Satoshi wrote down at the summit. It is not Satoshi.</p>
+<p>The payment thread shows the same voice. utxo_ghost asks when the debt was paid ("if it's on chain, the time is on chain too"). satoshi_nakamuda answers "It is not paid. Die Natali, mane." and, after nakamuda's payment post, "Vidi." ("I saw.").</p>
+<figure class="shot"><img alt="the I paid thread" decoding="async" height="1306" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/09-thread-proof.webp" srcset="/assets/copycat/09-thread-proof-720.webp 720w, /assets/copycat/09-thread-proof.webp 1600w" width="1600"/></figure>
+<p>The account's profile page lists the two posts side by side: "Vidi." on 23 December and the removed post, edited on 23 December.</p>
+<figure class="shot"><img alt="profile of satoshi_nakamuda: Vidi. and the removed post" decoding="async" height="1226" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/14-profile-satoshi.webp" srcset="/assets/copycat/14-profile-satoshi-720.webp 720w, /assets/copycat/14-profile-satoshi.webp 1600w" width="1600"/></figure>
+<h3 id="42-nakamuda-the-real-satoshi">4.2 nakamuda: the real Satoshi</h3>
+<p>The account with no location says "I have lived near Fujiyoshida since the summer" and "The lake was very still this morning. You could see the whole mountain in it." Fujiyoshida is the city at the north foot of Mt. Fuji, and the lake that mirrors the whole mountain is Lake Kawaguchi. It also mentions the convenience store under the mountain, a day trip to Kamakura ("The big bronze statue is smaller than I imagined") and Odawara.</p>
+<figure class="shot"><img alt="profile of nakamuda" decoding="async" height="1226" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/13-profile-nakamuda.webp" srcset="/assets/copycat/13-profile-nakamuda-720.webp 720w, /assets/copycat/13-profile-nakamuda.webp 1600w" width="1600"/></figure>
+<p>Its Latin is careful: "Latine scribo quia sic scribo. Nolite me vexare." ("I write in Latin because that is how I write. Do not annoy me."), "Valete.", and the Roman date "ante diem IX Kalendas Ianuarias" (24 December). The payment post is timestamped 23 December 2026 22:12:47 UTC, which is 24 December 07:12 in Tokyo: the date and the "mane" (morning) fit a writer in Japan.</p>
+<p>The content fits the real Satoshi: "I came back to read. I do not plan to say much." "I will not prove anything to you. I only want to be left alone." "I had another name somewhere else. I do not use it anymore." "I only use the test network now. Real coins are what got me into this." "The other two can say what they like. I know what I did."</p>
+<h3 id="43-snakamuda-the-fan-with-a-good-ear">4.3 S.Nakamuda: the fan with a good ear</h3>
+<p>The third account says "I live in Osaka now", "Lunch in Namba today. Ramen again.", "Osaka Castle at night is worth seeing." Its profile location is "Osaka, JP".</p>
+<figure class="shot"><img alt="profile of S.Nakamuda" decoding="async" height="1530" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/10-profile-s-nakamuda.webp" srcset="/assets/copycat/10-profile-s-nakamuda-720.webp 720w, /assets/copycat/10-profile-s-nakamuda.webp 1600w" width="1600"/></figure>
+<p>It also copies Satoshi's voice. "Factum est. I said it before and I say it again." repeats the Latin of Satoshi's last post; "The man who climbed the highest point in Japan is me. Nobody else." repeats "The highest point in Japan is breathtaking!"; and it stitches phrases from the other two accounts ("A steel plate is better than paper. Paper burns." combines nakamuda's "Steel plate for the seed" and satoshi_nakamuda's "Paper burns. So do other things."). The Latin is where the ear shows: "Licentia me solum." is not grammatical (licentia is nominative or ablative; "leave me alone" needs the accusative licentiam). It sounds like "Nunc me in pace relinquite" but it was copied by ear, not by grammar.</p>
+<figure class="shot"><img alt="the Living in Japan on sats? thread, I live in Osaka now" decoding="async" height="1546" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/11-thread-japan.webp" srcset="/assets/copycat/11-thread-japan-720.webp 720w, /assets/copycat/11-thread-japan.webp 1600w" width="1600"/></figure>
+<p>So S.Nakamuda is the fan, the copycat of the title, and the one the description says lives in Osaka but doesn't. nakamuda is the real Satoshi, and satoshi_nakamuda is Ozrevael.</p>
+
+<h2 id="5-catching-the-copycat">5. Catching the copycat</h2>
+<h3 id="51-the-clock">5.1 The clock</h3>
+<p>The forum's own dates are in UTC ("Hover a date for the exact time (UTC)"), and the <code>&lt;time datetime&gt;</code> attributes give the exact time of every post. Five of S.Nakamuda's 19 posts contain time-of-day words. Comparing those words with the clock in Tokyo (UTC+9) and on the US East Coast (UTC-5, EST after 1 November 2026):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Post</th>
+<th>UTC</th>
+<th>Word</th>
+<th>Tokyo</th>
+<th>US Eastern</th>
+<th>Post text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p1078</td>
+<td>1 Dec 17:20</td>
+<td>lunch</td>
+<td>02:20</td>
+<td>12:20</td>
+<td>Lunch in Namba today. Ramen again.</td>
+</tr>
+<tr>
+<td>p1090</td>
+<td>8 Dec 13:52</td>
+<td>morning</td>
+<td>22:52</td>
+<td>08:52</td>
+<td>Walked past the old star-shaped fort this morning...</td>
+</tr>
+<tr>
+<td>p1097</td>
+<td>11 Dec 17:35</td>
+<td>lunch</td>
+<td>02:35</td>
+<td>12:35</td>
+<td>Crab cakes for lunch. Better than the ramen.</td>
+</tr>
+<tr>
+<td>p1100</td>
+<td>12 Dec 23:09</td>
+<td>night</td>
+<td>08:09</td>
+<td>18:09</td>
+<td>Osaka Castle at night is worth seeing.</td>
+</tr>
+<tr>
+<td>p1114</td>
+<td>22 Dec 14:44</td>
+<td>morning</td>
+<td>23:44</td>
+<td>09:44</td>
+<td>I paid it this morning, after breakfast.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Osaka all five are wrong: lunch at 02:20 and 02:35, morning at 22:52, morning at 23:44, night at 08:09. On the US East Coast all five are right. All 19 posts run from 08:41 to 22:30 Eastern, a normal waking day; in Tokyo the same 19 posts run from 00:03 to 23:44, around the clock.</p>
+<figure class="shot"><img alt="the solver checking the time-of-day words against Tokyo and US Eastern time" decoding="async" height="1084" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/15-solver.webp" srcset="/assets/copycat/15-solver-720.webp 720w, /assets/copycat/15-solver.webp 1600w" width="1600"/></figure>
+<h3 id="52-the-landmarks">5.2 The landmarks</h3>
+<p>Two of the posts name real places, and neither is in Japan.</p>
+<p>"Walked past the old star-shaped fort this morning. They were raising the big flag." utxo_ghost read the star-shaped fort as Goryokaku in Hakodate, and S.Nakamuda answered "I was visiting." Goryokaku is a star-shaped fort too, but it is not famous for a big flag. The fort that fits both halves is Fort McHenry: a pentagonal bastion fort on Locust Point in Baltimore, Maryland, and the fort whose 30 by 42 foot garrison flag inspired The Star-Spangled Banner.</p>
+<figure class="shot"><img alt="Wikipedia: Fort McHenry, a pentagonal bastion fort in Baltimore, Maryland" decoding="async" height="1862" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/16-fort-mchenry-wikipedia.webp" srcset="/assets/copycat/16-fort-mchenry-wikipedia-720.webp 720w, /assets/copycat/16-fort-mchenry-wikipedia.webp 1460w" width="1460"/></figure>
+<p>The National Park Service runs a flag change at Fort McHenry every day; in the morning the rangers raise the large garrison flag (30x42 feet) over the star fort.</p>
+<figure class="shot"><img alt="NPS flag change programs at Fort McHenry" decoding="async" height="1370" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/17-fort-mchenry-nps.webp" srcset="/assets/copycat/17-fort-mchenry-nps-720.webp 720w, /assets/copycat/17-fort-mchenry-nps.webp 1600w" width="1600"/></figure>
+<p>"Crab cakes for lunch. Better than the ramen." Crab cakes are the dish of the Chesapeake Bay and Maryland; Wikipedia's article names the "Baltimore crab cakes" directly.</p>
+<figure class="shot"><img alt="Wikipedia: crab cakes, Chesapeake Bay and Baltimore crab cakes" decoding="async" height="1942" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/18-crab-cakes-wikipedia.webp" srcset="/assets/copycat/18-crab-cakes-wikipedia-720.webp 720w, /assets/copycat/18-crab-cakes-wikipedia.webp 1480w" width="1480"/></figure>
+<figure class="shot"><img alt="the Living in Japan on sats? thread, star fort, Goryokaku guess, crab cakes, Osaka Castle at night" decoding="async" height="1290" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/copycat/12-thread-japan-2.webp" srcset="/assets/copycat/12-thread-japan-2-720.webp 720w, /assets/copycat/12-thread-japan-2.webp 1600w" width="1600"/></figure>
+<p>A US Eastern clock, a star-shaped fort with a big morning flag and Maryland crab cakes put S.Nakamuda in Baltimore.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The flag format is idk{city}, lower case, no spaces. The city is Baltimore:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{baltimore}</code>
+<button class="copy-btn" data-copy="idk{baltimore}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/copycat/solve.py</code> (attached): it reads the saved forum pages in <code>solve/copycat/forum/</code>, decodes the base64 posts, prints the removed post from the pre-edit Wayback snapshot, checks S.Nakamuda's time-of-day words against Tokyo and US Eastern time (Tokyo 0/5, US Eastern 5/5), checks nakamuda's Roman-calendar post against Tokyo time, and prints the two landmarks. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The posts are base64 in <code>data-b</code> attributes and the dates are <code>&lt;time datetime&gt;</code> with exact UTC. The visible "2 weeks ago" is rewritten by JavaScript; the exact time is in the HTML all along.</li>
+<li>A removed post is not a deleted post. The Wayback Machine capture from 23 December 02:18 UTC was 23 minutes older than the edit (02:41 UTC) and still had the text signed "Ozrevael".</li>
+<li>The three accounts are three roles: the real Satoshi (nakamuda, near Fujiyoshida, Tokyo clock), the thing he made the deal with (satoshi_nakamuda, "Pacta sunt servanda", the Ozrevael post) and the copycat fan (S.Nakamuda, Osaka in the profile, US Eastern clock).</li>
+<li>The copycat's Latin is the tell: "Licentia me solum" has the wrong case because it was copied by ear; nakamuda's Latin and Roman date are correct and land on 24 December 07:12 in Tokyo.</li>
+<li>The two landmarks are real and both in Baltimore: Fort McHenry (star fort, 30x42 ft garrison flag, morning flag change) and Maryland crab cakes ("Baltimore crab cakes").</li>
+<li>Goryokaku in Hakodate is also a star-shaped fort, and utxo_ghost's guess shows how convincing that is; the "big flag" is what rules it out.</li>
+<li>The second X post quoted in the dialog ("Please leave me. Let me live my final days.") was not in the public search index; the two cards that did turn up were enough to confirm the account.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/copycat/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/copycat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/copycat/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/copycat/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/polyleak/"><span class="next-dir">Older solve</span><span class="next-title">Polyleak</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/it-doesnt-sleep/"><span class="next-dir">Newer solve</span><span class="next-title">It Doesn&#x27;t Sleep</span><span class="next-meta">OSINT · 200 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

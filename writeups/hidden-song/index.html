@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Song · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Four silent frames leak MT19937 noise; remove it and the song names the flag. Crypto, 400 pts, 110 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/hidden-song/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Hidden Song · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Four silent frames leak MT19937 noise; remove it and the song names the flag. Crypto, 400 pts, 110 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/hidden-song/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hidden-song.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hidden Song · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Four silent frames leak MT19937 noise; remove it and the song names the flag. Crypto, 400 pts, 110 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hidden-song.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">110 solves</span>
+        <span class="wu-date">Dec 26, 2026 · 7:39 PM</span>
+      </div>
+      <h1>Hidden Song</h1>
+      <p class="wu-hook">Four silent frames leak MT19937 noise; remove it and the song names the flag.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{i_just_wanna_run_200710islandmanremains}</code>
+    <button class="copy-btn" type="button" data-copy="idk{i_just_wanna_run_200710islandmanremains}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-encpy">2. Reading enc.py</a></li><li class="toc-h2"><a href="#3-extracting-the-noise">3. Extracting the noise</a></li><li class="toc-h2"><a href="#4-recovering-the-mt-state-and-the-seed">4. Recovering the MT state and the seed</a></li><li class="toc-h2"><a href="#5-recovering-the-song">5. Recovering the song</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-encpy">2. Reading enc.py</a></li><li class="toc-h2"><a href="#3-extracting-the-noise">3. Extracting the noise</a></li><li class="toc-h2"><a href="#4-recovering-the-mt-state-and-the-seed">4. Recovering the MT state and the seed</a></li><li class="toc-h2"><a href="#5-recovering-the-song">5. Recovering the song</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>The Institute needs your help! We recovered an MP3 from the Island but we can't tell what the song is. We recovered a cryptographic clue left by the guy who scrambled it though. Recover the song and the key left by the guy who made it!</p>
+<p>Format: idk{song_name_message} e.g. idk{never_gonna_give_you_up_1337qu1ck} (flag is all lowercase)</p>
+</blockquote>
+<p>The handout has <code>enc.py</code> and <code>enc.wav</code>. <code>enc.wav</code> is 570 frames of 4096 samples, mono, 44100 Hz, 32-bit float, about 52.9 seconds long.</p>
+<p>Crypto, 400 points, 110 solves.</p>
+<figure class="shot"><img alt="the Hidden Song challenge dialog" decoding="async" height="867" loading="lazy" src="/assets/hidden-song/01-challenge.webp" width="645"/></figure>
+
+<h2 id="2-reading-encpy">2. Reading enc.py</h2>
+<p><code>enc.py</code> pads <code>original.wav</code> with four frames of 4096 zeros at the start, then takes each 4096-sample frame through an FFT:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-python"><span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+<span class="o">...</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">rng</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span> <span class="o">-</span> <span class="mi">128</span><span class="p">)</span> <span class="o">/</span> <span class="mf">128.0</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4096</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))])</span>
+<span class="n">X</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">4096</span><span class="p">)</span>
+</code></pre></div>
+<p>The noise is additive in the frequency domain: bins 1 through 2047 get a complex perturbation of amplitude 1000, while DC and Nyquist are untouched. The perturbation comes from Python's <code>random.Random(SEED)</code>, which is Mersenne Twister, not a cryptographic generator.</p>
+<p>The four leading frames of zeros are the leak. Their original signal is zero, so their FFT is exactly the noise, and <code>SEED = secrets.randbits(256)</code> is the key we need to recover.</p>
+
+<h2 id="3-extracting-the-noise">3. Extracting the noise</h2>
+<p>For frame 0, <code>real(X[1:-1]) / 1000</code> and <code>imag(X[1:-1]) / 1000</code> are the exact <code>k</code> values. Mapping them back with <code>round(k * 128 + 128)</code> recovers the <code>getrandbits(8)</code> bytes; the float32 rounding error is about <code>2e-7</code>, far from the 1/128 quantisation boundaries.</p>
+<p>One detail matters: <code>k[0::2]</code> is the real part and <code>k[1::2]</code> is the imaginary part, so the RNG draws are interleaved as <code>real[0], imag[0], real[1], imag[1], ...</code>. My first attempt concatenated all real parts and then all imaginary parts. The MT consistency check passed for 2493 bytes and then failed at byte 2493, which pointed at the ordering. Interleaving the two halves made the stream consistent with Mersenne Twister.</p>
+<p>In CPython, <code>getrandbits(8)</code> returns the top 8 bits of one 32-bit MT output word, so each byte gives 8 linear equations over GF(2) in the 624-word state.</p>
+
+<h2 id="4-recovering-the-mt-state-and-the-seed">4. Recovering the MT state and the seed</h2>
+<p>I represented every state bit as a Python integer mask and propagated the masks through the MT twist and tempering steps. Four blocks of 624 known bytes (2496 bytes total) give a linear system of rank 19945 over the 19968 state bits, leaving a 23-dimensional nullspace.</p>
+<p>The particular solution with free variables set to zero reproduces the known noise. The 23 nullspace vectors turn out to affect only words <code>P[0]</code>, <code>P[1]</code>, <code>P[227]</code> and <code>P[228]</code> of the pre-twist seeded state <code>P</code>.</p>
+<p>Python's <code>init_by_array</code> mixes the same eight 32-bit key words every eight steps. For a valid seeded state, the key word derived at step <code>s</code> must equal the one derived at step <code>s + 8</code>. Checking this at steps 227 and 228 gives two 32-bit equations on the 23 nullspace bits. Vectorised over all <code>2^23</code> candidates, those two equations leave exactly one survivor: <code>(hi=1852, lo=1934)</code>.</p>
+<p>Untwisting that state and inverting <code>init_by_array</code> (derive the eight key words from steps 4 through 623, then require consistency at every repeat) gives:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">SEED = 4d6e979f51b140c106631a66f0b746387dcd85219d3e09516d47cb932bdb2322
+</code></pre></div>
+<p>The seed reproduces all 16376 noise bytes from the first four silent frames, so the RNG state is fully cloned.</p>
+
+<h2 id="5-recovering-the-song">5. Recovering the song</h2>
+<p>With the seed, I regenerated the full noise stream, subtracted it from bins 1 through 2047 of every frame, and inverse-FFT'd each frame back to audio. The first silent frames return to RMS around <code>1e-6</code>, and the rest of the file becomes a normal song.</p>
+<figure class="shot"><img alt="before and after noise subtraction: enc.wav versus recovered.wav" decoding="async" height="320" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hidden-song/02-before-after.webp" srcset="/assets/hidden-song/02-before-after-720.webp 720w, /assets/hidden-song/02-before-after.webp 1488w" width="1488"/></figure>
+<p>The recovered audio has RMS about 0.345 and peaks around -7.2 to 4.7. faster-whisper transcribed the opening lyrics as "I just want to run, hide it away / Run because you're chasing me down / ...", and Shazam identified the track:</p>
+<figure class="shot"><img alt="terminal: Shazam identifies the recovered track" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hidden-song/03-shazam.webp" srcset="/assets/hidden-song/03-shazam-720.webp 720w, /assets/hidden-song/03-shazam.webp 1130w" width="1130"/></figure>
+<p>Title: <strong>I Just Wanna Run (EP Version)</strong>. Artist: <strong>The Downtown Fiction</strong>. Album: The Double E.P. (2010).</p>
+<p>There is also a faint voice over the recovered music. Listening to the denoised audio, and checking with speech recognition, it speaks 22 characters:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">2 0 0 7 1 0 I S L A N D M A N R E M A I N S
+</code></pre></div>
+<p>So the flag message is <code>200710islandmanremains</code>, not the seed hex. The six digits were the clearest part; the letters were checked by ear, especially the <code>M</code> in <code>MAN</code>, which can sound like <code>N</code>. For the song name I used <code>i_just_wanna_run</code>, dropping the Shazam title's "(EP Version)" suffix and using lowercase with underscores, matching the example format.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<figure class="shot"><img alt="terminal: recovered MT seed, silent-frame verification, and flag" decoding="async" height="305" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hidden-song/04-solve.webp" srcset="/assets/hidden-song/04-solve-720.webp 720w, /assets/hidden-song/04-solve.webp 1198w" width="1198"/></figure>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{i_just_wanna_run_200710islandmanremains}</code>
+<button class="copy-btn" data-copy="idk{i_just_wanna_run_200710islandmanremains}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/hidden-song/solve.py</code> (attached): extracts the interleaved noise bytes from the four silent frames, builds the GF(2) MT equations, filters the 23-bit nullspace with the key-consistency checks at steps 227 and 228, inverts Python's seeding to recover the 256-bit seed, subtracts the regenerated noise from <code>enc.wav</code>, and writes <code>recovered.wav</code> plus <code>recovered_pcm16.wav</code>. The song name and spoken message are constants in the solver after identification and listening. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>Python's <code>random.Random</code> is Mersenne Twister, so its outputs are linear over GF(2). Top-byte outputs still give enough equations to recover the observable part of the state.</li>
+<li>The four frames of silence at the start are a deliberate leak: they expose the noise without any song signal mixed in.</li>
+<li>The draw order of <code>k[0::2]</code> and <code>k[1::2]</code> is interleaved, not two separate halves. The consistency check failing at byte 2493 was the clue that the ordering was wrong.</li>
+<li>The state array has redundant bits, so the equation rank stops at 19945 rather than 19968. The nullspace still had to be resolved with the seeding constraints, which is what made the seed unique.</li>
+<li>The "key left by the guy who made it" is the 256-bit <code>SEED</code>, but the flag message is the faint spoken voice in the recovered track: <code>200710islandmanremains</code>.</li>
+<li>The seed is what lets you remove the noise and hear the message; it is not the message itself. My first flag attempt used the seed hex and was rejected.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hidden-song/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/hidden-song" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 4 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hidden-song/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hidden-song/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/vernamvernamvernam/"><span class="next-dir">Older solve</span><span class="next-title">vernamvernamvernam</span><span class="next-meta">Crypto · 200 pts</span></a><a class="next-card is-next" data-cat="osint" href="/writeups/washington/"><span class="next-dir">Newer solve</span><span class="next-title">Washington</span><span class="next-meta">OSINT · 100 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

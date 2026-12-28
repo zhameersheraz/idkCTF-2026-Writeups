@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="15 WAVs of Z_8 phase arithmetic; replay 43 ticks to the bank code. Rev, 400 pts, 114 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/resonance/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Resonance · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="15 WAVs of Z_8 phase arithmetic; replay 43 ticks to the bank code. Rev, 400 pts, 114 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/resonance/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/resonance.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resonance · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="15 WAVs of Z_8 phase arithmetic; replay 43 ticks to the bank code. Rev, 400 pts, 114 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/resonance.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-rev">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-rev">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-rev">Rev</span>
+        <span class="wu-pts">400 pts</span>
+        <span class="wu-solves">114 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 12:48 PM</span>
+      </div>
+      <h1>Resonance</h1>
+      <p class="wu-hook">15 WAVs of Z_8 phase arithmetic; replay 43 ticks to the bank code.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{zjngb}</code>
+    <button class="copy-btn" type="button" data-copy="idk{zjngb}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-recordings">2. Reading the recordings</a></li><li class="toc-h2"><a href="#3-amplitude-and-phase-are-two-views-of-one-24-bit-state">3. Amplitude and phase are two views of one 24-bit state</a></li><li class="toc-h2"><a href="#4-the-transition-rule">4. The transition rule</a></li><li class="toc-h2"><a href="#5-terminal-bank-and-the-stencil">5. Terminal bank and the stencil</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-recordings">2. Reading the recordings</a></li><li class="toc-h2"><a href="#3-amplitude-and-phase-are-two-views-of-one-24-bit-state">3. Amplitude and phase are two views of one 24-bit state</a></li><li class="toc-h2"><a href="#4-the-transition-rule">4. The transition rule</a></li><li class="toc-h2"><a href="#5-terminal-bank-and-the-stencil">5. Terminal bank and the stencil</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>A lab has recovered recordings from an acoustic computing apparatus. The notes are sparse and the machine has no conventional instruction stream. Reconstruct the synchronized state transitions from its measurements and recover the flag.</p>
+<p>You receive lossless multichannel recordings and experimental notes. The full session includes the input schedule. The flag format is <code>idk{...}</code>.</p>
+</blockquote>
+<p>Rev, 400 points, 114 solves, author Zemi. The handout is <code>resonance.zip</code>: 15 WAV files plus <code>README.txt</code> and <code>LAB_NOTES.txt</code>.</p>
+<figure class="shot"><img alt="the Resonance challenge dialog" decoding="async" height="738" loading="lazy" src="/assets/resonance/01-challenge.webp" width="624"/></figure>
+<p>The notebook extract is short and gives the whole experimental setup:</p>
+<ul>
+<li>all captures are 48 kHz, 16-bit PCM, eight synchronized channels on a common clock;</li>
+<li>one stable block is one machine tick, block 0 follows reset;</li>
+<li><code>01_calibration.wav</code> is twelve repeated observations after reset with no control;</li>
+<li><code>02_startup.wav</code> is reset followed by eighteen quiet clock intervals;</li>
+<li><code>03_probe_1..8.wav</code> hold one control line at level 1 for seven intervals, the filename indexes the line;</li>
+<li><code>04_interference_1..4.wav</code> hold two control lines at levels 1 and 2 for seven intervals;</li>
+<li><code>05_session.wav</code> is the full run, where control line <code>i</code> at tick <code>n</code> gets level <code>((n*(i+3)+i*i+7*n//3) XOR (n&gt;&gt;1)) mod 4</code>.</li>
+</ul>
+<p>The last paragraph of the notes describes how the archivist reads the terminal bank: pack each lane as three bits, lane 0 least significant, then read successive five-bit groups least-significant first through a 32-mark stencil that omits I and O.</p>
+
+<h2 id="2-reading-the-recordings">2. Reading the recordings</h2>
+<p>Every WAV has 8 channels at 48 kHz and 16 bits. Dividing the sample counts by 4096 gives whole ticks: 12 for <code>01</code>, 19 for <code>02</code>, 8 for each probe and interference file, and 43 for <code>05</code>. A tick is therefore 4096 samples, about 85.33 ms.</p>
+<p>The 4096-sample tick is the period of the waveform: the spectrum of a capture has energy only at multiples of 48000/4096 = 11.71875 Hz. In each channel three tones fit a tick down to the sensor noise (rms about 0.0011): the carrier <code>f_c</code>, its second harmonic <code>2*f_c</code>, and the sum tone <code>f_c + f_{c+1}</code>. The carriers are the primes 311, 487, 683, 907, 1151, 1423, 1699 and 1999 Hz, so no two of those tones collide.</p>
+<p>A least-squares fit of those three tones gives two clean grids:</p>
+<ul>
+<li>carrier amplitude <code>0.2240 + 0.0175 * L</code> with <code>L</code> in 0..7 (eight levels);</li>
+<li>carrier phase <code>5 deg * (2*c + 9*m) - 0.1 deg * c + 0.6 deg * tick</code> with <code>m</code> in 0..7, i.e. a 72-step phase <code>q = 2*c + 9*m</code> with a small per-channel trim and a 0.6 degree drift per tick.</li>
+</ul>
+<p>So every tick is eight lanes, each carrying a 3-bit amplitude level <code>L</code> and a 3-bit phase step <code>m</code>. The calibration capture confirms the encoding: all twelve ticks read <code>L = 0</code> and <code>m = 0</code> on every lane. The terminal capture below shows the format, the carrier list, the tone fit on channel 0 of the calibration tick, and the first decoded states.</p>
+<figure class="shot"><img alt="terminal: WAV format, carriers, grids and the first decoded states" decoding="async" height="480" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/resonance/02-decode.webp" srcset="/assets/resonance/02-decode-720.webp 720w, /assets/resonance/02-decode.webp 1126w" width="1126"/></figure>
+
+<h2 id="3-amplitude-and-phase-are-two-views-of-one-24-bit-state">3. Amplitude and phase are two views of one 24-bit state</h2>
+<p>The 16 values per tick are not independent. Over the 158 ticks of <code>02</code> to <code>05</code> the 48 observed bits only span a 32-dimensional space over GF(2), and the 16 relations are the same on every lane <code>c</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">m_c bit0 = L_{c-1} bit0
+m_c bit1 = L_{c-1} bit1 XOR L_{c-3} bit0
+</code></pre></div>
+<p>Putting the bits back together as arithmetic mod 8 gives the clean form</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">m_c = L_{c-1} - 2*L_{c-3} + 4*L_{c-5}   (mod 8)
+</code></pre></div>
+<p>which is the same as <code>L_c = m_{c+1} + 2*m_{c-1} (mod 8)</code> because <code>(1 - 2x + 4x^2)(1 + 2x) = 1 + 8x^3 = 1 (mod 8)</code> for <code>x</code> a two-lane shift. Both forms hold for all 1264 lane readings of <code>02</code> to <code>05</code>, and trivially for the all-zero calibration ticks.</p>
+<p>So the machine state is eight values in Z_8, 24 bits in total. The measured phase is a filtered view of the unmixed lanes <code>x</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">p[l] = x[l] + 4*x[l-3] + 2*x[l-1]   (mod 8)          (p = m)
+x[l] = p[l] - 2*p[l-1] + 4*p[l-2] + 4*p[l-3]   (mod 8)
+</code></pre></div>
+<p>Unmixing the reset tick gives <code>x = [1, 2, 2, 5, 4, 4, 0, 0]</code>.</p>
+<p>This filter is why the first attempts stalled. Treating <code>(L, m)</code> as eight independent 6-bit lanes and fitting affine GF(2) maps, Z_8-linear maps, real-linear maps or complex-linear maps of the tick-to-tick transition all failed; so did the same fits on packed nibbles. The filter multiplies by 2 and 4 mod 8, so its carries look nonlinear in the observed bits. The GF(2) rank of 32 was the first relation that survived, and unmixing removed the problem.</p>
+
+<h2 id="4-the-transition-rule">4. The transition rule</h2>
+<p>In the <code>x</code> basis the control is diagonal and multiplicative. Holding line <code>l</code> at level 1 changes <code>x[l]</code> by <code>1 + x[l-1]</code> each tick. At the reset state those gains are <code>[1, 2, 3, 3, 6, 5, 5, 1]</code>, which is exactly what the eight probe files show at tick 1. The interference files fix the pairs of lines and the level scaling: line 1 at level 1 with line 2 at level 2, line 2 with line 4, line 3 with line 6, and line 5 with line 8.</p>
+<p>The reconstructed tick rule is, with all indices modulo 8 and <code>u</code> the control level at the source tick:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">x'[l] = 1 + x[l] + x[l+3] + 3*x[l+5] + 2*x[l+7]
+        + x[l]*x[l+3] + x[l+5]*x[l+7] + u[l]*(1 + x[l+7])   (mod 8)
+</code></pre></div>
+<p>The input schedule from the notes is <code>u[l] = ((n*(l+3) + l*l + 7*n//3) XOR (n&gt;&gt;1)) mod 4</code>. One precedence detail matters: <code>7*n//3</code> is <code>(7*n)//3</code>, not <code>7*(n//3)</code>. With the wrong reading the replay diverges at tick 2; with <code>(7*n)//3</code> it matches every capture.</p>
+<p>The replay checks are complete:</p>
+<ul>
+<li><code>02_startup.wav</code>, 18 ticks with <code>u = 0</code>: all 19 measured states match;</li>
+<li>the eight probe files, line <code>j</code> at level 1 for seven intervals: all match;</li>
+<li>the four interference files, the line pairs above at levels 1 and 2: all match;</li>
+<li><code>05_session.wav</code>, 42 ticks from <code>x(t0) = [1, 2, 2, 5, 4, 4, 0, 0]</code> with the schedule: all 43 measured states match, ending at <code>x(t42) = [7, 2, 4, 0, 3, 6, 4, 0]</code>.</li>
+</ul>
+<p>The terminal capture below is the solver output: decode, relation check, all replay checks, the final state and the label.</p>
+<figure class="shot"><img alt="terminal: solver output with all replay checks and the decoded label" decoding="async" height="580" loading="lazy" src="/assets/resonance/03-solver.webp" width="786"/></figure>
+
+<h2 id="5-terminal-bank-and-the-stencil">5. Terminal bank and the stencil</h2>
+<p>Pack the final lanes as three bits each with lane 0 least significant:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">7 + 2*8 + 4*64 + 0*512 + 3*4096 + 6*32768 + 4*262144 + 0*2097152 = 1257751 = 0x133117
+</code></pre></div>
+<p>Reading successive 5-bit groups least-significant first gives <code>[23, 8, 12, 6, 1]</code>.</p>
+<p>The notes only say the 32-mark stencil omits I and O; they do not give the order of the marks. Three plausible 32-character orders fit that description:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>stencil</th>
+<th>decoding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>23456789abcdefghjklmnpqrstuvwxyz</code></td>
+<td><code>rae83</code></td>
+</tr>
+<tr>
+<td><code>01234567abcdefghjklmnpqrstuvwxyz</code></td>
+<td><code>rae61</code></td>
+</tr>
+<tr>
+<td><code>abcdefghjklmnpqrstuvwxyz23456789</code></td>
+<td><code>zjngb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the third order, letters a-z without i and o followed by digits 2-9, gives a readable label: <code>zjngb</code>.</p>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The archivist label of the terminal bank is <code>zjngb</code>, so the flag is:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{zjngb}</code>
+<button class="copy-btn" data-copy="idk{zjngb}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p class="file-note">Solver: <code>solve/resonance/solve.py</code> (attached): reads the 15 WAVs, fits the three tones per tick, decodes <code>(L, m)</code>, checks the lane relation, unmixes the phase to the lanes <code>x</code>, replays the startup, probe, interference and session captures, and prints the terminal label. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>The recording is a modem, not a tape: 4096-sample ticks, prime carriers, and two pilot tones (the second harmonic and the sum of neighboring carriers) phase-locked to the carriers. Amplitude and phase are quantized to eight levels each.</li>
+<li>The 48 observed bits only span 32 bits. The phase is a linear filter of the state with carries (coefficients 1, 2, 4 mod 8), which is why GF(2), Z_8 and real linear fits on <code>(L, m)</code> fail until the state is unmixed.</li>
+<li>The control term is multiplicative, <code>u[l] * (1 + x[l+7])</code>, and the gains measured at reset are just <code>1 + x[l-1]</code> of the reset state.</li>
+<li>Operator precedence in the schedule formula matters: <code>7*n//3</code> is <code>(7*n)//3</code>; reading it as <code>7*(n//3)</code> breaks the replay at tick 2.</li>
+<li>The stencil order is the last ambiguity: three candidate orders give <code>rae83</code>, <code>rae61</code> and <code>zjngb</code>; only the third reads as a flag body.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/resonance/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/resonance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 1 helper script</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/resonance/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/resonance/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="web" href="/writeups/relic-duel-1/"><span class="next-dir">Older solve</span><span class="next-title">Relic Duel 1</span><span class="next-meta">Web · 100 pts</span></a><a class="next-card is-next" data-cat="crypto" href="/writeups/unlucky-sevens/"><span class="next-dir">Newer solve</span><span class="next-title">unlucky sevens</span><span class="next-meta">Crypto · 400 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

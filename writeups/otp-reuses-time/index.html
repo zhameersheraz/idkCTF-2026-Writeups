@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Reuses Time · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="One Python random stream reused across five messages. Crypto, 300 pts, 36 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/otp-reuses-time/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="OTP Reuses Time · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="One Python random stream reused across five messages. Crypto, 300 pts, 36 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/otp-reuses-time/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/otp-reuses-time.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OTP Reuses Time · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="One Python random stream reused across five messages. Crypto, 300 pts, 36 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/otp-reuses-time.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-crypto">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-crypto">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">36 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 3:30 PM</span>
+      </div>
+      <h1>OTP Reuses Time</h1>
+      <p class="wu-hook">One Python random stream reused across five messages.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}</code>
+    <button class="copy-btn" type="button" data-copy="idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-clocks">2. Reading the clocks</a></li><li class="toc-h2"><a href="#3-the-pad-that-never-wakes-twice">3. The pad that never wakes twice</a></li><li class="toc-h2"><a href="#4-why-the-obvious-attempts-missed">4. Why the obvious attempts missed</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-clocks">2. Reading the clocks</a></li><li class="toc-h2"><a href="#3-the-pad-that-never-wakes-twice">3. The pad that never wakes twice</a></li><li class="toc-h2"><a href="#4-why-the-obvious-attempts-missed">4. Why the obvious attempts missed</a></li><li class="toc-h2"><a href="#5-flag">5. Flag</a></li><li class="toc-h2"><a href="#6-notes-what-i-learned">6. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>A chat relay trusted local time for one-time pad generation. The logs disagree with the clock just enough to matter.</p>
+</blockquote>
+<p>Crypto, 300 points, 36 solves, author Zemi. Three handouts:</p>
+<ul>
+<li><code>access.log</code>: two boot lines and five <code>POST /api/chat/N</code> lines with UTC timestamp, <code>mono_ms</code> and <code>bytes</code>.</li>
+<li><code>ntp_drift.csv</code>: <code>offset_ms,cumulative_drift_ms</code> table, 0 to 6000 ms.</li>
+<li><code>messages.enc</code>: five hex ciphertexts labelled <code>00:</code> to <code>04:</code>; their lengths are 54, 54, 58, 60, 65, exactly the <code>bytes=</code> values in the log.</li>
+</ul>
+<figure class="shot"><img alt="the OTP Reuses Time challenge dialog" decoding="async" height="449" loading="lazy" src="/assets/otp-reuses-time/01-challenge.webp" width="525"/></figure>
+
+<h2 id="2-reading-the-clocks">2. Reading the clocks</h2>
+<p>The log lines give two clocks for each POST: the <code>Z</code> timestamp and <code>mono_ms</code>. Subtracting them shows a growing gap, and <code>ntp_drift.csv</code> says how much the relay's local clock is ahead:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">offset_ms  cumulative_drift_ms
+0          11
+750        21
+1500       30
+...
+6000       89
+</code></pre></div>
+<p>Piecewise linear interpolation gives <code>drift(mono_ms)</code>, and <code>log_ms - drift(mono_ms)</code> is the true UTC time. Subtracting <code>mono_ms</code> from that gives the true time at <code>mono_ms = 0</code>, and it is the same for all five POSTs:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">idx  log_ms          mono_ms  drift_ms  true_ms            boot_true_ms
+0    1775979199877   1842     34.56     1775979199842.44   1775979198000.44
+1    1775979200459   2417     42.23     1775979200416.77   1775979197999.77
+2    1775979201069   3019     50.25     1775979201018.75   1775979197999.75
+3    1775979201990   3928     62.37     1775979201927.63   1775979197999.63
+4    1775979202773   4701     72.41     1775979202700.59   1775979197999.59
+</code></pre></div>
+<p>The mean is <code>1775979198000</code> ms = <code>2026-04-12T07:33:18.000Z</code>. The boot line also gives <code>boot_delta_ms=+137</code>, the offset of the relay's local clock at boot. Adding it gives the local time the relay saw when it started:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">seed = 1775979198000 + 137 = 1775979198137 ms  (2026-04-12T07:33:18.137Z)
+</code></pre></div>
+<figure class="shot"><img alt="seed recovery: log - drift = true; true - mono = boot; boot + 137 ms = seed" decoding="async" height="700" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/02-clock.webp" srcset="/assets/otp-reuses-time/02-clock-720.webp 720w, /assets/otp-reuses-time/02-clock.webp 1160w" width="1160"/></figure>
+
+<h2 id="3-the-pad-that-never-wakes-twice">3. The pad that never wakes twice</h2>
+<p>The relay seeds Python's <code>random</code> once at startup with that local boot time and then reuses the same keystream for every message, taking the next slice each time:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">rng = random.Random(1775979198137)
+pad = bytes(rng.randrange(256) for _ in range(291))
+</code></pre></div>
+<p>The five messages consume 54, 54, 58, 60 and 65 bytes, so their slices start at offsets 0, 54, 108, 166 and 226. XORing the concatenated ciphertexts with the pad and splitting at those lengths gives:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">msg[00]|from=ops|body=rotate the quarter-hour notebook
+msg[01]|from=noc|body=packet captures begin after sync
+msg[02]|from=ops|body=the same pad should never wake twice
+msg[03]|from=auditor|body=clock drift is evidence, not noise
+msg[04]|from=flagbot|body=idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
+</code></pre></div>
+<figure class="shot"><img alt="one keystream, five messages: 291 pad bytes consumed in order and reused across POSTs" decoding="async" height="720" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/03-stream.webp" srcset="/assets/otp-reuses-time/03-stream-720.webp 720w, /assets/otp-reuses-time/03-stream.webp 1160w" width="1160"/></figure>
+
+<h2 id="4-why-the-obvious-attempts-missed">4. Why the obvious attempts missed</h2>
+<ul>
+<li>Per-message seeds are wrong: the relay does not reseed for each POST. It seeds once at boot and the same stream is consumed sequentially, which is exactly what message 2 says: "the same pad should never wake twice".</li>
+<li><code>random.randbytes(n)</code> and <code>bytes(random.getrandbits(8) for ...)</code> are not what the relay used. <code>randrange(256)</code> (and <code>randint(0, 255)</code>, <code>choice(range(256))</code>) call <code>getrandbits(9)</code> with rejection because 256 needs 9 bits, so they produce a different stream from <code>getrandbits(8)</code>.</li>
+<li>Hashing the timestamp (SHA-256, MD5, SHAKE, counter modes, HMAC), common LCGs, Java/.NET/Go/PHP/glibc PRNGs, RC4, AES-CTR and ChaCha20 with time-derived keys all gave nothing, because none of them is the actual generator.</li>
+<li>The pad is not reused from offset 0 for every message: that would make <code>c[i] XOR c[j]</code> plaintext XOR plaintext (printable), which the data contradicts. The reuse is sequential, so the slices have to be laid end to end.</li>
+</ul>
+
+<h2 id="5-flag">5. Flag</h2>
+<p>The decoded 291-byte plaintext ends with the flag:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}</code>
+<button class="copy-btn" data-copy="idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<figure class="shot"><img alt="terminal: solver output, seed 1775979198137, reused randrange(256) stream, five messages and flag" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/04-solver.webp" srcset="/assets/otp-reuses-time/04-solver-720.webp 720w, /assets/otp-reuses-time/04-solver.webp 1316w" width="1316"/></figure>
+<p class="file-note">Solver: <code>solve/otp-reuses-time/solve.py</code> (attached): parses <code>access.log</code> and <code>ntp_drift.csv</code>, interpolates the drift, computes the boot true time and adds <code>boot_delta_ms</code>, seeds <code>random.Random(seed)</code>, generates the 291-byte pad with <code>randrange(256)</code>, XORs the concatenated ciphertexts, splits by the <code>bytes=</code> lengths, prints the five messages and checks the flag. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="6-notes-what-i-learned">6. Notes / what I learned</h2><ul>
+<li>Two clocks in one log line plus a drift table are enough to recover the exact local boot time: <code>log - drift - mono</code> is constant, and the constant plus <code>boot_delta_ms</code> is the seed.</li>
+<li>"One-time pad generation" in a Python relay can be <code>random.Random(seed)</code> with <code>randrange(256)</code>; the difference between <code>randrange(256)</code> and <code>randbytes()</code> is easy to miss and breaks every seed search that uses the wrong extraction.</li>
+<li>Reusing a pad sequentially across messages is just a stream cipher with a fixed key. The messages are only safe if the seed is unknown; here the seed is a millisecond timestamp near the logged boot time.</li>
+<li>The plaintext frames themselves hint at the design: "the same pad should never wake twice" and "clock drift is evidence, not noise".</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/otp-reuses-time/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/tree/main/solve/otp-reuses-time" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 3 helper scripts</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/otp-reuses-time/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/otp-reuses-time/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="hash-puzzles" href="/writeups/hash-puzzles-8/"><span class="next-dir">Older solve</span><span class="next-title">Hash Puzzles 8</span><span class="next-meta">Hash Puzzles · 600 pts</span></a><a class="next-card is-next" data-cat="hash-puzzles" href="/writeups/hash-puzzles-2/"><span class="next-dir">Newer solve</span><span class="next-title">Hash Puzzles 2</span><span class="next-meta">Hash Puzzles · 300 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash Puzzles 2 · idktheCTF 2026 write-up · zham</title>
+<meta name="description" content="Two 36-bit prefixes collide at left_1803188 and right_53580. Hash Puzzles, 300 pts, 101 solves at idktheCTF 2026.">
+<link rel="canonical" href="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-2/">
+<meta name="theme-color" content="#0f0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="idktheCTF 2026 write-ups">
+<meta property="og:title" content="Hash Puzzles 2 · idktheCTF 2026 write-up · zham">
+<meta property="og:description" content="Two 36-bit prefixes collide at left_1803188 and right_53580. Hash Puzzles, 300 pts, 101 solves at idktheCTF 2026.">
+<meta property="og:url" content="https://idkthectf-2026-writeups.pages.dev/writeups/hash-puzzles-2/">
+<meta property="og:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hash Puzzles 2 · idktheCTF 2026 write-up · zham">
+<meta name="twitter:description" content="Two 36-bit prefixes collide at left_1803188 and right_53580. Hash Puzzles, 300 pts, 101 solves at idktheCTF 2026.">
+<meta name="twitter:image" content="https://idkthectf-2026-writeups.pages.dev/assets/og/hash-puzzles-2.jpg">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/code.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-writeup c-hash-puzzles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="idktheCTF 2026 write-ups, home">
+        <img class="mark" src="/assets/mark.png" alt="" width="34" height="34">
+        <span class="brand-text"><b>idktheCTF 2026</b><small>write-ups by zham</small></span>
+      </a>
+      <nav class="pillnav" id="pillnav" aria-label="Main"><a href="/#board">Board</a><a href="/#receipt">Receipt</a><a href="/#about">About</a></nav>
+      <div class="topbar-actions">
+        <a class="ghost-btn" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pillnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wu-top">
+  <div class="wrap">
+    <header class="wu-hero c-hash-puzzles">
+      <a class="crumb" href="/#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All write-ups</a>
+      <div class="wu-tags">
+        <span class="tag tag-hash-puzzles">Hash Puzzles</span>
+        <span class="wu-pts">300 pts</span>
+        <span class="wu-solves">101 solves</span>
+        <span class="wu-date">Dec 27, 2026 · 3:49 PM</span>
+      </div>
+      <h1>Hash Puzzles 2</h1>
+      <p class="wu-hook">Two 36-bit prefixes collide at left_1803188 and right_53580.</p>
+      <details class="flag-spoiler">
+  <summary>
+    <span class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M15 8l3 3M18 5l2 2"/></svg></span>
+    <span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+    <span class="fs-hint">spoiler</span>
+  </summary>
+  <div class="flag-body">
+    <code>left_1803188|right_53580</code>
+    <button class="copy-btn" type="button" data-copy="left_1803188|right_53580"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label">Copy</span></button>
+  </div>
+</details>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="wu-layout">
+    <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-rules">2. Reading the rules</a></li><li class="toc-h2"><a href="#3-why-1014-pairs-beat-236-values">3. Why 10^14 pairs beat 2^36 values</a></li><li class="toc-h2"><a href="#4-first-attempt-the-six-nine-misread">4. First attempt: the six-nine misread</a></li><li class="toc-h2"><a href="#5-the-accepted-search">5. The accepted search</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></aside>
+    <div>
+      <details class="toc-mobile"><summary>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li class="toc-h2"><a href="#1-what-we-got">1. What we got</a></li><li class="toc-h2"><a href="#2-reading-the-rules">2. Reading the rules</a></li><li class="toc-h2"><a href="#3-why-1014-pairs-beat-236-values">3. Why 10^14 pairs beat 2^36 values</a></li><li class="toc-h2"><a href="#4-first-attempt-the-six-nine-misread">4. First attempt: the six-nine misread</a></li><li class="toc-h2"><a href="#5-the-accepted-search">5. The accepted search</a></li><li class="toc-h2"><a href="#6-flag">6. Flag</a></li><li class="toc-h2"><a href="#7-notes-what-i-learned">7. Notes / what I learned</a></li></ol></details>
+      <article class="prose">
+<h2 id="1-what-we-got">1. What we got</h2>
+<blockquote>
+<p>Two different messages. One matching fingerprint.</p>
+<p>SHA-256 is supposed to make collisions practically impossible. Fortunately, we're only interested in part of the hash.</p>
+<p>Your task is to construct <strong>two different ASCII strings whose SHA-256 digests have identical first 9 hexadecimal characters (36 bits).</strong></p>
+</blockquote>
+<p>The rest of the dialog fixes the two formats, the nonce range and the submission line:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">first string : left_&lt;nonce&gt;
+second string: right_&lt;nonce&gt;
+submission   : left_&lt;nonce1&gt;|right_&lt;nonce2&gt;
+</code></pre></div>
+<p><code>&lt;nonce&gt;</code> is a decimal integer between 0 and 9999999, inclusive, without leading zeroes. Both complete strings must follow their formats, the two digests must match on the first 9 hex characters, neither nonce may have leading zeroes, and only the individual strings are hashed, never the separator or the combined submission. The example pair in the dialog (nonces 12345 and 67890) is only a format sample, not a valid collision.</p>
+<p>Hash puzzles, 300 points, 101 solves, author Zemi. It is the same series as Hash Puzzles 1 and Hash Puzzles 8: no handout files, the whole challenge is the dialog text. It arrived as one 332x842 screenshot. The bound is the one number that has to be read carefully: it is 9999999, seven nines, so each nonce ranges over 0..9,999,999 (10,000,000 values). At phone-screenshot size it is easy to read as 999999 (six nines), and that misread is what produced the first, wrong pair in section 4.</p>
+<figure class="shot"><img alt="the Hash Puzzles 2 challenge dialog" decoding="async" height="1711" loading="lazy" src="/assets/hash-puzzles-2/01-challenge.webp" width="652"/></figure>
+<p>The bound line at 6x zoom, with the seven nines boxed:</p>
+<figure class="shot"><img alt="zoomed bound line of the dialog: 9999999, seven nines, not 999999" decoding="async" height="197" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/02-bound.webp" srcset="/assets/hash-puzzles-2/02-bound-720.webp 720w, /assets/hash-puzzles-2/02-bound.webp 1600w" width="1600"/></figure>
+
+<h2 id="2-reading-the-rules">2. Reading the rules</h2>
+<p>The dialog pins the problem down completely:</p>
+<ul>
+<li>two ASCII strings, <code>left_&lt;nonce1&gt;</code> and <code>right_&lt;nonce2&gt;</code>, hashed separately;</li>
+<li>each nonce is a canonical decimal integer in <code>[0, 9999999]</code>, so <code>0</code> is allowed, <code>060438</code> is not, and a 7-digit nonce like <code>1803188</code> is in range;</li>
+<li>only the first 9 hexadecimal characters of each SHA-256 digest must match, which is 36 bits;</li>
+<li>the submission joins the two strings with a pipe (ASCII 0x7C), as in the block above;</li>
+<li>the pipe-joined submission is never hashed, only the individual strings.</li>
+</ul>
+<p>A full SHA-256 collision is out of reach (birthday bound 2^128), but the challenge does not ask for one. Matching the first 36 bits of two digests is a much smaller target: <code>16^9 = 2^36 = 68,719,476,736</code> possible values, and both strings can be chosen freely from their nonce ranges.</p>
+<p>The example pair in the dialog is only a format sample. Hashing its two strings shows how far apart unrelated digests are: <code>left_12345</code> starts with <code>604969f61</code> and <code>right_67890</code> starts with <code>7f8418a27</code>, so the example is not a collision, exactly as the dialog says.</p>
+
+<h2 id="3-why-1014-pairs-beat-236-values">3. Why 10^14 pairs beat 2^36 values</h2>
+<p>If one string were fixed and only the other nonce free, a 36-bit prefix match would be a preimage search: 2^36 hashes expected, about 68.7 billion. At roughly 300,000 hashes per second in Python that is around 64 hours, and the free nonce range (10,000,000 values) could not cover it.</p>
+<p>Both nonces are free here. With 10,000,000 left strings and 10,000,000 right strings the pair space is <code>10^7 x 10^7 = 10^14</code> pairs sharing <code>2^36</code> fingerprint values, so the full allowed space holds</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">10^14 / 2^36 = 1455.2
+</code></pre></div>
+<p>expected collisions. A birthday search does not need all of that: the classic balance point is <code>sqrt(2^36) = 2^18 = 262,144</code> candidates per side, and any left table of a few million entries collides quickly against the right list. With the 2,000,000 left strings <code>left_0..left_1999999</code> the pair space is <code>2e6 x 10^7 = 2e13</code>, or 291.0 expected pairs, and each right hash hits the table with probability <code>2,000,000 / 2^36 = 2.91e-05</code>.</p>
+<figure class="shot"><img alt="the 2M left table, right scan from 0, and the 36-bit birthday arithmetic" decoding="async" height="664" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/03-birthday.webp" srcset="/assets/hash-puzzles-2/03-birthday-720.webp 720w, /assets/hash-puzzles-2/03-birthday.webp 1160w" width="1160"/></figure>
+<p>Scanning the right nonces from 0, the first hit is expected near right nonce <code>2^36 / 2,000,000 = 34,360</code>.</p>
+
+<h2 id="4-first-attempt-the-six-nine-misread">4. First attempt: the six-nine misread</h2>
+<p>My first read of the 332x842 screenshot took the bound as 999,999 (six nines), so the first search built a table from <code>left_0..left_999999</code> and scanned <code>right_0..right_999999</code>. That space is <code>10^6 x 10^6 = 10^12</code> pairs, <code>10^12 / 2^36 = 14.55</code> expected collisions, and the run found 12 pairs in 7.1 seconds. The first was:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">left_199687   -&gt; eb655fd589063fe88928526b1031dea8d76b5d78cc5b23c7fab91663581cf5b8
+right_60438   -&gt; eb655fd58bc8ce7e067ffde0118e79c01b1da0d0f84473f73bafaad8fa11afca
+</code></pre></div>
+<figure class="shot"><img alt="terminal: the 1M x 1M search from the six-nine misread, 12 pairs, first left_199687 with right_60438" decoding="async" height="819" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/04-first-attempt.webp" srcset="/assets/hash-puzzles-2/04-first-attempt-720.webp 720w, /assets/hash-puzzles-2/04-first-attempt.webp 1600w" width="1600"/></figure>
+<p>That pair really does share the first 9 hex characters (<code>eb655fd58</code>, 10th chars <code>9</code> vs <code>b</code>) and both nonces are in range, but it is not the accepted flag. The accepted pair uses a 7-digit left nonce, <code>left_1803188</code>, which a six-nine bound of 999,999 would have excluded. Zooming the bound line at 6x and 8x showed the truth: it reads <code>9999999, inclusive, without leading zeroes</code>, seven nines. The nonce range is 0..9,999,999, ten million values per side.</p>
+<p>With the real bound the same idea applies at a larger scale: a 2,000,000-entry left table (<code>left_0..left_1999999</code>, the first 2M nonces) collides with the right list after only tens of thousands of right hashes, and the first hit is the pair the platform accepts.</p>
+
+<h2 id="5-the-accepted-search">5. The accepted search</h2>
+<p>The search that reproduces the flag:</p>
+<ol>
+<li>For <code>n = 0..1999999</code>, hash <code>left_&lt;n&gt;</code>, keep the first 9 hex characters as the key, and store <code>key -&gt; n</code> in a dictionary. The 2,000,000 left strings give 1,999,977 distinct prefixes (23 left-left duplicates).</li>
+<li>For <code>n = 0..9999999</code> in order, hash <code>right_&lt;n&gt;</code>, keep the first 9 hex characters, and look it up. Stop at the first hit.</li>
+</ol>
+<p>The first hit is right nonce 53,580: <code>sha256("right_53580")[:9] = 727398a83</code> matches <code>left_1803188</code>, the left nonce stored for that prefix. The scan took 53,581 right hashes, slightly later than the expected 34,360 (the chance of no earlier hit is <code>(1 - 2.91e-05)^53580 = 0.21</code>, so this is an ordinary position). Total work: 2,053,581 hashes, 9.7 seconds in plain Python.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">left_1803188  -&gt; 727398a83bc7dbe2ebc80a8945270f4e9fd0c805433b161bb0269c5188618185
+right_53580   -&gt; 727398a830971755a11378b599cbc87339380042f3003e4b42d2c801d27179a0
+</code></pre></div>
+<figure class="shot"><img alt="terminal: the accepted 2M-left-table search, first hit right_53580 -&gt; left_1803188 on prefix 727398a83" decoding="async" height="453" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/05-solver.webp" srcset="/assets/hash-puzzles-2/05-solver-720.webp 720w, /assets/hash-puzzles-2/05-solver.webp 1600w" width="1600"/></figure>
+<p>For completeness, the full 2M x 10M scan (<code>--all</code>) walks all 10,000,000 right nonces and finds 282 colliding pairs in 59.2 seconds, close to the 291.0 expected. The accepted pair is the first of the 282 by right nonce; the pair from the six-nine misread is the second, which is why it looked right and still was not the flag.</p>
+<p>Both digests of the accepted pair begin with <code>727398a83</code>. The 10th hex character is where they part: <code>b</code> on the left, <code>0</code> on the right. The match is exactly the required 36 bits and nothing more.</p>
+<figure class="shot"><img alt="the accepted pair: shared 9-hex prefix 727398a83, divergence at the 10th hex character, and the two bound reads side by side" decoding="async" height="608" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/06-collision.webp" srcset="/assets/hash-puzzles-2/06-collision-720.webp 720w, /assets/hash-puzzles-2/06-collision.webp 1160w" width="1160"/></figure>
+
+<h2 id="6-flag">6. Flag</h2>
+<p>The complete submission line to paste into the challenge dialog is:</p>
+<div class="flag-end"><details class="flag-spoiler">
+<summary>
+<span class="fs-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8-8M15 8l3 3M18 5l2 2"></path></svg></span>
+<span class="fs-text"><span class="fs-closed">Reveal flag</span><span class="fs-open">Flag revealed</span></span>
+<span class="fs-hint">spoiler</span>
+</summary>
+<div class="flag-body">
+<code>left_1803188|right_53580</code>
+<button class="copy-btn" data-copy="left_1803188|right_53580" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button>
+</div>
+</details></div>
+<p>It satisfies every requirement in the dialog: both strings are ASCII and follow the <code>left_&lt;nonce&gt;</code> and <code>right_&lt;nonce&gt;</code> formats; the nonces 1803188 and 53580 are canonical decimals in <code>0..9999999</code>; the two strings differ; each string is hashed on its own and never the pipe-joined submission; and the first 9 hex characters of the two digests are both <code>727398a83</code>.</p>
+<p>The check runs twice. <code>openssl dgst -sha256</code> hashes the two strings separately and prints two digests that start with the same <code>727398a83</code>, and <code>solve.py --verify</code> re-parses the submission line, re-hashes both strings and re-checks every rule (range, canonical nonces, formats, strings differ, prefix match), ending with <code>valid collision pair</code>.</p>
+<figure class="shot"><img alt="terminal: openssl hashes both strings and --verify confirms the pair" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/07-verify.webp" srcset="/assets/hash-puzzles-2/07-verify-720.webp 720w, /assets/hash-puzzles-2/07-verify.webp 1506w" width="1506"/></figure>
+<p>A second implementation, <code>work/hash-puzzles-2/scr/independent_check.py</code>, rebuilds the 2,000,000 left fingerprints as 36-bit integers, sorts them, scans right nonces from 0 with a binary search, and finds the same first hit (right_53580 to left_1803188, 53,581 right hashes). It then re-checks the submitted pair straight from the dialog text.</p>
+<figure class="shot"><img alt="terminal: sorted fingerprints and binary search rebuild the same first hit and validate the submission" decoding="async" height="330" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/08-independent-check.webp" srcset="/assets/hash-puzzles-2/08-independent-check-720.webp 720w, /assets/hash-puzzles-2/08-independent-check.webp 1480w" width="1480"/></figure>
+<p>A third check runs in CyberChef, without any Python: the two strings are written as hex lines and passed through Fork, From Hex and SHA2 (Size 256); both digests come out starting with <code>727398a83</code>, the shared 36-bit prefix. CyberChef cannot run the birthday search itself (a million hashes per side plus a 1,000,000-entry lookup table), but it confirms the two hashes of the submitted pair independently of the solver.</p>
+<figure class="shot"><img alt="CyberChef: Fork, From Hex and SHA2-256 on left_1803188 and right_53580 give two digests starting 727398a83" decoding="async" height="792" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-2/09-cyberchef.webp" srcset="/assets/hash-puzzles-2/09-cyberchef-720.webp 720w, /assets/hash-puzzles-2/09-cyberchef.webp 1600w" width="1600"/></figure>
+<p class="file-note">Solver: <code>solve/hash-puzzles-2/solve.py</code> (attached): by default builds the 2,000,000-entry left prefix table over <code>0..1999999</code> and scans right nonces from 0 to 9999999, stopping at the first hit (left_1803188 with right_53580); <code>--all</code> scans the whole right range and lists every pair, <code>--left-max</code> and <code>--right-max</code> reproduce the 1M x 1M misread, and <code>--verify</code> checks any pair line in the submission format. Working notes are in <code>notes.md</code>.</p>
+
+<div class="notes-block"><h2 id="7-notes-what-i-learned">7. Notes / what I learned</h2><ul>
+<li>Read bounds at high zoom. The dialog's bound line is <code>9999999</code> (seven nines); at phone-screenshot size six and seven nines look almost identical, and the six-nine misread cost a full search and produced a pair that hashes correctly but is not the flag.</li>
+<li>Truncation turns a SHA-256 collision into a birthday problem. 36 bits is only <code>2^36</code> values, and with 10,000,000 nonces per side the full space holds <code>10^14 / 2^36 = 1455.2</code> expected collisions.</li>
+<li>The two nonces are independent variables, which is what makes meet-in-the-middle possible. With one string fixed, the same 36-bit match would be a 2^36 preimage search, about 68.7 billion hashes, far beyond the nonce range.</li>
+<li>A 2,000,000-entry left table is already far past the birthday balance point (<code>sqrt(2^36) = 262,144</code>): each right hash hits it with probability 2.91e-05, so the first hit arrives after tens of thousands of right hashes, not millions.</li>
+<li>The accepted flag is the first hit of that scan, right nonce 53,580 meeting left nonce 1,803,188. The full 2M x 10M scan finds 282 pairs and this one is first by right nonce; the six-nine pair left_199687 with right_60438 is second.</li>
+<li>9 hex characters is 36 bits, not 32 or 40. The accepted pair matches on exactly those 9 characters (<code>727398a83</code>) and differs on the 10th (<code>b</code> vs <code>0</code>).</li>
+<li>Hash only the individual strings. Hashing the pipe-joined submission as one message gives a different digest and matches nothing.</li>
+<li>The answer is the pipe-joined pair line, not an <code>idk{...}</code> flag.</li>
+</ul></div>
+
+      </article>
+      <div class="wu-files"><span class="wu-files-label">Solver and sources</span><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/solve/hash-puzzles-2/solve.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> solve.py</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-2/notes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> notes.md</a><a class="file-link" href="https://github.com/zhameersheraz/idkCTF-2026-Writeups/blob/main/writeups/hash-puzzles-2/writeup.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> markdown source</a></div>
+      <nav class="wu-next" aria-label="More write-ups"><a class="next-card" data-cat="crypto" href="/writeups/otp-reuses-time/"><span class="next-dir">Older solve</span><span class="next-title">OTP Reuses Time</span><span class="next-meta">Crypto · 300 pts</span></a><a class="next-card is-next" data-cat="hash-puzzles" href="/writeups/hash-puzzles-9/"><span class="next-dir">Newer solve</span><span class="next-title">Hash Puzzles 9</span><span class="next-meta">Hash Puzzles · 700 pts</span></a></nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="foot-brand"><img class="mark" src="/assets/mark.png" alt="" width="34" height="34"> zham · 0xZen · solo entry</span>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/zhameersheraz/idkCTF-2026-Writeups" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="https://idkthectf-2026-writeups.pages.dev/">idkthectf-2026-writeups.pages.dev</a>
+    </nav>
+    <p class="foot-note">idktheCTF 2026 write-ups by zham. Static site.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lb-close" type="button" aria-label="Close image viewer">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  </div>
+</dialog>
+</body>
+</html>
