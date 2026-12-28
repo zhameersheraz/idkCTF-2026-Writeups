@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -95,7 +95,7 @@ submission   : red_&lt;nonce1&gt;|blue_&lt;nonce2&gt;|green_&lt;nonce3&gt;
 <li>Scan <code>green_0, green_1, ...</code> from 0 and stop at the first prefix that is present in both tables.</li>
 </ol>
 <p>With 1,500,000 red and 1,500,000 blue strings, a given prefix is in the red table with probability <code>1,500,000 / 2^28 = 0.00559</code>, in the blue table with the same probability, so it is in both with probability <code>0.00559^2 = 3.12e-05</code>. The expected first green hit is around <code>1 / 3.12e-05 = 32,100</code>; the run found it at green nonce 45,798.</p>
-<figure class="shot"><img alt="three prefixed lists, the two prefix tables, and the first triple hit" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-3/02-search.webp" srcset="/assets/hash-puzzles-3/02-search-720.webp 720w, /assets/hash-puzzles-3/02-search.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="three prefixed lists, the two prefix tables, and the first triple hit" data-light="/assets/hash-puzzles-3/02-search-light.webp" data-light-srcset="/assets/hash-puzzles-3/02-search-light-720.webp 720w, /assets/hash-puzzles-3/02-search-light.webp 1600w" decoding="async" height="772" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-3/02-search.webp" srcset="/assets/hash-puzzles-3/02-search-720.webp 720w, /assets/hash-puzzles-3/02-search.webp 1600w" width="1600"/></figure>
 <h3 id="the-run">The run</h3>
 <p>The builder is the three steps above, with the tables keyed by the 7-hex prefix. It hashes 1,500,000 red strings (1,495,913 distinct prefixes), 1,500,000 blue strings (1,495,791 distinct prefixes), then scans 45,799 green strings and stops at prefix <code>cc5be9d</code>:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">triple  : red_1138934, blue_32742, green_45798

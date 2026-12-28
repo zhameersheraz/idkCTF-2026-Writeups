@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
   64      12       8       21      97      113      72
 </code></pre></div>
 <p>Read as ASCII those words are control characters and low-weight values, so they are not text. The shape is the clue: 8 x 7 = 56 seven-bit words = 392 bits. 56 words x 4 data bits = 224 bits = 28 bytes, exactly the length of a flag. The flag itself also points at Hamming(7,4): <code>h4mm1ng_7s_ar3_lucky_6s</code>.</p>
-<figure class="shot"><img alt="message.txt: 56 seven-bit words, 392 bits, the shape fits Hamming(7,4)" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/02-words.webp" srcset="/assets/unlucky-sevens/02-words-720.webp 720w, /assets/unlucky-sevens/02-words.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="message.txt: 56 seven-bit words, 392 bits, the shape fits Hamming(7,4)" data-light="/assets/unlucky-sevens/02-words-light.webp" data-light-srcset="/assets/unlucky-sevens/02-words-light-720.webp 720w, /assets/unlucky-sevens/02-words-light.webp 1600w" decoding="async" height="772" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/02-words.webp" srcset="/assets/unlucky-sevens/02-words-720.webp 720w, /assets/unlucky-sevens/02-words.webp 1600w" width="1600"/></figure>
 <h3 id="hamming74-decode">Hamming(7,4) decode</h3>
 <p>Use the standard layout: positions 1..7 from the most significant bit, parity at positions 1, 2 and 4, data at positions 3, 5, 6 and 7.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">position  1  2  3  4  5  6  7
@@ -94,7 +94,7 @@
 6667666  0001000  4        4       0000000    0000      0
 6676767  0010101  3,5,7    3^5^7=1 1010101    1101      d
 </code></pre></div>
-<figure class="shot"><img alt="Hamming(7,4): parity at 1,2,4, data at 3,5,6,7, first four words decoded" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/03-hamming.webp" srcset="/assets/unlucky-sevens/03-hamming-720.webp 720w, /assets/unlucky-sevens/03-hamming.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="Hamming(7,4): parity at 1,2,4, data at 3,5,6,7, first four words decoded" data-light="/assets/unlucky-sevens/03-hamming-light.webp" data-light-srcset="/assets/unlucky-sevens/03-hamming-light-720.webp 720w, /assets/unlucky-sevens/03-hamming-light.webp 1600w" decoding="async" height="883" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/03-hamming.webp" srcset="/assets/unlucky-sevens/03-hamming-720.webp 720w, /assets/unlucky-sevens/03-hamming.webp 1600w" width="1600"/></figure>
 <p>The 56 nibbles pack MSB-first into 28 bytes:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">04 0d 18 4c 1c 46 0c 04 5d 1d 46 32 5e 00 68 15
 00 52 36 00 06 42 06 10 2c 01 07 0f
@@ -110,7 +110,7 @@ ct[4:11] = 1c 46 0c 04 5d 1d 46 XOR  h4mm1ng  -&gt; trails!
 key = mis7trails!  (11 bytes)
 </code></pre></div>
 <p><code>mis7trails!</code> repeated over 28 bytes is <code>mis7trails!mis7trails!mis7tr</code>. XORing it with the ciphertext gives the flag.</p>
-<figure class="shot"><img alt="the solve chain: message.txt -&gt; Hamming(7,4) -&gt; 28-byte ciphertext -&gt; XOR mis7trails! -&gt; flag" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/05-chain.webp" srcset="/assets/unlucky-sevens/05-chain-720.webp 720w, /assets/unlucky-sevens/05-chain.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="the solve chain: message.txt -&gt; Hamming(7,4) -&gt; 28-byte ciphertext -&gt; XOR mis7trails! -&gt; flag" data-light="/assets/unlucky-sevens/05-chain-light.webp" data-light-srcset="/assets/unlucky-sevens/05-chain-light-720.webp 720w, /assets/unlucky-sevens/05-chain-light.webp 1600w" decoding="async" height="883" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/05-chain.webp" srcset="/assets/unlucky-sevens/05-chain-720.webp 720w, /assets/unlucky-sevens/05-chain.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 28 bytes are the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, 56/56 single-bit errors corrected, ciphertext, key and flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/04-solver.webp" srcset="/assets/unlucky-sevens/04-solver-720.webp 720w, /assets/unlucky-sevens/04-solver.webp 984w" width="984"/></figure>

@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -94,7 +94,7 @@
 <p>The mean is <code>1775979198000</code> ms = <code>2026-04-12T07:33:18.000Z</code>. The boot line also gives <code>boot_delta_ms=+137</code>, the offset of the relay's local clock at boot. Adding it gives the local time the relay saw when it started:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">seed = 1775979198000 + 137 = 1775979198137 ms  (2026-04-12T07:33:18.137Z)
 </code></pre></div>
-<figure class="shot"><img alt="seed recovery: log - drift = true; true - mono = boot; boot + 137 ms = seed" decoding="async" height="700" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/02-clock.webp" srcset="/assets/otp-reuses-time/02-clock-720.webp 720w, /assets/otp-reuses-time/02-clock.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="seed recovery: log - drift = true; true - mono = boot; boot + 137 ms = seed" data-light="/assets/otp-reuses-time/02-clock-light.webp" data-light-srcset="/assets/otp-reuses-time/02-clock-light-720.webp 720w, /assets/otp-reuses-time/02-clock-light.webp 1600w" decoding="async" height="966" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/02-clock.webp" srcset="/assets/otp-reuses-time/02-clock-720.webp 720w, /assets/otp-reuses-time/02-clock.webp 1600w" width="1600"/></figure>
 <h3 id="the-pad-that-never-wakes-twice">The pad that never wakes twice</h3>
 <p>The relay seeds Python's <code>random</code> once at startup with that local boot time and then reuses the same keystream for every message, taking the next slice each time:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">rng = random.Random(1775979198137)
@@ -107,7 +107,7 @@ msg[02]|from=ops|body=the same pad should never wake twice
 msg[03]|from=auditor|body=clock drift is evidence, not noise
 msg[04]|from=flagbot|body=idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
 </code></pre></div>
-<figure class="shot"><img alt="one keystream, five messages: 291 pad bytes consumed in order and reused across POSTs" decoding="async" height="720" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/03-stream.webp" srcset="/assets/otp-reuses-time/03-stream-720.webp 720w, /assets/otp-reuses-time/03-stream.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="one keystream, five messages: 291 pad bytes consumed in order and reused across POSTs" data-light="/assets/otp-reuses-time/03-stream-light.webp" data-light-srcset="/assets/otp-reuses-time/03-stream-light-720.webp 720w, /assets/otp-reuses-time/03-stream-light.webp 1600w" decoding="async" height="993" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/03-stream.webp" srcset="/assets/otp-reuses-time/03-stream-720.webp 720w, /assets/otp-reuses-time/03-stream.webp 1600w" width="1600"/></figure>
 <h3 id="why-the-obvious-attempts-missed">Why the obvious attempts missed</h3>
 <ul>
 <li>Per-message seeds are wrong: the relay does not reseed for each POST. It seeds once at boot and the same stream is consumed sequentially, which is exactly what message 2 says: "the same pad should never wake twice".</li>

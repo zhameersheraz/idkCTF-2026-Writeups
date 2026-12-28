@@ -108,7 +108,7 @@ def head(title, desc, canonical, og_image, body_class="", og_type="website", ext
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
-{extra}<script src="/assets/site.js?v=5" defer></script>
+{extra}<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -188,15 +188,18 @@ def flag_spoiler(flag):
 _IMG_CACHE = {}
 
 
-def optimize_image(slug, rel_src):
+def optimize_image(slug, rel_src, suffix=""):
     """Returns dict with webp urls and intrinsic size for a source image."""
-    key = (slug, rel_src)
+    key = (slug, rel_src, suffix)
     if key in _IMG_CACHE:
         return _IMG_CACHE[key]
     src = os.path.join(ROOT, "writeups", slug, rel_src)
+    if suffix:
+        base, ext = os.path.splitext(rel_src)
+        src = os.path.join(ROOT, "writeups", slug, base + suffix + ext)
     if not os.path.exists(src):
         raise FileNotFoundError(src)
-    stem = os.path.splitext(os.path.basename(rel_src))[0]
+    stem = os.path.splitext(os.path.basename(src))[0]
     out_dir = os.path.join(ROOT, "assets", slug)
     os.makedirs(out_dir, exist_ok=True)
     full = os.path.join(out_dir, f"{stem}.webp")
@@ -323,6 +326,12 @@ def md_to_html(md_text, slug):
         if info["small"]:
             img["srcset"] = f"{info['small']} {info['sw']}w, {info['url']} {info['w']}w"
             img["sizes"] = "(max-width: 860px) calc(100vw - 40px), 760px"
+        base, ext = os.path.splitext(src)
+        if os.path.exists(os.path.join(ROOT, "writeups", slug, base + "-light" + ext)):
+            linfo = optimize_image(slug, src, "-light")
+            img["data-light"] = linfo["url"]
+            if linfo["small"]:
+                img["data-light-srcset"] = f"{linfo['small']} {linfo['sw']}w, {linfo['url']} {linfo['w']}w"
         img["width"] = str(info["w"])
         img["height"] = str(info["h"])
         img["loading"] = "lazy"

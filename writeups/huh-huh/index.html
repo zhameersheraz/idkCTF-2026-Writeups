@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -129,7 +129,7 @@ silent runs &gt;=30 ms at RMS&lt;1e-05: 34  -&gt; 35 clips
 <p>Those are the generic entity sounds, subtitled "Something explodes", "Something eats" and "Something burns". So the "35 Minecraft mob sounds" in the comment include three generic entity sounds that are not in the <code>mob/</code> folder. The terminal capture below shows the metadata, the channel check, the silence sweep, the failed mob-only search for segments 13, 18 and 25, and the full-library matches.</p>
 <figure class="shot"><img alt="terminal: metadata, stereo check, silence thresholds, mob-only dead end and full-library matches" decoding="async" height="1055" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/huh-huh/03-identify.webp" srcset="/assets/huh-huh/03-identify-720.webp 720w, /assets/huh-huh/03-identify.webp 1462w" width="1462"/></figure>
 <p>All 35 clips, with the matched source and the character it stands for, are in the grid below. Each cell shows the waveform of the matched clip.</p>
-<figure class="shot"><img alt="the 35 segments matched to Minecraft sounds, labelled with source and character" decoding="async" height="618" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/huh-huh/02-segments.webp" srcset="/assets/huh-huh/02-segments-720.webp 720w, /assets/huh-huh/02-segments.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="the 35 segments matched to Minecraft sounds, labelled with source and character" data-light="/assets/huh-huh/02-segments-light.webp" data-light-srcset="/assets/huh-huh/02-segments-light-720.webp 720w, /assets/huh-huh/02-segments-light.webp 1600w" decoding="async" height="618" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/huh-huh/02-segments.webp" srcset="/assets/huh-huh/02-segments-720.webp 720w, /assets/huh-huh/02-segments.webp 1600w" width="1600"/></figure>
 <p>The result is 35 clips drawn from 19 distinct sound sources: 18 mobs plus the generic entity source. Nine sources carry more than one occurrence: husk (5), cow (3), blaze (3), drowned (3), generic (3), then ender_dragon, frog, allay and camel (2 each); the other ten are used once.</p>
 <h3 id="the-substitution-is-a-cryptogram">The substitution is a cryptogram</h3>
 <p>The first guess was an acrostic on the mob initials. Read in audio order the initials are <code>cbdidcebbfacghcfhgcbhdefghcgehcadbi</code>, which is not text. It also cannot be a fixed letter substitution on initials, because <code>bat</code>, <code>bee</code> and <code>blaze</code> all start with <code>b</code> but stand for different flag characters. The subtitle initials ("Cow moos", "Bee buzzes", ...) and the sound file initials give equally meaningless strings. Volume and pitch are not used either: every clip matches its reference at the same global gain of 0.6859 with correlation about 1.0.</p>

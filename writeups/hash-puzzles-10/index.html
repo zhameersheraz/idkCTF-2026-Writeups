@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@ lane 7  n= 96769  H=dd17dd5a1fc9c75311
 <li>Level 2: merge the four lists in pairs, keeping candidates whose XOR has bits 18..35 equal to zero. Again about <code>2^18</code> candidates per list.</li>
 <li>Level 3: match the two remaining lists on the last 36 bits. With <code>2^18</code> entries each, <code>2^18 x 2^18 / 2^36 = 1</code> match is expected; the surviving candidate has XOR zero on all 72 bits.</li>
 </ol>
-<figure class="shot"><img alt="the Wagner merge ladder for eight lanes: 18 + 18 + 36 bits" decoding="async" height="496" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-10/03-wagner.webp" srcset="/assets/hash-puzzles-10/03-wagner-720.webp 720w, /assets/hash-puzzles-10/03-wagner.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="the Wagner merge ladder for eight lanes: 18 + 18 + 36 bits" data-light="/assets/hash-puzzles-10/03-wagner-light.webp" data-light-srcset="/assets/hash-puzzles-10/03-wagner-light-720.webp 720w, /assets/hash-puzzles-10/03-wagner-light.webp 1600w" decoding="async" height="684" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-10/03-wagner.webp" srcset="/assets/hash-puzzles-10/03-wagner-720.webp 720w, /assets/hash-puzzles-10/03-wagner.webp 1600w" width="1600"/></figure>
 <h3 id="the-builder-run">The builder run</h3>
 <p>The builder hashes the 2,097,152 lane values (about 12 seconds), then runs the three merge levels with sorted lists. The first plan, 18 + 18 + 36 bits, produced zero candidates at the final 36-bit match: the expected number is one, so a zero is a perfectly ordinary Poisson draw (probability <code>e^-1 = 37%</code>). The builder falls back to 17 + 18 + 37 bits, where the lists are twice as large and the final match is expected to yield about eight candidates:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">level 1 : match 17 bits (shift 0) -&gt; 4 lists, sizes 524294,525061,524650,524468

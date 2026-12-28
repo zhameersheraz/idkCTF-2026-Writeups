@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -118,11 +118,11 @@ G 1
 <li><code>merge(a, b)</code> glues two treaps back together when every element of <code>a</code> precedes every element of <code>b</code>, again in <code>O(log n)</code>.</li>
 </ul>
 <p>Reversing a range is lazy: <code>app(t)</code> swaps the two children of <code>t</code> and toggles <code>rv[t]</code> in <code>O(1)</code>; <code>push(t)</code> propagates the pending flag to the children just before the code descends into them. Every one of the five operations becomes a short sequence of splits, merges and (for <code>R</code>) one <code>app</code>:</p>
-<figure class="shot"><img alt="implicit treap: in-order sequence, split and merge, lazy reverse, and how the five operations map to them" decoding="async" height="640" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/03-treap.webp" srcset="/assets/string-surgery/03-treap-720.webp 720w, /assets/string-surgery/03-treap.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="implicit treap: in-order sequence, split and merge, lazy reverse, and how the five operations map to them" data-light="/assets/string-surgery/03-treap-light.webp" data-light-srcset="/assets/string-surgery/03-treap-light-720.webp 720w, /assets/string-surgery/03-treap-light.webp 1600w" decoding="async" height="883" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/03-treap.webp" srcset="/assets/string-surgery/03-treap-720.webp 720w, /assets/string-surgery/03-treap.webp 1600w" width="1600"/></figure>
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/string-surgery/solve.cpp</code>, 144 lines. The two figures below show the whole file with each block highlighted in a different colour and explained in the matching numbered box.</p>
 <h3 id="part-1-node-arrays-lazy-reverse-split-and-merge-lines-1-88">Part 1: node arrays, lazy reverse, split and merge (lines 1-88)</h3>
-<figure class="shot"><img alt="annotated code, part 1: the node arrays, xorshift32, upd/app/push, split, merge and fast input" decoding="async" height="1760" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/04-code-1.webp" srcset="/assets/string-surgery/04-code-1-720.webp 720w, /assets/string-surgery/04-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: the node arrays, xorshift32, upd/app/push, split, merge and fast input" decoding="async" height="2347" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/04-code-1.webp" srcset="/assets/string-surgery/04-code-1-720.webp 720w, /assets/string-surgery/04-code-1.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Header and capacity.</strong> <code>N = 200005</code> gives room for <code>n &lt;= 200000</code> nodes plus index 0, which is the null pointer of the treap.</li>
 <li><strong>2. Node arrays and RNG state.</strong> All per-node data lives in flat global arrays indexed by node id: children, size, reverse flag, priority, value and sum. <code>rng</code> is the state of a xorshift32 generator seeded with a fixed constant, so the priorities are reproducible.</li>
@@ -135,7 +135,7 @@ G 1
 <li><strong>9. <code>gc()</code> and <code>rd()</code>.</strong> Fast input: <code>getchar_unlocked()</code> plus a hand-written integer parser that skips non-digits, handles the minus sign and accumulates <code>x = x * 10 + digit</code>. It returns <code>long long</code> because <code>k</code> can be as large as <code>10^18</code>.</li>
 </ul>
 <h3 id="part-2-building-the-treap-and-the-five-operations-lines-90-144">Part 2: building the treap and the five operations (lines 90-144)</h3>
-<figure class="shot"><img alt="annotated code, part 2: building the initial treap, opcode dispatch, and R, C, M, S, G" decoding="async" height="1133" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/05-code-2.webp" srcset="/assets/string-surgery/05-code-2-720.webp 720w, /assets/string-surgery/05-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: building the initial treap, opcode dispatch, and R, C, M, S, G" decoding="async" height="1511" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/string-surgery/05-code-2.webp" srcset="/assets/string-surgery/05-code-2-720.webp 720w, /assets/string-surgery/05-code-2.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Building the initial treap.</strong> After reading <code>n</code> and <code>q</code>, node <code>i</code> gets the value <code>a[i]</code>, a random priority, <code>sz = 1</code> and <code>sm = val[i]</code>. <code>root = merge(root, i)</code> appends node <code>i</code> at the right end, so after the loop the in-order traversal is exactly the input sequence.</li>
 <li><strong>2. Query loop.</strong> For each of the <code>q</code> lines the code skips to the command letter and declares <code>a, b, d, e</code>, the four pieces every split produces.</li>

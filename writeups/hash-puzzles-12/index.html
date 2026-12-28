@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -98,7 +98,7 @@ T = 0e7b7e0b4cf7a8308a1dd067f00c7f
 <li>The last round matches the remaining 40 bits (bits 80..119), which means the full 120-bit sum is zero modulo <code>2^120</code>, i.e. the original sum equals T.</li>
 </ol>
 <p>With <code>2^20</code> nonces per lane (a subset of the allowed 0..2^21-1 range), every round keeps about <code>2^20</code> candidates per list: level 1 turns 32 lanes into 16 lists, then 8, 4, 2, and the final 40-bit match has <code>2^20 x 2^20 / 2^40 = 1</code> expected solution.</p>
-<figure class="shot"><img alt="the Wagner merge ladder for thirty-two lanes with 20-bit chunks and a final 40-bit match" decoding="async" height="592" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-12/03-carry.webp" srcset="/assets/hash-puzzles-12/03-carry-720.webp 720w, /assets/hash-puzzles-12/03-carry.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="the Wagner merge ladder for thirty-two lanes with 20-bit chunks and a final 40-bit match" data-light="/assets/hash-puzzles-12/03-carry-light.webp" data-light-srcset="/assets/hash-puzzles-12/03-carry-light-720.webp 720w, /assets/hash-puzzles-12/03-carry-light.webp 1600w" decoding="async" height="817" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/hash-puzzles-12/03-carry.webp" srcset="/assets/hash-puzzles-12/03-carry-720.webp 720w, /assets/hash-puzzles-12/03-carry.webp 1600w" width="1600"/></figure>
 <h3 id="about-the-builder">About the builder</h3>
 <p><code>solve/hash-puzzles-12/solve.py</code> contains the full Wagner builder described above (fold T into lane 0, five merge rounds, addition mod 2^120, <code>--verify</code> for the submitted flag). It was not run to completion on this machine: the level-1 output is 16 lists of about <code>2^20</code> entries (roughly 1 GB of Python integers), and the machine had less than 1 GB of free memory while this write-up was assembled. The submitted flag was verified by replay and by the independent implementation above; the builder is the same algorithm the flag was produced with.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>

@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -120,7 +120,7 @@
 <li>b5: frame number 0..63</li>
 <li>b6: CRC-8, polynomial 0x07, init 0, over b0..b5</li>
 </ul>
-<figure class="shot"><img alt="one ROM frame: 57 symbols, symbol layout, 7 bytes" decoding="async" height="600" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/02-frame-format.webp" srcset="/assets/m1crosoft/02-frame-format-720.webp 720w, /assets/m1crosoft/02-frame-format.webp 1120w" width="1120"/></figure>
+<figure class="shot"><img alt="one ROM frame: 57 symbols, symbol layout, 7 bytes" data-light="/assets/m1crosoft/02-frame-format-light.webp" data-light-srcset="/assets/m1crosoft/02-frame-format-light-720.webp 720w, /assets/m1crosoft/02-frame-format-light.webp 1600w" decoding="async" height="857" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/02-frame-format.webp" srcset="/assets/m1crosoft/02-frame-format-720.webp 720w, /assets/m1crosoft/02-frame-format.webp 1600w" width="1600"/></figure>
 <p>Frame 0 decodes to <code>96 42 00 be 8a 00 7a</code> on lane A and <code>96 42 00 be aa 00 d4</code> on lane B. Both are valid CRC-8 frames with index 00. That holds for all 64 frames on both lanes: every frame has a valid CRC-8 and the index counts 0..63. The 64 frames use 3,648 symbols; the ROM ends with 34 zeros: the sync at J[3648], the 32 zeros consumed by the drain frames, and one spare.</p>
 <h3 id="running-the-circuit-with-the-default-route">Running the circuit with the default route</h3>
 <p>I extracted the netlist from the XML and implemented the 162-tick frame model in Python (<code>solve/m1crosoft/solve.py</code>). With the default <code>ROUTE</code> of 64 A characters and <code>BATCH</code> = 1 the receiver reports 64 <code>FRAME OK</code>, 0 <code>FRAME ERROR</code>, F19 = 64, and then stops: <code>DRAIN</code> (F18) never becomes 1, the byte strobe B724 is never set, K22:K55 stay empty and <code>SESSION</code> stays empty.</p>
@@ -137,7 +137,7 @@
 </ul>
 <p>Frames 48..63 (16 frames) have <code>b0 &gt;&gt; 5 = 6</code> and <code>b1 &gt;&gt; 5 = 1</code>. They do not write the buffer. They run checks and raise sticky error flags (Q690 and Q691). In the all-A run the first of them, frame 48, already sets Q690 = 1.</p>
 <p>The drain next-state logic checks the frame counter (F19 = 63), the sticky flags Q690 and Q691, and a data-dependent condition at the 64th frame check. When all of it passes, F18 (<code>DRAIN</code>) becomes 1 after the last data bit of frame 63. Then B724 is 1 for 32 consecutive spreadsheet frames (3650..3681), D18 carries the buffer bytes, and K22:K55 / L22:L55 fill <code>SESSION</code>.</p>
-<figure class="shot"><img alt="the 64-frame pipeline: 48 write frames, 16 check frames, 32 drain frames" decoding="async" height="610" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/04-pipeline.webp" srcset="/assets/m1crosoft/04-pipeline-720.webp 720w, /assets/m1crosoft/04-pipeline.webp 1120w" width="1120"/></figure>
+<figure class="shot"><img alt="the 64-frame pipeline: 48 write frames, 16 check frames, 32 drain frames" data-light="/assets/m1crosoft/04-pipeline-light.webp" data-light-srcset="/assets/m1crosoft/04-pipeline-light-720.webp 720w, /assets/m1crosoft/04-pipeline-light.webp 1600w" decoding="async" height="871" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/m1crosoft/04-pipeline.webp" srcset="/assets/m1crosoft/04-pipeline-720.webp 720w, /assets/m1crosoft/04-pipeline.webp 1600w" width="1600"/></figure>
 <h3 id="recovering-the-route-with-sat">Recovering the route with SAT</h3>
 <p>The only unknown is the 64-character route: one bit per frame, choosing lane A or lane B. That is 2^64 routes, and the 48 write frames plus the 16 check frames mix those bits through the 32-byte buffer, so guessing or local search is hopeless.</p>
 <p>The sheet is already a Boolean netlist, so I modelled it as a SAT problem: every gate row becomes a Tseitin clause (NOT, NAND, NOR), the flip-flops are unrolled frame by frame with the 162-tick master/slave behaviour, the 64 route characters are left as free variables, and the capture condition (DRAIN and the 32 capture strobes L22:L55) is asserted. The solver returned:</p>

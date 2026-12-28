@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +103,7 @@ vqx{96a2_a5_j9l_gu8_o6t_0gr6a_p5zz6g8q}
 <h3 id="rot13-rot5">ROT13 + ROT5</h3>
 <p>The plaintext is still encoded: <code>vqx{...}</code> becomes <code>idk{...}</code> under ROT13 on letters, and the digits are shifted by ROT5 (9 to 4, 6 to 1, 2 to 7, 5 to 0, 8 to 3, 0 to 5). The result is the flag.</p>
 <figure class="shot"><img alt="terminal: ROT13 on letters and ROT5 on digits turn vqx{...} into idk{...}" decoding="async" height="180" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/06-rot.webp" srcset="/assets/island-man-again/06-rot-720.webp 720w, /assets/island-man-again/06-rot.webp 1034w" width="1034"/></figure>
-<figure class="shot"><img alt="the solve chain: trailer comment, passphrase, OpenPGP blob, ROT13/ROT5, flag" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/07-chain.webp" srcset="/assets/island-man-again/07-chain-720.webp 720w, /assets/island-man-again/07-chain.webp 1140w" width="1140"/></figure>
+<figure class="shot"><img alt="the solve chain: trailer comment, passphrase, OpenPGP blob, ROT13/ROT5, flag" data-light="/assets/island-man-again/07-chain-light.webp" data-light-srcset="/assets/island-man-again/07-chain-light-720.webp 720w, /assets/island-man-again/07-chain-light.webp 1600w" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/07-chain.webp" srcset="/assets/island-man-again/07-chain-720.webp 720w, /assets/island-man-again/07-chain.webp 1140w" width="1140"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64-character string is the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, from the XOR passphrase to the decrypted blob and the flag" decoding="async" height="330" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/island-man-again/08-solver.webp" srcset="/assets/island-man-again/08-solver-720.webp 720w, /assets/island-man-again/08-solver.webp 1090w" width="1090"/></figure>

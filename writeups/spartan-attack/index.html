@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
 <h3 id="reading-the-17-column-strip">Reading the 17-column strip</h3>
 <p>With 17 columns, the 561 characters make 33 rows. Putting the letters back row by row gives a short text about the scytale, ending with "Good job figuring that out! Enjoy the flag!", the flag, and nine X's of padding.</p>
 <p>The grid below shows the whole strip laid out: each column is one 33-character chunk of the ciphertext, and reading across a row gives the plaintext. The flag starts at offset 488, row 28 column 12.</p>
-<figure class="shot"><img alt="the 17 x 33 scytale grid, column 0 in orange, row 0 in green, the flag cells in yellow" decoding="async" height="1018" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/spartan-attack/03-scytale.webp" srcset="/assets/spartan-attack/03-scytale-720.webp 720w, /assets/spartan-attack/03-scytale.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="the 17 x 33 scytale grid, column 0 in orange, row 0 in green, the flag cells in yellow" data-light="/assets/spartan-attack/03-scytale-light.webp" data-light-srcset="/assets/spartan-attack/03-scytale-light-720.webp 720w, /assets/spartan-attack/03-scytale-light.webp 1160w" decoding="async" height="1018" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/spartan-attack/03-scytale.webp" srcset="/assets/spartan-attack/03-scytale-720.webp 720w, /assets/spartan-attack/03-scytale.webp 1160w" width="1160"/></figure>
 <figure class="shot"><img alt="terminal: scytale decode with 17 columns" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/spartan-attack/02-decode.webp" srcset="/assets/spartan-attack/02-decode-720.webp 720w, /assets/spartan-attack/02-decode.webp 1286w" width="1286"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>I wrote <code>solve/spartan-attack/solve.py</code> to repeat the solve (attached): it tries every column width, keeps the one whose plaintext contains <code>idk{</code>, and prints the plaintext and the flag. My working notes are in <code>notes.md</code>.</p>

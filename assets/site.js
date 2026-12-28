@@ -248,6 +248,26 @@
 
   /* ----------------------------------------------------------- theme toggle */
   var root = document.documentElement;
+  var themeImgs = Array.prototype.slice.call(document.querySelectorAll("img[data-light]"));
+  themeImgs.forEach(function (im) {
+    im.dataset.dark = im.getAttribute("src") || "";
+    im.dataset.darkSrcset = im.getAttribute("srcset") || "";
+  });
+  var applyThemeImages = function () {
+    var light = root.getAttribute("data-theme") === "light";
+    themeImgs.forEach(function (im) {
+      if (light) {
+        im.setAttribute("src", im.dataset.light);
+        if (im.dataset.lightSrcset) im.setAttribute("srcset", im.dataset.lightSrcset);
+        else im.removeAttribute("srcset");
+      } else {
+        im.setAttribute("src", im.dataset.dark);
+        if (im.dataset.darkSrcset) im.setAttribute("srcset", im.dataset.darkSrcset);
+        else im.removeAttribute("srcset");
+      }
+    });
+  };
+  applyThemeImages();
   var themeBtn = document.querySelector("[data-theme-toggle]");
   var syncThemeBtn = function () {
     if (!themeBtn) return;
@@ -265,6 +285,7 @@
         localStorage.setItem("idk-theme", light ? "dark" : "light");
       } catch (e) {}
       syncThemeBtn();
+      applyThemeImages();
     });
   }
 

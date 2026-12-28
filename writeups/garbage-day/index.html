@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -130,12 +130,12 @@ OK
 <p>A failed allocation prints <code>-1</code> and leaves the free list untouched. A duplicate active ID also fails before any scan.</p>
 <p><strong>Free.</strong> If the ID is active, its interval <code>[addr, addr + size)</code> is inserted into the free list in sorted position and coalesced with the next interval (if it starts exactly at the new end) and with the previous one (if it ends exactly at the new start). Both merges can happen for the same free, so a hole surrounded by free memory becomes one block again.</p>
 <p><strong>Statistics.</strong> <code>free_bytes</code> is the sum of all free interval lengths, <code>largest_free_block</code> the maximum length, <code>free_block_count</code> the number of intervals, <code>allocated_blocks</code> the number of active allocations.</p>
-<figure class="shot"><img alt="Garbage Day: the sample arena, alignment gap, first fit, free list and coalescing" decoding="async" height="560" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/03-allocator.webp" srcset="/assets/garbage-day/03-allocator-720.webp 720w, /assets/garbage-day/03-allocator.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="Garbage Day: the sample arena, alignment gap, first fit, free list and coalescing" data-light="/assets/garbage-day/03-allocator-light.webp" data-light-srcset="/assets/garbage-day/03-allocator-light-720.webp 720w, /assets/garbage-day/03-allocator-light.webp 1600w" decoding="async" height="772" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/03-allocator.webp" srcset="/assets/garbage-day/03-allocator-720.webp 720w, /assets/garbage-day/03-allocator.webp 1600w" width="1600"/></figure>
 <p>With <code>q &lt;= 10000</code>, the free list has at most <code>1 + 2q &lt;= 20001</code> intervals (every allocation can split one interval into two), so a flat array of <code>2 * M = 20010</code> entries with linear scans is plenty: <code>O(q^2)</code> simple operations, far under a second in C++.</p>
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/garbage-day/solve.cpp</code>, 114 lines. The two figures below show the whole file with each block highlighted and explained in the matching numbered box.</p>
 <h3 id="part-1-free-list-arrays-find-setup-and-a-lines-1-68">Part 1: free-list arrays, <code>find()</code>, setup and <code>A</code> (lines 1-68)</h3>
-<figure class="shot"><img alt="annotated code, part 1: free-list arrays, find(), setup and the A operation" decoding="async" height="1380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/04-code-1.webp" srcset="/assets/garbage-day/04-code-1-720.webp 720w, /assets/garbage-day/04-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: free-list arrays, find(), setup and the A operation" decoding="async" height="1840" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/04-code-1.webp" srcset="/assets/garbage-day/04-code-1-720.webp 720w, /assets/garbage-day/04-code-1.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Free list and allocation table.</strong> <code>fs</code>/<code>fe</code> hold the free intervals <code>[fs[i], fe[i])</code> sorted by address and <code>fn</code> is their count; <code>ids</code>, <code>as_</code>, <code>asz</code>, <code>act</code> store each allocation's ID, address, size and active flag (<code>an</code> entries). Everything is <code>long long</code> where addresses are involved because <code>capacity</code> can be <code>10^9</code>.</li>
 <li><strong>2. <code>find(id)</code>.</strong> A linear scan over the active allocations; used for the duplicate check in <code>A</code> and to locate the allocation in <code>F</code>.</li>
@@ -146,7 +146,7 @@ OK
 <li><strong>7. Record and print.</strong> Store ID, address and size, mark the allocation active, print <code>x</code>; if no interval fit, print <code>-1</code>.</li>
 </ul>
 <h3 id="part-2-f-insert-and-coalesce-and-q-lines-69-114">Part 2: <code>F</code> (insert and coalesce) and <code>Q</code> (lines 69-114)</h3>
-<figure class="shot"><img alt="annotated code, part 2: F with insert and both coalescing steps, and Q statistics" decoding="async" height="962" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/05-code-2.webp" srcset="/assets/garbage-day/05-code-2-720.webp 720w, /assets/garbage-day/05-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: F with insert and both coalescing steps, and Q statistics" decoding="async" height="1283" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/05-code-2.webp" srcset="/assets/garbage-day/05-code-2-720.webp 720w, /assets/garbage-day/05-code-2.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. <code>F</code>: find and deactivate.</strong> Unknown or already inactive IDs print <code>-1</code>; otherwise clear <code>act[k]</code> and rebuild the allocation's interval <code>[s, e)</code>.</li>
 <li><strong>2. Insert sorted by start.</strong> Find the first free interval whose start is after <code>s</code>, shift the tail right and insert <code>[s, e)</code>.</li>

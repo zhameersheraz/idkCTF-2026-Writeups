@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -118,7 +118,7 @@
 <p><strong>Output.</strong> Keep every account that had at least one accepted transaction, even if its balance returns to zero. Sort account names in ascending lexicographical order and print <code>ACCOUNT BALANCE</code>. If no record was accepted, print nothing.</p>
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted Python program is <code>solve/bad-ledger/solve.py</code>, 35 lines. The figure below shows the core (lines 6-31) with each block highlighted and explained in the matching numbered box:</p>
-<figure class="shot"><img alt="annotated code: the bytes regex, reading lines, regex check, range check, checksum, duplicate ID, output" decoding="async" height="686" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/bad-ledger/02-code.webp" srcset="/assets/bad-ledger/02-code-720.webp 720w, /assets/bad-ledger/02-code.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code: the bytes regex, reading lines, regex check, range check, checksum, duplicate ID, output" decoding="async" height="915" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/bad-ledger/02-code.webp" srcset="/assets/bad-ledger/02-code-720.webp 720w, /assets/bad-ledger/02-code.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. One anchored bytes regex.</strong> <code>ID</code>, <code>ACCOUNT</code>, <code>AMOUNT</code> and <code>CHECK</code> are matched in one <code>fullmatch</code>; the amount pattern allows <code>0</code> or an optional minus followed by a non-zero digit and digits (so no <code>+</code>, no leading zeros and no <code>-0</code>), and the check pattern allows <code>0</code> or a non-zero digit followed by digits (so no leading zeros on the check).</li>
 <li><strong>2. Read lines, <code>seen</code> set, <code>balances</code> dict.</strong> The input is read as bytes and split on newlines; <code>n</code> is the first line; <code>seen</code> holds accepted IDs and <code>balances</code> maps each account to its running sum.</li>

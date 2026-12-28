@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -136,7 +136,7 @@ KS    = SHAKE256(b"irminsul-ks" || E, K*4088)
 plain = (chunk_0 || ... || chunk_{K-1}) XOR KS
 </code></pre></div>
 <p>The plaintext is one zstd frame holding <code>u64le leyline_len</code>, <code>u64le archon_len</code>, <code>leyline_map.bin</code> (magic <code>IRML</code>) and <code>archon_params.bin</code> (magic <code>ARCN</code>, 561 bytes).</p>
-<figure class="shot"><img alt="Qidong Yuanshen: dump layout, page-table entry bits, root walk results and keystream" decoding="async" height="840" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/02-dump-format.webp" srcset="/assets/qidong-yuanshen/02-dump-format-720.webp 720w, /assets/qidong-yuanshen/02-dump-format.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="Qidong Yuanshen: dump layout, page-table entry bits, root walk results and keystream" data-light="/assets/qidong-yuanshen/02-dump-format-light.webp" data-light-srcset="/assets/qidong-yuanshen/02-dump-format-light-720.webp 720w, /assets/qidong-yuanshen/02-dump-format-light.webp 1600w" decoding="async" height="1159" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/02-dump-format.webp" srcset="/assets/qidong-yuanshen/02-dump-format-720.webp 720w, /assets/qidong-yuanshen/02-dump-format.webp 1600w" width="1600"/></figure>
 <h3 id="walking-the-five-roots">Walking the five roots</h3>
 <p>Five candidate roots are given. Walking all of them gives:</p>
 <div class="table-wrap"><table>
@@ -241,7 +241,7 @@ c4 = e8a3dd637e7d174ee77d05a6
 flag = "idk{" + SHA256(mat).hexdigest()[:32] + "}"
 </code></pre></div>
 <p><code>SHA256(mat) = c4e29708f2a96c30901efbe08dfdf5db59c71adb0d10a4c8e6c614e6b74adcd5</code>, so the flag is <code>idk{c4e29708f2a96c30901efbe08dfdf5db}</code>.</p>
-<figure class="shot"><img alt="Qidong Yuanshen: leyline map to lam, gate pair, roots, whip, cores and flag" decoding="async" height="770" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/05-archon.webp" srcset="/assets/qidong-yuanshen/05-archon-720.webp 720w, /assets/qidong-yuanshen/05-archon.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="Qidong Yuanshen: leyline map to lam, gate pair, roots, whip, cores and flag" data-light="/assets/qidong-yuanshen/05-archon-light.webp" data-light-srcset="/assets/qidong-yuanshen/05-archon-light-720.webp 720w, /assets/qidong-yuanshen/05-archon-light.webp 1600w" decoding="async" height="1062" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/qidong-yuanshen/05-archon.webp" srcset="/assets/qidong-yuanshen/05-archon-720.webp 720w, /assets/qidong-yuanshen/05-archon.webp 1600w" width="1600"/></figure>
 <h3 id="verifying-without-sage">Verifying without Sage</h3>
 <p><code>chall.sage</code> cannot be run here (no Sage) and it expects <code>archon_params.bin</code> in the handout directory, which is not shipped; that blob only exists after decrypting the dump. So the checker's assertions were re-implemented in plain Python (<code>solve/qidong-yuanshen/solve.py</code>). Every value that can be tested against a hash stored in the blob matches:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">page 0 header crc32, IRML crc32, ARCN crc32

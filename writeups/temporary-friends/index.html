@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -115,12 +115,12 @@ YES
 </ol>
 <p>The rollback DSU has no path compression (that would change many parents at once and be hard to undo). Union by size attaches the smaller root <code>b</code> under the larger root <code>a</code>, records <code>b</code> on a stack, and decrements the component count. Rollback pops the stack in reverse order: <code>par[b] = b</code>, <code>sz[a] -= sz[b]</code>, <code>comps++</code>. Because the stack is LIFO, when a merge is undone every later merge (including merges that moved <code>a</code> under another root) has already been undone, so <code>par[b]</code> is again the <code>a</code> it was attached to.</p>
 <p>Each edge is stored in <code>O(log q)</code> nodes, and each stored edge costs one find pair when its node is entered, so the total work is <code>O((q + e) log q)</code> with <code>e &lt;= q</code>, and memory is <code>O(q log q)</code>.</p>
-<figure class="shot"><img alt="Temporary Friends: edge lifetimes over time, the segment tree over the sample, and the rollback DFS" decoding="async" height="730" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/03-offline.webp" srcset="/assets/temporary-friends/03-offline-720.webp 720w, /assets/temporary-friends/03-offline.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="Temporary Friends: edge lifetimes over time, the segment tree over the sample, and the rollback DFS" data-light="/assets/temporary-friends/03-offline-light.webp" data-light-srcset="/assets/temporary-friends/03-offline-light-720.webp 720w, /assets/temporary-friends/03-offline-light.webp 1600w" decoding="async" height="1007" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/03-offline.webp" srcset="/assets/temporary-friends/03-offline-720.webp 720w, /assets/temporary-friends/03-offline.webp 1600w" width="1600"/></figure>
 <p>The sample timeline: <code>e1</code> is active at times 1..4 and <code>e2</code> at times 3..6. The tree on <code>[0,6]</code> stores <code>e1</code> at <code>[2,3]</code> and <code>[4,5]</code>, and <code>e2</code> at <code>[4,6]</code> and <code>[3,3]</code>; along the root-to-leaf path for time 4 the DSU sees <code>e1</code> and <code>e2</code>, while at time 0 it sees no edge.</p>
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/temporary-friends/solve.cpp</code>, 145 lines. Three figures show the whole file with each block highlighted and explained in the matching numbered box.</p>
 <h3 id="part-1-arrays-edge-id-hash-map-segment-tree-insert-lines-7-53">Part 1: arrays, edge-ID hash map, segment-tree insert (lines 7-53)</h3>
-<figure class="shot"><img alt="annotated code, part 1: input arrays, FNV-1a hash map put/get, and ins() for the segment tree" decoding="async" height="981" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/04-code-1.webp" srcset="/assets/temporary-friends/04-code-1-720.webp 720w, /assets/temporary-friends/04-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: input arrays, FNV-1a hash map put/get, and ins() for the segment tree" decoding="async" height="1308" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/04-code-1.webp" srcset="/assets/temporary-friends/04-code-1-720.webp 720w, /assets/temporary-friends/04-code-1.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Arrays and the edge-ID hash table.</strong> <code>op[i]</code> is the command letter at time <code>i</code>, <code>qa</code>/<code>qb</code> hold query arguments, <code>eu</code>/<code>ev</code> the edge endpoints and <code>est</code>/<code>eend</code> the first and last active time. <code>keys</code>/<code>vals</code> is an open-addressing table (<code>HS = 2^19</code>) mapping an edge ID string to its edge index.</li>
 <li><strong>2. <code>hsh()</code>.</strong> 32-bit FNV-1a: start at <code>2166136261</code>, for every byte do <code>h ^= byte</code> and <code>h *= 16777619</code>.</li>
@@ -129,7 +129,7 @@ YES
 <li><strong>5. <code>ins()</code>.</strong> Adds edge <code>e</code> to the segment-tree nodes covering <code>[a, b]</code> inside <code>[l, r]</code>. On a fully covered node, <code>mode == 0</code> only counts entries (<code>start[node + 1]++</code>), while <code>mode == 1</code> writes <code>e</code> into <code>ent[fillp[node]++]</code>. The two passes let one flat array hold every node's slice.</li>
 </ul>
 <h3 id="part-2-rollback-dsu-and-the-dfs-over-time-lines-55-91">Part 2: rollback DSU and the DFS over time (lines 55-91)</h3>
-<figure class="shot"><img alt="annotated code, part 2: rollback DSU find, dfs apply, leaf answers, recursion, and rollback" decoding="async" height="791" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/05-code-2.webp" srcset="/assets/temporary-friends/05-code-2-720.webp 720w, /assets/temporary-friends/05-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: rollback DSU find, dfs apply, leaf answers, recursion, and rollback" decoding="async" height="1055" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/05-code-2.webp" srcset="/assets/temporary-friends/05-code-2-720.webp 720w, /assets/temporary-friends/05-code-2.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Rollback DSU arrays and <code>find</code>.</strong> <code>par</code>, <code>sz</code>, the undo stack <code>stk</code> with pointer <code>sp</code>, and <code>comps</code>. <code>find</code> walks to the root without path compression so every union can be undone.</li>
 <li><strong>2. <code>dfs</code>: apply this node's edges.</strong> For each edge in <code>[start[node], start[node+1])</code>, find both endpoints; if different, union by size (smaller root <code>b</code> under <code>a</code>), <code>comps--</code>, and push <code>b</code> on the stack.</li>
@@ -138,7 +138,7 @@ YES
 <li><strong>5. Rollback.</strong> Pop every merge recorded at this node: <code>par[b] = b</code>, <code>sz[a] -= sz[b]</code>, <code>comps++</code>, restoring the exact DSU state from before the node.</li>
 </ul>
 <h3 id="part-3-parsing-building-the-tree-in-two-passes-running-the-dfs-lines-93-145">Part 3: parsing, building the tree in two passes, running the DFS (lines 93-145)</h3>
-<figure class="shot"><img alt="annotated code, part 3: parse operations, count and fill the segment tree, initialise the DSU and run dfs" decoding="async" height="1095" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/06-code-3.webp" srcset="/assets/temporary-friends/06-code-3-720.webp 720w, /assets/temporary-friends/06-code-3.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 3: parse operations, count and fill the segment tree, initialise the DSU and run dfs" decoding="async" height="1460" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/temporary-friends/06-code-3.webp" srcset="/assets/temporary-friends/06-code-3-720.webp 720w, /assets/temporary-friends/06-code-3.webp 1600w" width="1600"/></figure>
 <ul>
 <li><strong>1. Allocate arrays; read n and q.</strong> One <code>calloc</code> per array of <code>q + 1</code> entries.</li>
 <li><strong>2. Parse the q operations.</strong> <code>+ id u v</code> creates edge <code>ne</code> with <code>est = i</code>, <code>eend = -1</code>, and <code>put(id, ne)</code>; <code>- id</code> looks the ID up and closes the interval at <code>eend = i - 1</code>; <code>?</code> and <code>S</code> store their arguments; <code>C</code> needs none.</li>

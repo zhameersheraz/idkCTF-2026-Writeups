@@ -25,7 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem("idk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/code.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="page-writeup">
 <a class="skip" href="#main">Skip to content</a>
@@ -109,7 +109,7 @@
 <li>Each record: <code>flags</code> (bit 0 is Stonkfish's side, bits 1-2 are the result), <code>oppLen</code>, the opponent name, <code>plyCount</code>, then <code>plyCount</code> pairs of <code>moveIndex</code> (<code>u8</code>) and <code>eval</code> (<code>i16</code>).</li>
 </ul>
 <p><code>moveIndex</code> is not a UCI move. It indexes <code>MiniChess.legalMoves()</code> after that array is sorted alphabetically, so the moves have to be replayed with the page's own <code>MiniChess</code> class to recover the actual UCI strings.</p>
-<figure class="shot"><img alt="SFG2 record layout and the broadcast totals: 100 games, 100 opponents, 2,044 Stonkfish moves" decoding="async" height="590" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/03-format.webp" srcset="/assets/stonkfish/03-format-720.webp 720w, /assets/stonkfish/03-format.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="SFG2 record layout and the broadcast totals: 100 games, 100 opponents, 2,044 Stonkfish moves" data-light="/assets/stonkfish/03-format-light.webp" data-light-srcset="/assets/stonkfish/03-format-light-720.webp 720w, /assets/stonkfish/03-format-light.webp 1600w" decoding="async" height="814" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/03-format.webp" srcset="/assets/stonkfish/03-format-720.webp 720w, /assets/stonkfish/03-format.webp 1600w" width="1600"/></figure>
 <p>After replaying all 100 games:</p>
 <ul>
 <li>100 games, 50 with Stonkfish as White and 50 as Black.</li>
@@ -133,7 +133,7 @@ b2 = msb(S);  S = x*S mod P
 return b1 &amp; b2
 </code></pre></div>
 <p>In <code>handle_go</code>, the engine first computes its legal moves. If there is only one, it prints <code>string forced</code> and returns <strong>before</strong> calling the PRNG. Otherwise it computes the top two moves (score descending, then UCI ascending), calls <code>prng_next_bit</code>, and returns <code>moves[0]</code> for bit 0 or <code>moves[1]</code> for bit 1.</p>
-<figure class="shot"><img alt="the PRNG: seed multiplied by the opponent hash, two LFSR steps per move, and the choice between the top two engine moves" decoding="async" height="790" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/04-prng.webp" srcset="/assets/stonkfish/04-prng-720.webp 720w, /assets/stonkfish/04-prng.webp 1160w" width="1160"/></figure>
+<figure class="shot"><img alt="the PRNG: seed multiplied by the opponent hash, two LFSR steps per move, and the choice between the top two engine moves" data-light="/assets/stonkfish/04-prng-light.webp" data-light-srcset="/assets/stonkfish/04-prng-light-720.webp 720w, /assets/stonkfish/04-prng-light.webp 1600w" decoding="async" height="1090" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/stonkfish/04-prng.webp" srcset="/assets/stonkfish/04-prng-720.webp 720w, /assets/stonkfish/04-prng.webp 1600w" width="1600"/></figure>
 <p>This is the whole challenge. The broadcast records which of the two moves was played, so every non-forced Stonkfish move leaks one bit of the PRNG output. Because the output is <code>b1 &amp; b2</code>, a 1 means <strong>both</strong> LFSR output bits were 1, which gives two linear equations over GF(2) in the seed. A 0 only says at least one of the two bits was 0, which is a clause to check later.</p>
 <h3 id="getting-the-engines-top-two-moves">Getting the engine's top two moves</h3>
 <p>The games only store the move that was played, not the two candidates. I had to run the engine on every Stonkfish position to recover the pair.</p>
