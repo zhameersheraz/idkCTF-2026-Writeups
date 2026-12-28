@@ -29,8 +29,8 @@ def parse_jpeg(data):
     if data[:2] != b"\xff\xd8":
         sys.exit("not a JPEG (missing SOI)")
     i = 2
-    tables = []       # (info byte, [64 values], file offset)
-    dri = []          # restart intervals
+    tables = []
+    dri = []
     sof = None
     sos = None
     scan_len = 0
@@ -99,7 +99,6 @@ def main():
         prev = b
     flag = "".join(flag)
 
-    # re-encode: prefix XOR of the flag must reproduce the table bytes
     reenc = []
     acc = 0
     for ch in flag:

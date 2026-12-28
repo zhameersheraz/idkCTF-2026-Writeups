@@ -91,7 +91,7 @@ IDK{REVERSING_BSFUCATED_JS}
 
 ![terminal: solver output with the 23 achievement lookups and the flag](assets/04-solve.png)
 
-Solver: `solve/fastest-runner/solve.py` (attached): loads the achievement tables copied from `text/content/*.json` plus the base achievement table from `Run3.js`, maps the 23 IDs to names, takes the first letter of each and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/fastest-runner/solve.py` to repeat the solve (attached): it loads the achievement tables copied from `text/content/*.json` plus the base achievement table from `Run3.js`, maps the 23 IDs to names, takes the first letter of each and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

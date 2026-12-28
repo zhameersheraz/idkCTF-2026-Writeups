@@ -17,15 +17,14 @@ BIN = os.path.join(HERE, "art", "ternary-ring")
 CHARSET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_{}"
 FLAG = "idk{y0u_f0rg3d_7h3_73rn4ry_r1ng5}"
 
-# GHC info pointers for the Instr constructors and for boxed Int / tuples / list cells
 CON = {0x413d98: "Mul", 0x413db8: "Add", 0x413dd8: "AddK", 0x413df8: "Rot", 0x413e18: "Lut"}
 I_HASH = 0x48dc10
 CONS = 0x48dcd0
 NIL = 0x633579
 TUP6 = 0x48d990
-PROG = 0x625660      # Program.prog
-TARGETS = 0x625f60   # Program.targets
-LUT = 0x6262c0       # Program.lut
+PROG = 0x625660
+TARGETS = 0x625f60
+LUT = 0x6262c0
 
 
 class Elf:
@@ -88,7 +87,6 @@ def load_program(e):
     return prog, lut, targets
 
 
-# ---- GF(3^11) with x^11 = 1 + 2*x^2, elements are 11 little-endian base-3 trits ----
 def trits(x):
     t = []
     for _ in range(11):

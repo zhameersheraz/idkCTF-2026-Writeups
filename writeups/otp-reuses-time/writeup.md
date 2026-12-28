@@ -88,7 +88,7 @@ The decoded 291-byte plaintext ends with the flag:
 
 ![terminal: solver output, seed 1775979198137, reused randrange(256) stream, five messages and flag](assets/04-solver.png)
 
-Solver: `solve/otp-reuses-time/solve.py` (attached): parses `access.log` and `ntp_drift.csv`, interpolates the drift, computes the boot true time and adds `boot_delta_ms`, seeds `random.Random(seed)`, generates the 291-byte pad with `randrange(256)`, XORs the concatenated ciphertexts, splits by the `bytes=` lengths, prints the five messages and checks the flag. Working notes are in `notes.md`.
+I wrote `solve/otp-reuses-time/solve.py` to repeat the solve (attached): it parses `access.log` and `ntp_drift.csv`, interpolates the drift, computes the boot true time and adds `boot_delta_ms`, seeds `random.Random(seed)`, generates the 291-byte pad with `randrange(256)`, XORs the concatenated ciphertexts, splits by the `bytes=` lengths, prints the five messages and checks the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

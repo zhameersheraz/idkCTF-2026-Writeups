@@ -65,8 +65,8 @@ The Funcs sprite has 7 custom blocks. Their blocks give this algorithm:
 
 **initialize and absorb** sets the two 32-bit state words from the two constants and absorbs each input byte:/n
 ```
-h1 = 608135816          # 0x243F6A88
-h2 = 2654435769         # 0x9E3779B9
+h1 = 608135816
+h2 = 2654435769
 for b in bytes:
     h1 = (h1 ^ b) * 2246822507        mod 2^32
     h2 = rotl32(h2 ^ h1, 11) * 3266489909  mod 2^32
@@ -83,7 +83,7 @@ for k in range(count):
 
 **finish hex** folds the two state words into the 48-bit result and prints it as twelve hex digits:/n
 ```
-v = ((h1 ^ rotl32(h2, 17)) << 16) | (h2 & 0xffff)      # 48 bits
+v = ((h1 ^ rotl32(h2, 17)) << 16) | (h2 & 0xffff)
 print 12 hex digits of v (most significant first)
 ```
 
@@ -97,7 +97,7 @@ The Scratch project's saved state still holds the last input the author tested, 
 
 The encrypted flag is two AES blocks (32 bytes). With the 24-byte key assembled from the four 12-hex-character hashes of the four password parts, AES decryption gives the flag plaintext:
 
-Solver: `solve/sigmahash/solve.py` (attached): implements the reconstructed `sigmahash` (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input `fndziut3` and the flag plaintext. Working notes are in `notes.md`.
+I wrote `solve/sigmahash/solve.py` to repeat the solve (attached): it implements the reconstructed `sigmahash` (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input `fndziut3` and the flag plaintext. My working notes are in `notes.md`.
 
 ## Why it worked
 

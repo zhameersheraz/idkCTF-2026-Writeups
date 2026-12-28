@@ -63,7 +63,7 @@ The body reads "26 letters and 10 numbers make 6 times 6", and the closing line 
 
 ### Solver and verification
 
-Solver: `solve/fire-fire/solve.py` (attached): applies the recovered 6x6 square to `ciphertext.txt`, prints the plaintext and extracts the flag. Working notes are in `notes.md`.
+I wrote `solve/fire-fire/solve.py` to repeat the solve (attached): it applies the recovered 6x6 square to `ciphertext.txt`, prints the plaintext and extracts the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -133,7 +133,7 @@ It reads **"a group is only as strong as its largest prime"**: the 2048-bit modu
 
 The annotated challenge dialog is `01-challenge.png`; the FactorDB and SageCell factorization checks are `02-factordb.png` and `03-sagecell.png`; the two CyberChef steps are `04-cyberchef-sha2.png` and `05-cyberchef-aes.png`; and the highlighted solver captures with yellow boxes and labels are `06-bsgs.png` and `07-solver.png`.
 
-Solver: **`solve/smooth-paint/solve.py`** (attached): parses `output.txt`, checks the 65-prime factorization of `p - 1`, runs Pohlig-Hellman with BSGS for the 64 small factors, compiles and runs the embedded C++ BSGS for the 52-bit factor (g++ or the Zig fallback, 1 GiB table), combines the residues with CRT, verifies `g^a == A`, computes `shared = B^a`, derives the key with SHA-256 of its decimal string, and decrypts AES-256-ECB. The run takes about **twelve minutes** on this machine, almost all of it in the 52-bit BSGS. Working notes are in `notes.md`.
+I wrote **`solve/smooth-paint/solve.py`** to repeat the solve (attached): it parses `output.txt`, checks the 65-prime factorization of `p - 1`, runs Pohlig-Hellman with BSGS for the 64 small factors, compiles and runs the embedded C++ BSGS for the 52-bit factor (g++ or the Zig fallback, 1 GiB table), combines the residues with CRT, verifies `g^a == A`, computes `shared = B^a`, derives the key with SHA-256 of its decimal string, and decrypts AES-256-ECB. The run takes about **twelve minutes** on this machine, almost all of it in the 52-bit BSGS. My working notes are in `notes.md`.
 
 ![terminal: the solver running the 64 small logs and the 52-bit BSGS, with yellow boxes and labels](assets/06-bsgs.png)
 

@@ -40,7 +40,7 @@ The body reads "1 S4w Jul1u5 C4e5ar w1Th 7hE l4ur31 wr3a7h!", "I saw Julius Caes
 
 ### Solver and verification
 
-Solver: `solve/laurel-wreath/solve.py` (attached): tries all 26 Caesar shifts, keeps the one that starts with `idk{`, and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/laurel-wreath/solve.py` to repeat the solve (attached): it tries all 26 Caesar shifts, keeps the one that starts with `idk{`, and prints the flag. My working notes are in `notes.md`.
 
 ![terminal: solve.py finds shift -3, prints the plaintext and the flag](assets/03-solver.png)
 

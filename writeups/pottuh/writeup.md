@@ -75,7 +75,7 @@ So the park is Lily Park, 407 South Riverside Drive (corner of 8th Avenue), Indi
 
 The title "Pottuh" (Potter) and "feel closer to my mothuh" point at Lily, Harry Potter's mother, which matches the park's name. The flag is the park name in lower case with an underscore:
 
-No solver for this one: the answer is the name of the park, found from the plaque and the garden club pages. Working notes are in `notes.md`.
+No solver for this one: the answer is the name of the park, found from the plaque and the garden club pages. My working notes are in `notes.md`.
 
 ## Why it worked
 

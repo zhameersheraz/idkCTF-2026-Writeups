@@ -71,10 +71,10 @@ Zooming into the dialog showed the actual line: `<nonce> is a decimal integer be
 With the right bound the solver is the same loop run to 20,000,000. The loop is the whole solution, and it is only a few lines:
 
 ```
-for n in range(0, 20_000_001):                          # try every allowed nonce in order
+for n in range(0, 20_000_001):
     s = "idktheCTF-2026:" + str(n)                      # build the candidate ASCII string
-    if hashlib.sha256(s.encode()).hexdigest() == TARGET:  # does its digest equal the target?
-        print(n, s)                                     # yes: this n is the nonce, stop
+    if hashlib.sha256(s.encode()).hexdigest() == TARGET:
+        print(n, s)
         break
 ```
 
@@ -104,7 +104,7 @@ It is verified twice: the solver recomputes the digest, checks that the nonce is
 
 ![CyberChef: SHA2 size 256 of idktheCTF-2026:19382417 equals the target digest](assets/06-cyberchef.png)
 
-Solver: `solve/hash-puzzles-1/solve.py` (attached): sweeps nonces 0..20000000, hashes `idktheCTF-2026:<nonce>` with `hashlib.sha256`, stops at the first digest equal to the target and re-checks the digest, the range and the canonical decimal rule. Passing `--max 2000000` reproduces the too-short first search. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-1/solve.py` to repeat the solve (attached): it sweeps nonces 0..20000000, hashes `idktheCTF-2026:<nonce>` with `hashlib.sha256`, stops at the first digest equal to the target and re-checks the digest, the range and the canonical decimal rule. Passing `--max 2000000` reproduces the too-short first search. My working notes are in `notes.md`.
 
 ## Why it worked
 

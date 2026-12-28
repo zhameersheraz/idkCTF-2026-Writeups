@@ -62,10 +62,10 @@ J_MIN, J_MAX = 65536, 131089
 TARGET_COMMIT = "8b6844e8fbed3c74302032708b2ec42e8bc1ee225322157e044dbec9dbc085d2"
 MIN_DIFF = 60000
 
-CAP_A = 1 << 22          # max stored short-side states (4M)
-CAP_H = 1 << 17          # max stored bridge targets (H[j])
-A_CHUNK = 1 << 20        # short-side states added per round (2^20)
-B_CHUNK = 1 << 16        # long-side / bridge candidates per worker per round
+CAP_A = 1 << 22
+CAP_H = 1 << 17
+A_CHUNK = 1 << 20
+B_CHUNK = 1 << 16
 
 _W = {}
 
@@ -99,7 +99,6 @@ def original_states(blocks, upto):
     return out
 
 
-# ---------------------------------------------------------------- workers
 
 def _init_worker(names):
     st_name, va_name, hst_name, hj_name = names
@@ -169,7 +168,6 @@ def _run(pool, jobs, fn, tasks):
     return pool.map(fn, tasks)
 
 
-# ---------------------------------------------------------------- solve
 
 def find_stage(pool, jobs, state, stage, log):
     """Find a, b with F(state, a) == F(T, b), T = state after 2^stage fillers."""
@@ -199,7 +197,7 @@ def find_stage(pool, jobs, state, stage, log):
         views["st"][:n_a] = st[order]
         views["va"][:n_a] = va[order]
 
-        for _ in range(8):          # up to 8 * jobs * 2^16 long-side blocks
+        for _ in range(8):
             tasks = [(T, b_next + k * B_CHUNK, B_CHUNK, n_a) for k in range(jobs)]
             res = _run(pool, jobs, _scan_b, tasks)
             b_next += jobs * B_CHUNK
@@ -287,7 +285,6 @@ def verify(line, orig, H, log):
     mask = j - 1 - N_STAGES
     chk("mask fits 17 bits", 0 <= mask < (1 << N_STAGES), "mask=%d" % mask)
 
-    # replay the 17 stages and check both branches agree
     st = IV
     stage_ok = True
     for i, (a, b) in enumerate(pairs):
@@ -316,7 +313,6 @@ def verify(line, orig, H, log):
     return ok, j, bridge, pairs, diff
 
 
-# ---------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
@@ -334,7 +330,7 @@ def main():
 
     log("IV        : %s" % IV.hex())
     orig = original_message()
-    H = original_states(orig, J_MAX + 1)          # H[0..131089]
+    H = original_states(orig, J_MAX + 1)
     full_state = H[J_MAX + 1]
     for i in range(J_MAX + 1, N_BLOCKS):
         full_state = F(full_state, orig[i])

@@ -70,7 +70,7 @@ The binary was emulated with unicorn (`work/optimizationfast/scr/emu*.py`): the 
 
 The decoded 64 bytes are the flag:
 
-Solver: `solve/optimizationfast/solve.py` (attached): builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. Working notes are in `notes.md`.
+I wrote `solve/optimizationfast/solve.py` to repeat the solve (attached): it builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. My working notes are in `notes.md`.
 
 ## Why it worked
 

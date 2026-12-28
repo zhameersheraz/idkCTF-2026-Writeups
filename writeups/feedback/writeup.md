@@ -36,7 +36,7 @@ On the form card the description line is the flag itself: `idk{th4nk_y0u_f0r_y0u
 
 The flag is printed in the form description:
 
-No solver for this one: the flag is in the form itself. Working notes are in `notes.md`.
+No solver for this one: the flag is in the form itself. My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -38,18 +38,15 @@ def main() -> None:
     c2 = (HERE / "ciphertext2.bin").read_bytes()
     c3 = (HERE / "ciphertext3.bin").read_bytes()
 
-    # Many-time pad: C1 xor C2 = P1 xor P2, so the key cancels.
     x12 = xor(c1, c2)
     print("C1 xor C2 (first 32 bytes):", x12[:32].hex())
     print("C1 xor C2 cancels the shared key; only P1 xor P2 remains.")
     print()
 
-    # Decrypt the flag region of ciphertext 3 with the recovered key slice.
     flag = xor(c3[OFFSET:OFFSET + len(KEY_SLICE)], KEY_SLICE).decode("ascii")
     print("P3 flag region:", flag)
     print()
 
-    # The same key slice must decrypt the other two ciphertexts to English.
     p1 = xor(c1[OFFSET:OFFSET + len(KEY_SLICE)], KEY_SLICE).decode("latin1")
     p2 = xor(c2[OFFSET:OFFSET + len(KEY_SLICE)], KEY_SLICE).decode("latin1")
     print("P1 same region:", p1)

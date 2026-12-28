@@ -89,7 +89,7 @@ CyberChef checks the three strings without any Python: the hex-encoded strings g
 
 ![CyberChef: Fork, From Hex and SHA2-256 on the three strings give digests starting cc5be9d](assets/06-cyberchef.png)
 
-Solver: `solve/hash-puzzles-3/solve.py` (attached, flag in `solve/hash-puzzles-3/flag.txt`): default builds the two tables and scans green nonces from 0, printing the first triple; `--verify` and `--verify-file` check a submission line against the dialog rules. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-3/solve.py` to repeat the solve (attached, flag in `solve/hash-puzzles-3/flag.txt`); by default it builds the two tables and scans green nonces from 0, printing the first triple; `--verify` and `--verify-file` check a submission line against the dialog rules. My working notes are in `notes.md`.
 
 ### Solver and verification
 

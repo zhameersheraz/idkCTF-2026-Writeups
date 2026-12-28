@@ -87,7 +87,7 @@ CyberChef can check the tree arithmetic directly too: the first input line is `0
 
 ![CyberChef: Fork, From Hex and SHA2-256 on the 0x00-prefixed leaf input and the 0x01-prefixed root input give the leaf hash and the target root](assets/06-cyberchef.png)
 
-Solver: `solve/hash-puzzles-4/solve.py` (attached, flag in `solve/hash-puzzles-4/flag.txt`): default tries all 9! orderings and prints the unique match; `--verify` and `--verify-file` check an ordering against the target root. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-4/solve.py` to repeat the solve (attached, flag in `solve/hash-puzzles-4/flag.txt`); by default it tries all 9! orderings and prints the unique match; `--verify` and `--verify-file` check an ordering against the target root. My working notes are in `notes.md`.
 
 ### Solver and verification
 

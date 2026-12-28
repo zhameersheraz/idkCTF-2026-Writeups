@@ -84,7 +84,7 @@ The solver `solve/layered-feathers/solve.py` prints the same six layers and the 
 
 ### Solver and verification
 
-Solver: `solve/layered-feathers/solve.py` (attached): reads `chall.txt`, decodes the base64, decimal and hex layers, shows the ROT47 near-miss, shifts the letters back by 3 and applies ROT47 to print the flag. Working notes are in `notes.md`.
+I wrote `solve/layered-feathers/solve.py` to repeat the solve (attached): it reads `chall.txt`, decodes the base64, decimal and hex layers, shows the ROT47 near-miss, shifts the letters back by 3 and applies ROT47 to print the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

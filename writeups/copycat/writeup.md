@@ -128,7 +128,6 @@ The forum's own dates are in UTC ("Hover a date for the exact time (UTC)"), and 
 
 In Osaka all five are wrong: lunch at 02:20 and 02:35, morning at 22:52, morning at 23:44, night at 08:09. On the US East Coast all five are right. All 19 posts run from 08:41 to 22:30 Eastern, a normal waking day; in Tokyo the same 19 posts run from 00:03 to 23:44, around the clock.
 
-![the solver checking the time-of-day words against Tokyo and US Eastern time](assets/15-solver.png)
 
 ### 5.2 The landmarks
 
@@ -150,11 +149,9 @@ The National Park Service runs a flag change at Fort McHenry every day; in the m
 
 A US Eastern clock, a star-shaped fort with a big morning flag and Maryland crab cakes put S.Nakamuda in Baltimore.
 
-### Solver and verification
+### Checking the answer
 
-The flag format is idk{city}, lower case, no spaces. The city is Baltimore:
-
-Solver: `solve/copycat/solve.py` (attached): it reads the saved forum pages in `solve/copycat/forum/`, decodes the base64 posts, prints the removed post from the pre-edit Wayback snapshot, checks S.Nakamuda's time-of-day words against Tokyo and US Eastern time (Tokyo 0/5, US Eastern 5/5), checks nakamuda's Roman-calendar post against Tokyo time, and prints the two landmarks. Working notes are in `notes.md`.
+The flag format is `idk{city}`, lower case, no spaces. The city is Baltimore: the US Eastern clock, Fort McHenry and the crab cakes all point to the same place, and the platform accepted `idk{baltimore}`. My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -83,7 +83,7 @@ Every step is a bijection, so the whole thing is undone in reverse, word by word
 
 The decoded 64 bytes are the flag:
 
-Solver: `solve/optimization2/solve.py` (attached): reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. Working notes are in `notes.md`.
+I wrote `solve/optimization2/solve.py` to repeat the solve (attached): it reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. My working notes are in `notes.md`.
 
 ## Why it worked
 

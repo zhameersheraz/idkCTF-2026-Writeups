@@ -50,30 +50,24 @@ def caesar_letters(text: str, shift: int) -> str:
 def main() -> None:
     blob = (HERE / "chall.txt").read_text(encoding="ascii").strip()
 
-    # Layer 1: base64 -> "51 65 32 ..."
     codes = base64.b64decode(blob).decode("ascii")
     print("[1] base64   :", codes[:56] + " ...")
 
-    # Layer 2: decimal ASCII codes -> "3A 35 3C ..."
     hexstr = "".join(chr(int(n)) for n in codes.split())
     print("[2] decimal  :", hexstr[:56] + " ...")
 
-    # Layer 3: hex -> 35 bytes of text
     raw = bytes.fromhex(hexstr.replace(" ", "")).decode("ascii")
     print("[3] hex      :", raw)
 
-    # Layer 4: ROT47 is almost readable; the remaining errors are a Caesar +3
     near = rot47(raw)
     print("[4] ROT47    :", near, " (almost readable)")
 
-    # The "sauce" is Caesar dressing: undo the +3 shift on letters, then ROT47
     uncaesar = caesar_letters(raw, -3)
     print("[5] undo +3  :", uncaesar)
     flag = rot47(uncaesar)
     print("[6] ROT47    :", flag)
     print("flag:", flag)
 
-    # Forward check: flag -> ROT47 -> Caesar +3 on letters -> raw
     assert caesar_letters(rot47(flag), 3) == raw
 
 

@@ -29,7 +29,6 @@ import sys
 import tempfile
 import time
 
-# p - 1 = product of these 65 primes (ECM factorization, see notes.md).
 FACTORS = [
     2, 2586746677, 2639131181, 2724153659, 2731629721, 2761332043, 2779594043, 2784146759,
     2787821369, 2788893803, 2857201079, 2859781363, 2876725699, 2931246271, 2992148111,
@@ -146,7 +145,7 @@ def bsgs_small(G, H, q, p):
     for j in range(m):
         table.setdefault(e, j)
         e = e * G % p
-    step = pow(e, -1, p)  # e = G^m
+    step = pow(e, -1, p)
     gamma = H
     for i in range(m + 1):
         j = table.get(gamma)
@@ -247,7 +246,6 @@ def main():
     print(f"[+] x_52 = {x_big}", flush=True)
     residues.append((q_big, x_big))
 
-    # CRT over the squarefree factors of p - 1
     a, mod = 0, 1
     for q, xq in residues:
         t = ((xq - a) % q) * pow(mod % q, -1, q) % q

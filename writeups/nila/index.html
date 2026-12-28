@@ -70,7 +70,7 @@
 4b1b2a6a15ad2dc
 </code></pre></div>
 <p>Crypto, 100 points, 209 solves.</p>
-<figure class="shot"><img alt="the nila challenge dialog" decoding="async" height="220" loading="lazy" src="/assets/nila/01-challenge.webp" width="600"/></figure>
+<figure class="shot"><img alt="the nila challenge dialog" decoding="async" height="570" loading="lazy" src="/assets/nila/01-challenge.webp" width="650"/></figure>
 <figure class="shot"><img alt="chall.png with the hex string on the plate" decoding="async" height="656" loading="lazy" src="/assets/nila/02-image.webp" width="716"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Tried reading the four hex lines as a cipher. They are four chunks of one SHA-256 hash; a wordlist crack on CrackStation gives brown, and hash + brown = hash browns.</p>
@@ -86,7 +86,7 @@
 <p>The local script gets the same word offline by hashing every entry of an English wordlist until the digest matches: <code>solve/nila/solve.py</code> with <code>solve/nila/words.txt.gz</code>.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The dialog asks for the original text, so the flag is the cracked word:</p>
-<p>Solver: <code>solve/nila/solve.py</code> (attached): reads the SHA-256 from the plate and cracks it against <code>solve/nila/words.txt.gz</code>, the same answer CrackStation gives in the browser. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/nila/solve.py</code> to repeat the solve (attached): it reads the SHA-256 from the plate and cracks it against <code>solve/nila/words.txt.gz</code>, the same answer CrackStation gives in the browser. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Four lines of hex in a proportional font can be a single wrapped string: join them before counting. 17 + 16 + 16 + 15 = 64 characters.</li>
 <li>64 hex characters is a SHA-256 digest, and the plaintext is an ordinary English word, so a wordlist crack is enough.</li>

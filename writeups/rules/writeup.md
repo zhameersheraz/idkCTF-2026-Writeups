@@ -34,7 +34,7 @@ That is the flag. No decoding, no file, no endpoint: it is written in the channe
 
 ### Solver and verification
 
-No solver for this one. Working notes are in `notes.md`.
+No solver for this one. My working notes are in `notes.md`.
 
 ## Why it worked
 

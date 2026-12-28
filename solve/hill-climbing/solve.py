@@ -27,12 +27,11 @@ import re
 import sys
 import textwrap
 
-# (letter position in the ciphertext stream, plaintext letters at that position)
 CRIBS = [
     (0, "THEHILLCIPHERISAPOLYGRAPHICSUBSTITUTIONCIPHERTHATUSESM"),
-    (54, "ATRIX"),          # block 6 coords 0-4 (the unknown word starts at 59)
-    (69, "TOE"),            # block 7 coords 6-8 ("to e...")
-    (72, "NCRYPTGRO"),      # block 8 ("...encrypt gro...", see notes: GRO not BLO)
+    (54, "ATRIX"),
+    (69, "TOE"),
+    (72, "NCRYPTGRO"),
     (146, "AMERICANMATHEMATICIANLESTERSHILL"),
     (2566, "ADVANCEDENCRYPTIONSTANDARDAES"),
 ]
@@ -84,7 +83,6 @@ def main():
     blocks = [[ord(c) - 65 for c in letters[9 * j:9 * j + 9]] for j in range(n_blocks)]
     print(f"ciphertext: {len(letters)} letters = {n_blocks} blocks of 9")
 
-    # The repeated 9-letter block is the clue for the dimension.
     seen = {}
     for j, b in enumerate(blocks):
         seen.setdefault("".join(chr(65 + v) for v in b), []).append(j)

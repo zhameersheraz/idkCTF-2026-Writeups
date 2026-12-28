@@ -64,7 +64,7 @@
 <p>flag format idk{attraction_name}</p>
 </blockquote>
 <p>OSINT, 300 points, 187 solves, author blzzxrd. The handout is <code>chall.png</code>, a 1468x567 PNG with no EXIF, no PNG text chunks and no useful alpha channel.</p>
-<figure class="shot"><img alt="the Ocean Source Intelligence challenge dialog" decoding="async" height="456" loading="lazy" src="/assets/ocean-source-intelligence/01-challenge.webp" width="450"/></figure>
+<figure class="shot"><img alt="the Ocean Source Intelligence challenge dialog" decoding="async" height="592" loading="lazy" src="/assets/ocean-source-intelligence/01-challenge.webp" width="597"/></figure>
 <p>The image is grayscale: the red, green and blue channels are identical for every pixel, and alpha is constant at 255. There are 223 distinct gray levels, so it is a grayscale conversion of a colour photo.</p>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Tried the obvious landmark guesses first, all wrong. Reverse image search by URL identifies Dean's Blue Hole, confirmed on Google Maps and Wikipedia.</p>
@@ -85,14 +85,14 @@
 <p>One tool gotcha mattered here: a long signed image URL (about 1060 characters) made the fetch step fail silently, so every reverse-search call returned nothing. A short public image URL (about 90 characters, for example the CTFd file URL) worked. Shorten the image URL before reverse-searching.</p>
 <h3 id="confirming-on-google-maps-and-wikipedia">Confirming on Google Maps and Wikipedia</h3>
 <p>Google Maps lists the place as <strong>Dean's Blue Hole</strong>, rated 4.7 from 338 reviews and categorised as a <strong>Tourist attraction</strong>. Its description reads: "Plunging 202 m., the world's second-deepest saltwater blue hole is a popular spot for free-diving." The address is 4X4R+GGH, Clarence Town, Bahamas.</p>
-<figure class="shot"><img alt="Google Maps listing for Dean's Blue Hole" decoding="async" height="1000" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp" srcset="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole-720.webp 720w, /assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp 1400w" width="1400"/></figure>
+<figure class="shot"><img alt="Google Maps listing for Dean's Blue Hole" decoding="async" height="888" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp" srcset="/assets/ocean-source-intelligence/16-google-maps-deans-blue-hole-720.webp 720w, /assets/ocean-source-intelligence/16-google-maps-deans-blue-hole.webp 1600w" width="1600"/></figure>
 <p>The Google Maps photo gallery has a photo that matches the handout almost exactly: the dark limestone rim on the left, the white dive boat floating in the dark blue hole, the pale shallow cove and beach sweeping right, the low headland on the horizon, and an overcast sky.</p>
 <figure class="shot"><img alt="Google Maps photo of Dean's Blue Hole with the white dive boat" decoding="async" height="480" loading="lazy" src="/assets/ocean-source-intelligence/17-google-maps-deans-blue-hole-photo.webp" width="640"/></figure>
 <p>Putting the handout above that colour photo shows the same geometry.</p>
-<figure class="shot"><img alt="challenge image above, Google Maps Dean's Blue Hole photo below" decoding="async" height="873" loading="lazy" src="/assets/ocean-source-intelligence/18-compare-deans-blue-hole-gmaps.webp" width="760"/></figure>
+<figure class="shot"><img alt="challenge image above, Google Maps Dean's Blue Hole photo below" decoding="async" height="873" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/18-compare-deans-blue-hole-gmaps.webp" srcset="/assets/ocean-source-intelligence/18-compare-deans-blue-hole-gmaps-720.webp 720w, /assets/ocean-source-intelligence/18-compare-deans-blue-hole-gmaps.webp 1090w" width="1090"/></figure>
 <p>The Wikipedia image of Dean's Blue Hole shows the same cove from the cliff edge: limestone wall on the left, pale beach curving around the right, low headland across the water.</p>
 <figure class="shot"><img alt="Wikipedia image of Dean's Blue Hole" decoding="async" height="633" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole.webp" srcset="/assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole-720.webp 720w, /assets/ocean-source-intelligence/19-wikipedia-deans-blue-hole.webp 1600w" width="1600"/></figure>
-<figure class="shot"><img alt="challenge image above, Wikipedia Dean's Blue Hole image below" decoding="async" height="603" loading="lazy" src="/assets/ocean-source-intelligence/20-compare-deans-blue-hole-wikipedia.webp" width="760"/></figure>
+<figure class="shot"><img alt="challenge image above, Wikipedia Dean's Blue Hole image below" decoding="async" height="603" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/ocean-source-intelligence/20-compare-deans-blue-hole-wikipedia.webp" srcset="/assets/ocean-source-intelligence/20-compare-deans-blue-hole-wikipedia-720.webp 720w, /assets/ocean-source-intelligence/20-compare-deans-blue-hole-wikipedia.webp 1074w" width="1074"/></figure>
 <p>The reference pages agree on the location and depth:</p>
 <ul>
 <li>Wikipedia, Dean's Blue Hole, coordinates 23°06′23″N 75°00′31″W, Clarence Town, Long Island: https://en.wikipedia.org/wiki/Dean's_Blue_Hole</li>
@@ -106,7 +106,7 @@
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>Google Maps and the attraction listings call it "Dean's Blue Hole". The flag format <code>idk{attraction_name}</code> means the apostrophe is dropped and the spaces become underscores, keeping the capitals:</p>
 <p>Not <code>idk{Dean's Blue Hole}</code> and not <code>idk{Deans Blue Hole}</code>. The exact string is <code>idk{Deans_Blue_Hole}</code>.</p>
-<p>No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. Working notes are in <code>notes.md</code>.</p>
+<p>No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The grayscale filter removed the turquoise water that makes a blue hole recognisable. In black and white, a blue hole in a shallow cove can look exactly like a tidal channel with a sandbar.</li>
 <li>Reverse image search by URL worked once the URL was short. A 1060-character signed URL made the fetch step fail silently; a short public URL fixed it.</li>

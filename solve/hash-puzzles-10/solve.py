@@ -28,7 +28,7 @@ import time
 
 PREFIX = b"HP10|lane|"
 N_LANES = 8
-MAX_NONCE = 262_143          # 0 <= n < 262144
+MAX_NONCE = 262_143
 VALUE_BYTES = 9
 VALUE_BITS = 72
 NONCE_BITS = 18
@@ -128,14 +128,13 @@ def wagner(widths):
         print("  level %d : match %d bits (shift %d) -> %d lists, sizes %s (%.1f s)"
               % (level + 1, width, shift - width, len(lists),
                  ",".join(str(len(x)) for x in lists), time.time() - t_l))
-    # decode final candidates
     sols = []
     low_mask = (1 << NONCE_BITS) - 1
     for e in lists[0]:
         ns = []
         for k in range(N_LANES):
             ns.append((e >> (NONCE_BITS * k)) & low_mask)
-        ns = ns[::-1]              # lane 0 was packed highest
+        ns = ns[::-1]
         if len(set(ns)) == N_LANES and all(0 <= n <= MAX_NONCE for n in ns):
             x = 0
             for i, n in enumerate(ns):

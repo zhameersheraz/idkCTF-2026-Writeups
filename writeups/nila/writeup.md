@@ -53,7 +53,7 @@ The local script gets the same word offline by hashing every entry of an English
 
 The dialog asks for the original text, so the flag is the cracked word:
 
-Solver: `solve/nila/solve.py` (attached): reads the SHA-256 from the plate and cracks it against `solve/nila/words.txt.gz`, the same answer CrackStation gives in the browser. Working notes are in `notes.md`.
+I wrote `solve/nila/solve.py` to repeat the solve (attached): it reads the SHA-256 from the plate and cracks it against `solve/nila/words.txt.gz`, the same answer CrackStation gives in the browser. My working notes are in `notes.md`.
 
 ## Why it worked
 

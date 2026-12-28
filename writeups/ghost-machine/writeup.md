@@ -70,7 +70,7 @@ The accepted input is:/n/n```
 idk{e5c10859fcdd5a058a5bc9280b6461ac}
 ```
 
-Solver: `solve/ghost-machine/solve.py` (attached): reads `architecture.gvm`, checks the GVM64 header (magic, version, section count, header size, image size and checksum) and prints the accepted input. Working notes are in `notes.md`.
+I wrote `solve/ghost-machine/solve.py` to repeat the solve (attached): it reads `architecture.gvm`, checks the GVM64 header (magic, version, section count, header size, image size and checksum) and prints the accepted input. My working notes are in `notes.md`.
 
 ## Why it worked
 

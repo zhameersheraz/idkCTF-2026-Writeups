@@ -63,7 +63,7 @@
 <p>Everyone knows Rivest because of RSA. A little known paper from 2001 helped me write this challenge.</p>
 </blockquote>
 <p>Rev, 300 points, 161 solves, created by pork_roast/Highest-Climber. Two files: <code>optimization3</code>, a 14,488-byte x86-64 PIE ELF, stripped, and <code>output.txt</code>, 128 hex characters (64 bytes).</p>
-<figure class="shot"><img alt="the optimization3 challenge dialog" decoding="async" height="366" loading="lazy" src="/assets/optimization3/01-challenge.webp" width="630"/></figure>
+<figure class="shot"><img alt="the optimization3 challenge dialog" decoding="async" height="496" loading="lazy" src="/assets/optimization3/01-challenge.webp" width="593"/></figure>
 <p>The paper is Ron Rivest's "Permutation Polynomials Modulo 2^w" (Finite Fields and Their Applications, 2001). It characterizes when a polynomial with integer coefficients is a permutation of Z/2^w: a1 is odd, the sum of the even-degree coefficients is even, and the sum of the odd-degree coefficients (degree 3 and up) is even.</p>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Tried decoding the output directly and got a wrong count. The binary is a permutation polynomial; inverting g needs a 2^20 table and Newton lifting.</p>
@@ -128,7 +128,7 @@
 <figure class="shot"><img alt="emulated scramble of the flag equals output.txt" decoding="async" height="186" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization3/05-verify.webp" srcset="/assets/optimization3/05-verify-720.webp 720w, /assets/optimization3/05-verify.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
-<p>Solver: <code>solve/optimization3/solve.py</code> (attached): builds the 2^20 tables, inverts <code>g</code> with the polynomial split and Newton lifting, and walks the eight words backwards with <code>mix^-1</code>. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/optimization3/solve.py</code> to repeat the solve (attached): it builds the 2^20 tables, inverts <code>g</code> with the polynomial split and Newton lifting, and walks the eight words backwards with <code>mix^-1</code>. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Rivest's 2001 criterion is easy to apply: the coefficients of <code>f</code> make it a permutation polynomial mod 2^w, which is what the description was pointing at.</li>
 <li><code>g</code> is a compatible bijection rather than a polynomial, but the bitwise terms only touch low bits, so <code>g(x) = P(x) + C(x mod 2^20)</code> with <code>P'(x)</code> odd everywhere, and Newton lifting works on <code>P</code>.</li>

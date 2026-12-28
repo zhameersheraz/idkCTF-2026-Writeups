@@ -30,7 +30,7 @@ from PIL import Image, ImageChops, ImageStat
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import tilevault as tv  # noqa: E402
+import tilevault as tv
 
 
 def preview_like_vault(img: Image.Image) -> Image.Image:
@@ -111,8 +111,6 @@ def main() -> None:
             return msg, key
         return None
 
-    # Valid erasure sets are monotone: once all changed tiles are erased, adding
-    # more erasures keeps the same unique message.  Binary-search the minimum.
     max_erase = tv.N - tv.K
     best = try_erasures(max_erase)
     if best is None:

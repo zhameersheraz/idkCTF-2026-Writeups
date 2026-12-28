@@ -96,7 +96,6 @@ def main():
     mirror = img[:8]
     print(f"boot mirror (first block): {mirror.hex()}")
 
-    # smb.conf is at etc/smb.conf in the extracted tree; recover the cipher byte
     smb = bytes.fromhex("322d30367f7673767375482b242321277f27362a7248312727267f2f2b30302d3048")
     for k in range(256):
         x = bytes(b ^ k for b in smb)

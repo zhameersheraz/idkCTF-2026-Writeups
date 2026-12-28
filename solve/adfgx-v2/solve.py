@@ -66,14 +66,12 @@ def decrypt(ciphertext: str) -> str:
     n = len(stream)
     lens = column_lengths(n)
 
-    # Cut the ciphertext into the 23 columns, in keyword order.
     columns = [None] * K
     pos = 0
     for c in COLUMN_ORDER:
         columns[c] = stream[pos:pos + lens[c]]
         pos += lens[c]
 
-    # Rebuild the fractionated stream: rows of K, left to right.
     s = [None] * n
     for c in range(K):
         for row, ch in enumerate(columns[c]):
@@ -85,8 +83,6 @@ def decrypt(ciphertext: str) -> str:
         col = SYMBOLS.index(s[i + 1])
         out.append(SQUARE[r][col])
 
-    # Put the original spaces and punctuation back: every plaintext character
-    # replaced one pair of ciphertext symbols inside the same word.
     it = iter(out)
     res = []
     i = 0
@@ -129,7 +125,6 @@ def main() -> None:
     flag = plaintext[plaintext.rindex("idk{"):]
     print("flag:", flag)
 
-    # Forward check: fractionation + columnar transposition must reproduce the ciphertext.
     cipher_stream = "".join(ch for ch in ciphertext.lower() if ch in SYMBOLS)
     assert encrypt(plaintext) == cipher_stream, "re-encryption does not match the ciphertext"
     assert len(cipher_stream) == 3018

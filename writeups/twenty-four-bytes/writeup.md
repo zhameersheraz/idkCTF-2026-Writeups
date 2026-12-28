@@ -106,7 +106,7 @@ As a check, `d*G` equals the public key `Q`, and all nine signature equations ve
 
 ### Solver and verification
 
-Solver: `solve/twenty-four-bytes/solve.py` (attached): parses `output.txt`, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies `d*G == Q` and the nine signatures, then decrypts `ct` with SHA-256 and SHAKE-256. Working notes are in `notes.md`.
+I wrote `solve/twenty-four-bytes/solve.py` to repeat the solve (attached): it parses `output.txt`, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies `d*G == Q` and the nine signatures, then decrypts `ct` with SHA-256 and SHAKE-256. My working notes are in `notes.md`.
 
 ## Why it worked
 

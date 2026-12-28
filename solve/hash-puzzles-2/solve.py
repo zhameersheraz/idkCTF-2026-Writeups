@@ -41,7 +41,7 @@ MAX_NONCE = 9_999_999
 LEFT_TABLE_MAX = 1_999_999
 RIGHT_SCAN_MAX = 9_999_999
 HEX_CHARS = 9
-FINGERPRINT_SPACE = 16 ** HEX_CHARS  # 2^36 = 68,719,476,736
+FINGERPRINT_SPACE = 16 ** HEX_CHARS
 
 NONCE_RE = r"(0|[1-9][0-9]{0,6})"
 PAIR_RE = re.compile(r"^left_" + NONCE_RE + r"\|right_" + NONCE_RE + r"$")
@@ -88,8 +88,8 @@ def verify_pair(n1, n2):
 def search(left_max, right_max, stop_first=True):
     """Meet in the middle over both nonce ranges."""
     t0 = time.time()
-    left_first = {}      # prefix -> smallest left nonce with that prefix
-    left_extra = {}      # prefix -> [other left nonces with that prefix]
+    left_first = {}
+    left_extra = {}
     for n in range(left_max + 1):
         p = fingerprint(LEFT_PREFIX + str(n))
         if p in left_first:
@@ -99,7 +99,7 @@ def search(left_max, right_max, stop_first=True):
     t_left = time.time() - t0
 
     t1 = time.time()
-    pairs = []           # (left nonce, right nonce, shared prefix), right ascending
+    pairs = []
     right_hashes = 0
     for n in range(right_max + 1):
         right_hashes += 1

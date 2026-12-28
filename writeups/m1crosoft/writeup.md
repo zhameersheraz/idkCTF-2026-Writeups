@@ -106,7 +106,7 @@ Replaying the route through the extracted netlist gives `FRAME OK #64` with `DRA
 
 ![terminal: the solver with the recovered route captures 32 bytes and prints the flag](assets/05-solver.png)
 
-Solver: `solve/m1crosoft/solve.py` (attached): extracts the netlist from the workbook, replays the recovered route for the 3682 spreadsheet frames, decodes the first ROM frame on both lanes, checks the 64 FRAME OK, the DRAIN state and the 32 capture strobes, and prints the 32 bytes and the flag. The route itself is in `solve/m1crosoft/route.txt`; the SAT model that produced it treats the 64 route characters as unknowns and asserts the capture condition. Working notes are in `notes.md`.
+I wrote `solve/m1crosoft/solve.py` to repeat the solve (attached): it extracts the netlist from the workbook, replays the recovered route for the 3682 spreadsheet frames, decodes the first ROM frame on both lanes, checks the 64 FRAME OK, the DRAIN state and the 32 capture strobes, and prints the 32 bytes and the flag. The route itself is in `solve/m1crosoft/route.txt`; the SAT model that produced it treats the 64 route characters as unknowns and asserts the capture condition. My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -81,7 +81,7 @@ Google Maps and the attraction listings call it "Dean's Blue Hole". The flag for
 
 Not `idk{Dean's Blue Hole}` and not `idk{Deans Blue Hole}`. The exact string is `idk{Deans_Blue_Hole}`.
 
-No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. Working notes are in `notes.md`.
+No solver for this one: the answer is the name of the place in the photo, found by reverse image search, Google Maps and the Wikipedia reference image. My working notes are in `notes.md`.
 
 ## Why it worked
 

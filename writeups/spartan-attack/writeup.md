@@ -42,7 +42,7 @@ The grid below shows the whole strip laid out: each column is one 33-character c
 
 ### Solver and verification
 
-Solver: `solve/spartan-attack/solve.py` (attached): tries every column width, keeps the one whose plaintext contains `idk{`, and prints the plaintext and the flag. Working notes are in `notes.md`.
+I wrote `solve/spartan-attack/solve.py` to repeat the solve (attached): it tries every column width, keeps the one whose plaintext contains `idk{`, and prints the plaintext and the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

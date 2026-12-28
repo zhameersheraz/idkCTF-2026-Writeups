@@ -66,7 +66,7 @@
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">rwp{Z_g0_A_4mw_a_G0_z_yu0wvu3u75yuzv9yzy3u738483y200wux71y30742}
 </code></pre></div>
 <p>Crypto, 100 points, 228 solves.</p>
-<figure class="shot"><img alt="the esrever challenge dialog" decoding="async" height="170" loading="lazy" src="/assets/esrever/01-challenge.webp" width="660"/></figure>
+<figure class="shot"><img alt="the esrever challenge dialog" decoding="async" height="482" loading="lazy" src="/assets/esrever/01-challenge.webp" width="662"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Reversed the description first, then tried reversing the ciphertext. The description says it is not that kind of reversed, so the cipher is Atbash.</p>
 <h2 id="solution">Solution</h2>
@@ -78,7 +78,7 @@
 <p>The body spells the trick out: "A_t0_Z_4nd_z_T0_a" is "A to Z and z to a", which is exactly what Atbash does.</p>
 <figure class="shot"><img alt="CyberChef Atbash Cipher on the ciphertext" decoding="async" height="820" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/esrever/02-cyberchef.webp" srcset="/assets/esrever/02-cyberchef-720.webp 720w, /assets/esrever/02-cyberchef.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/esrever/solve.py</code> (attached): reads <code>ciphertext.txt</code>, maps every letter to its opposite in the alphabet and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/esrever/solve.py</code> to repeat the solve (attached): it reads <code>ciphertext.txt</code>, maps every letter to its opposite in the alphabet and prints the flag. My working notes are in <code>notes.md</code>.</p>
 <figure class="shot"><img alt="terminal: solve.py prints the ciphertext, the Atbash result and the flag" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/esrever/03-solver.webp" srcset="/assets/esrever/03-solver-720.webp 720w, /assets/esrever/03-solver.webp 1218w" width="1218"/></figure>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The description is a hint written in the same style as the trap: reversed as a string, telling you the ciphertext is not reversed as a string.</li>

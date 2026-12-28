@@ -30,11 +30,11 @@ import time
 
 PREFIX = b"HP12|lane|"
 N_LANES = 32
-MAX_NONCE = 2_097_151        # 0 <= n < 2097152
+MAX_NONCE = 2_097_151
 VALUE_BYTES = 15
 VALUE_BITS = 120
 MOD = 1 << VALUE_BITS
-NONCE_BITS = 20              # builder uses nonces 0..2^20-1 (a subset of the allowed range)
+NONCE_BITS = 20
 NONCE_HEX = 6
 TARGET = 0x0e7b7e0b4cf7a8308a1dd067f00c7f
 FLAG_RE = re.compile(r"^[0-9a-f]{6}(,[0-9a-f]{6}){31}$")
@@ -132,7 +132,6 @@ def merge_add(A, B, shift, width, nb):
 
 def lane_list(i):
     if i == 0:
-        # fold the target into lane 0: goal becomes sum == 0 mod 2^120
         return [(((H(0, n) - TARGET) % MOD) << NONCE_BITS) | n for n in range(1 << NONCE_BITS)]
     return [(H(i, n) << NONCE_BITS) | n for n in range(1 << NONCE_BITS)]
 

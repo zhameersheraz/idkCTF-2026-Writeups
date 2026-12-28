@@ -125,7 +125,7 @@ product(v) == 3628800        (= 10!)
 <em>The Terminal panel on the live site: <code>MODE easy</code> and the duplicate-bid <code>PLAY</code> line typed into the page, and the server answers with the flag.</em></p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The server's reply is the flag:</p>
-<p>Solver: <code>solve/relic-duel-1/solve.py</code> (attached): connects to the WebSocket, sends <code>MODE easy</code> and <code>PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10</code>, and prints the server's answer. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/relic-duel-1/solve.py</code> to repeat the solve (attached): it connects to the WebSocket, sends <code>MODE easy</code> and <code>PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10</code>, and prints the server's answer. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li><code>sum</code>, <code>xor</code> and <code>product</code> do not make a set check: the multiset <code>1,3,3,4,4,4,7,9,10,10</code> has the same sum (55), xor (11) and product (10!) as <code>1..10</code>. The flag name says it outright.</li>
 <li>The duplicate multiset is what beats the copy-cat Warden: the first <code>10</code> is copied and removed from its hand, the second <code>10</code> finds nothing at or above it and it has to sacrifice its lowest card.</li>

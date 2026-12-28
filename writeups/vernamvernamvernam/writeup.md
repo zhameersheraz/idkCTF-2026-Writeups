@@ -81,7 +81,7 @@ The Output pane reads `idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab002
 
 ### Solver and verification
 
-Solver: `solve/vernamvernamvernam/solve.py` (attached): reads the three ciphertexts, shows that `C1 xor C2` cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. Working notes are in `notes.md`.
+I wrote `solve/vernamvernamvernam/solve.py` to repeat the solve (attached): it reads the three ciphertexts, shows that `C1 xor C2` cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. My working notes are in `notes.md`.
 
 ![terminal: C1 xor C2 cancels the key, P3 shows the flag region, and the flag is printed](assets/02-solver.png)
 

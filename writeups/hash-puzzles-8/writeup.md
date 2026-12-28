@@ -118,7 +118,7 @@ CyberChef can check the commitment step without any Python: the 19-byte preimage
 
 ![CyberChef: From Hex and SHA2-256 on the 19-byte commitment preimage return the dialog commitment](assets/08-cyberchef.png)
 
-Solver: `solve/hash-puzzles-8/solve.py` (attached, certificate in `solve/hash-puzzles-8/certificate.txt`): recomputes the original commitment, finds the 17 stage collisions with a 40-bit birthday search, finds the bridge, expands the certificate and verifies the result; `--verify-only` re-checks a saved certificate, `--self-test` only recomputes the original commitment. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-8/solve.py` to repeat the solve (attached, certificate in `solve/hash-puzzles-8/certificate.txt`): it recomputes the original commitment, finds the 17 stage collisions with a 40-bit birthday search, finds the bridge, expands the certificate and verifies the result; `--verify-only` re-checks a saved certificate, `--self-test` only recomputes the original commitment. My working notes are in `notes.md`.
 
 ## Why it worked
 

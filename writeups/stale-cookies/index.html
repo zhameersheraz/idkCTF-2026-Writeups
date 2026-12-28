@@ -123,7 +123,7 @@ X-Cache-Key: /admin?
 <em><code>/admin?fresh=1</code> in the browser: "Page generated 26 Dec 2026, 01:07 UTC" and the real Kitchen code <code>idk{c00k1e_m0nst3r_4t3_th3_st4l3_c4ch3}</code>.</em></p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The Kitchen code on the fresh dashboard is the flag:</p>
-<p>Solver: <code>solve/stale-cookies/solve.py</code> (attached): reads the recipe constants from <code>/flag</code>'s response, inverts the affine map and XOR to decode the guest cookie, forges <code>{"user": "staff", "admin": true}</code>, and prints the cookie to send as <code>session</code>. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/stale-cookies/solve.py</code> to repeat the solve (attached): it reads the recipe constants from <code>/flag</code>'s response, inverts the affine map and XOR to decode the guest cookie, forges <code>{"user": "staff", "admin": true}</code>, and prints the cookie to send as <code>session</code>. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The 385-digit "prime product" cookie was a decoy: it was really base64 JSON under an XOR and an affine map mod <code>modulus</code>. The <code>admin</code> flag is client-side and trusted, so the staff password never mattered.</li>
 <li>The challenge name is the whole second half: <code>/admin</code> is cached by URL and the cached snapshot predates the flag. The cache key includes the query string, so any cache-busting parameter reaches a fresh render.</li>

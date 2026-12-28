@@ -67,7 +67,7 @@ class Rotor:
         self.notches = set(nums(notches))
         self.ring = ring
         self.window = window
-        self.pos = (window - ring) % 26  # internal electrical offset
+        self.pos = (window - ring) % 26
 
     def notch_over_pawl(self):
         return self.window in self.notches
@@ -143,15 +143,14 @@ def main():
     letters = [ord(c.upper()) - 65 for c in text if c.isalpha()]
     ct_text = "".join(chr(65 + x) for x in letters)
 
-    rotor_names = ["II", "V", "I"]       # left to right
+    rotor_names = ["II", "V", "I"]
     reflector = "C"
-    windows = (0, 17, 0)                 # A, R, A
-    core_offsets = (2, 5, 13)            # C, F, N
-    rings = tuple((windows[i] - core_offsets[i]) % 26 for i in range(3))  # Y, M, N = 24, 12, 13
+    windows = (0, 17, 0)
+    core_offsets = (2, 5, 13)
+    rings = tuple((windows[i] - core_offsets[i]) % 26 for i in range(3))
     plugboard = [(ord(a) - 65, ord(b) - 65) for a, b in
                  [("H", "I"), ("C", "L"), ("B", "M"), ("S", "T"), ("E", "G")]]
 
-    # Unsteckered decryption for the IC comparison.
     bare = Enigma(rotor_names, reflector, rings, windows, []).encrypt_letters(letters)
     machine = Enigma(rotor_names, reflector, rings, windows, plugboard)
     plain_letters = machine.encrypt_letters(letters)
@@ -175,7 +174,6 @@ def main():
         print("  " + line)
     flag = re.search(r"idk\{[^}]+\}", plaintext).group(0)
     print("flag:", flag)
-    # Enigma is reciprocal: re-encrypting the plaintext must reproduce the ciphertext.
     check = Enigma(rotor_names, reflector, rings, windows, plugboard).encrypt_letters(plain_letters)
     print("check:", "re-encryption matches ciphertext" if check == letters else "MISMATCH",
           "| flag matches expected" if flag == EXPECTED else "| FLAG MISMATCH")

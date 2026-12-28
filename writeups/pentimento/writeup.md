@@ -38,7 +38,7 @@ The 255 tile bytes are treated as a Reed-Solomon codeword. `N = 255`, `K = 200`,
 A slot stores the helper, the encrypted secret and the authentication tag:
 
 ```
-helper = rs_encode(msg) XOR fingerprint(img, salt)      # msg is 200 random bytes
+helper = rs_encode(msg) XOR fingerprint(img, salt)
 key    = SHA256("TileVault/1/key" + salt + msg)
 sealed = secret XOR SHAKE256("TileVault/1/stream" + key + nonce)
 tag    = HMAC-SHA256(key, "TileVault/1/tag" + nonce + sealed)[:16]
@@ -110,7 +110,7 @@ Solving that system for `msg`, checking the HMAC tag, and decrypting the `main` 
 
 ![terminal: 54 erasures open the main slot and verify the HMAC](assets/07-solve.png)
 
-Solver: `solve/pentimento/solve.py` (attached): loads `vault.lock`, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. Working notes are in `notes.md`.
+I wrote `solve/pentimento/solve.py` to repeat the solve (attached): it loads `vault.lock`, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. My working notes are in `notes.md`.
 
 ## Why it worked
 

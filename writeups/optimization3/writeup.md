@@ -80,7 +80,7 @@ With the corrected counts the solver recovers the flag in about six and a half m
 
 The decoded 64 bytes are the flag:
 
-Solver: `solve/optimization3/solve.py` (attached): builds the 2^20 tables, inverts `g` with the polynomial split and Newton lifting, and walks the eight words backwards with `mix^-1`. Working notes are in `notes.md`.
+I wrote `solve/optimization3/solve.py` to repeat the solve (attached): it builds the 2^20 tables, inverts `g` with the polynomial split and Newton lifting, and walks the eight words backwards with `mix^-1`. My working notes are in `notes.md`.
 
 ## Why it worked
 

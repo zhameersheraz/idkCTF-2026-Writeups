@@ -32,7 +32,6 @@ MP3 = os.path.join(HERE, "Hrmm.mp3")
 REFS = os.path.join(HERE, "refs")
 SR = 44100
 
-# Solved cryptogram: sound source -> flag character.
 KEY = {
     "cow": "i", "bee": "d", "dolphin": "k", "illusioner": "{",
     "drowned": "m", "ender_dragon": "n", "blaze": "e", "bat": "c",
@@ -100,7 +99,6 @@ def main():
         print("unexpected segment count, expected 35")
         return 1
 
-    # decode the reference clips once
     refs = []
     for item in manifest:
         y = decode(os.path.join(REFS, item["file"]))
@@ -126,7 +124,6 @@ def main():
         print(f"{idx:2d} {start:7.3f} {dur:6.2f}  {item['event']:36s} "
               f"{sc:+.4f}  {item['source']}")
 
-    # map each segment to a flag character
     chars = []
     for idx, start, _, item, sc, t0, t1 in rows:
         if abs(sc) < 0.90:
@@ -134,7 +131,6 @@ def main():
         chars.append(KEY[item["source"]])
     flag = "".join(chars)
 
-    # show the cryptogram pattern with first-appearance symbols
     symbols, seen = [], {}
     for r in rows:
         s = r[3]["source"]
@@ -149,7 +145,6 @@ def main():
     for i in range(6, len(items), 6):
         print("            " + ", ".join(items[i:i + 6]))
 
-    # the author's table: sorted sources <-> sorted distinct flag chars
     src_sorted = sorted(seen, key=lambda s: s)
     chars_sorted = sorted(set(chars), key=lambda c: "abcdefghijklmnopqrstuvwxyz_{}".index(c))
     pairs = list(zip(src_sorted, chars_sorted))

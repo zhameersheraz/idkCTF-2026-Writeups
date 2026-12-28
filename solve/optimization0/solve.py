@@ -19,7 +19,6 @@ assert len(raw) == 64, len(raw)
 
 flag = bytes(c ^ (i & 0xFF) for i, c in enumerate(raw))
 
-# check: run the same transform as scramble() and compare with output.txt
 check = "".join("%02x" % (b ^ (i & 0xFF)) for i, b in enumerate(flag))
 assert check == HEX.lower()
 

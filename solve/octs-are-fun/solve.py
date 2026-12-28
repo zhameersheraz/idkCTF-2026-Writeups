@@ -66,7 +66,6 @@ def main() -> None:
     p, g, A, B = d["p"], d["g"], d["A"], d["B"]
     ct = bytes.fromhex(d["ct"])
 
-    # g^2 = t*g - 1, so powers of g live in F_p[g] as pairs (a, b) = a + b*g.
     t = (2 * g[0]) % p
 
     def to_pair(X):
@@ -109,7 +108,6 @@ def main() -> None:
     pa, pb = to_pair(A), to_pair(B)
 
     def dlog(target):
-        # Pohlig-Hellman over the small prime factors of p + 1, then CRT.
         residues, mods = [], []
         for q in FACTORS:
             h = pw(G, order // q)

@@ -33,9 +33,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PCAP = os.path.join(HERE, "capture.pcapng")
 QUESTIONS_PY = os.path.join(HERE, "ir_questions.py")
 
-# --------------------------------------------------------------------------- #
-# 1. pcapng + Linux usbmon (linktype 220, USB_LINUX_MMAPPED)
-# --------------------------------------------------------------------------- #
 
 class Pkt:
     __slots__ = ("id", "type", "xfer", "epnum", "devnum", "busnum", "flag_setup",
@@ -50,7 +47,7 @@ def read_pcapng(path):
         if blen < 12:
             break
         body = data[off + 8: off + blen - 4]
-        if btype == 6:  # Enhanced Packet Block
+        if btype == 6:
             iface, tsh, tsl, caplen, origlen = struct.unpack_from("<IIIII", body, 0)
             pkts.append(((tsh << 32) | tsl, body[20:20 + caplen]))
         off += blen
@@ -96,9 +93,6 @@ def utf16_str(b):
     return b[2:].decode("utf-16le", "replace")
 
 
-# --------------------------------------------------------------------------- #
-# 2. German keyboard layout (HID usage -> plain, shift, altgr), dead keys
-# --------------------------------------------------------------------------- #
 
 DE = {
     0x04: ("a", "A"), 0x05: ("b", "B"), 0x06: ("c", "C"), 0x07: ("d", "D"), 0x08: ("e", "E"),
@@ -122,7 +116,6 @@ DE = {
     0x5d: ("KP5",), 0x5e: ("KP6",), 0x5f: ("KP7",), 0x60: ("KP8",), 0x61: ("KP9",),
     0x62: ("KP0",), 0x63: ("KP.",), 0x64: ("<", ">", "|"), 0x65: ("MENU",),
 }
-# German numeric keypad with NumLock on (the decimal key is a comma)
 KP_NUM = {0x59: "1", 0x5a: "2", 0x5b: "3", 0x5c: "4", 0x5d: "5", 0x5e: "6", 0x5f: "7",
           0x60: "8", 0x61: "9", 0x62: "0", 0x63: ",", 0x54: "/", 0x55: "*", 0x56: "-", 0x57: "+"}
 DEAD_ACUTE = {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "y": "ý", "c": "ć", "n": "ń",
@@ -130,8 +123,8 @@ DEAD_ACUTE = {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "y": "ý", 
 DEAD_CIRC = {"a": "â", "e": "ê", "i": "î", "o": "ô", "u": "û", " ": "^", "c": "ĉ",
              "g": "ĝ", "h": "ĥ", "j": "ĵ", "s": "ŝ", "w": "ŵ", "y": "ŷ"}
 
-REPEAT_DELAY = 0.500   # GNOME default: 500 ms
-REPEAT_PERIOD = 0.030  # GNOME default: 30 ms
+REPEAT_DELAY = 0.500
+REPEAT_PERIOD = 0.030
 
 
 def led_reports(pkts, dev):
@@ -148,8 +141,8 @@ def key_events(pkts, dev=7, ep=0x83):
     leds = led_reports(pkts, dev)
     li, led = 0, 0
     prev = set()
-    downs = []  # (key, mod, t_down)
-    evs = []    # (t, key, mod, led, is_repeat)
+    downs = []
+    evs = []
     for p in pkts:
         if not (p.devnum == dev and p.epnum == ep and p.xfer == 1 and chr(p.type) == "C"):
             continue
@@ -164,7 +157,6 @@ def key_events(pkts, dev=7, ep=0x83):
         still = []
         for (k, m, t0) in downs:
             if k in gone:
-                # auto-repeat while the key was held down
                 if k not in (0x39, 0x53) and not (m & 0x11):
                     t = t0 + REPEAT_DELAY
                     while t < p.ts - 1e-6:
@@ -188,7 +180,6 @@ def hid_char(k, mod, caps, num):
     ctrl = bool(mod & 0x11)
     alt = bool(mod & 0x04) and not altgr
     if ctrl and not altgr and not alt:
-        # Ctrl + letter: the control character of the German letter on that key
         row = DE.get(k, ("",))
         base = row[0]
         if len(base) == 1 and base.isalpha():
@@ -231,9 +222,9 @@ def run_terminal(evs):
     for (t, k, mod, led, rep) in evs:
         caps = bool(led & 0x02)
         num = bool(led & 0x01)
-        if k == 0x39:  # CapsLock toggles (LED report confirms)
+        if k == 0x39:
             continue
-        if k == 0x53:  # NumLock toggles
+        if k == 0x53:
             continue
         ch = hid_char(k, mod, caps, num)
         if quoted:
@@ -241,7 +232,7 @@ def run_terminal(evs):
             insert(ch)
             transcript.append(ch)
             continue
-        if k == 0x28 or k == 0x58:  # Enter / KP Enter
+        if k == 0x28 or k == 0x58:
             s = "".join(line)
             executed.append(s)
             transcript.append("\n<ENTER>\n")
@@ -250,15 +241,15 @@ def run_terminal(evs):
             hist_pos = None
             line, cur, last_kill = [], 0, False
             continue
-        if ch == "\x03":  # Ctrl+C
+        if ch == "\x03":
             line, cur, last_kill = [], 0, False
             transcript.append("<CTRL-C>")
             continue
-        if ch == "\x16":  # Ctrl+V quoted insert
+        if ch == "\x16":
             quoted = True
             transcript.append("<CTRL-V>")
             continue
-        if ch == "\x17":  # Ctrl+W unix-word-rubout
+        if ch == "\x17":
             x = cur
             while x > 0 and line[x - 1] in (" ", "\t"):
                 x -= 1
@@ -271,7 +262,7 @@ def run_terminal(evs):
             last_kill = True
             transcript.append("<CTRL-W>")
             continue
-        if ch == "\x19":  # Ctrl+Y yank
+        if ch == "\x19":
             for c in kill:
                 insert(c)
             last_kill = False
@@ -293,34 +284,34 @@ def run_terminal(evs):
             kill = "".join(line[cur:]); line = line[:cur]; last_kill = True; continue
         if ch == "\x15":
             kill = "".join(line[:cur]); line = line[cur:]; cur = 0; last_kill = True; continue
-        if k == 0x2a:  # Backspace
+        if k == 0x2a:
             if cur > 0:
                 del line[cur - 1]
                 cur -= 1
             last_kill = False
             transcript.append("\b")
             continue
-        if k == 0x4c or (k == 0x63 and not num):  # Delete
+        if k == 0x4c or (k == 0x63 and not num):
             if cur < len(line):
                 del line[cur]
             last_kill = False
             transcript.append("<DEL>")
             continue
-        if k == 0x50 or (k == 0x5c and not num):  # Left
+        if k == 0x50 or (k == 0x5c and not num):
             cur = max(0, cur - 1); last_kill = False
             transcript.append("<LEFT>")
             continue
-        if k == 0x4f or (k == 0x5e and not num):  # Right
+        if k == 0x4f or (k == 0x5e and not num):
             cur = min(len(line), cur + 1); last_kill = False
             transcript.append("<RIGHT>")
             continue
-        if k == 0x4a or (k == 0x5f and not num):  # Home
+        if k == 0x4a or (k == 0x5f and not num):
             cur = 0; last_kill = False; continue
-        if k == 0x4d or (k == 0x59 and not num):  # End
+        if k == 0x4d or (k == 0x59 and not num):
             cur = len(line); last_kill = False
             transcript.append("<END>")
             continue
-        if k == 0x52 or (k == 0x60 and not num):  # Up: history
+        if k == 0x52 or (k == 0x60 and not num):
             if hist:
                 if hist_pos is None:
                     hist_pos = len(hist) - 1
@@ -329,7 +320,7 @@ def run_terminal(evs):
                 line = list(hist[hist_pos]); cur = len(line)
             last_kill = False
             continue
-        if k == 0x51 or (k == 0x5a and not num):  # Down: history
+        if k == 0x51 or (k == 0x5a and not num):
             if hist and hist_pos is not None:
                 hist_pos += 1
                 if hist_pos >= len(hist):
@@ -340,13 +331,10 @@ def run_terminal(evs):
             continue
         if ch is None or len(ch) != 1 or not ch.isprintable():
             continue
-        # dead keys (^ and ´) compose with the next character
         if dead is not None:
             table = DEAD_CIRC if dead == "^" else DEAD_ACUTE
             comp = table.get(ch)
             if comp is not None:
-                # replace the previously inserted dead char (already in the line) by the composed char
-                # the dead char was inserted at cur-1
                 if cur > 0 and line[cur - 1] == dead:
                     line[cur - 1] = comp
                 else:
@@ -362,9 +350,6 @@ def run_terminal(evs):
     return executed, transcript
 
 
-# --------------------------------------------------------------------------- #
-# 3. SCSI bulk-only transport on the rogue mass-storage device (dev 7)
-# --------------------------------------------------------------------------- #
 
 def scsi_transactions(pkts, dev=7, ep_out=0x02, ep_in=0x81):
     evs = []
@@ -420,12 +405,12 @@ def replay_drive(txns, nsectors=40000):
             continue
         lba = struct.unpack_from(">I", t["cdb"], 2)[0]
         n = struct.unpack_from(">H", t["cdb"], 7)[0]
-        if t["op"] == 0x2a:  # WRITE(10)
+        if t["op"] == 0x2a:
             writes.append({"t": t["t"], "lba": lba, "n": n, "data": t["data"]})
             for s in range(n):
                 if lba + s < nsectors:
                     img[lba + s] = t["data"][s * 512:(s + 1) * 512]
-        elif t["op"] == 0x28:  # READ(10)
+        elif t["op"] == 0x28:
             reads.append({"t": t["t"], "lba": lba, "n": n, "data": t["data"]})
             for s in range(n):
                 if lba + s < nsectors and img[lba + s] is None:
@@ -506,9 +491,6 @@ def fat_time(t, d, tenth=0):
         return None
 
 
-# --------------------------------------------------------------------------- #
-# 4. Shell expansion and openssl decryption
-# --------------------------------------------------------------------------- #
 
 def expand_shell_word(word, files):
     """Concatenate adjacent quoted/unquoted pieces; expand $(cat NAME) from files."""
@@ -537,7 +519,6 @@ def expand_dq(text, files):
     def sub(m):
         cmd = m.group(1).strip()
         if cmd.startswith("cat "):
-            # command substitution strips trailing newlines
             return files.get(cmd[4:].strip(), "").rstrip("\n")
         return ""
     return re.sub(r"\$\(([^)]*)\)", sub, text)
@@ -554,9 +535,6 @@ def openssl_decrypt(data, passphrase, iters, md="sha256"):
     return pt[:-pt[-1]]
 
 
-# --------------------------------------------------------------------------- #
-# main
-# --------------------------------------------------------------------------- #
 
 def main():
     raw = read_pcapng(PCAP)
@@ -564,7 +542,6 @@ def main():
     print(f"capture: {len(pkts)} usbmon packets, {datetime.datetime.fromtimestamp(pkts[0].ts, datetime.UTC):%Y-%m-%d %H:%M:%S} UTC .. "
           f"{datetime.datetime.fromtimestamp(pkts[-1].ts, datetime.UTC):%H:%M:%S} UTC")
 
-    # --- 1. rogue device descriptors -------------------------------------------------
     rogue = 7
     dev_desc = None
     strings = {}
@@ -578,7 +555,6 @@ def main():
     q1 = f"{vid:04x}:{pid:04x}"
     print(f"rogue device dev {rogue}: {q1}  manufacturer={strings.get(dev_desc[14])!r} product={strings.get(dev_desc[15])!r} serial={strings.get(dev_desc[16])!r}")
 
-    # --- 2. HID keyboard + bash line editing -----------------------------------------
     evs = key_events(pkts, dev=rogue, ep=0x83)
     executed, transcript = run_terminal(evs)
     print("\n--- typed transcript (German layout, bash) ---")
@@ -592,7 +568,6 @@ def main():
     print(f"iteration count: {q7}")
     print(f"-pass word: {pass_word!r}")
 
-    # --- 3. SCSI replay + FAT32 ------------------------------------------------------
     txns = scsi_transactions(pkts)
     img, writes, reads = replay_drive(txns)
     fs = FAT32(img)
@@ -610,7 +585,6 @@ def main():
     print(f"pub.pem sha256: {q4}")
     print(f"archive: /{q5}  size={arch_e['size']}  sha256={q6}")
 
-    # UTC offset: archive FAT create time (local clock) vs. the write that created it
     arch_write_t = min(w["t"] for w in writes if w["lba"] == 31378 + (arch_e["first"] - 2) * 16)
     arch_utc = datetime.datetime.fromtimestamp(arch_write_t, datetime.UTC)
     local = arch_e["ctime"]
@@ -619,8 +593,6 @@ def main():
     q3 = f"{'+' if off_min >= 0 else '-'}{abs(off_min)//60:02d}:{abs(off_min)%60:02d}"
     print(f"archive FAT ctime {local} vs capture {arch_utc:%H:%M:%S} UTC -> offset {q3}")
 
-    # --- 4. the shredded k: recover its content from the write before shredding ------
-    # k was created by 'openssl rand -hex 32 > k' and its cluster was overwritten by shred.
     kdata = None
     for w in writes:
         chunk = w["data"]
@@ -632,7 +604,6 @@ def main():
     q8 = key
     print(f"shredded k (from the USB write): {q8}")
 
-    # --- 5. passphrase and archive decryption ----------------------------------------
     files = {"k": key + "\n"}
     passphrase = expand_shell_word(pass_word, files)
     if passphrase.startswith("pass:"):
@@ -643,7 +614,6 @@ def main():
     tf = tarfile.open(fileobj=io.BytesIO(tar_gz), mode="r:gz")
     aws_cfg = tf.extractfile(".aws/config").read().decode()
     aws_cred = tf.extractfile(".aws/credentials").read().decode()
-    # the release-publishing profile uses source_profile; that profile's key can assume the role
     src = None
     for block in re.split(r"\n(?=\[)", aws_cfg):
         if "role_arn" in block and "ReleasePublisher" in block:
@@ -662,7 +632,6 @@ def main():
     for i, a in enumerate(answers, 1):
         print(f"Q{i:2d}: {a!r}")
 
-    # --- 6. verify with ir_questions.py ----------------------------------------------
     sys.path.insert(0, HERE)
     import ir_questions as irq
     norms = []

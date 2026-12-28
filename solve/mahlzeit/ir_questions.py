@@ -57,7 +57,6 @@ FLAG_SALT = bytes.fromhex("08c5aaed1738ce349a605490b55b6fd5")
 FLAG_BOX = bytes.fromhex("9360e5ed3df768738ecd8e0dfe0f27150cbacfad2cfa4d12d418abee1d53ce09dae92a162e84aafa2d5d2dc543c1228368f883919e737282a24a11c164a9ca39b9565e896e9fcff5bbeaa8258007b0ec7e40d2eef0")
 
 
-# ----- normalization: what counts as the same answer ---------------------------------
 
 def _vid_pid(s):
     m = re.fullmatch(r"(?:0x)?([0-9a-f]{4})\s*[:/_-]?\s*(?:0x)?([0-9a-f]{4})", s.lower())
@@ -83,7 +82,6 @@ def _sha256(s):
     flat = re.sub(r"\s+", "", s).lower()
     if re.fullmatch(r"[0-9a-f]{64}", flat):
         return flat
-    # a line pasted from sha256sum or openssl dgst: take the one hash in it
     found = re.findall(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", s.lower())
     return found[0] if len(found) == 1 else None
 
@@ -103,7 +101,7 @@ def _integer(s):
 
 
 def _exact(s):
-    if s.startswith("pass:"):  # openssl's source prefix, not part of the passphrase
+    if s.startswith("pass:"):
         s = s[5:]
     return unicodedata.normalize("NFC", s.strip()) or None
 
@@ -131,7 +129,6 @@ def normalize(i, answer):
     return NORMALIZE[i](s)
 
 
-# ----- checking ------------------------------------------------------------------------
 
 def digest(norm, salt):
     return hashlib.scrypt(norm.encode("utf-8"), salt=salt, n=1 << 14, r=8, p=1,
@@ -168,12 +165,11 @@ def open_flag(norms):
     return bytes(a ^ b for a, b in zip(box, keystream(enc, len(box)))).decode("utf-8")
 
 
-# ----- the two ways in -------------------------------------------------------------------
 
 def read_answers(path):
     with open(path, "rb") as f:
         raw = f.read()
-    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):  # PowerShell 5.1 writes UTF-16
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
         return raw.decode("utf-16")
     try:
         return raw.decode("utf-8-sig")

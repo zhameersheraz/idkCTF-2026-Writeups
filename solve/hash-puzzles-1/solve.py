@@ -65,7 +65,6 @@ def main():
     print("string  : %s" % string)
     print("digest  : %s" % digest)
 
-    # re-check every rule from the dialog on the recovered string
     ok_range = 0 <= hit <= MAX_NONCE
     ok_decimal = str(hit).isdigit() and (hit == 0 or not str(hit).startswith("0"))
     ok_digest = digest == TARGET

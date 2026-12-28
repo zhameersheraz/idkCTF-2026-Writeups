@@ -60,7 +60,7 @@ The terminal run of the solver gives the same result:
 
 ### Solver and verification
 
-Solver: `solve/multiple-ciphers/solve.py` (attached): decrypts `ciphertext.txt` with the 18-letter Vigenère key and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/multiple-ciphers/solve.py` to repeat the solve (attached): it decrypts `ciphertext.txt` with the 18-letter Vigenère key and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

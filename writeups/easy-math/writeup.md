@@ -50,7 +50,7 @@ The transcript below is the solver script doing the same arithmetic in the termi
 
 ### Solver and verification
 
-Solver: `solve/easy-math/solve.py` (attached): finds the base from the clue, converts `22` and `33` from base 5, checks the column addition and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/easy-math/solve.py` to repeat the solve (attached): it finds the base from the clue, converts `22` and `33` from base 5, checks the column addition and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

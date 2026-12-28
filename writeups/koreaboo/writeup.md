@@ -95,7 +95,7 @@ The format is `idk{gamename_groupname}`: game name first, group name second, low
 - Game: League of Legends -> `leagueoflegends`
 - Group: ILLIT -> `illit`
 
-No solver for this one: the answer is the game and the group, found from the articles and the episode. Working notes are in `notes.md`.
+No solver for this one: the answer is the game and the group, found from the articles and the episode. My working notes are in `notes.md`.
 
 ## Why it worked
 

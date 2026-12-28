@@ -151,7 +151,7 @@ x[l] = p[l] - 2*p[l-1] + 4*p[l-2] + 4*p[l-3]   (mod 8)
 <p>Only the third order, letters a-z without i and o followed by digits 2-9, gives a readable label: <code>zjngb</code>.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The archivist label of the terminal bank is <code>zjngb</code>, so the flag is:</p>
-<p>Solver: <code>solve/resonance/solve.py</code> (attached): reads the 15 WAVs, fits the three tones per tick, decodes <code>(L, m)</code>, checks the lane relation, unmixes the phase to the lanes <code>x</code>, replays the startup, probe, interference and session captures, and prints the terminal label. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/resonance/solve.py</code> to repeat the solve (attached): it reads the 15 WAVs, fits the three tones per tick, decodes <code>(L, m)</code>, checks the lane relation, unmixes the phase to the lanes <code>x</code>, replays the startup, probe, interference and session captures, and prints the terminal label. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The recording is a modem, not a tape: 4096-sample ticks, prime carriers, and two pilot tones (the second harmonic and the sum of neighboring carriers) phase-locked to the carriers. Amplitude and phase are quantized to eight levels each.</li>
 <li>The 48 observed bits only span 32 bits. The phase is a linear filter of the state with carries (coefficients 1, 2, 4 mod 8), which is why GF(2), Z_8 and real linear fits on <code>(L, m)</code> fail until the state is unmixed.</li>

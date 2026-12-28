@@ -179,7 +179,7 @@ The full solver run (one command, about 61 s, including the numba centroid decom
 
 ### Solver and verification
 
-Solver: `solve/qidong-yuanshen/solve.py` (needs `numpy`, `numba`, `zstandard`): `python solve.py <handout_dir>` reads the zst dump, walks all five roots, picks the spanning-tree payload, counts `R_0..R_6`, derives `lam`, the gate pair, the roots, the cores and the flag. Working notes are in `notes.md`.
+I wrote `solve/qidong-yuanshen/solve.py` to repeat the solve (needs `numpy`, `numba`, `zstandard`): it `python solve.py <handout_dir>` reads the zst dump, walks all five roots, picks the spanning-tree payload, counts `R_0..R_6`, derives `lam`, the gate pair, the roots, the cores and the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

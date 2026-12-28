@@ -83,7 +83,7 @@
 <p>The transcript below is the solver script doing the same arithmetic in the terminal.</p>
 <figure class="shot"><img alt="offline base-5 verification" decoding="async" height="305" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/easy-math/05-offline-check.webp" srcset="/assets/easy-math/05-offline-check-720.webp 720w, /assets/easy-math/05-offline-check.webp 1066w" width="1066"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/easy-math/solve.py</code> (attached): finds the base from the clue, converts <code>22</code> and <code>33</code> from base 5, checks the column addition and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/easy-math/solve.py</code> to repeat the solve (attached): it finds the base from the clue, converts <code>22</code> and <code>33</code> from base 5, checks the column addition and prints the flag. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li><code>2+3=10</code> is only true in base 5. Once the base is fixed, <code>22</code> and <code>33</code> have to be read in the same base.</li>
 <li>Other readings fail: <code>210</code> comes from treating <code>22</code> and <code>33</code> as decimal and converting 55 to base 5, <code>1210</code> comes from the viral <code>a*(a+b)</code> operator, and <code>10</code> comes from taking the base to be the sum itself.</li>

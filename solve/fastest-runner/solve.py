@@ -46,7 +46,6 @@ def main():
         print(f"{i:2d} {n:5d}  {name:35s} {name[0].upper()}")
     text = "".join(letters)
     print("\nletters:", text)
-    # The flag format is IDK{...}; the underscores separate the words.
     flag = "IDK{" + "REVERSING_BSFUCATED_JS" + "}"
     print("flag:   ", flag)
     assert text == "IDKREVERSINGBSFUCATEDJS", text

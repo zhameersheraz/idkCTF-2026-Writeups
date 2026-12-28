@@ -92,7 +92,7 @@ The decoded 64-character string is the flag:
 
 ![terminal: solver output, from the XOR passphrase to the decrypted blob and the flag](assets/08-solver.png)
 
-Solver: `solve/island-man-again/solve.py` (attached): reads `contracts.pdf`, pulls the XOR key from the page text (`XOR_KEY GHISLAINE`), XORs the `/Hidden` trailer comment to recover `stormcellardoor42`, slices the OpenPGP blob after `%%EOF` starting at `0x8c`, decrypts it with `gpg` in a temporary home using the passphrase, applies ROT13 to letters and ROT5 to digits and checks the flag. Working notes are in `notes.md`.
+I wrote `solve/island-man-again/solve.py` to repeat the solve (attached): it reads `contracts.pdf`, pulls the XOR key from the page text (`XOR_KEY GHISLAINE`), XORs the `/Hidden` trailer comment to recover `stormcellardoor42`, slices the OpenPGP blob after `%%EOF` starting at `0x8c`, decrypts it with `gpg` in a temporary home using the passphrase, applies ROT13 to letters and ROT5 to digits and checks the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

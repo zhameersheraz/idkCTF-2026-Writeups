@@ -63,7 +63,7 @@
 <p>Reversing this is as simple as 0, 1, 2, 3!</p>
 </blockquote>
 <p>Rev, 100 points, 265 solves, created by pork_roast/Highest-Climber. Two files: <code>optimization0</code>, a 16,152-byte x86-64 ELF, and <code>output.txt</code>, one line of 128 hex characters.</p>
-<figure class="shot"><img alt="the optimization0 challenge dialog" decoding="async" height="331" loading="lazy" src="/assets/optimization0/01-challenge.webp" width="595"/></figure>
+<figure class="shot"><img alt="the optimization0 challenge dialog" decoding="async" height="443" loading="lazy" src="/assets/optimization0/01-challenge.webp" width="603"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Opened the ELF and read main and scramble. It is a plain -O0 build: hex-decode output.txt and XOR each byte with its index.</p>
 <h2 id="solution">Solution</h2>
@@ -98,10 +98,10 @@
 <li><code>XOR</code> with key type <code>Hex</code> and the key <code>000102030405...3f</code> (the byte sequence 0 to 63), scheme <code>Standard</code>, Null preserving unchecked.</li>
 </ol>
 <p>The Output pane shows the flag straight away. No script needed, and it is a quick way to check the solver's answer.</p>
-<figure class="shot"><img alt="CyberChef: From Hex then XOR with the key 00..3f gives the flag" decoding="async" height="950" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization0/04-cyberchef.webp" srcset="/assets/optimization0/04-cyberchef-720.webp 720w, /assets/optimization0/04-cyberchef.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="CyberChef: From Hex then XOR with the key 00..3f gives the flag" decoding="async" height="861" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization0/04-cyberchef.webp" srcset="/assets/optimization0/04-cyberchef-720.webp 720w, /assets/optimization0/04-cyberchef.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
-<p>Solver: <code>solve/optimization0/solve.py</code> (attached): hex-decodes the output and XORs each byte with its index, then re-encodes to verify. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/optimization0/solve.py</code> to repeat the solve (attached): it hex-decodes the output and XORs each byte with its index, then re-encodes to verify. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The description was literal: the key is 0, 1, 2, 3, ... = the byte index, and "optimization0" is the <code>-O0</code> build, where the loop reads almost like the C source.</li>
 <li>The binary is not stripped, so <code>main</code> and <code>scramble</code> are found by name in <code>.symtab</code>.</li>

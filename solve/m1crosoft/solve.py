@@ -44,10 +44,8 @@ import numpy as np
 
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
-# Recovered route: 64 frames, one lane per frame ('A' = sample B26, 'B' = B27).
 ROUTE = "AAAAAAABABAAAAABBBABAABBBBBBBBBBABBABABBBBABBAABAAABBAABBBABABBB"
 
-# Capture window (spreadsheet clock values B18 for frames 3650..3681).
 CAPTURE_FRAMES = range(3650, 3682)
 FRAMES = 3682
 
@@ -77,8 +75,8 @@ class Netlist:
     def __init__(self, xlsx_path):
         cells = load_cells(xlsx_path)
         self.cells = cells
-        self.master = {}  # master row -> combinational D input row
-        self.gates = {}   # gate row -> (kind, (input rows...))
+        self.master = {}
+        self.gates = {}
 
         for r in range(29, 721):
             f = cells["B%d" % r][0]
@@ -90,7 +88,7 @@ class Netlist:
             f = cells["B%d" % r][0]
             m = re.search(r"<78\),(B\d+),B%d\)\)$" % r, f)
             assert m, (r, f)
-            assert row_of(m.group(1)) == r - 692  # slave copies master B(r-692)
+            assert row_of(m.group(1)) == r - 692
 
         for r in range(1413, 15679):
             f = cells["B%d" % r][0]
@@ -211,7 +209,6 @@ def run(xlsx_path, route):
           % (n_gates, n_nand, n_nor, n_not, len(nl.rom)))
     print("route    : %s" % route)
 
-    # Show how the first ROM frame decodes on both lanes.
     f0 = nl.rom[0:57]
     for lane, label in ((0, "A"), (1, "B")):
         fr = decode_frame(f0, lane)
@@ -220,25 +217,23 @@ def run(xlsx_path, route):
                  "ok" if crc8(fr[:6]) == fr[6] else "bad"))
 
     v = np.zeros(nl.maxrow + 1, dtype=np.uint8)
-    state = np.zeros(692, dtype=np.uint8)  # Q0..Q691 = slave rows B721..B1412
+    state = np.zeros(692, dtype=np.uint8)
     ok = err = 0
     captured = []
     drain = False
 
     for k in range(FRAMES):
-        # Inputs for 162-tick frame k (B24..B28).
-        v[24] = 1 if k == 0 else 0                      # first frame reset flag
-        sym = nl.rom[k - 1] if 1 <= k <= 3681 else 0    # B20 = INDEX(J22:J3703, k)
-        v[25] = (sym >> 2) & 1                          # symbol valid
-        v[26] = (sym >> 1) & 1                          # lane A bit
-        v[27] = sym & 1                                 # lane B bit
-        v[28] = lane_for_frame(route, k)                # B28 LANE
+        v[24] = 1 if k == 0 else 0
+        sym = nl.rom[k - 1] if 1 <= k <= 3681 else 0
+        v[25] = (sym >> 2) & 1
+        v[26] = (sym >> 1) & 1
+        v[27] = sym & 1
+        v[28] = lane_for_frame(route, k)
 
-        # Outputs are the first 20 state bits (slave rows B721..B740).
-        e18, e19 = int(state[1]), int(state[2])         # FRAME OK / FRAME ERROR
-        d20 = int(state[3])                             # B724: captured-byte strobe
-        byte = int(sum(int(state[4 + i]) << i for i in range(8)))  # D18 = B725..B732
-        f18 = int(state[12])                            # DRAIN
+        e18, e19 = int(state[1]), int(state[2])
+        d20 = int(state[3])
+        byte = int(sum(int(state[4 + i]) << i for i in range(8)))
+        f18 = int(state[12])
         f19 = int(sum(int(state[13 + i]) << i for i in range(7)))
 
         if e18:

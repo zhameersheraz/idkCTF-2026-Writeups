@@ -68,7 +68,7 @@ The plaintext ends "the germans thought wrong, which is why you know the all low
 
 ![terminal: solve.py prints the square, the plaintext and the flag, and the forward check passes](assets/03-solver.png)
 
-Solver: `solve/adfgx-v2/solve.py` (attached): applies the recovered 23-column transposition and the 6x6 square, prints the plaintext and the flag, and checks that fractionation plus columnar transposition reproduces the ciphertext. Working notes are in `notes.md`.
+I wrote `solve/adfgx-v2/solve.py` to repeat the solve (attached): it applies the recovered 23-column transposition and the 6x6 square, prints the plaintext and the flag, and checks that fractionation plus columnar transposition reproduces the ciphertext. My working notes are in `notes.md`.
 
 ## Why it worked
 

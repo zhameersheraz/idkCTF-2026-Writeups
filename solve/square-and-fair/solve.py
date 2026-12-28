@@ -53,7 +53,6 @@ def decrypt(ciphertext: str) -> str:
     if len(alnum) % 2:
         out.append(alnum[-1])
 
-    # Put the original spaces / punctuation back at the same positions.
     it = iter(out)
     return "".join(next(it) if ch.isalnum() else ch for ch in ciphertext)
 
@@ -95,7 +94,6 @@ def main() -> None:
     flag = plaintext[plaintext.index("idk{"):]
     print("flag:", flag)
 
-    # Forward check: left/up encryption must reproduce the ciphertext.
     cipher_alnum = "".join(ch for ch in ciphertext.lower() if ch.isalnum())
     plain_alnum = "".join(ch for ch in plaintext.lower() if ch.isalnum())
     assert encrypt(plaintext) == cipher_alnum

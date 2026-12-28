@@ -58,7 +58,7 @@ The terminal capture below is the solver repeating the PNG container checks and 
 
 ![terminal: PNG container checks and the flag](assets/05-check.png)
 
-Solver: `solve/grass-not-green/solve.py` (attached): reads the handout PNG and verifies the container checks used above (62 chunks, only IHDR/IDAT/IEND, no trailing bytes, every scanline filter 0) and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/grass-not-green/solve.py` to repeat the solve (attached): it reads the handout PNG and verifies the container checks used above (62 chunks, only IHDR/IDAT/IEND, no trailing bytes, every scanline filter 0) and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

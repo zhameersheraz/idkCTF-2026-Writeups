@@ -163,7 +163,7 @@ All ten answers in order:
 
 ![terminal: solver output, ten answers and the flag](assets/02-solver.png)
 
-Solver: `solve/mahlzeit/solve.py` (attached): parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers `k` from the write before the shred, decrypts the archive and extracts the `[build]` key, then checks all ten answers with `ir_questions.py` and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). Working notes are in `notes.md`.
+I wrote `solve/mahlzeit/solve.py` to repeat the solve (attached): it parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers `k` from the write before the shred, decrypts the archive and extracts the `[build]` key, then checks all ten answers with `ir_questions.py` and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -121,7 +121,7 @@ A third check runs in CyberChef, without any Python: the two strings are written
 
 ![CyberChef: Fork, From Hex and SHA2-256 on left_1803188 and right_53580 give two digests starting 727398a83](assets/09-cyberchef.png)
 
-Solver: `solve/hash-puzzles-2/solve.py` (attached): by default builds the 2,000,000-entry left prefix table over `0..1999999` and scans right nonces from 0 to 9999999, stopping at the first hit (left_1803188 with right_53580); `--all` scans the whole right range and lists every pair, `--left-max` and `--right-max` reproduce the 1M x 1M misread, and `--verify` checks any pair line in the submission format. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-2/solve.py` to repeat the solve (attached): it by default builds the 2,000,000-entry left prefix table over `0..1999999` and scans right nonces from 0 to 9999999, stopping at the first hit (left_1803188 with right_53580); `--all` scans the whole right range and lists every pair, `--left-max` and `--right-max` reproduce the 1M x 1M misread, and `--verify` checks any pair line in the submission format. My working notes are in `notes.md`.
 
 ## Why it worked
 

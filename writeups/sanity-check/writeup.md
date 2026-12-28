@@ -86,7 +86,7 @@ So the flight is CA818, Washington Dulles to Beijing.
 
 The example format `idk{JBU191}` uses the ICAO airline code (JBU for JetBlue). Air China's ICAO code is CCA, so the flag is:
 
-No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. Working notes are in `notes.md`.
+No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. My working notes are in `notes.md`.
 
 ## Why it worked
 

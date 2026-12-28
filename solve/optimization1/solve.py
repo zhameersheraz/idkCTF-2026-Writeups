@@ -19,7 +19,6 @@ HEX = open(os.path.join(HERE, "output.txt")).read().strip()
 raw = bytes.fromhex(HEX)
 assert len(raw) == 64, len(raw)
 
-# output bit position -> input bit position (0 = MSB)
 P = [7, 1, 4, 0, 2, 3, 5, 6]
 INV = [0] * 8
 for out_pos, in_pos in enumerate(P):
@@ -44,7 +43,6 @@ def byte_of(bits):
 
 flag = bytes(byte_of(permute(bits_of(y), INV)) for y in raw)
 
-# check: apply the binary's forward permutation and compare with output.txt
 check = "".join("%02x" % byte_of(permute(bits_of(b), P)) for b in flag)
 assert check == HEX.lower()
 

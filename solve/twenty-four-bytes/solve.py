@@ -39,7 +39,7 @@ G = (
     0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,
     0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8,
 )
-B = 1 << 192  # nonce bound: 24 bytes from os.urandom
+B = 1 << 192
 
 
 def point_add(P, Q):
@@ -94,15 +94,12 @@ def main() -> None:
     Q, sigs, ct = load_output()
     m = len(sigs)
 
-    # k_i = t_i*d + u_i - n*l_i, with 0 <= k_i < B.
     ts, us = [], []
     for msg, r, s in sigs:
         inv_s = pow(s, -1, n)
         ts.append(r * inv_s % n)
         us.append(h(msg) * inv_s % n)
 
-    # Basis rows: m rows for the n*l_i terms, one row for d, one row for the
-    # Kannan embedding (the constant u_i, plus n*B in the last coordinate).
     dim = m + 2
     M = [[0] * dim for _ in range(dim)]
     for i in range(m):
@@ -124,7 +121,6 @@ def main() -> None:
     ks = None
     for idx, row in enumerate(reduced.tolist()):
         row = [int(x) for x in row]
-        # Target vector: (n*k_1, ..., n*k_m, B*d, n*B).
         if abs(row[-1]) != n * B:
             continue
         if row[-1] < 0:

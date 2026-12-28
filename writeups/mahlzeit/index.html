@@ -103,7 +103,7 @@
 <li>Which AWS access key ID can assume the release-publishing role?</li>
 </ol>
 <p><code>ir_questions.py</code> is also a local oracle: <code>verdict(i, answer)</code> normalizes one answer and compares its scrypt digest, so every candidate can be checked offline. Only when all ten are right does <code>open_flag()</code> derive a key from the ten normalized answers and decrypt the flag box.</p>
-<figure class="shot"><img alt="the Mahlzeit challenge dialog" decoding="async" height="590" loading="lazy" src="/assets/mahlzeit/01-challenge.webp" width="464"/></figure>
+<figure class="shot"><img alt="the Mahlzeit challenge dialog" decoding="async" height="614" loading="lazy" src="/assets/mahlzeit/01-challenge.webp" width="532"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Opened the USB capture and found a rogue HID keyboard. Replaying the German-layout keystrokes and the SCSI writes rebuilds the drive and the archive passphrase.</p>
 <h2 id="solution">Solution</h2>
@@ -302,7 +302,7 @@
 </table></div>
 <p><code>python3 ir_questions.py --answers answers.txt</code> prints <code>All 10 right</code> and the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, ten answers and the flag" decoding="async" height="1380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/mahlzeit/02-solver.webp" srcset="/assets/mahlzeit/02-solver-720.webp 720w, /assets/mahlzeit/02-solver.webp 1510w" width="1510"/></figure>
-<p>Solver: <code>solve/mahlzeit/solve.py</code> (attached): parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers <code>k</code> from the write before the shred, decrypts the archive and extracts the <code>[build]</code> key, then checks all ten answers with <code>ir_questions.py</code> and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/mahlzeit/solve.py</code> to repeat the solve (attached): it parses the pcapng and the usbmon headers, reads the descriptors, decodes the German HID reports with dead keys, CapsLock/NumLock and the 500 ms / 30 ms auto-repeat, emulates bash line editing (Ctrl+W kill ring, Ctrl+Y yank, Backspace, Left/Right/End, Ctrl+V), replays the SCSI writes into a FAT32 image, recovers <code>k</code> from the write before the shred, decrypts the archive and extracts the <code>[build]</code> key, then checks all ten answers with <code>ir_questions.py</code> and prints the flag. The run takes a few seconds. The final archive decryption was also reproduced with stock CyberChef operations (section 6). My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>A usbmon capture is a complete record of what a USB device did: descriptors, HID reports and every mass-storage sector written. <code>shred</code> only helps if the overwrite is not captured.</li>
 <li>A held key appears once in the HID stream, but the host repeats it. The 0 key held 545 ms turned 4820 into 482000, and the Left key held 1.7 s moved the cursor 42 columns.</li>

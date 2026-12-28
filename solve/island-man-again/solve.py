@@ -58,11 +58,9 @@ def main():
     doc = pymupdf.open(PDF)
     print("pdf      : %s (%d pages, %d bytes)" % (os.path.basename(PDF), doc.page_count, len(raw)))
 
-    # 1. clue on page 94
     key, page_no = find_xor_key(doc)
     print("clue     : page %s shows 'XOR_KEY %s'" % (page_no, key))
 
-    # 2. trailer comment: % /Hidden (hex)
     m = re.search(rb"/Hidden\s*\(([0-9A-Fa-f]+)\)", raw)
     if not m:
         sys.exit("/Hidden comment not found")
@@ -72,7 +70,6 @@ def main():
     print("comment  : /Hidden (%s)" % m.group(1).decode())
     print("xor key  : %s -> passphrase '%s'" % (key, pw))
 
-    # 3. appended OpenPGP blob after %%EOF
     eof = raw.find(b"%%EOF")
     tail = raw[eof + 5:]
     blob = tail[tail.find(b"\x8c"):]
@@ -81,9 +78,6 @@ def main():
     gpg = shutil.which("gpg")
     if not gpg:
         sys.exit("gpg not found on PATH")
-    # gpg here is the MSYS build: a GNUPGHOME with a drive letter and
-    # backslashes upsets it, so keep the temporary home next to the script and
-    # pass a forward-slash path.
     home = tempfile.mkdtemp(prefix=".gpg-", dir=HERE)
     try:
         blob_path = os.path.join(home, "hidden.gpg")
@@ -103,7 +97,6 @@ def main():
     msg = proc.stdout.decode("ascii").strip()
     print("gpg      : %s" % msg)
 
-    # 4. ROT13 letters + ROT5 digits
     flag = rot13_rot5(msg)
     print("rot13/5  : %s" % flag)
     expected = "idk{41n7_n0_w4y_th3_b1g_5te1n_c0mm1t3d}"

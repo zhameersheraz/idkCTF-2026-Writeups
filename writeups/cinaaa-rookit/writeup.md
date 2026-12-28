@@ -141,7 +141,7 @@ The carved program, the seal and the stream come out as follows:/n/n![terminal: 
 
 The flag is 164 characters: the prefix `f0r3ns1cs_r3v_c1naaa_r00k1t`, 34 question marks, 50 dots, `lol_easy`, 40 question marks.
 
-Solver: `solve/cinaaa-rookit/solve.py` (attached): opens `challenge.img`, extracts the 83-byte stage2 program from free block 841 and checks its md5, emulates the GVM interpreter with the recovered state `0xf8ce06ef` to print the seal and the 148-byte stream, and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/cinaaa-rookit/solve.py` to repeat the solve (attached): it opens `challenge.img`, extracts the 83-byte stage2 program from free block 841 and checks its md5, emulates the GVM interpreter with the recovered state `0xf8ce06ef` to print the seal and the 148-byte stream, and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

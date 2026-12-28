@@ -137,7 +137,7 @@ The flag reads "these three leaks are enough", followed by the random-looking su
 
 ![terminal: local solver output, resultant degree 24, three roots, one RSA match, all three leaks verified, flag](assets/06-solver.png)
 
-Solver: `solve/polyleak/solve.py` (attached): it parses `output.txt`, evaluates the Sylvester resultant at 60 points, interpolates degree 24 from 25 of them, checks the remaining 35, finds the roots in `GF(p)` with `gcd(R, x^p - x)` and Cantor-Zassenhaus, tests each root against `x^65537 mod N`, lifts the winner to `(y, z)`, verifies all three leaks, decodes the 128 bytes and checks the flag against the expected value. Working notes are in `notes.md`.
+I wrote `solve/polyleak/solve.py` to repeat the solve (attached): it it parses `output.txt`, evaluates the Sylvester resultant at 60 points, interpolates degree 24 from 25 of them, checks the remaining 35, finds the roots in `GF(p)` with `gcd(R, x^p - x)` and Cantor-Zassenhaus, tests each root against `x^65537 mod N`, lifts the winner to `(y, z)`, verifies all three leaks, decodes the 128 bytes and checks the flag against the expected value. My working notes are in `notes.md`.
 
 ## Why it worked
 

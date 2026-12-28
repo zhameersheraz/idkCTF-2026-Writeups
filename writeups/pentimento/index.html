@@ -66,7 +66,7 @@
 </blockquote>
 <p>The zip contains <code>tilevault.py</code>, <code>vault.lock</code> and <code>README.txt</code>. <code>vault.lock</code> is a TileVault/1 vault with a 17x15 grid of tiles and two slots, <code>main</code> (42 bytes) and <code>spare</code> (291 bytes).</p>
 <p>Crypto, 300 points, 125 solves.</p>
-<figure class="shot"><img alt="the Pentimento challenge dialog" decoding="async" height="511" loading="lazy" src="/assets/pentimento/01-challenge.webp" width="645"/></figure>
+<figure class="shot"><img alt="the Pentimento challenge dialog" decoding="async" height="619" loading="lazy" src="/assets/pentimento/01-challenge.webp" width="600"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the service, then tried the preview image as the original. Comparing the retouched preview with the public-domain photo turns the changed tiles into erasures, and the spare slot was a trap.</p>
 <h2 id="solution">Solution</h2>
@@ -77,7 +77,7 @@
 </code></pre></div>
 <p>The 255 tile bytes are treated as a Reed-Solomon codeword. <code>N = 255</code>, <code>K = 200</code>, so the code is RS(255,200) over GF(2^8) with evaluation points <code>alpha^0 .. alpha^254</code>. Plain error correction handles up to <code>(255 - 200) // 2 = 27</code> bad tiles.</p>
 <p>A slot stores the helper, the encrypted secret and the authentication tag:</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">helper = rs_encode(msg) XOR fingerprint(img, salt)      # msg is 200 random bytes
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">helper = rs_encode(msg) XOR fingerprint(img, salt)
 key    = SHA256("TileVault/1/key" + salt + msg)
 sealed = secret XOR SHAKE256("TileVault/1/stream" + key + nonce)
 tag    = HMAC-SHA256(key, "TileVault/1/tag" + nonce + sealed)[:16]
@@ -138,7 +138,7 @@ tag    = HMAC-SHA256(key, "TileVault/1/tag" + nonce + sealed)[:16]
 <p>Solving that system for <code>msg</code>, checking the HMAC tag, and decrypting the <code>main</code> slot gives the flag.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <figure class="shot"><img alt="terminal: 54 erasures open the main slot and verify the HMAC" decoding="async" height="255" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/pentimento/07-solve.webp" srcset="/assets/pentimento/07-solve-720.webp 720w, /assets/pentimento/07-solve.webp 1010w" width="1010"/></figure>
-<p>Solver: <code>solve/pentimento/solve.py</code> (attached): loads <code>vault.lock</code>, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/pentimento/solve.py</code> to repeat the solve (attached): it loads <code>vault.lock</code>, opens the public-domain original, re-encodes its preview with the same LANCZOS + JPEG quality 70 pipeline, ranks the 255 tiles by difference, and binary-searches the minimum erasure set (54) that solves the RS(255,200) Vandermonde system and verifies the slot HMAC. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>A Reed-Solomon code's error budget doubles when the bad positions are known: RS(255,200) corrects 27 unknown errors or 55 erasures. The preview turns unknown errors into known erasures.</li>
 <li>Re-encoding the original with the exact same resize and JPEG pipeline made untouched tiles match almost perfectly, so the retouch locations were easy to rank even though the preview is lossy.</li>

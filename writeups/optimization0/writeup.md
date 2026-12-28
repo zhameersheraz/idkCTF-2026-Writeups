@@ -76,7 +76,7 @@ The Output pane shows the flag straight away. No script needed, and it is a quic
 
 The decoded 64 bytes are the flag:
 
-Solver: `solve/optimization0/solve.py` (attached): hex-decodes the output and XORs each byte with its index, then re-encodes to verify. Working notes are in `notes.md`.
+I wrote `solve/optimization0/solve.py` to repeat the solve (attached): it hex-decodes the output and XORs each byte with its index, then re-encodes to verify. My working notes are in `notes.md`.
 
 ## Why it worked
 

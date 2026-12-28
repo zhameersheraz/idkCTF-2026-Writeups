@@ -101,7 +101,6 @@ def build():
     hits = []
     for perm in itertools.permutations(range(9)):
         lv = [LEAF[i] for i in perm]
-        # 9 -> 5 (duplicate last), 5 -> 3 (duplicate last), 3 -> 2 (duplicate last), 2 -> 1
         n0 = node_hash(lv[0], lv[1])
         n1 = node_hash(lv[2], lv[3])
         n2 = node_hash(lv[4], lv[5])

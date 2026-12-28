@@ -68,7 +68,7 @@
 <li><code>ntp_drift.csv</code>: <code>offset_ms,cumulative_drift_ms</code> table, 0 to 6000 ms.</li>
 <li><code>messages.enc</code>: five hex ciphertexts labelled <code>00:</code> to <code>04:</code>; their lengths are 54, 54, 58, 60, 65, exactly the <code>bytes=</code> values in the log.</li>
 </ul>
-<figure class="shot"><img alt="the OTP Reuses Time challenge dialog" decoding="async" height="449" loading="lazy" src="/assets/otp-reuses-time/01-challenge.webp" width="525"/></figure>
+<figure class="shot"><img alt="the OTP Reuses Time challenge dialog" decoding="async" height="497" loading="lazy" src="/assets/otp-reuses-time/01-challenge.webp" width="591"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the clocks in the log first and tried hashing the timestamp. The relay seeds Python random once at boot; the drift table gives the seed and the reused pad decrypts all five messages.</p>
 <h2 id="solution">Solution</h2>
@@ -116,7 +116,7 @@ msg[04]|from=flagbot|body=idk{tim3_b4s3d_crypto_w4s_n3v3r_r4nd0m}
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 291-byte plaintext ends with the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, seed 1775979198137, reused randrange(256) stream, five messages and flag" decoding="async" height="430" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/otp-reuses-time/04-solver.webp" srcset="/assets/otp-reuses-time/04-solver-720.webp 720w, /assets/otp-reuses-time/04-solver.webp 1316w" width="1316"/></figure>
-<p>Solver: <code>solve/otp-reuses-time/solve.py</code> (attached): parses <code>access.log</code> and <code>ntp_drift.csv</code>, interpolates the drift, computes the boot true time and adds <code>boot_delta_ms</code>, seeds <code>random.Random(seed)</code>, generates the 291-byte pad with <code>randrange(256)</code>, XORs the concatenated ciphertexts, splits by the <code>bytes=</code> lengths, prints the five messages and checks the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/otp-reuses-time/solve.py</code> to repeat the solve (attached): it parses <code>access.log</code> and <code>ntp_drift.csv</code>, interpolates the drift, computes the boot true time and adds <code>boot_delta_ms</code>, seeds <code>random.Random(seed)</code>, generates the 291-byte pad with <code>randrange(256)</code>, XORs the concatenated ciphertexts, splits by the <code>bytes=</code> lengths, prints the five messages and checks the flag. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Two clocks in one log line plus a drift table are enough to recover the exact local boot time: <code>log - drift - mono</code> is constant, and the constant plus <code>boot_delta_ms</code> is the seed.</li>
 <li>"One-time pad generation" in a Python relay can be <code>random.Random(seed)</code> with <code>randrange(256)</code>; the difference between <code>randrange(256)</code> and <code>randbytes()</code> is easy to miss and breaks every seed search that uses the wrong extraction.</li>

@@ -40,7 +40,7 @@ The body spells the trick out: "A_t0_Z_4nd_z_T0_a" is "A to Z and z to a", which
 
 ### Solver and verification
 
-Solver: `solve/esrever/solve.py` (attached): reads `ciphertext.txt`, maps every letter to its opposite in the alphabet and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/esrever/solve.py` to repeat the solve (attached): it reads `ciphertext.txt`, maps every letter to its opposite in the alphabet and prints the flag. My working notes are in `notes.md`.
 
 ![terminal: solve.py prints the ciphertext, the Atbash result and the flag](assets/03-solver.png)
 

@@ -121,7 +121,7 @@ EOI  FF D9
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 39-character string is the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, 39 DQT tables, XOR difference, flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/jpeg-quantization-seance/04-solver.webp" srcset="/assets/jpeg-quantization-seance/04-solver-720.webp 720w, /assets/jpeg-quantization-seance/04-solver.webp 1118w" width="1118"/></figure>
-<p>Solver: <code>solve/jpeg-quantization-seance/solve.py</code> (attached): parses the JPEG markers, checks that every DQT table is 64 copies of one byte, takes the 39 table bytes, XORs each with the previous one, verifies that the prefix XOR of the flag reproduces all 39 bytes and checks the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/jpeg-quantization-seance/solve.py</code> to repeat the solve (attached): it parses the JPEG markers, checks that every DQT table is 64 copies of one byte, takes the 39 table bytes, XORs each with the previous one, verifies that the prefix XOR of the flag reproduces all 39 bytes and checks the flag. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>A JPEG can legally carry any number of DQT segments for the same table id; a decoder only needs the last definition before the scan, so extra tables are free hiding space. Here there are 39 DQT tables for a 1x1 image, which is the giveaway.</li>
 <li>All 64 entries of each table are the same byte, so each table really carries just one byte of data; the repeated value is the signal, not noise.</li>

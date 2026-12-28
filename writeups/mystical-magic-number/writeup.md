@@ -48,7 +48,7 @@ The transcript below is rendered from the captured output of the decoder.
 
 ### Solver and verification
 
-Solver: `solve/mystical-magic-number/solve.py` (attached): reads the two files, uses `glevwix.txt` as the base-67 digit alphabet, converts `secret.txt` to bytes and prints the message and the flag. Working notes are in `notes.md`.
+I wrote `solve/mystical-magic-number/solve.py` to repeat the solve (attached): it reads the two files, uses `glevwix.txt` as the base-67 digit alphabet, converts `secret.txt` to bytes and prints the message and the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

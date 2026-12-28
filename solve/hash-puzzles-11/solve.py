@@ -27,7 +27,7 @@ import time
 
 PREFIX = b"HP11|lane|"
 N_LANES = 16
-MAX_NONCE = 1_048_575        # 0 <= n < 1048576
+MAX_NONCE = 1_048_575
 VALUE_BYTES = 12
 VALUE_BITS = 96
 NONCE_BITS = 20
@@ -120,7 +120,6 @@ def merge(A, B, shift, width, nb):
 
 def lane_list(i):
     if i == 0:
-        # fold the target into lane 0: goal becomes XOR == 0
         return [((H(0, n) ^ TARGET) << NONCE_BITS) | n for n in range(1 << NONCE_BITS)]
     return [(H(i, n) << NONCE_BITS) | n for n in range(1 << NONCE_BITS)]
 

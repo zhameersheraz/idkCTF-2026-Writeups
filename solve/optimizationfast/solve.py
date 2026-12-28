@@ -36,7 +36,6 @@ RAW = bytes.fromhex(open(os.path.join(HERE, "output.txt")).read().strip())
 assert len(RAW) == 64
 
 
-# ---------------------------------------------------------------- F at 0x1400
 def f_bits(p):
     """F on bits b[k] = (p >> (63-k)) & 1 (p must have bit 0 = 0, so b[63] = 0)."""
     b6 = (p >> 57) & 1
@@ -78,9 +77,8 @@ def f_bits(p):
 
 def lfsr_fwd(x):
     """One forward step: bits[0] <- F(bits), bits[k] <- bits[k-1]."""
-    # F on the full bits (b[63] may be 1): F_full = F(bits with b63=0) ^ b63
-    low = x & 1                      # old bit 63 = b[63]
-    p = x & ~1                       # same word with bit 0 cleared (b63 = 0)
+    low = x & 1
+    p = x & ~1
     fb = f_bits(p) ^ low
     return (fb << 63) | (x >> 1)
 
@@ -129,9 +127,8 @@ def lfsr_inv_steps(x, n):
     return x
 
 
-# ---------------------------------------------------------------- Critters CA
 def _blocks(g):
-    return g.reshape(32, 2, 4, 2).transpose(0, 2, 1, 3)   # (32, 4, 2, 2)
+    return g.reshape(32, 2, 4, 2).transpose(0, 2, 1, 3)
 
 
 def ca_step_inv(g, off):
@@ -141,10 +138,10 @@ def ca_step_inv(g, off):
     b = _blocks(g)
     a = b[..., 0, 0].copy(); bb = b[..., 0, 1].copy(); c = b[..., 1, 0].copy(); d = b[..., 1, 1].copy()
     s = a + bb + c + d
-    sw = (s == 1)                    # inverse rule: swap if the block now has 1 live cell
+    sw = (s == 1)
     a1 = np.where(sw, d, a); d1 = np.where(sw, a, d)
     b1 = np.where(sw, c, bb); c1 = np.where(sw, bb, c)
-    flip = (s != 2)                  # then complement unless the block has 2 live cells
+    flip = (s != 2)
     b[..., 0, 0] = a1 ^ flip
     b[..., 0, 1] = b1 ^ flip
     b[..., 1, 0] = c1 ^ flip
@@ -192,15 +189,12 @@ IDX_B = [0, 1, 2, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F]
 def inverse(state, counts=None, partB=PARTB_STEPS, ca_steps=CA_STEPS):
     if counts is None:
         counts = partA_counts()
-    # undo C: Critters CA, then grid -> bytes
     g = bytes_to_grid(state)
     st = bytearray(grid_to_bytes(ca_inverse(g, ca_steps)))
-    # undo B
     x = int.from_bytes(bytes(st[k] for k in IDX_B), "little")
     x = lfsr_inv_steps(x, partB)
     for k, val in zip(IDX_B, x.to_bytes(8, "little")):
         st[k] = val
-    # undo A
     for b in range(6, -1, -1):
         off = 3 + 8 * b
         x = int.from_bytes(st[off:off + 8], "little")
@@ -210,7 +204,6 @@ def inverse(state, counts=None, partB=PARTB_STEPS, ca_steps=CA_STEPS):
 
 
 def main():
-    # sanity: LFSR step roundtrip and CA inverse on a small number of steps
     for _ in range(2000):
         x = random.getrandbits(64)
         assert lfsr_inv_steps(lfsr_fwd(x), 1) == x

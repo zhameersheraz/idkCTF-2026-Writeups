@@ -131,7 +131,7 @@ The decoded 38-character string is the flag:
 
 ![terminal: solver output, 0/38 names agree, poisoned map gives gibberish, block table gives the flag](assets/04-solver.png)
 
-Solver: `solve/poisoned-symbol-server/solve.py` (attached): parses the 11-byte header and 38 records of `binary.bin`, sorts by address, compares the block types with the claimed operations in `symbols.map`, decodes each block with the block table, checks the re-encoding of all 38 characters and the flag. Working notes are in `notes.md`.
+I wrote `solve/poisoned-symbol-server/solve.py` to repeat the solve (attached): it parses the 11-byte header and 38 records of `binary.bin`, sorts by address, compares the block types with the claimed operations in `symbols.map`, decodes each block with the block table, checks the re-encoding of all 38 characters and the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

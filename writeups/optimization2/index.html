@@ -63,7 +63,7 @@
 <p>I've saved so much time through compiler optimization. I've saved so much memory through stripping. But you're going to spend so much time because of it.</p>
 </blockquote>
 <p>Rev, 200 points, 187 solves, created by pork_roast/Highest-Climber. Two files: <code>optimization2</code>, a 14,496-byte x86-64 PIE ELF, and <code>output.txt</code>, one line of 128 hex characters.</p>
-<figure class="shot"><img alt="the optimization2 challenge dialog" decoding="async" height="401" loading="lazy" src="/assets/optimization2/01-challenge.webp" width="595"/></figure>
+<figure class="shot"><img alt="the optimization2 challenge dialog" decoding="async" height="527" loading="lazy" src="/assets/optimization2/01-challenge.webp" width="600"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>The binary is stripped, so I read scramble from the disassembly. It is a mix, an affine multiply and an LFSR, all invertible word by word.</p>
 <h2 id="solution">Solution</h2>
@@ -135,7 +135,7 @@ n2 = ((b * 0x38de82) ^ 0x5bd1) &amp; 0xfffff
 <figure class="shot"><img alt="running the solver" decoding="async" height="230" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimization2/02-solver.webp" srcset="/assets/optimization2/02-solver-720.webp 720w, /assets/optimization2/02-solver.webp 962w" width="962"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
-<p>Solver: <code>solve/optimization2/solve.py</code> (attached): reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/optimization2/solve.py</code> to repeat the solve (attached): it reverses the mix, the affine multiply and the LFSR word by word, with GF(2) matrix powers and affine squaring for the large iteration counts, and re-encodes the flag to verify. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Stripping removes the names, not the structure: <code>_start</code> still passes <code>main</code> to <code>__libc_start_main</code>, and the two bit-array helpers and the mix are found from the calls inside <code>scramble</code>.</li>
 <li>Optimized code hides the intent: <code>memmove(bits + 1, bits, 63)</code> inside a loop is a 1-bit shift register, and eight XORs at fixed bit positions are an LFSR feedback polynomial. In the unoptimized versions the same loop would have been obvious array code.</li>

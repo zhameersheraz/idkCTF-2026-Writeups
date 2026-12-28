@@ -115,7 +115,7 @@ The same line works in the site's own Terminal panel: Connect, `HELP` to see the
 
 The server's reply is the flag:
 
-Solver: `solve/relic-duel-1/solve.py` (attached): connects to the WebSocket, sends `MODE easy` and `PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10`, and prints the server's answer. Working notes are in `notes.md`.
+I wrote `solve/relic-duel-1/solve.py` to repeat the solve (attached): it connects to the WebSocket, sends `MODE easy` and `PLAY 4:10 5:9 6:7 7:4 1:4 2:4 8:3 3:3 9:1 10:10`, and prints the server's answer. My working notes are in `notes.md`.
 
 ## Why it worked
 

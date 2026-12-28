@@ -24,12 +24,11 @@ import sys
 
 from PIL import Image
 
-N, K = 255, 200          # RS(255, 200) over GF(2^8)
-T = (N - K) // 2         # damaged tiles a picture may have and still open the vault
+N, K = 255, 200
+T = (N - K) // 2
 
-# ---------------------------------------------------------------- GF(2^8)
 
-POLY = 0x11D             # x^8 + x^4 + x^3 + x^2 + 1
+POLY = 0x11D
 EXP = [0] * 510
 LOG = [0] * 256
 _x = 1
@@ -55,7 +54,6 @@ def gf_inv(a):
     return EXP[255 - LOG[a]]
 
 
-# MUL[a] multiplies every byte of a string by a, through bytes.translate.
 MUL = [bytes(gf_mul(a, b) for b in range(256)) for a in range(256)]
 
 
@@ -63,9 +61,8 @@ def _xor(a, b):
     return (int.from_bytes(a, "big") ^ int.from_bytes(b, "big")).to_bytes(len(a), "big")
 
 
-# ---------------------------------------------------------- Reed-Solomon
 
-XS = [EXP[i] for i in range(N)]          # evaluation points: alpha^0 .. alpha^254
+XS = [EXP[i] for i in range(N)]
 
 
 def poly_eval(coeffs, x):
@@ -133,13 +130,12 @@ def bw_decode(xs, ys, k=K):
     if n < k:
         return None
     e = (n - k) // 2
-    unknowns = 2 * e + k             # E_0..E_{e-1} (E is monic), Q_0..Q_{e+k-1}
+    unknowns = 2 * e + k
     rows = []
     for x, y in zip(xs, ys):
         pw = [1] * (e + k)
         for j in range(1, e + k):
             pw[j] = gf_mul(pw[j - 1], x)
-        # Q(x) + y * (E_0 + ... + E_{e-1} x^{e-1}) = y * x^e
         rows.append(bytes(gf_mul(y, pw[j]) for j in range(e)) + bytes(pw) + bytes([gf_mul(y, pw[e])]))
     sol = _solve(rows, unknowns)
     if sol is None:
@@ -151,7 +147,6 @@ def bw_decode(xs, ys, k=K):
     return bytes(f)
 
 
-# --------------------------------------------------------------- pictures
 
 PREVIEW_SIDE = 800
 
@@ -185,7 +180,6 @@ def fingerprint(img, salt):
     return bytes(out)
 
 
-# ------------------------------------------------------------------ vault
 
 def _key(salt, msg):
     return hashlib.sha256(b"TileVault/1/key" + salt + msg).digest()
@@ -273,7 +267,6 @@ def load_vault(path):
         return json.load(f)
 
 
-# -------------------------------------------------------------------- CLI
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Lock a secret with a picture.")

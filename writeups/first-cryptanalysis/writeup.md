@@ -66,7 +66,7 @@ One small stumble on the way: my first CyberChef run had three letters of the al
 
 ### Solver and verification
 
-Solver: `solve/first-cryptanalysis/solve.py` (attached): applies the recovered alphabet to `ciphertext.txt` and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/first-cryptanalysis/solve.py` to repeat the solve (attached): it applies the recovered alphabet to `ciphertext.txt` and prints the flag. My working notes are in `notes.md`.
 
 ![terminal: solve.py prints the decoded Al-Kindi paragraph and the flag](assets/03-solver.png)
 

@@ -81,7 +81,7 @@ The annotated challenge dialog is `01-challenge.png`, the Enigma signal path and
 
 ![terminal: solver output with key, IC values, plaintext and flag](assets/04-solver.png)
 
-Solver: `solve/personal-bombe/solve.py` (attached): it implements the Enigma I rotors, reflector, stepping and plugboard, decrypts with the recovered key (rotors II V I, reflector C, window A R A, rings Y M N, plugboard HI CL BM ST EG), prints the IC values for the ciphertext, the unsteckered decryption and the plaintext, restores the original spacing and punctuation, prints the first and last paragraphs and the flag, and verifies that **re-encrypting the plaintext reproduces the exact 2,608-letter ciphertext**. Working notes are in `notes.md`.
+I wrote `solve/personal-bombe/solve.py` to repeat the solve (attached): it it implements the Enigma I rotors, reflector, stepping and plugboard, decrypts with the recovered key (rotors II V I, reflector C, window A R A, rings Y M N, plugboard HI CL BM ST EG), prints the IC values for the ciphertext, the unsteckered decryption and the plaintext, restores the original spacing and punctuation, prints the first and last paragraphs and the flag, and verifies that **re-encrypting the plaintext reproduces the exact 2,608-letter ciphertext**. My working notes are in `notes.md`.
 
 ## Why it worked
 

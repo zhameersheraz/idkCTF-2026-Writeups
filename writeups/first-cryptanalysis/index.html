@@ -66,7 +66,7 @@
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">Ec-Hksok, es Elen fepdyfepkjkes eso rdkcamardyl, km aipys lygeloyo em pdy iepdyl ai jlxrpesecxmkm. ...
 </code></pre></div>
 <p>Crypto, 100 points, 136 solves.</p>
-<figure class="shot"><img alt="the First_Cryptanalysis challenge dialog" decoding="async" height="196" loading="lazy" src="/assets/first-cryptanalysis/01-challenge.webp" width="630"/></figure>
+<figure class="shot"><img alt="the First_Cryptanalysis challenge dialog" decoding="async" height="546" loading="lazy" src="/assets/first-cryptanalysis/01-challenge.webp" width="662"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Counted letters and tried simple substitutions first. Frequency analysis gives the mapping; the early attempts did not give the flag until the mapping was applied carefully in CyberChef.</p>
 <h2 id="solution">Solution</h2>
@@ -129,7 +129,7 @@ plain:  oqlhamgkfcirsbdtupnjvwxyez
 <figure class="shot"><img alt="CyberChef Substitute with the recovered alphabet" decoding="async" height="937" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/first-cryptanalysis/02-cyberchef.webp" srcset="/assets/first-cryptanalysis/02-cyberchef-720.webp 720w, /assets/first-cryptanalysis/02-cyberchef.webp 1600w" width="1600"/></figure>
 <p>One small stumble on the way: my first CyberChef run had three letters of the alphabet in the wrong order (<code>fir</code> instead of <code>fci</code>), which produced readable-looking garbage ("Al-Krjdr"). Fixing i-&gt;f, j-&gt;c, k-&gt;i gave the real text.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/first-cryptanalysis/solve.py</code> (attached): applies the recovered alphabet to <code>ciphertext.txt</code> and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/first-cryptanalysis/solve.py</code> to repeat the solve (attached): it applies the recovered alphabet to <code>ciphertext.txt</code> and prints the flag. My working notes are in <code>notes.md</code>.</p>
 <figure class="shot"><img alt="terminal: solve.py prints the decoded Al-Kindi paragraph and the flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/first-cryptanalysis/03-solver.webp" srcset="/assets/first-cryptanalysis/03-solver-720.webp 720w, /assets/first-cryptanalysis/03-solver.webp 1466w" width="1466"/></figure>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li><code>26!</code> in the description is the key space of a monoalphabetic substitution; the plaintext (Al-Kindi, frequency analysis) is a hint at the attack.</li>

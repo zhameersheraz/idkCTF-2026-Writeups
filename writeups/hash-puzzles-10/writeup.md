@@ -96,7 +96,7 @@ CyberChef spot-checks the custom hash: the eight 9-byte inputs (HP10 prefix, lan
 
 ![CyberChef: Fork, From Hex and SHA2-256 on the eight lane inputs give digests whose first 18 hex chars are the lane values](assets/07-cyberchef.png)
 
-Solver: `solve/hash-puzzles-10/solve.py` (attached, flag in `solve/hash-puzzles-10/flag.txt`): default runs Wagner's algorithm with the fallback plans and prints a valid eight-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-10/solve.py` to repeat the solve (attached, flag in `solve/hash-puzzles-10/flag.txt`); by default it runs Wagner's algorithm with the fallback plans and prints a valid eight-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. My working notes are in `notes.md`.
 
 ### Solver and verification
 

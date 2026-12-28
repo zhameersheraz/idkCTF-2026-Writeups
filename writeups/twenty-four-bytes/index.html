@@ -65,7 +65,7 @@
 <p>The handout has <code>chall.py</code>, <code>output.txt</code>, <code>intern_notes.md</code>, <code>old_signing_key.json</code>, <code>signing_timings.csv</code>, <code>oven_log.txt</code> and <code>recipe_vault.bin</code>.</p>
 <p><code>output.txt</code> gives the public key <code>Q = dG</code>, nine receipt signatures <code>(msg, r, s)</code>, a base64 note and <code>ct</code> (35 bytes of hex).</p>
 <p>Crypto, 300 points, 139 solves.</p>
-<figure class="shot"><img alt="the twenty-four bytes challenge dialog" decoding="async" height="406" loading="lazy" src="/assets/twenty-four-bytes/01-challenge.webp" width="628"/></figure>
+<figure class="shot"><img alt="the twenty-four bytes challenge dialog" decoding="async" height="640" loading="lazy" src="/assets/twenty-four-bytes/01-challenge.webp" width="591"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the challenge code and the leaked nonce bits, then set up the HNP lattice. A smaller lattice was not enough; 11 x 11 covers all nine signatures.</p>
 <h2 id="solution">Solution</h2>
@@ -138,7 +138,7 @@
 </code></pre></div>
 <p>As a check, <code>d*G</code> equals the public key <code>Q</code>, and all nine signature equations verify. Rebuilding the SHA-256 / SHAKE-256 keystream and XORing it with <code>ct</code> gives the flag.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/twenty-four-bytes/solve.py</code> (attached): parses <code>output.txt</code>, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies <code>d*G == Q</code> and the nine signatures, then decrypts <code>ct</code> with SHA-256 and SHAKE-256. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/twenty-four-bytes/solve.py</code> to repeat the solve (attached): it parses <code>output.txt</code>, builds the 11 x 11 Kannan-embedded HNP lattice, runs LLL via sympy, verifies <code>d*G == Q</code> and the nine signatures, then decrypts <code>ct</code> with SHA-256 and SHAKE-256. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>A 192-bit nonce in a 256-bit group is 64 bits short, not 192 bits of security. Nine signatures leak 576 bits about the 256-bit private key.</li>
 <li>The Hidden Number Problem lattice does not need the nonces to be reused. A known bound on each nonce is enough once the total leakage exceeds the key size.</li>

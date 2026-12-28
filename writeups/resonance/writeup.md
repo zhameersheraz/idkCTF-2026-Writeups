@@ -123,7 +123,7 @@ Only the third order, letters a-z without i and o followed by digits 2-9, gives 
 
 The archivist label of the terminal bank is `zjngb`, so the flag is:
 
-Solver: `solve/resonance/solve.py` (attached): reads the 15 WAVs, fits the three tones per tick, decodes `(L, m)`, checks the lane relation, unmixes the phase to the lanes `x`, replays the startup, probe, interference and session captures, and prints the terminal label. Working notes are in `notes.md`.
+I wrote `solve/resonance/solve.py` to repeat the solve (attached): it reads the 15 WAVs, fits the three tones per tick, decodes `(L, m)`, checks the lane relation, unmixes the phase to the lanes `x`, replays the startup, probe, interference and session captures, and prints the terminal label. My working notes are in `notes.md`.
 
 ## Why it worked
 

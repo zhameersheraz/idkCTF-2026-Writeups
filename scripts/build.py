@@ -725,111 +725,47 @@ def build_readme():
         cs = [c for c in CHALLENGES if c["category"] == cat["slug"]]
         for c in cs:
             wu = f"[{c['name']}]({SITE}/writeups/{c['slug']}/)" if c["writeup"] else c["name"]
-            solver = f"[solve/{c['slug']}](solve/{c['slug']})" if c["writeup"] and os.path.isdir(os.path.join(ROOT, "solve", c["slug"])) and os.listdir(os.path.join(ROOT, "solve", c["slug"])) else "none" if c["writeup"] else "-"
-            rows.append(f"| {cat['name']} | {wu} | {c['points']} | {c['solves']} | {solver} |")
+            rows.append(f"| {cat['name']} | {wu} | {c['points']} |")
     table = "\n".join(rows)
-    solved_rows = []
-    for c in RECEIPT:
-        solved_rows.append(f"| {c['name']} | {CAT_LABEL[c['category']]} | {c['points']} | {fmt_receipt(c['solved_at'])} | [write-up]({SITE}/writeups/{c['slug']}/) |")
-    solved_table = "\n".join(solved_rows)
     md = f"""<p align="center">
-  <img src="assets/mark.png" alt="idktheCTF 2026" width="120">
+  <img src="assets/mark.png" alt="idktheCTF 2026" width="96">
 </p>
 
 <h1 align="center">idktheCTF 2026 Write-ups</h1>
 
-Solo entry at **idktheCTF 2026**, playing as **zham** (team 0xZen).  
-**{EV['solved']} challenges solved, {EV['points']:,} points, {EV['rank']}th of {EV['teams']} teams.** All {EV['solved']} solves are written up here with the challenge, the path that worked, terminal screenshots, analysis figures and the solver scripts.
+Solo entry as **zham** (team 0xZen): **{EV['solved']} challenges solved, {EV['points']:,} points, {EV['rank']}th of {EV['teams']} teams.**
 
-Live site: **{SITE}**
+Live site: **{SITE}** (source here, built with `scripts/build.py`).
 
-## Results
+![zham profile: 47th place, 21,244 points](assets/rank-profile.png)
 
-| | |
-|---|---|
-| Rank | {EV['rank']}th of {EV['teams']} teams |
-| Points | {EV['points']:,} |
-| Solved | {EV['solved']} challenges |
-| Solve rate | {EV['hit_rate']}% ({EV['solved']} solves out of {EV['attempts']} flag tries) |
-| Entry | Solo |
-| Player | zham ({EV['team']}) |
-| Dates | {EV['dates']} |
+![scoreboard rows 47 to 58](assets/rank-scoreboard.png)
 
-Points and solve counts are the final board values; the solve log adds up to {EV['points']:,}. Some write-ups quote the points as they stood when the challenge was solved.
-
-## The solve log
-
-Newest solve first, exactly as the profile's solve list printed it.
-
-| Challenge | Category | Points | Solved at | Write-up |
+| Rank | Points | Solved | Entry | Dates |
 |---|---|---|---|---|
-{solved_table}
-| **Total** | | **{EV['points']:,}** | | **{EV['solved']} write-ups** |
+| {EV['rank']}th of {EV['teams']} teams | {EV['points']:,} | {EV['solved']} | Solo | {EV['dates']} |
 
-## All {EV['solved']} challenges
+## Challenges
 
-Every challenge solved, with final points, final solve counts and the solver in this repository.
-
-| Category | Challenge | Points | Solves | Solver |
-|---|---|---|---|---|
+| Category | Challenge | Points |
+|---|---|---|
 {table}
 
-## Repository layout
+## Layout
 
 ```
-index.html                  home: banner, stats, the board, solve log, about
-writeups/<slug>/index.html  the {EV['solved']} write-up pages (built from markdown)
-writeups/<slug>/writeup.md  markdown source for each write-up
-writeups/<slug>/notes.md    working notes kept while solving
-writeups/<slug>/assets/     original PNG screenshots and figures
-solve/<slug>/               solve.py and helper scripts for each challenge
-data/challenges.json        the board: {EV['solved']} challenges, points, solve counts, hooks
-scripts/build.py            markdown -> HTML, image optimisation, sitemap, headers
-scripts/make_art.py         OG share cards, drawn with Pillow
-scripts/make_mark.py        idktheCTF flag tile -> header mark, favicon, touch icon
-scripts/render_logo.mjs     renders assets/idkthectf.svg to the tile and wordmark
-scripts/deploy.py           stage the site files and deploy to Cloudflare Pages
-assets/                     built CSS, JS, self-hosted fonts, WebP images, OG cards
+writeups/<slug>/    writeup.md, notes.md and the figures for each challenge
+solve/<slug>/       solver script for each challenge (where one was used)
+data/               challenges.json (points, solves, timestamps)
+scripts/            build.py, make_art.py, deploy.py
+assets/             built CSS, fonts, WebP images, OG cards
 ```
 
-## Write-ups
-
-{chr(10).join(f"- [{c['name']}]({SITE}/writeups/{c['slug']}/) - {CAT_LABEL[c['category']]}, {c['points']} pts. {c['hook']}" for c in RECEIPT)}
-
-## Build it yourself
-
-```bash
-python -m pip install -r scripts/requirements.txt
-node scripts/render_logo.mjs   # optional: re-render assets/idkthectf.svg
-python scripts/make_mark.py    # optional: regenerate the mark and icons
-python scripts/make_art.py     # optional: regenerate the OG cards
-python scripts/build.py        # rebuild index.html, the {EV['solved']} pages, sitemap, headers
-```
-
-`build.py` reads `data/challenges.json` and `writeups/<slug>/writeup.md`, converts the markdown, optimises every screenshot to WebP (with a 720px variant for phones), and writes the static pages. No JavaScript framework, no client-side markdown parser.
-
-## Deploy
-
-Live at <{SITE}> on Cloudflare Pages (project `idkthectf-2026-writeups`, static, no build step).
-
-```bash
-python scripts/build.py        # rebuild the pages
-python scripts/deploy.py       # stage the site files in .deploy/ and push with wrangler
-```
-
-`deploy.py` copies only what the browser requests into `.deploy/` before calling `wrangler pages deploy`, so the original PNGs, font sources and markdown stay out of the upload. `_headers` sets a CSP and cache policy, `404.html` is picked up automatically, and `sitemap.xml` / `robots.txt` are generated.
-
-## Design notes
-
-The site follows the event's own look: near-black ground (#0b0b0e), surface cards (#131318) with a 1px border, one red signal (#ef2b43), a full-width red banner (#c8102a) with the hand-drawn flag doodle, and mono type throughout. The type is JetBrains Mono for headings and labels and Inter for body text, the same two fonts the platform uses, self-hosted from the theme's own woff2 files. Challenge cards, the category headings and the stat boxes mirror the CTF's challenge grid. The OG share cards are drawn from scratch by `scripts/make_art.py`; the header mark and favicon come from the official idktheCTF flag logo via `scripts/make_mark.py`.
+Rebuild with `python scripts/build.py`; deploy with `python scripts/deploy.py` (Cloudflare Pages, project `idkthectf-2026-writeups`).
 
 ## Credits
 
-Challenge names, points and solve counts belong to idktheCTF 2026 and its authors. The write-ups, solvers and notes are mine.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Challenge names, points and solve counts belong to idktheCTF 2026 and its authors. The write-ups, solvers and notes are mine. MIT, see [LICENSE](LICENSE).
 """
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n").write(md)
 

@@ -74,7 +74,7 @@ So the Fortnite location is Paradise Palms, and the state is Florida.
 
 The flag format is `idk{fortnite_location_state}`. With the location name and state in capitals and underscores, the flag is:
 
-No solver for this one: the answer is the name of the neighbourhood and its state, found from the sign, Street View and the map. Working notes are in `notes.md`.
+No solver for this one: the answer is the name of the neighbourhood and its state, found from the sign, Street View and the map. My working notes are in `notes.md`.
 
 ## Why it worked
 

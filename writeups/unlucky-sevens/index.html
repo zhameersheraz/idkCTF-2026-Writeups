@@ -112,7 +112,7 @@ key = mis7trails!  (11 bytes)
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 28 bytes are the flag:</p>
 <figure class="shot"><img alt="terminal: solver output, 56/56 single-bit errors corrected, ciphertext, key and flag" decoding="async" height="380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/unlucky-sevens/04-solver.webp" srcset="/assets/unlucky-sevens/04-solver-720.webp 720w, /assets/unlucky-sevens/04-solver.webp 984w" width="984"/></figure>
-<p>Solver: <code>solve/unlucky-sevens/solve.py</code> (attached): reads <code>message.txt</code>, maps <code>6 -&gt; 0</code> and <code>7 -&gt; 1</code>, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key <code>mis7trails!</code> and checks the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/unlucky-sevens/solve.py</code> to repeat the solve (attached): it reads <code>message.txt</code>, maps <code>6 -&gt; 0</code> and <code>7 -&gt; 1</code>, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key <code>mis7trails!</code> and checks the flag. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The digits <code>6</code> and <code>7</code> are a binary alphabet in disguise. The riddle ("some sevens were never meant to be trusted", "luck corrects itself", "leaves a trail") points at an error-correcting code, and the flag hint <code>h4mm1ng_7s_ar3_lucky_6s</code> names Hamming(7,4).</li>
 <li>392 bits = 56 x 7 = 56 Hamming(7,4) codewords, and 56 x 4 = 224 bits = 28 bytes matches the flag length.</li>

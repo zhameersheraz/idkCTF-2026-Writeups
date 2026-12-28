@@ -96,7 +96,7 @@ The decoded 28 bytes are the flag:
 
 ![terminal: solver output, 56/56 single-bit errors corrected, ciphertext, key and flag](assets/04-solver.png)
 
-Solver: `solve/unlucky-sevens/solve.py` (attached): reads `message.txt`, maps `6 -> 0` and `7 -> 1`, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key `mis7trails!` and checks the flag. Working notes are in `notes.md`.
+I wrote `solve/unlucky-sevens/solve.py` to repeat the solve (attached): it reads `message.txt`, maps `6 -> 0` and `7 -> 1`, Hamming(7,4)-decodes all 56 words, packs the 56 nibbles into 28 bytes, XORs with the repeating key `mis7trails!` and checks the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

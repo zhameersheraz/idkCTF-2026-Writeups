@@ -58,7 +58,7 @@ The description fits: PIE for the binary type, and the "pie/pi" bit shuffle is a
 There is no key and no arithmetic, just a fixed permutation per byte, so the inverse is the inverse permutation applied to every byte of `output.txt`:
 
 ```python
-P = [7, 1, 4, 0, 2, 3, 5, 6]          # output bit k <- input bit P[k]
+P = [7, 1, 4, 0, 2, 3, 5, 6]
 INV = [0] * 8
 for out_pos, in_pos in enumerate(P):
     INV[in_pos] = out_pos
@@ -73,7 +73,7 @@ flag = bytes(byte_of(permute(bits_of(y), INV)) for y in raw)
 
 The decoded 64 bytes are the flag:
 
-Solver: `solve/optimization1/solve.py` (attached): hex-decodes the output, applies the inverse bit permutation to every byte, and re-encodes to verify. Working notes are in `notes.md`.
+I wrote `solve/optimization1/solve.py` to repeat the solve (attached): it hex-decodes the output, applies the inverse bit permutation to every byte, and re-encodes to verify. My working notes are in `notes.md`.
 
 ## Why it worked
 

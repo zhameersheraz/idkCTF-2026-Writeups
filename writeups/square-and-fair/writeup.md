@@ -91,7 +91,7 @@ The solver also verifies the forward direction: encrypting the plaintext with le
 
 ### Solver and verification
 
-Solver: `solve/square-and-fair/solve.py` (attached): decrypts `ciphertext.txt` with the recovered 6x6 Playfair square, restores the punctuation, prints the plaintext and the flag, and checks that left/up encryption reproduces the ciphertext. Working notes are in `notes.md`.
+I wrote `solve/square-and-fair/solve.py` to repeat the solve (attached): it decrypts `ciphertext.txt` with the recovered 6x6 Playfair square, restores the punctuation, prints the plaintext and the flag, and checks that left/up encryption reproduces the ciphertext. My working notes are in `notes.md`.
 
 ![terminal: solve.py prints the 6x6 square, the plaintext and the flag](assets/03-solver.png)
 

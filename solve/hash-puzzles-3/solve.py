@@ -28,7 +28,7 @@ import time
 MAX_NONCE = 9_999_999
 TABLE_MAX = 1_499_999
 HEX_CHARS = 7
-FINGERPRINT_SPACE = 16 ** HEX_CHARS  # 2^28 = 268,435,456
+FINGERPRINT_SPACE = 16 ** HEX_CHARS
 NONCE_RE = r"(0|[1-9][0-9]{0,6})"
 FLAG_RE = re.compile(r"^red_" + NONCE_RE + r"\|blue_" + NONCE_RE + r"\|green_" + NONCE_RE + r"$")
 

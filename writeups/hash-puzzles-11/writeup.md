@@ -107,7 +107,7 @@ CyberChef spot-checks the custom hash: the sixteen 15-byte inputs (HP11 prefix, 
 
 ![CyberChef: Fork, From Hex and SHA2-256 on the sixteen lane inputs give digests whose first 24 hex chars are the lane values](assets/07-cyberchef.png)
 
-Solver: `solve/hash-puzzles-11/solve.py` (attached, flag in `solve/hash-puzzles-11/flag.txt`): default runs the folded Wagner search and prints a valid sixteen-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-11/solve.py` to repeat the solve (attached, flag in `solve/hash-puzzles-11/flag.txt`); by default it runs the folded Wagner search and prints a valid sixteen-tuple; `--verify` and `--verify-file` check a submission against the dialog rules. My working notes are in `notes.md`.
 
 ### Solver and verification
 

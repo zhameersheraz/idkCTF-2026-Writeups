@@ -67,11 +67,9 @@ Counting them:
 - Miles: 0 + 1.593 + 2,973.047 + 2,973.038 = 5,947.678, which rounds to 5,948. The page rounds each leg first (0 + 2 + 2,973 + 2,973) and gets the same 5,948.
 - Days: 0 + 459.770 + 0.001 + 0.000 = 459.771, which rounds to 460. The page's rounded legs (0 + 460 + 0 + 0) agree.
 
-### Solver and verification
+### Checking the numbers
 
-Solver: `solve/washington/solve.py` (attached): reads `tracker_snapshot.json` (saved from the site's public read-only endpoint), keeps only rows created before 26 December 2026, counts sightings, cities and states, adds up the miles and days, and prints the flag. Working notes are in `notes.md`.
-
-![solver output](assets/06-solver.png)
+I added up the four sighting rows from before 26 December 2026 by hand: 4 sightings, 5,948 miles, 460 days, and the states line up as IL, PA, CO and OH. My working notes are in `notes.md`.
 
 The flag as it was posted for the challenge:
 

@@ -247,7 +247,7 @@
 </code></pre></div>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <figure class="shot"><img alt="terminal: solver output with the 23 achievement lookups and the flag" decoding="async" height="805" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/fastest-runner/04-solve.webp" srcset="/assets/fastest-runner/04-solve-720.webp 720w, /assets/fastest-runner/04-solve.webp 874w" width="874"/></figure>
-<p>Solver: <code>solve/fastest-runner/solve.py</code> (attached): loads the achievement tables copied from <code>text/content/*.json</code> plus the base achievement table from <code>Run3.js</code>, maps the 23 IDs to names, takes the first letter of each and prints the flag. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/fastest-runner/solve.py</code> to repeat the solve (attached): it loads the achievement tables copied from <code>text/content/*.json</code> plus the base achievement table from <code>Run3.js</code>, maps the 23 IDs to names, takes the first letter of each and prints the flag. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Run 3's HTML port keeps its data as plain text under <code>https://player03.com/run/3/beta/text/</code>; the achievement IDs are global across the DLC files and the base game table.</li>
 <li>The base achievements (IDs 0 to 10, 22, 23) are not in the <code>text/content</code> JSON files; they are constructed in <code>Run3.js</code>. The file is obfuscated with a rotated string array, but the array and the decoder can be extracted and run on their own.</li>

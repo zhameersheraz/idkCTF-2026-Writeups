@@ -133,7 +133,7 @@ OK
 <h3 id="the-accepted-code-section-by-section">The accepted code, section by section</h3>
 <p>The accepted C++ program is <code>solve/garbage-day/solve.cpp</code>, 114 lines. The two figures below show the whole file with each block highlighted and explained in the matching numbered box.</p>
 <h3 id="part-1-free-list-arrays-find-setup-and-a-lines-1-68">Part 1: free-list arrays, <code>find()</code>, setup and <code>A</code> (lines 1-68)</h3>
-<figure class="shot"><img alt="annotated code, part 1: free-list arrays, find(), setup and the A operation" decoding="async" height="1380" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/04-code-1.webp" srcset="/assets/garbage-day/04-code-1-720.webp 720w, /assets/garbage-day/04-code-1.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 1: free-list arrays, find(), setup and the A operation" decoding="async" height="1388" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/04-code-1.webp" srcset="/assets/garbage-day/04-code-1-720.webp 720w, /assets/garbage-day/04-code-1.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. Free list and allocation table.</strong> <code>fs</code>/<code>fe</code> hold the free intervals <code>[fs[i], fe[i])</code> sorted by address and <code>fn</code> is their count; <code>ids</code>, <code>as_</code>, <code>asz</code>, <code>act</code> store each allocation's ID, address, size and active flag (<code>an</code> entries). Everything is <code>long long</code> where addresses are involved because <code>capacity</code> can be <code>10^9</code>.</li>
 <li><strong>2. <code>find(id)</code>.</strong> A linear scan over the active allocations; used for the duplicate check in <code>A</code> and to locate the allocation in <code>F</code>.</li>
@@ -144,7 +144,7 @@ OK
 <li><strong>7. Record and print.</strong> Store ID, address and size, mark the allocation active, print <code>x</code>; if no interval fit, print <code>-1</code>.</li>
 </ul>
 <h3 id="part-2-f-insert-and-coalesce-and-q-lines-69-114">Part 2: <code>F</code> (insert and coalesce) and <code>Q</code> (lines 69-114)</h3>
-<figure class="shot"><img alt="annotated code, part 2: F with insert and both coalescing steps, and Q statistics" decoding="async" height="962" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/05-code-2.webp" srcset="/assets/garbage-day/05-code-2-720.webp 720w, /assets/garbage-day/05-code-2.webp 1200w" width="1200"/></figure>
+<figure class="shot"><img alt="annotated code, part 2: F with insert and both coalescing steps, and Q statistics" decoding="async" height="970" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/garbage-day/05-code-2.webp" srcset="/assets/garbage-day/05-code-2-720.webp 720w, /assets/garbage-day/05-code-2.webp 1200w" width="1200"/></figure>
 <ul>
 <li><strong>1. <code>F</code>: find and deactivate.</strong> Unknown or already inactive IDs print <code>-1</code>; otherwise clear <code>act[k]</code> and rebuild the allocation's interval <code>[s, e)</code>.</li>
 <li><strong>2. Insert sorted by start.</strong> Find the first free interval whose start is after <code>s</code>, shift the tail right and insert <code>[s, e)</code>.</li>

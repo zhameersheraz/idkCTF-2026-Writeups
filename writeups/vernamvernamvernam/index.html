@@ -64,7 +64,7 @@
 </blockquote>
 <p>Three raw binary files: <code>ciphertext1.bin</code> (505 bytes), <code>ciphertext2.bin</code> (501 bytes) and <code>ciphertext3.bin</code> (488 bytes).</p>
 <p>Crypto, 200 points, author pork_roast/Highest-Climber, 84 solves.</p>
-<figure class="shot"><img alt="the vernamvernamvernam challenge dialog" decoding="async" height="348" loading="lazy" src="/assets/vernamvernamvernam/01-challenge.webp" width="629"/></figure>
+<figure class="shot"><img alt="the vernamvernamvernam challenge dialog" decoding="async" height="527" loading="lazy" src="/assets/vernamvernamvernam/01-challenge.webp" width="598"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>XORed pairs of ciphertexts to cancel the key and looked for English. Crib dragging one word at a time recovered the key slice and the flag region.</p>
 <h2 id="solution">Solution</h2>
@@ -109,9 +109,9 @@ flag: idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}
 <li><code>XOR</code> with key type <code>Hex</code> and the key slice <code>c8d099aaed084d57...e2cb750</code>, scheme <code>Standard</code>.</li>
 </ol>
 <p>The Output pane reads <code>idk{y0U_mU57_bE_a_m4G1c14n!_64338b18f209d89603607deeab0020ea894}</code>. The same recipe with <code>ciphertext1.bin</code> or <code>ciphertext2.bin</code> at the same offsets gives the English fragments quoted above, which is the quick cross-check without running the script.</p>
-<figure class="shot"><img alt="CyberChef: From Hex then XOR with the recovered key slice decrypts the flag region" decoding="async" height="950" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/03-cyberchef.webp" srcset="/assets/vernamvernamvernam/03-cyberchef-720.webp 720w, /assets/vernamvernamvernam/03-cyberchef.webp 1600w" width="1600"/></figure>
+<figure class="shot"><img alt="CyberChef: From Hex then XOR with the recovered key slice decrypts the flag region" decoding="async" height="842" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/03-cyberchef.webp" srcset="/assets/vernamvernamvernam/03-cyberchef-720.webp 720w, /assets/vernamvernamvernam/03-cyberchef.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/vernamvernamvernam/solve.py</code> (attached): reads the three ciphertexts, shows that <code>C1 xor C2</code> cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/vernamvernamvernam/solve.py</code> to repeat the solve (attached): it reads the three ciphertexts, shows that <code>C1 xor C2</code> cancels the shared key, decrypts the flag region with the recovered key slice, and checks the same slice against plaintexts 1 and 2. My working notes are in <code>notes.md</code>.</p>
 <figure class="shot"><img alt="terminal: C1 xor C2 cancels the key, P3 shows the flag region, and the flag is printed" decoding="async" height="355" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/vernamvernamvernam/02-solver.webp" srcset="/assets/vernamvernamvernam/02-solver-720.webp 720w, /assets/vernamvernamvernam/02-solver.webp 1266w" width="1266"/></figure>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>Reusing a one-time pad is fatal: the key cancels in pairs and the plaintexts become a solvable XOR puzzle.</li>

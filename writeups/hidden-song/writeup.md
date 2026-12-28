@@ -87,7 +87,7 @@ So the flag message is `200710islandmanremains`, not the seed hex. The six digit
 
 ![terminal: recovered MT seed, silent-frame verification, and flag](assets/04-solve.png)
 
-Solver: `solve/hidden-song/solve.py` (attached): extracts the interleaved noise bytes from the four silent frames, builds the GF(2) MT equations, filters the 23-bit nullspace with the key-consistency checks at steps 227 and 228, inverts Python's seeding to recover the 256-bit seed, subtracts the regenerated noise from `enc.wav`, and writes `recovered.wav` plus `recovered_pcm16.wav`. The song name and spoken message are constants in the solver after identification and listening. Working notes are in `notes.md`.
+I wrote `solve/hidden-song/solve.py` to repeat the solve (attached): it extracts the interleaved noise bytes from the four silent frames, builds the GF(2) MT equations, filters the 23-bit nullspace with the key-consistency checks at steps 227 and 228, inverts Python's seeding to recover the 256-bit seed, subtracts the regenerated noise from `enc.wav`, and writes `recovered.wav` plus `recovered_pcm16.wav`. The song name and spoken message are constants in the solver after identification and listening. My working notes are in `notes.md`.
 
 ## Why it worked
 

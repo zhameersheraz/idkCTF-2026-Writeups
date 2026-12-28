@@ -59,7 +59,7 @@ Then `shared = B^a` (and `A^b` gives the same octonion, which is the consistency
 
 ### Solver and verification
 
-Solver: `solve/octs-are-fun/solve.py` (attached): parses `output.txt`, maps `A` and `B` into `F_p[g]`, runs Pohlig-Hellman with BSGS over the factors of `p + 1`, rebuilds the shared secret and decrypts the flag. Working notes are in `notes.md`.
+I wrote `solve/octs-are-fun/solve.py` to repeat the solve (attached): it parses `output.txt`, maps `A` and `B` into `F_p[g]`, runs Pohlig-Hellman with BSGS over the factors of `p + 1`, rebuilds the shared secret and decrypts the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

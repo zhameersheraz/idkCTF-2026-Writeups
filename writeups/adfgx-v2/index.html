@@ -67,7 +67,7 @@
 ... xdaf dfaafg{fgdffd_affgfg_agdvagadff_adfdddfa_vdaaadadfdgg_dvdgdvgv_gvfgfg_dffddgfvfaag?_dffgdgfdgdffffaxfvadfvfdaaddxvdg}
 </code></pre></div>
 <p>Crypto, 200 points, 50 solves.</p>
-<figure class="shot"><img alt="the ADFGX_V2 challenge dialog" decoding="async" height="426" loading="lazy" src="/assets/adfgx-v2/01-challenge.webp" width="635"/></figure>
+<figure class="shot"><img alt="the ADFGX_V2 challenge dialog" decoding="async" height="504" loading="lazy" src="/assets/adfgx-v2/01-challenge.webp" width="605"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the statistics first and tried a standard ADFGX square. The first crib was wrong; the flag token and the punctuation fixed the column count and the square.</p>
 <h2 id="solution">Solution</h2>
@@ -93,7 +93,7 @@ second: a 309  d 337  f 288  g 332  v 179  x 64
 <p>The recovered square is a 6x6 grid with the keyword <code>idontknow</code> followed by the remaining characters, and the recovered column order (rank to column) is 0, 13, 4, 16, 22, 11, 14, 3, 12, 6, 15, 7, 5, 8, 19, 21, 2, 18, 1, 20, 9, 10, 17. Decrypting gives the flag, with the leetspeak body the author uses in this CTF:</p>
 <p>The plaintext ends "the germans thought wrong, which is why you know the all lowercase flag is idk{...}", and re-encrypting the plaintext with the square and the column order reproduces the 3018-symbol ciphertext exactly:</p>
 <figure class="shot"><img alt="terminal: solve.py prints the square, the plaintext and the flag, and the forward check passes" decoding="async" height="1080" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/adfgx-v2/03-solver.webp" srcset="/assets/adfgx-v2/03-solver-720.webp 720w, /assets/adfgx-v2/03-solver.webp 1318w" width="1318"/></figure>
-<p>Solver: <code>solve/adfgx-v2/solve.py</code> (attached): applies the recovered 23-column transposition and the 6x6 square, prints the plaintext and the flag, and checks that fractionation plus columnar transposition reproduces the ciphertext. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/adfgx-v2/solve.py</code> to repeat the solve (attached): it applies the recovered 23-column transposition and the 6x6 square, prints the plaintext and the flag, and checks that fractionation plus columnar transposition reproduces the ciphertext. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The odd number of columns is visible in the data: only then does the first coordinate stay at first positions, which is why the two marginals alternate with a handful of phase flips.</li>
 <li>The phase runs are not exactly the column lengths, because the flip positions are noisy by a few symbols; the parity constraint with a tolerance is enough to let the SAT model decide.</li>

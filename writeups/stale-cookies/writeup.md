@@ -121,7 +121,7 @@ The cache key includes the query string (`X-Cache-Key: /admin?` for the bare pat
 
 The Kitchen code on the fresh dashboard is the flag:
 
-Solver: `solve/stale-cookies/solve.py` (attached): reads the recipe constants from `/flag`'s response, inverts the affine map and XOR to decode the guest cookie, forges `{"user": "staff", "admin": true}`, and prints the cookie to send as `session`. Working notes are in `notes.md`.
+I wrote `solve/stale-cookies/solve.py` to repeat the solve (attached): it reads the recipe constants from `/flag`'s response, inverts the affine map and XOR to decode the guest cookie, forges `{"user": "staff", "admin": true}`, and prints the cookie to send as `session`. My working notes are in `notes.md`.
 
 ## Why it worked
 

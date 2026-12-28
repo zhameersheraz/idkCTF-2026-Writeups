@@ -45,10 +45,8 @@ MASK32 = 0xFFFFFFFF
 MASK64 = 0xFFFFFFFFFFFFFFFF
 SR = 44100
 FRAME = 4096
-NOISE_PER_FRAME = 2 * (FRAME // 2 - 1)  # 4094
-SONG_NAME = "i_just_wanna_run"  # Shazam: "I Just Wanna Run (EP Version)" - The Downtown Fiction
-# Faint spoken message over the recovered track, heard as 22 characters:
-# 2 0 0 7 1 0 I S L A N D M A N R E M A I N S.
+NOISE_PER_FRAME = 2 * (FRAME // 2 - 1)
+SONG_NAME = "i_just_wanna_run"
 SPOKEN_MESSAGE = "200710islandmanremains"
 
 
@@ -323,7 +321,6 @@ def main():
     sr = fmt[2]
     frames = data.reshape(-1, FRAME)
 
-    # Frames 0..3 are pure noise. Recover the interleaved top bytes.
     silent = []
     for frame in frames[:4]:
         X = np.fft.rfft(frame.astype(np.float64))
@@ -332,7 +329,7 @@ def main():
         for a, b in zip(rb, ib):
             silent.extend([int(a), int(b)])
 
-    known = silent[:4 * N]  # 4 blocks = 2496 bytes
+    known = silent[:4 * N]
     S0, null_vecs, rank = recover_state_space(known)
     print(f"MT state rank {rank}, nullity {len(null_vecs)}")
     seed, cand = find_seed(S0, null_vecs)

@@ -85,7 +85,7 @@ CyberChef spot-checks four of the lanes (0, 1, 30 and 31): the 15-byte inputs (H
 
 ![CyberChef: Fork, From Hex and SHA2-256 on lanes 0, 1, 30 and 31 give digests matching the lane table](assets/06-cyberchef.png)
 
-Solver: `solve/hash-puzzles-12/solve.py` (attached, flag in `solve/hash-puzzles-12/flag.txt`): `--verify` and `--verify-file` replay a submission against the dialog rules; the default mode runs the modular-sum Wagner builder. Working notes are in `notes.md`.
+I wrote `solve/hash-puzzles-12/solve.py` to repeat the solve (attached, flag in `solve/hash-puzzles-12/flag.txt`): it `--verify` and `--verify-file` replay a submission against the dialog rules; the default mode runs the modular-sum Wagner builder. My working notes are in `notes.md`.
 
 ## Why it worked
 

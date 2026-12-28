@@ -40,7 +40,6 @@ RAW = bytes.fromhex(open(os.path.join(HERE, "output.txt")).read().strip())
 assert len(RAW) == 64
 
 
-# ---------------------------------------------------------------- f, g, P
 def f(x):
     x &= M
     return (0xdcf20 * pow(x, 8, 1 << 64) + 0x12d57ba * pow(x, 7, 1 << 64)
@@ -57,13 +56,12 @@ def g(x):
     return (a + b) & M
 
 
-# P(x) = g(x) - C(x mod 2^20) = 8x^13 + f(x) + x^2, coefficients a_d for d = 0..13
 A = [0] * 14
 A[0] = 0x13; A[1] = 0x138d; A[2] = 0x200; A[3] = 0x20b5; A[4] = 0x51b
 A[5] = 0xcbf01; A[6] = 0x135754; A[7] = 0x12d57ba; A[8] = 0xdcf20; A[13] = 8
-D1 = [d * A[d] for d in range(1, 14)]                       # P'
-D2 = [d * (d - 1) // 2 * A[d] for d in range(2, 14)]        # P'' / 2
-D3 = [d * (d - 1) * (d - 2) // 6 * A[d] for d in range(3, 14)]  # P''' / 6
+D1 = [d * A[d] for d in range(1, 14)]
+D2 = [d * (d - 1) // 2 * A[d] for d in range(2, 14)]
+D3 = [d * (d - 1) * (d - 2) // 6 * A[d] for d in range(3, 14)]
 
 
 def evalpoly(coeffs, x, mod):
@@ -73,16 +71,15 @@ def evalpoly(coeffs, x, mod):
     return r
 
 
-# ---------------------------------------------------------------- tables
 def build_tables():
     n = 1 << 20
-    T = array.array("I", [0]) * n          # inverse of g mod 2^20
-    Ctab = array.array("Q", [0]) * n       # C(x0) = g(x0) - P(x0)
-    Pf = array.array("Q", [0]) * n         # P(x0) mod 2^64
-    P1 = array.array("Q", [0]) * n         # P'(x0) mod 2^64
-    P2 = array.array("I", [0]) * n         # P''(x0)/2 mod 2^24
-    P3 = array.array("B", [0]) * n         # P'''(x0)/6 mod 16
-    IP0 = array.array("I", [0]) * n        # 1 / P'(x0) mod 2^20
+    T = array.array("I", [0]) * n
+    Ctab = array.array("Q", [0]) * n
+    Pf = array.array("Q", [0]) * n
+    P1 = array.array("Q", [0]) * n
+    P2 = array.array("I", [0]) * n
+    P3 = array.array("B", [0]) * n
+    IP0 = array.array("I", [0]) * n
     for x in range(n):
         gx = g(x)
         T[gx & MASK20] = x
@@ -101,22 +98,18 @@ T, Ctab, Pf, P1, P2, P3, IP0 = build_tables()
 
 
 def g_inv(y, T=T, Ctab=Ctab, Pf=Pf, P1=P1, P2=P2, P3=P3, IP0=IP0):
-    x0 = T[y & MASK20]                              # x mod 2^20
-    Y = (y - Ctab[x0]) & M                          # target for P(x)
-    # Newton step 1: 20 -> 40 bits
+    x0 = T[y & MASK20]
+    Y = (y - Ctab[x0]) & M
     t1 = (((Y - Pf[x0]) & MASK40) >> 20) * IP0[x0] & MASK20
-    # P(x0 + 2^20 t1) by Taylor (terms of degree >= 4 vanish mod 2^64)
     px1 = (Pf[x0] + (t1 << 20) * P1[x0]
            + ((((t1 * t1) & MASK24) * P2[x0]) & MASK24) * (1 << 40)
            + ((((t1 * t1 * t1) & 15) * P3[x0]) & 15) * (1 << 60)) & M
-    # Newton step 2: 40 -> 64 bits
     d2 = (Y - px1) & M
-    dp1 = (P1[x0] + (t1 << 20) * (P2[x0] << 1)) & MASK24   # P'(x0 + 2^20 t1) mod 2^24
+    dp1 = (P1[x0] + (t1 << 20) * (P2[x0] << 1)) & MASK24
     t2 = ((d2 >> 40) * pow(dp1, -1, 1 << 24)) & MASK24
     return x0 | (t1 << 20) | (t2 << 40)
 
 
-# ---------------------------------------------------------------- 64-byte mix
 def rol8(d):
     return ((d << 1) | (d >> 7)) & 0xFF
 
@@ -144,12 +137,10 @@ def mix_inv(state):
 
 
 def counts():
-    # ebx = 4*b; ebx |= b; ebx *= 0x4eec6; ebx ^= 0x95caa
     return [(((4 * b) | b) * 0x4EEC6) ^ 0x95CAA for b in range(8)]
 
 
 def main():
-    # sanity checks
     for _ in range(2000):
         y = random.getrandbits(64)
         assert g(g_inv(y)) == y

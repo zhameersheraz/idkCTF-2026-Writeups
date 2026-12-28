@@ -40,11 +40,8 @@ import time
 
 EXPECTED_FLAG = "idk{7h3S3_tHR33_L3ak5_4rE_En0u6h!?_385690a87949f27c407b51827a9e}"
 
-# ---------------------------------------------------------------------------
-# Polynomial arithmetic over GF(p), coefficients low-to-high
-# ---------------------------------------------------------------------------
 
-P = 0  # modulus, set in main()
+P = 0
 
 
 def ptrim(a):
@@ -141,9 +138,6 @@ def roots_mod(f, seed=12345):
     return sorted(roots)
 
 
-# ---------------------------------------------------------------------------
-# Resultant by a 10x10 Sylvester determinant over GF(p)
-# ---------------------------------------------------------------------------
 
 def det_mod(M):
     M = [row[:] for row in M]
@@ -170,9 +164,7 @@ def det_mod(M):
 
 
 def resultant_at(x0, a, b, c, d, e, f, g, h, i, L1, L2, L3):
-    # P(y) = b*y^4 + c*x^3*y + a*x^4 - L1
     P_y = [(a * pow(x0, 4, P) - L1) % P, c * pow(x0, 3, P) % P, 0, 0, b % P]
-    # Q(y) = g*(L2 - d*x^3 - e*y^3)^2 + (h*x*y + i*y^2 - L3)*(f*x^2)^2
     T = (L2 - d * pow(x0, 3, P)) % P
     F2 = pow(f * pow(x0, 2, P) % P, 2, P)
     Q_y = [0] * 7
@@ -268,7 +260,6 @@ def main():
     if winner is None:
         raise SystemExit("no root matches the RSA ciphertext")
 
-    # Recover a matching (y, z) and check all three leaks explicitly.
     x = winner
     P_y = [(a * pow(x, 4, P) - L1) % P, c * pow(x, 3, P) % P, 0, 0, b % P]
     ys = roots_mod(P_y)

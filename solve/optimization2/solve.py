@@ -37,10 +37,6 @@ HEX = open(os.path.join(HERE, "output.txt")).read().strip()
 raw = bytes.fromhex(HEX)
 assert len(raw) == 64, len(raw)
 
-# LFSR feedback: bits of the 64-bit word (bit 63 = MSB) that are XORed together.
-# The disassembly reads bits[13], [21], [34], [35], [43], [45], [51], [63]
-# where bits[0] is the MSB, so in bit numbers (0 = LSB) these are 50, 42, 29,
-# 28, 20, 18, 12 and 0.
 TAPS = [13, 21, 34, 35, 43, 45, 51, 63]
 FEED = 0
 for t in TAPS:
@@ -92,13 +88,12 @@ def lfsr_step(w):
 
 def lfsr_step_inv(nw):
     fb = nw >> 63
-    high = nw & ((1 << 63) - 1)          # old >> 1
+    high = nw & ((1 << 63) - 1)
     rest = bin(high & (FEED >> 1)).count("1") & 1
     old0 = fb ^ rest
     return (high << 1) | old0
 
 
-# GF(2) linear maps are lists of 64 images of the basis vectors e_i = 1 << i.
 def apply_mat(mat, v):
     r = 0
     while v:
@@ -170,9 +165,7 @@ def inverse(state):
 
 flag = inverse(raw)
 
-# self-check: the forward transform of the recovered flag must give output.txt
 assert forward(flag) == raw
-# and the round trip on the ciphertext must be the identity
 assert inverse(forward(raw)) == raw
 
 print("ciphertext bytes :", len(raw))

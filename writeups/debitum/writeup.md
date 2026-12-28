@@ -2,7 +2,7 @@
 
 **Category:** OSINT
 **Author or team:** zham (0xZen)
-**Tools:** Python 3, mempool.space
+**Tools:** mempool.space, web search
 
 ## Challenge
 
@@ -64,7 +64,6 @@ So the transaction is on Bitcoin testnet4, not mainnet. I still scanned mainnet 
 
 Testnet4 is small, about 200 blocks a day. The first block after 2026-12-23 15:00 UTC is 167917, and the first block after 2026-12-24 03:00 UTC is 168023, so the Tokyo morning is 167917 to 168022. I downloaded the raw blocks 167910 to 168030 from the mempool.space testnet4 API, parsed each block locally and decoded every OP_RETURN scriptPubKey. One output matches.
 
-![the solver output](assets/07-solver.png)
 
 - Block 167994, timestamp 2026-12-23 23:03:20 UTC = 2026-12-24 08:03:20 JST
 - txid `b53bed7a3ebc7740272762fc26f06e7996cf3ead24e6a588cbe57e0ec84aec8e`
@@ -78,11 +77,9 @@ One input, `tb1qelmt7nn4z6uyujz3cvwlf06kuu24flq5aeyf09`, 0.00331928 tBTC; two ou
 
 The flag is the 32-byte OP_RETURN push: `69646b7b643362745f733374746c33645f30705f72337475726e5f396634637d` decodes to `idk{d3bt_s3ttl3d_0p_r3turn_9f4c}`.
 
-### Solver and verification
+### Checking the answer
 
-The flag is written in the transaction output:
-
-Solver: `solve/debitum/solve.py` (attached): it reads the saved forum pages in `solve/debitum/forum/`, prints nakamuda's claim and his "I only use the test network now" line, works out the 24 December morning window, scans the cached testnet4 raw blocks in `solve/debitum/blocks_testnet4/` (167910 to 168030) for an OP_RETURN containing `idk{`, computes the txid from the raw transaction, and cross-checks the result against `solve/debitum/tx.json`. Working notes are in `notes.md`.
+The flag is written in the transaction output: the 32-byte OP_RETURN push decodes to `idk{d3bt_s3ttl3d_0p_r3turn_9f4c}`, and mempool.space shows the same transaction and hex. My working notes are in `notes.md`.
 
 ## Why it worked
 

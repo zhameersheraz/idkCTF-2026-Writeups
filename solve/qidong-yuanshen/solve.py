@@ -31,7 +31,6 @@ TARGET_MASK = (1 << 40) - 1
 SENTINEL_KEY = 4000000000
 
 
-# --------------------------------------------------------------------------- GF(2^8)
 def _gf_tables():
     ex = [0] * 256
     lo = [0] * 256
@@ -95,7 +94,6 @@ def invert(M):
     return [row[n:] for row in A]
 
 
-# --------------------------------------------------------------------------- chall.sage helpers
 def shk(seed, m):
     return hashlib.shake_256(seed).digest(m)
 
@@ -191,7 +189,6 @@ def roots_of_A(A, p, q):
     return roots
 
 
-# --------------------------------------------------------------------------- centroid decomposition
 @njit(cache=True)
 def count_pairs(off, adj, aw, n, targets, maxT):
     removed = np.zeros(n, dtype=np.uint8)
@@ -320,7 +317,6 @@ def count_pairs(off, adj, aw, n, targets, maxT):
     return ans
 
 
-# --------------------------------------------------------------------------- dump handling
 class Dump:
     def __init__(self, data):
         self.data = data
@@ -470,7 +466,6 @@ def main():
     print("roots       :", list(dump.roots))
     print("hint        : %d bytes, starts: %r" % (len(dump.hint), dump.hint[:48]))
 
-    # walk every candidate root, decrypt every clean walk, keep the one that is a spanning tree
     real = None
     for root in dump.roots:
         seen, leaves, revisits = dump.walk(root)
@@ -584,7 +579,6 @@ def main():
         cores.append(bytes(found))
         print("core %d      : %s" % (i, bytes(found).hex()))
 
-    # final chall.sage checks: rebuild f_minus from the cores, V * f_minus must equal tprime
     fm = []
     for i in range(1, 5):
         sig = shk(ring + b"member" + bytes([i]), 32)

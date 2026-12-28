@@ -66,7 +66,7 @@
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">... okic: ebp{t0s4r6yo_na7lw2_efq3kz_pzw2b_xuasbz9_zd6731h5g596xj57i9g4e6}
 </code></pre></div>
 <p>Crypto, 200 points, author pork_roast/Highest-Climber, 102 solves.</p>
-<figure class="shot"><img alt="the Square_and_Fair challenge dialog" decoding="async" height="255" loading="lazy" src="/assets/square-and-fair/01-challenge.webp" width="629"/></figure>
+<figure class="shot"><img alt="the Square_and_Fair challenge dialog" decoding="async" height="438" loading="lazy" src="/assets/square-and-fair/01-challenge.webp" width="597"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Tried Playfair with the obvious key first and got near-misses. The crib from the description fixes the square, and the reversed shifts are then undone.</p>
 <h2 id="solution">Solution</h2>
@@ -109,7 +109,7 @@ playfair and i love squares, but i bet you'd like this lowercase flag more than 
 <figure class="shot"><img alt="dCode Playfair with the recovered 6x6 square, right/down shifts, and the decrypted flag body highlighted" decoding="async" height="1625" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/square-and-fair/02-dcode.webp" srcset="/assets/square-and-fair/02-dcode-720.webp 720w, /assets/square-and-fair/02-dcode.webp 1600w" width="1600"/></figure>
 <p>The solver also verifies the forward direction: encrypting the plaintext with left/up shifts reproduces the ciphertext alphanumeric stream exactly.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
-<p>Solver: <code>solve/square-and-fair/solve.py</code> (attached): decrypts <code>ciphertext.txt</code> with the recovered 6x6 Playfair square, restores the punctuation, prints the plaintext and the flag, and checks that left/up encryption reproduces the ciphertext. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/square-and-fair/solve.py</code> to repeat the solve (attached): it decrypts <code>ciphertext.txt</code> with the recovered 6x6 Playfair square, restores the punctuation, prints the plaintext and the flag, and checks that left/up encryption reproduces the ciphertext. My working notes are in <code>notes.md</code>.</p>
 <figure class="shot"><img alt="terminal: solve.py prints the 6x6 square, the plaintext and the flag" decoding="async" height="630" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/square-and-fair/03-solver.webp" srcset="/assets/square-and-fair/03-solver-720.webp 720w, /assets/square-and-fair/03-solver.webp 1428w" width="1428"/></figure>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>"The bigger, the better" was literal: a 6x6 Playfair square gives 36 cells for a-z0-9, which is why digits appear in the ciphertext.</li>

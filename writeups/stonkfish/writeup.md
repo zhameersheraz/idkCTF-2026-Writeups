@@ -183,7 +183,7 @@ The flag is the following string:
 
 It reads "I hope you enjoyed my final fishy challenge", which fits the challenge's `Stonkfish` name and the page's `A Qu1ck5h0t production` footer.
 
-Solver: `solve/stonkfish/solve.py` (attached): it parses the SFG2 header from `stonkfish.html`, loads the precomputed `engine_moves.json` top-two table, builds the GF(2) linear system from the 496 top-2 choices, solves for the 128-bit seed, replays all 2,038 choices, decrypts `FLAG_CT_B64` with AES-128-GCM, and asserts the expected flag. Working notes are in `notes.md`.
+I wrote `solve/stonkfish/solve.py` to repeat the solve (attached): it it parses the SFG2 header from `stonkfish.html`, loads the precomputed `engine_moves.json` top-two table, builds the GF(2) linear system from the 496 top-2 choices, solves for the 128-bit seed, replays all 2,038 choices, decrypts `FLAG_CT_B64` with AES-128-GCM, and asserts the expected flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

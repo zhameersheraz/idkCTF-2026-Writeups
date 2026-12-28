@@ -121,7 +121,7 @@ Four checks agree. The verifier replays the submitted line and reports all 15 me
 
 ![terminal: an independent replay prints both F values for every pair and confirms the root](assets/08-independent-check.png)
 
-And CyberChef confirms the root merge from the raw 9-byte inputs. Solver: `solve/hash-puzzles-9/solve.py` (attached, flag in `solve/hash-puzzles-9/flag.txt`): by default it builds the diamond with the 2^20 birthday search and prints the 280-character flag; `--verify` and `--verify-file` replay a submission against every rule. Working notes are in `notes.md`.
+And CyberChef confirms the root merge from the raw 9-byte inputs. Solver: `solve/hash-puzzles-9/solve.py` (attached, flag in `solve/hash-puzzles-9/flag.txt`): by default it builds the diamond with the 2^20 birthday search and prints the 280-character flag; `--verify` and `--verify-file` replay a submission against every rule. My working notes are in `notes.md`.
 
 ## Why it worked
 

@@ -97,8 +97,8 @@ https://projects.scratch.mit.edu/1169326692?token=&lt;project_token&gt;
 <p><strong>multiply32 x y</strong>: 16-bit schoolbook multiplication, <code>(xl*yl + ((xl*yh + xh*yl) mod 2^16) * 2^16) mod 2^32</code>.</p>
 <p><strong>rotate left x factor</strong> (factor a power of two, <code>2^k</code>): <code>(x mod 2^(32-k)) * 2^k + floor(x / 2^(32-k))</code>.</p>
 <p><strong>initialize and absorb</strong> sets the two 32-bit state words from the two constants and absorbs each input byte:/n</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">h1 = 608135816          # 0x243F6A88
-h2 = 2654435769         # 0x9E3779B9
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">h1 = 608135816
+h2 = 2654435769
 for b in bytes:
     h1 = (h1 ^ b) * 2246822507        mod 2^32
     h2 = rotl32(h2 ^ h1, 11) * 3266489909  mod 2^32
@@ -110,7 +110,7 @@ h1 = h1 ^ len(bytes)
     h2 = (rotl32(h2 ^ h1, 13) * 3266489909 + 0x9E3779B9) mod 2^32
 </code></pre></div>
 <p><strong>finish hex</strong> folds the two state words into the 48-bit result and prints it as twelve hex digits:/n</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">v = ((h1 ^ rotl32(h2, 17)) &lt;&lt; 16) | (h2 &amp; 0xffff)      # 48 bits
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button aria-label="Copy code" class="code-copy" data-copy-code="" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="copy-label">Copy</span></button></div><pre><code class="language-text">v = ((h1 ^ rotl32(h2, 17)) &lt;&lt; 16) | (h2 &amp; 0xffff)
 print 12 hex digits of v (most significant first)
 </code></pre></div>
 <p>So <code>sigmahash</code> returns <strong>12 hex characters = 48 bits</strong>. Four parts hashed this way give 4 x 48 = 192 bits = 24 bytes, which is an AES-192 key. That matches the note: "the four parts are hashed key bits, put them together and you can decrypt your flag".</p>
@@ -118,7 +118,7 @@ print 12 hex digits of v (most significant first)
 <figure class="shot"><img alt="terminal: Funcs custom blocks, saved project state and solver output" decoding="async" height="955" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/sigmahash/05-blocks.webp" srcset="/assets/sigmahash/05-blocks-720.webp 720w, /assets/sigmahash/05-blocks.webp 1582w" width="1582"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The encrypted flag is two AES blocks (32 bytes). With the 24-byte key assembled from the four 12-hex-character hashes of the four password parts, AES decryption gives the flag plaintext:</p>
-<p>Solver: <code>solve/sigmahash/solve.py</code> (attached): implements the reconstructed <code>sigmahash</code> (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input <code>fndziut3</code> and the flag plaintext. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/sigmahash/solve.py</code> to repeat the solve (attached): it implements the reconstructed <code>sigmahash</code> (absorb, 25 mix rounds, 12-hex-digit finish) and prints the hash of the saved test input <code>fndziut3</code> and the flag plaintext. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>A Scratch project is a readable JSON file plus SVG/PNG/WAV assets; <code>api.scratch.mit.edu</code> hands out the <code>project_token</code> needed to fetch <code>project.json</code> directly.</li>
 <li>The hash is not meant to be inverted. The weakness is in how the key is built: each of the four password parts is hashed on its own to only 48 bits, and the four results are concatenated into the 24-byte AES key.</li>

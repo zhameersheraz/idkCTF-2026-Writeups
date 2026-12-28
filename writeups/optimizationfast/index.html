@@ -64,7 +64,7 @@
 </blockquote>
 <p>Rev, 500 points, 128 solves, created by pork_roast/Highest-Climber. Two files: <code>optimizationfast</code>, an 18,592-byte stripped x86-64 PIE ELF, and <code>output.txt</code>, 128 hex characters (64 bytes).</p>
 <p>The adjectives are an acrostic: M-A-R-G-O-L-U-S. Margolus, as in the Margolus neighborhood of block cellular automata, and the "neighborhood" the description talks about. The rule in the binary turns out to be Critters.</p>
-<figure class="shot"><img alt="the optimizationfast challenge dialog" decoding="async" height="356" loading="lazy" src="/assets/optimizationfast/01-challenge.webp" width="605"/></figure>
+<figure class="shot"><img alt="the optimizationfast challenge dialog" decoding="async" height="496" loading="lazy" src="/assets/optimizationfast/01-challenge.webp" width="592"/></figure>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the binary and the description; the adjectives spell MARGOLUS. Reversed the block CA and the bit-LFSRs to get the input back.</p>
 <h2 id="solution">Solution</h2>
@@ -115,7 +115,7 @@
 <figure class="shot"><img alt="forward model of the flag equals output.txt" decoding="async" height="212" loading="lazy" sizes="(max-width: 860px) calc(100vw - 40px), 760px" src="/assets/optimizationfast/06-verify.webp" srcset="/assets/optimizationfast/06-verify-720.webp 720w, /assets/optimizationfast/06-verify.webp 1600w" width="1600"/></figure>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The decoded 64 bytes are the flag:</p>
-<p>Solver: <code>solve/optimizationfast/solve.py</code> (attached): builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. Working notes are in <code>notes.md</code>.</p>
+<p>I wrote <code>solve/optimizationfast/solve.py</code> to repeat the solve (attached): it builds the inverse of the Critters CA, runs it backwards, then inverts the two bit-LFSR stages and verifies the LFSR step inverse. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The description was an acrostic: Margolus. The Margolus neighborhood alternates two block partitions (offset 0 and offset 1) and makes block cellular automata reversible when the block rule is a bijection.</li>
 <li>Critters' rule is its own inverse once swap and flip are done in the right order, so the CA can be run backwards with the same partition schedule.</li>

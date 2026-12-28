@@ -136,7 +136,7 @@ All 19 pairs agree. That is how the author built the substitution table: the k-t
 
 The analysis above reconstructs the flag from `Hrmm.mp3` alone.
 
-Solver: `solve/huh-huh/solve.py` (attached): decodes `Hrmm.mp3` with ffmpeg, cuts it at the 34 silent gaps, matches each of the 35 segments against the 35 reference clips in `solve/huh-huh/refs/` (copied from the Minecraft 26.4.1 asset index) by normalized cross-correlation, prints the identification table, the cryptogram pattern and key, checks the sorted-zip table and prints the flag. Working notes are in `notes.md`.
+I wrote `solve/huh-huh/solve.py` to repeat the solve (attached): it decodes `Hrmm.mp3` with ffmpeg, cuts it at the 34 silent gaps, matches each of the 35 segments against the 35 reference clips in `solve/huh-huh/refs/` (copied from the Minecraft 26.4.1 asset index) by normalized cross-correlation, prints the identification table, the cryptogram pattern and key, checks the sorted-zip table and prints the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

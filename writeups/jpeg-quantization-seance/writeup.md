@@ -96,7 +96,7 @@ The decoded 39-character string is the flag:
 
 ![terminal: solver output, 39 DQT tables, XOR difference, flag](assets/04-solver.png)
 
-Solver: `solve/jpeg-quantization-seance/solve.py` (attached): parses the JPEG markers, checks that every DQT table is 64 copies of one byte, takes the 39 table bytes, XORs each with the previous one, verifies that the prefix XOR of the flag reproduces all 39 bytes and checks the flag. Working notes are in `notes.md`.
+I wrote `solve/jpeg-quantization-seance/solve.py` to repeat the solve (attached): it parses the JPEG markers, checks that every DQT table is 64 copies of one byte, takes the 39 table bytes, XORs each with the previous one, verifies that the prefix XOR of the flag reproduces all 39 bytes and checks the flag. My working notes are in `notes.md`.
 
 ## Why it worked
 

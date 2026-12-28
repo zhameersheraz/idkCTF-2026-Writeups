@@ -60,13 +60,9 @@ The last line is the signature: **Ozrevael**. "You wrote my name down at the top
 
 Two details on the way there: the raw HTML only shows `[enable JavaScript to read posts]` until the `data-b` base64 is decoded, and the Wayback `id_` payload came back zstd-compressed (no gzip magic; decompress before decoding the base64).
 
-### Solver and verification
+### Checking the answer
 
-The flag format is `idk{name}`, lowercase. The name is Ozrevael:
-
-Solver: `solve/it-doesnt-sleep/solve.py` (attached): it reads the saved pages in `solve/it-doesnt-sleep/forum/`, decodes the base64 posts, prints the current p1112 (removed, last edit 2026-12-23 02:41:09 UTC) next to the Wayback copy (posted 2026-12-20 16:06:06 UTC), takes the last line as the signature and prints `idk{ozrevael}`. Working notes are in `notes.md`.
-
-![the solver comparing the current post with the Wayback copy and printing idk{ozrevael}](assets/07-solver.png)
+The flag format is `idk{name}`, lowercase. The last line of the archived post is the signature, "Ozrevael", so the flag is `idk{ozrevael}`. My working notes are in `notes.md`.
 
 ## Why it worked
 

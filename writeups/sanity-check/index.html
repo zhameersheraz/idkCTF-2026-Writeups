@@ -64,7 +64,7 @@
 <p>Answer format: idk{flightnumber} e.g. idk{JBU191}</p>
 </blockquote>
 <p>OSINT, 200 points, 170 solves, author Qu1ck5h0t. One handout: <code>aeroplanee.jpg</code>, a 4608x3456 phone photo with no EXIF and no GPS data.</p>
-<figure class="shot"><img alt="the Sanity Check challenge dialog" decoding="async" height="446" loading="lazy" src="/assets/sanity-check/01-challenge.webp" width="700"/></figure>
+<figure class="shot"><img alt="the Sanity Check challenge dialog" decoding="async" height="489" loading="lazy" src="/assets/sanity-check/01-challenge.webp" width="582"/></figure>
 <p>The question is short: the author is at an airport and wants us to work out the flight number from the photo. The example format <code>idk{JBU191}</code> uses the three-letter ICAO airline code (JBU is JetBlue), not the two-letter IATA code, which matters at the end.</p>
 <h2 id="what-i-tried">What I tried</h2>
 <p>Read the lock screen date and the gate sign B47, then tried to match the flight from the time and the aircraft type. The first route through Europe did not fit; the Washington Dulles to Beijing schedule did.</p>
@@ -82,7 +82,7 @@
 <h3 id="fixing-the-date">Fixing the date</h3>
 <p>The clock says "Tuesday, June 30", without a year. June 30 falls on a Tuesday in 2026 (it did in 2020 and 2015 too). The laptop is a modern thin-bezel machine, the author is a US high-school student (their Scratch and blog profiles say so), and the challenge ran in December 2026, so the photo is from 30 June 2026. That date is a Tuesday, which will matter later.</p>
 <p>The first guess at the flag was <code>idk{CI82}</code>, China Airlines 82. It was wrong: China Airlines is a SkyTeam member, while the aircraft outside wears the Star Alliance logo and Air China colours, and the guess also ignored the date, the gate and the time. The platform rejected it.</p>
-<figure class="shot"><img alt="the first guess idk{CI82} marked Incorrect" decoding="async" height="220" loading="lazy" src="/assets/sanity-check/09-first-guess.webp" width="620"/></figure>
+<figure class="shot"><img alt="the first guess idk{CI82} marked Incorrect" decoding="async" height="220" loading="lazy" src="/assets/sanity-check/09-first-guess.webp" width="854"/></figure>
 <h3 id="first-route-europe">First route: Europe</h3>
 <p>The obvious reading is a European hub. At 20:31 local time in late June it is still daylight in Europe, the plane is Air China (Star Alliance), and the two European Air China airports with a gate B47 are Frankfurt Terminal 1 Concourse B and London Heathrow Terminal 2 satellite B. Both are Star Alliance airports with Air China widebody departures in the evening:</p>
 <div class="table-wrap"><table>
@@ -122,7 +122,7 @@
 <p>So the flight is CA818, Washington Dulles to Beijing.</p>
 <h3 id="solver-and-verification">Solver and verification</h3>
 <p>The example format <code>idk{JBU191}</code> uses the ICAO airline code (JBU for JetBlue). Air China's ICAO code is CCA, so the flag is:</p>
-<p>No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. Working notes are in <code>notes.md</code>.</p>
+<p>No solver for this one: the answer comes from reading the photo and matching the date, the gate and the time against Air China's timetable. My working notes are in <code>notes.md</code>.</p>
 <div class="notes-block"><h2 id="why-it-worked">Why it worked</h2><ul>
 <li>The clock in the photo is the whole challenge: Tuesday, June 30 20:31. The date fixes the year (2026), and the day of the week plus the time filters the timetable.</li>
 <li>Gate B47 narrowed the airport, but not to Europe: Washington Dulles has a B47 too, and Air China's IAD flight uses it.</li>

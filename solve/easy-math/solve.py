@@ -44,8 +44,8 @@ def bases_where_clue_holds() -> list[int]:
     hits = []
     for b in range(2, 37):
         if b <= 3:
-            continue  # the digits 2 and 3 do not exist in base 2 or 3
-        if 2 + 3 == b:  # "10" in base b has value b
+            continue
+        if 2 + 3 == b:
             hits.append(b)
     return hits
 
@@ -88,8 +88,6 @@ def main() -> None:
     print(f"result: {result}_5")
     assert result == to_base5(total_dec) == "110"
 
-    # Shown only to make the rejected reading explicit: decimal operands with a
-    # base-5 answer would give 55 = 210_5.  It mixes bases in one equation.
     print("for contrast, 55 written in base 5 is", to_base5(55), "(mixed-base reading, rejected)")
     print("flag candidate: idk{" + result + "}")
 

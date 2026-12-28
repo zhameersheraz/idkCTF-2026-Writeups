@@ -91,7 +91,6 @@ def decode(name):
     Ls, ms = [], []
     for t in range(nt):
         L, ph = fit_tick(x[t * T:(t + 1) * T])
-        # phase = 5 deg * q - 0.1 deg * c + 0.6 deg * tick  ->  undo the offsets
         q = np.round((ph + 0.1 * np.arange(8) - 0.6 * t) / 5.0).astype(int) % 72
         m = ((q - 2 * np.arange(8)) % 72) // 9
         assert np.all((q - 2 * np.arange(8)) % 9 == 0), (name, t, q)
@@ -133,18 +132,15 @@ def main():
     print("carriers (Hz):", F)
     print("tick: 4096 samples = 8 channels x 3-bit amplitude + 3-bit phase")
 
-    # 01 calibration: every lane reads L = 0, m = 0
     Lc, mc = decode("01_calibration.wav")
     print("01_calibration : ticks", len(Lc), "L all zero:", bool((Lc == 0).all()),
           " m all zero:", bool((mc == 0).all()))
 
-    # 02 startup: check the amplitude/phase relation L[c] = m[c+1] + 2*m[c-1]
     L2, m2 = decode("02_startup.wav")
     rel_ok = all((int(m2[t, (c + 1) % 8]) + 2 * int(m2[t, (c - 1) % 8])) % 8 == int(L2[t, c])
                  for t in range(len(L2)) for c in range(8))
     print("02_startup     : ticks", len(L2), " L[c] = m[c+1] + 2*m[c-1] (mod 8):", rel_ok)
 
-    # 05 session: decode, unmix and replay
     L5, m5 = decode("05_session.wav")
     xs = np.array([unmix(m) for m in m5])
     print("05_session     : ticks", len(xs), " x(t0) =", list(map(int, xs[0])))
@@ -161,7 +157,6 @@ def main():
     print("replay 42 ticks with the input schedule matches every measured tick:", ok)
     print("final state x   =", list(map(int, x)))
 
-    # startup capture also replays with u = 0
     x2 = unmix(m2[0])
     ok2 = True
     for t in range(len(m2) - 1):
@@ -171,7 +166,6 @@ def main():
             break
     print("replay startup (18 ticks, u = 0) matches:", ok2)
 
-    # probes: one line at level 1 for seven intervals
     x0 = unmix(m2[0])
     okp = True
     for j in range(8):
@@ -185,7 +179,6 @@ def main():
                 okp = False
     print("replay 8 probes (line j at level 1, 7 intervals) matches:", okp)
 
-    # interference: two lines at levels 1 and 2 (line pairs 1/2, 2/4, 3/6, 5/8)
     oki = True
     for i, (a, b) in enumerate([(1, 2), (2, 4), (3, 6), (5, 8)], 1):
         Li, mi = decode("04_interference_%d.wav" % i)
@@ -199,7 +192,6 @@ def main():
                 oki = False
     print("replay 4 interference files (line pairs 1/2, 2/4, 3/6, 5/8) matches:", oki)
 
-    # terminal bank
     v = pack_lanes(x)
     g = groups5(v)
     print("terminal bank   : lanes", list(map(int, x)), "-> 24-bit 0x%06x" % v)
